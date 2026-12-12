@@ -1,43 +1,48 @@
 # Chapter 19: Tooling
 
-The `v` command is a toolchain, not just a compiler. This chapter covers the commands you will actually reach for, and what each one prints.
+The `v` command is a toolchain, not just a compiler. This chapter covers the
+commands you will actually reach for, what each one does, and what it prints.
 
-## v fmt
+## The basics
 
-Formats V source code. `v fmt` writes the formatted source to standard output, so `-w` is what changes the file:
+### v fmt
+
+Formats V source code. `v fmt` writes the formatted source to standard output,
+so `-w` is what changes the file:
 
 ```bash
 v fmt -w .                  # every V file here and below
 v fmt -w main.v             # one file
 cat main.v | v fmt          # from stdin, to stdout
 v fmt -diff main.v          # show what would change
+v fmt -l .                  # list the files that need formatting
 v fmt -verify .             # check without writing: the CI form
 ```
 
-`-verify` and `-c` both check, `-c` being the quicker of the two. `-w` is what you want on save. To leave a block of code exactly as written, wrap it in `// vfmt off` and `// vfmt on`.
+`-verify` and `-c` both check, `-c` being the quicker of the two and `-verify`
+the more precise. `-w` is what you want on save. To leave a block of code
+exactly as written, wrap it in `// vfmt off` and `// vfmt on`.
 
-## v vet
+By default `v fmt` also migrates the removed `json` module to `json2`; pass
+`-no-migrate-json2` to leave imports alone.
 
-Reports suspicious code constructs: a shadowed variable, an unused result, unreachable code.
+### v vet
 
-```bash
-v vet .
-```
-
-`v vet` is about correctness, not shape — run it before `v test`.
-
-## v doc
-
-Generates the documentation of a module from its doc comments. A module is named rather than pointed at:
+Reports suspicious code constructs. It is about correctness and shape, not
+compilation, so run it before `v test`:
 
 ```bash
-v doc strings
-v doc -o docs/ strings
+v vet .                     # report on the whole project
+v vet -W .                  # exit 1 even for warnings: use it in CI
+v vet -F .                  # also flag empty and very long functions
+v vet -I .                  # suggest functions that could be inlined
+v vet -r .                  # find repeated pieces of code
 ```
 
-`v vlib-docs` renders the documentation of every standard library module at once.
+It also flags style slips such as space indentation, which makes it a cheap
+second pair of eyes on a file that has not been through `v fmt` yet.
 
-## v test
+### v test
 
 Runs the `_test.v` files of a directory or a file:
 
@@ -46,33 +51,214 @@ v test .
 v test mymodule/mymodule_test.v
 ```
 
-### Running a specific test
+`test_` functions are called automatically, and `assert` inside them records
+the failure with its location.
 
-`-run-only` takes a glob pattern, and only the `test_` functions that match run. A file with no matching function is skipped:
+#### Running a specific test
+
+`-run-only` takes a glob pattern, and only the `test_` functions that match run.
+A file with no matching function is skipped:
 
 ```bash
 v test . -run-only test_parse*
 v test . -run-only test_foo,test_bar
 ```
 
-### More test options
+Globs support `*` and `?` - they are not regular expressions. A typo in the
+pattern matches nothing, and V still reports success, so check the total.
+
+#### More test options
 
 ```bash
 v -stats test .             # per-test timing and assertion counts
-v test . -test-runner tap   # machine readable output
 VTEST_ONLY=strings v test . # only test files whose path contains "strings"
 ```
 
-## Profiling
+### v doc
 
-Profiling is a build flag rather than a command. `v -profile` instruments the program, writes a profile when it exits, and `-prof` is the shorter spelling:
+Generates the documentation of a module from its doc comments. A module is
+named rather than pointed at:
+
+```bash
+v doc strings
+v doc os File
+v doc -o docs/ strings
+v doc -f markdown -o stdout strings
+```
+
+`v vlib-docs` renders the documentation of every standard library module at
+once. `-all` includes private declarations, `-os cross` documents every
+platform's symbols, and `-check-examples` compiles the examples in the doc
+comments without running them.
+
+## Going deeper
+
+### Reading code through the compiler
+
+Three commands answer questions about a codebase without reading every file:
+
+```bash
+v ast -p site/main.v        # the AST of one file as JSON
+v where fn main -mod main   # where a symbol is declared
+v mod why veb               # which import chain pulls in a module
+```
+
+`v ast` without `-p` writes `site/main.json` instead of printing. `v where`
+takes a kind (`fn`, `struct`, `method`, `enum`, `const`, ...) and a name, and
+searches vlib too unless `-mod main` keeps it to the project. `v mod why`
+prints one module per line, from the project down to the one you asked about;
+for a module nothing imports it says so, which is the case worth acting on.
+
+### Coverage
+
+Coverage is a two-step process: compile with `-coverage`, run, then read the
+counters.
+
+```bash
+v -coverage vcov/ test .    # record what the run entered
+v cover vcov/               # a report per file
+v cover vcov/ -H            # the hottest lines
+v cover vcov/ --uncovered   # functions no run entered
+v cover vcov/ --lcov out.info   # the format CI tools read
+```
+
+Delete the coverage directory between runs: the counters are appended, so a
+stale one reports coverage that no longer exists. `-no-skip-unused` is
+sometimes needed so functions only reachable through reflection are compiled
+in and counted.
+
+### Shrinking a compiler error
+
+`v reduce` minimises a failing program to the smallest source that still
+reproduces the error:
+
+```bash
+v reduce -m 'unknown function' bad.v
+```
+
+Without `-m`, it only looks for a C compilation error, so a checker error needs
+its text passed in. The result lands in `rpdc_<file>.v` in the current folder.
+Pair it with `v bug`, which opens a prefilled issue on GitHub, so the report
+carries a minimal reproducer instead of the file you happened to be editing.
+
+### Project hygiene
+
+```bash
+v missdoc src/             # public functions with no documentation comment
+v missdoc -p src/          # include private functions
+v check-md README.md       # are the ```v blocks in this markdown correct?
+v bump --patch             # bump the version in v.mod (--minor, --major)
+v git-fmt-hook status      # is the pre-commit format hook installed?
+v git-fmt-hook install     # install it
+```
+
+`v missdoc --verify` exits non-zero when documentation is missing, which is the
+CI form. `v check-md` compiles the V examples in a markdown file - the same idea
+as this book's own `tools/code_check.vsh` - and reports blocks that are broken
+or unformatted. `v bump` finds the first version-looking line in `v.mod` (or in
+the files you name) and increments it.
+
+### Embedding files
+
+`v bin2v` turns arbitrary files into V constants, so a program can carry its
+images and fonts instead of reading them from disk:
+
+```bash
+v bin2v -m main -w assets.v logo.png font.ttf
+```
+
+The generated file holds `logo_png` and `logo_png_len` (private constants, so
+generate it into the module that uses them). Without `-w` the source goes to
+stdout. For one file, `$embed_file('logo.png')` does the same at compile time.
+
+### Timing and repeating
+
+```bash
+v time CMD              # how long CMD took, and its exit code
+v repeat -r 5 "v version"   # repeat and collect statistics
+v retry CMD             # rerun until it succeeds (10 retries, 15 minutes)
+```
+
+`v time` is the answer when you wonder which of two commands is actually
+cheaper. `v repeat` runs a command several times and reports a mean and spread,
+with `-w` warmup runs, `-s` series and `-m`/`-f` regression limits for CI.
+`v retry` is for flaky network calls or a busy port; `-r` and `-t` change its
+limits, and `--` before the command keeps its own flags out of V's parser.
+
+### Talking to coding agents: v mcp
+
+V ships a Model Context Protocol server that exposes the compiler itself as
+tools:
+
+```bash
+v mcp tools                     # what it offers, and exit
+v mcp serve                     # serve over stdio
+v mcp install opencode          # write the client configuration
+```
+
+The tools answer questions only the compiler can answer: what a file declares
+(`v_symbols`), where a symbol is used (`v_references`), whether code type-checks
+(`v_check`), what a stdlib function's signature is (`v_stdlib_doc`), plus
+formatter, rename and guarded-edit tools. `v mcp serve --read-only` registers
+none of the writing tools, and `v mcp install --print` shows the entry without
+writing it. Clients it knows: opencode, claude-code, cursor, vscode, zed and
+gemini.
+
+### Skills bundled with the compiler
+
+The compiler also carries agent skills - short instruction sets for common
+tasks:
+
+```bash
+v skills list              # what is bundled and what is installed
+v skills add v-tools       # install one for this project
+v skills update            # refresh installed skills
+v skills remove v-tools    # uninstall one
+```
+
+### Checking a build
+
+`-check` is a build flag: it scans, parses and checks every function without
+producing a binary.
+
+```bash
+v -check .          # the whole project
+v -check main.v     # one file
+```
+
+It is the fast answer to "does this still compile", and it is what an editor
+runs on save. It does not catch errors that only appear during C compilation or
+linking - for that you need a real build.
+
+### Cross-compilation
+
+V can compile code for other operating systems and architectures from one
+machine:
+
+```bash
+v -os windows main.v
+v -os linux main.v
+v -os macos main.v
+v -os linux -arch amd64 main.v
+v -os linux -arch arm64 main.v
+```
+
+[Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
+covers production builds and the release pipeline.
+
+### Profiling
+
+Profiling is a build flag rather than a command. `-profile` instruments the
+program, writes a profile when it exits, and `-prof` is the shorter spelling:
 
 ```bash
 v -profile profile.txt run main.v   # write the report to profile.txt
 v -prof run main.v                  # print the report to standard output
 ```
 
-The report has five columns: call count, total time, exclusive time, average time, and the function name. The exclusive time column is what shows where the program actually spends its time, and it is the one to sort on:
+The report has five columns: call count, total time, exclusive time, average
+time, and the function name. The exclusive time column is what shows where the
+program actually spends its time, and it is the one to sort on:
 
 ```bash
 sort -n -k3 profile.txt | tail
@@ -86,99 +272,128 @@ v -profile-no-inline -profile profile.txt run main.v   # leave @[inline] out of 
 v -d no_profile_startup -profile - run main.v     # leave module init out of the report
 ```
 
-For a quick measurement, a stopwatch inside the program is often enough — [Performance and Benchmarking](ch22-performance-and-benchmarking.md) has the pattern.
+For a quick measurement, a stopwatch inside the program is often enough -
+[Performance and Benchmarking](ch22-performance-and-benchmarking.md) has the
+pattern.
 
-## Checking a build
+### Diagnosing: v doctor and v env
 
-`-check` is a build flag too: it scans, parses and checks every function without producing a binary.
-
-```bash
-v -check .          # the whole project
-v -check main.v     # one file
-```
-
-It is the fast answer to "does this still compile", and it is what an editor runs on save.
-
-## Cross-compilation
-
-V can compile code for other operating systems and architectures from one machine:
-
-```bash
-v -os windows main.v
-v -os linux main.v
-v -os macos main.v
-```
-
-### Specifying architecture
-
-```bash
-v -os linux -arch amd64 main.v
-v -os linux -arch arm64 main.v
-```
-
-[Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md) covers production builds and the release pipeline.
-
-## v doctor
-
-Prints the details a bug report needs: the compiler version, the git state, the environment, and the C toolchain it found.
+`v doctor` prints the details a bug report needs: the compiler version, the git
+state, the environment, and the C toolchain it found. It also flags a `vlib`
+that does not belong to the `v` executable, or a checkout that is not at the
+commit V was built from.
 
 ```bash
 v doctor
 ```
 
-`v env` prints the settings the compiler uses, one per line, with the value V would fall back to when a variable is not set — `VEXE`, `VROOT`, `VOS`, `VARCH`, `VMODULES`, `VTMP`. One name gives just its value, which is what a shell substitution wants:
+`v env` prints the settings the compiler uses, one per line, with the value V
+would fall back to when a variable is not set - `VEXE`, `VROOT`, `VOS`,
+`VARCH`, `VMODULES`, `VTMP`. One name gives just its value, which is what a
+shell substitution wants, and `-json` gives all of them as one object:
 
 ```bash
 v env
 v env VMODULES
+v env -json
 ```
 
-## v up
+### Keeping up: v up and v clean
 
-Updates the V compiler to the latest version, and refreshes the bundled TCC binaries. It reuses the existing PATH, so nothing has to be set up again afterwards:
+`v up` updates the V compiler from GitHub, then checks the bundled TinyCC for
+updates and clears stale caches when something changed:
 
 ```bash
 v up
 v up -prod      # build the updated compiler with optimizations
 ```
 
-## v clean
-
-A build leaves its executable next to the sources, named after them. `v clean` removes exactly that name, and nothing else:
+A build leaves its executable next to the sources, named after them. `v clean`
+removes exactly that name, and nothing else:
 
 ```bash
 v clean .                # remove the binary a `v .` build would write
 v clean -n .             # show what it would do
 ```
 
-## v install and friends
+## Packages and tools
 
 Modules are installed from [VPM](https://vpm.url4e.com) into `~/.vmodules`:
 
 ```bash
 v install mymodule
-v install --path ~/.vmodules mymodule   # a different location
-v list                                    # what is installed
-v outdated                                # what has an update
-v update mymodule                         # update one
-v upgrade                                 # update everything
-v remove mymodule                         # uninstall
-v search mymodule                         # search the registry
-v show mymodule                           # details of a published module
-v mod why mymodule                        # why a module is in the build graph
+v install --local mymodule              # into the project instead
+v list                                  # what is installed
+v outdated                              # what has an update
+v update mymodule                       # update one
+v upgrade                               # update everything
+v remove mymodule                       # uninstall
+v search mymodule                       # search the registry
+v show mymodule                         # details of a published module
+v mod why mymodule                      # why a module is in the build graph
 ```
 
-`v link` symlinks the current project into `~/.vmodules`, which is how you develop a module and use it at the same time. `v unlink` undoes it.
+Dependencies resolved for a project are recorded in `v.mod.lock`, and
+`v install --locked` refuses to resolve them differently.
 
-## v tool
+`v link` symlinks the current project into `~/.vmodules`, which is how you
+develop a module and use it at the same time. `v unlink` undoes it.
 
-`v tool NAME` builds and runs a tool module by name, the way an import would resolve it — no path to remember:
+`v tool NAME` builds and runs a tool module by name, the way an import would
+resolve it - no path to remember:
 
 ```bash
 v tool greet        # run ~/.vmodules/greet, or a checkout beside the project
 v tool              # list the tool modules V can see
 ```
 
-## Summary
+## Common mistakes
 
-In this chapter, you learned the toolchain around the compiler: `v fmt` and `v vet` for a clean tree, `v doc` for documentation, `v test` with `-run-only` for a subset, `v -profile` for a profile and `sort -n -k3` to read it, `v -check` for a fast compile, `-os`/`-arch` for cross-compilation, `v doctor` and `v env` for diagnosis, `v up` for updates, and `v clean` for the binaries a build leaves behind. In the next chapter, we'll build a final project.
+| Mistake | What happens | Fix |
+|---|---|---|
+| Running `v fmt` and expecting the file to change | The formatted source is printed | Use `v fmt -w` |
+| Using `v fmt -c` as the only CI gate | It is quicker but less precise than `-verify` | Use `-verify` in CI |
+| A typo in `-run-only` | Nothing matches, and V reports success with 0 tests | Check the pattern and the total |
+| Expecting `v -check` to catch C errors | Only V code is parsed and checked | Do a real build too |
+| `v up` inside a CI pipeline | It changes the compiler under the build | Pin a version |
+| Reading `v doctor` as optional in a bug report | It carries the vlib/compiler mismatch warnings | Paste it whole |
+| Running `v watch` in a script | It keeps running and re-runs on every change | Run it in a terminal |
+| Reusing a coverage directory | Counters are appended, so the report is stale | Delete it between runs |
+
+## Reference
+
+| Command | What it answers |
+|---|---|
+| `v fmt` | Is the source formatted? (`-w`, `-diff`, `-l`, `-verify`, `-c`) |
+| `v vet` | Does anything look suspicious? (`-W`, `-F`, `-I`, `-r`, `-p`) |
+| `v test` | Do the tests pass? (`-run-only`, `-stats`, `VTEST_ONLY`) |
+| `v doc` | What does this module document? (`-all`, `-f`, `-o`, `-os cross`) |
+| `v ast` | What is the shape of this file? (`-p` for JSON on stdout) |
+| `v where` | Where is this symbol declared? (`-mod`, `-dir`, `-vis`) |
+| `v mod why` | What imports this module? |
+| `v reduce` | What is the smallest source that still fails? |
+| `v cover` | What did the test run execute? (`-H`, `--uncovered`, `--lcov`) |
+| `v missdoc` | Which public functions lack a doc comment? (`-p`, `--verify`) |
+| `v check-md` | Do the V blocks in this Markdown compile? |
+| `v bump` | Move the version in `v.mod` forward (`--patch`, `--minor`, `--major`) |
+| `v bin2v` | Embed these files as V constants |
+| `v time`, `v repeat`, `v retry` | How long does it take, and is it flaky? |
+| `v mcp` | How does a coding agent talk to this compiler? (`serve`, `tools`, `install`) |
+| `v skills` | Which agent skills does this compiler ship? (`list`, `add`, `update`) |
+| `v -check` | Does the V code still compile? |
+| `v -profile` | Where does the program spend its time? |
+| `v doctor`, `v env` | What is this installation doing? |
+| `v up`, `v clean` | Update the compiler, remove build leftovers |
+| `v install`, `v list`, `v outdated`, `v update`, `v upgrade`, `v remove` | Package management |
+| `v link`, `v unlink` | Use a local checkout as an installed module |
+| `v tool` | Run a tool module by name |
+
+## Exercises
+
+1. Run `v fmt -l .` in a project, format one listed file with `-w`, and confirm it disappears from the list.
+2. Add two `test_` functions, make one fail, and run only the other with `-run-only`.
+3. Compile a tiny program with `-profile profile.txt`, then sort the report by exclusive time and name the slowest function.
+
+## Next
+
+[Chapter 20: Final Project: Web Application](ch20-final-project.md)

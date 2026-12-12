@@ -1,12 +1,21 @@
 # Performance and Benchmarking
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+Optimise what you have measured, and stop when the measurement says you can
+stop. This chapter shows how to measure a V program, what the numbers usually
+point at, and which changes are almost always worth making.
 
-## Measure first
+Two rules run through it. First, a faster program must still compute the same
+answer - every benchmark here keeps its assertion. Second, a number from one
+run is noise: timings vary with the machine, the build and the weather, so the
+book never promises you a specific speed-up, only a way to find your own.
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## The basics
 
-```v
+### A micro-benchmark
+
+A stopwatch, a loop, and enough iterations that the timer's noise disappears:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,9 +45,15 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` starts a clock, and `sw.elapsed()` returns a
+`time.Duration` with `nanoseconds()`, `microseconds()` and `milliseconds()`
+accessors. The block is `v no_run` because its output is timing data - run it
+yourself, several times.
 
-## The build matters more than the code
+Run it several times and take the best number rather than the average: noise
+only ever adds time, so the minimum is the closest to the truth.
+
+### The build matters more than the code
 
 The single biggest win is usually the release build:
 
@@ -46,29 +61,69 @@ The single biggest win is usually the release build:
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+A second, smaller knob is the garbage collector, chosen with `-gc`. The
+default is Boehm with its standard mode; `v help build-c` lists the variants:
+
+| Mode | What the help says |
+|---|---|
+| (default) `-gc boehm` | The default garbage collector |
+| `-gc boehm_full` / `boehm_full_opt` | Full collection, optionally optimized |
+| `-gc boehm_incr` / `boehm_incr_opt` | Incremental/generational, optionally optimized |
+| `-gc boehm_leak` | Leak detection mode, for debugging |
+| `-gc none` | No garbage collector at all |
 
 Compare the numbers you get, in that order, before touching a line of code:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### Keep an assertion
+
+A benchmark that computes the wrong answer quickly is worthless. Every
+example that compares two implementations ends with `assert`:
+
+```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## Going deeper
+
+### Where the time usually goes
 
 Four things account for most slow paths in a V program:
 
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
+1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a
+   loop, and the string interpolations the compiler flags allocate.
+2. **A copy passed by mistake.** A large struct passed without `&` is copied
+   on every call.
+3. **A search that is linear but could be a lookup.** A map key is a hash
+   lookup; a slice scan is `O(n)`.
+4. **A collection rebuilt on every use.** Sorting the same slice twice,
+   re-parsing the same file.
 
-## Fixing an allocation in a loop
+### Strings: `+=` versus `strings.Builder`
 
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+`slow += part` can allocate a new buffer and copy the old contents on every
+iteration. `strings.Builder` grows a single buffer instead:
 
-```v
+```v no_run
 import strings
 import time
 
@@ -94,11 +149,41 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` takes a starting capacity, `write_string` appends,
+and `str()` returns the finished string. The same shape applies to arrays.
 
-## Passing without copying
+### Slices and capacity
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+An array grows by reallocating and copying when it runs out of capacity.
+Reserving up front turns many small reallocations into one:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` is how many elements are stored; `cap` is how many fit before the buffer
+must grow. `[]T{cap: n}` reserves without changing `len`. Use it when the final
+size is known - building a list of 10 000 records should reserve 10 000.
+
+### References instead of copies
+
+A struct of a few dozen bytes is cheap to copy; a struct holding an array, a
+map, or a long string is not. Passing a reference keeps the call cheap without
+giving up immutability:
 
 ```v
 struct Report {
@@ -127,26 +212,150 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` is read-only: the callee cannot change the caller's value, so the
+copy disappears without the mutability risk. A `mut` receiver is the other
+half - it is also passed by reference, which is why `add` does not copy the
+slice on each call.
 
-## Letting the compiler help
+### Algorithm first
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+A map lookup replaces a linear scan when the collection is large:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+The map version pays to build the map once and then answers in constant time;
+the linear version pays per query. For one lookup the scan wins, for many
+lookups the map does - which is exactly the kind of decision a measurement,
+not a hunch, should settle.
+
+### Let the compiler help
+
+`-warn-about-allocs` warns about the allocations the source does not show:
+array initialization, string interpolation, string concatenation, casts to
+interfaces, and locals moved to the heap because their address escapes:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+Read the list once before a release; each warning names a line and a kind
+(`allocation (array initialization)`, `allocation (string interpolation)`),
+and many of them are harmless. The point is to see the ones inside loops.
 
-## A rule of thumb
+`-profile file.txt` writes a per-function profile after the program runs. Each
+line has the call count, the total time, the average per call and the function
+name, sorted by name:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
+
+Read it by total time, not by average: the function that consumed the most
+time overall is the one worth work. The profiler is not thread-safe, so treat
+profiles of concurrent programs with suspicion. `-profile -` writes to stdout,
+and `-profile-fns a,b` limits the report to selected functions and their
+callees.
+
+### Attributes that help - carefully
+
+Two attributes are worth knowing:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` asks the compiler to inline a small function.
+`@[direct_array_access]` turns off bounds checking inside that function, which
+is why it should only contain code that provably stays in range. The compiler's
+`-no-bounds-checking` flag does the same globally, and the help text notes the
+performance impact of bounds checking is usually below 3% - so this is a last
+resort after profiling, not a first move.
+
+### Benchmarking honestly
+
+- Warm up, then measure: the first iterations pay for caches and lazy setup.
+- Fix the input; a benchmark that changes its data between runs measures the data.
+- Time the work, not the setup: start the stopwatch after building the input.
+- Compare the same build mode and the same machine.
+- Keep the assertion in the timed program.
+- If a change does not show up outside the noise, it did not happen.
+
+## Common mistakes
+
+| Mistake | What happens | Fix |
+|---|---|---|
+| Timing a debug build | The numbers describe the wrong binary | Compare `-prod` builds |
+| One run, one number | Noise decides the "winner" | Run several times, take the best |
+| Including setup in the timed region | Parsing dwarfs the code under test | Start the stopwatch after setup |
+| Benchmark without an assertion | Fast, wrong answers | `assert` the result |
+| `arr.len` used as capacity | Reallocations you did not expect | Reserve with `[]T{cap: n}` |
+| Optimizing before profiling | Time spent on cold code | `-profile`, then work the top |
+| `-prod` with TinyCC | `tcc is not allowed with -prod` | Use gcc or clang |
+| `@[direct_array_access]` on unsafe code | Out-of-bounds access is no longer caught | Verify the indices yourself |
+
+## Reference
+
+| Item | Meaning |
+|---|---|
+| `time.new_stopwatch()` | Start a timer |
+| `sw.elapsed()` | A `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | Duration accessors |
+| `strings.new_builder(cap)` | Growable string buffer |
+| `b.write_string(s)` / `b.str()` | Append / finish |
+| `[]T{cap: n}` | Array with reserved capacity |
+| `-prod` | Release build |
+| `-gc none` | No garbage collector |
+| `-profile file.txt` | Per-function profile |
+| `-profile-fns a,b` | Limit profiling to functions |
+| `-warn-about-allocs` | Warn where the code allocates |
+| `-no-bounds-checking` | Disable bounds checks globally |
+| `@[inline]` | Suggest inlining |
+| `@[direct_array_access]` | No bounds checks in that function |
 
 ## Exercises
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+1. Benchmark a linear slice search, then the same job with a map, and
+   compare - at what input size does the map win?
+2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is
+   identical with an `assert`.
+3. Run `v -profile out.txt` over a program of yours and name the three
+   functions with the highest total time.
