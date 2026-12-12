@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 Директива `#flag` передаёт флаги компилятору C. Например, `-lm` подключает математическую библиотеку. Директива `#include` подключает заголовочные файлы C, чтобы компилятор знал о функциях C. Объявление `fn C.function_name` сообщает V о сигнатуре функции C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Вызов V из C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Колбэки

@@ -13,6 +13,9 @@ fn main() {
     println(count)
 }
 ```
+```output
+2
+```
 ## Deklaration
 
 Verwenden Sie `:=`, um zu deklarieren und zu initialisieren:

@@ -34,6 +34,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+25
+```
 ### [unsafe]
 
 Contrassegna una funzione come unsafe, permettendo di usare blocchi `unsafe` senza che il chiamante sia anch'esso marcato unsafe.
@@ -50,6 +53,9 @@ fn main() {
     println(val)
 }
 ```
+```output
+42
+```
 ### [if]
 
 Compilazione condizionale in fase di compilazione. Il blocco è incluso solo quando la condizione è vera.
@@ -60,6 +66,9 @@ $if debug {
 } $else {
     println('Release mode')
 }
+```
+```output
+Release mode
 ```
 ## Codice in fase di compilazione
 
@@ -84,6 +93,9 @@ fn main() {
     println('Running on ${os_name}')
 }
 ```
+```output
+Running on Windows
+```
 ### $for
 
 Itera in fase di compilazione su array, campi struct o intervalli. Utile per generare codice ripetitivo.
@@ -101,6 +113,12 @@ fn main() {
     println(is_platform('macos'))
     println(is_platform('freebsd'))
 }
+```
+```output
+true
+true
+true
+false
 ```
 ### $assert
 
@@ -154,6 +172,12 @@ fn main() {
     println('Quot: ${quot.x}, ${quot.y}')
 }
 ```
+```output
+Sum: 12.0, 24.0
+Diff: 8.0, 16.0
+Prod: 20.0, 80.0
+Quot: 5.0, 5.0
+```
 ### Operatori di confronto
 
 ```v
@@ -173,6 +197,10 @@ fn main() {
     println(a == b)
     println(a == c)
 }
+```
+```output
+true
+false
 ```
 ### Operatore di indice
 
@@ -196,6 +224,10 @@ fn main() {
     println(g.row_count())
     println(g.get(1, 2))
 }
+```
+```output
+3
+6
 ```
 ## Riflessione in fase di compilazione
 
@@ -227,6 +259,13 @@ fn main() {
     }
     println('${u.name} is ${u.age} years old')
 }
+```
+```output
+id is an int field
+name is a string field
+email is a string field
+age is an int field
+Alice is 30 years old
 ```
 ### Generare codice di validazione
 
@@ -263,6 +302,9 @@ fn main() {
     }
     println('Config is valid')
 }
+```
+```output
+Config is valid
 ```
 ## Riassunto
 

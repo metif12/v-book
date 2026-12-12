@@ -15,6 +15,9 @@ fn main() {
     println('(${p.x}, ${p.y})')
 }
 ```
+```output
+(10, 20)
+```
 
 ## Metotlar
 
@@ -32,6 +35,9 @@ fn main() {
     p := Point{x: 10, y: 20}
     println(p.str())
 }
+```
+```output
+(10, 20)
 ```
 
 ## Gömülü Struct'lar
@@ -55,6 +61,9 @@ fn main() {
     println('(${c.x}, ${c.y}) r=${c.radius}')
 }
 ```
+```output
+(0, 0) r=5.0
+```
 
 ## Erişim Belirleyiciler
 
@@ -72,6 +81,10 @@ fn main() {
     println(u.name)  // OK: same module
     println(u.age)   // OK: public
 }
+```
+```output
+Alice
+30
 ```
 
 ## Özet

@@ -34,6 +34,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+25
+```
 ### [unsafe]
 
 함수를 unsafe로 표시하여 호출자도 unsafe로 표시하지 않고 `unsafe` 블록을 사용할 수 있게 합니다.
@@ -50,6 +53,9 @@ fn main() {
     println(val)
 }
 ```
+```output
+42
+```
 ### [if]
 
 컴파일 타임의 조건부 컴파일입니다. 조건이 참일 때만 블록이 포함됩니다.
@@ -60,6 +66,9 @@ $if debug {
 } $else {
     println('Release mode')
 }
+```
+```output
+Release mode
 ```
 ## 컴파일 타임 코드
 
@@ -84,6 +93,9 @@ fn main() {
     println('Running on ${os_name}')
 }
 ```
+```output
+Running on Windows
+```
 ### $for
 
 컴파일 타임에 배열, struct 필드, 범위를 반복합니다. 반복적인 코드 생성에 유용합니다.
@@ -101,6 +113,12 @@ fn main() {
     println(is_platform('macos'))
     println(is_platform('freebsd'))
 }
+```
+```output
+true
+true
+true
+false
 ```
 ### $assert
 
@@ -154,6 +172,12 @@ fn main() {
     println('Quot: ${quot.x}, ${quot.y}')
 }
 ```
+```output
+Sum: 12.0, 24.0
+Diff: 8.0, 16.0
+Prod: 20.0, 80.0
+Quot: 5.0, 5.0
+```
 ### 비교 연산자
 
 ```v
@@ -173,6 +197,10 @@ fn main() {
     println(a == b)
     println(a == c)
 }
+```
+```output
+true
+false
 ```
 ### 인덱스 연산자
 
@@ -196,6 +224,10 @@ fn main() {
     println(g.row_count())
     println(g.get(1, 2))
 }
+```
+```output
+3
+6
 ```
 ## 컴파일 타임 리플렉션
 
@@ -227,6 +259,13 @@ fn main() {
     }
     println('${u.name} is ${u.age} years old')
 }
+```
+```output
+id is an int field
+name is a string field
+email is a string field
+age is an int field
+Alice is 30 years old
 ```
 ### 유효성 검사 코드 생성
 
@@ -263,6 +302,9 @@ fn main() {
     }
     println('Config is valid')
 }
+```
+```output
+Config is valid
 ```
 ## 요약
 

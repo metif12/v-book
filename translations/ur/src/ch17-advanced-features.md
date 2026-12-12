@@ -34,6 +34,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+25
+```
 ### [unsafe]
 
 فنکشن کو غیر محفوظ کے طور پر نشان زد کرتا ہے، اسے `unsafe` بلاکس کو استعمال کرنے کی اجازت دیتا ہے بغیر کال کرنے والے کو بھی غیر محفوظ کے طور پر نشان زد کیے۔
@@ -50,6 +53,9 @@ fn main() {
     println(val)
 }
 ```
+```output
+42
+```
 ### [if]
 
 کمپائل ٹائم پر مشروط کمپائلیشن۔ بلاک صرف اسی وقت شامل ہوتا ہے جب شرط سچ ہو۔
@@ -60,6 +66,9 @@ $if debug {
 } $else {
     println('Release mode')
 }
+```
+```output
+Release mode
 ```
 ## کمپائل ٹائم کوڈ
 
@@ -84,6 +93,9 @@ fn main() {
     println('Running on ${os_name}')
 }
 ```
+```output
+Running on Windows
+```
 ### $for
 
 کمپائل ٹائم پر ارےز، struct فیلڈز، یا رینجز پر کرتا ہے۔ دہراتے کوڈ کی تیاری کے لیے مفید۔
@@ -101,6 +113,12 @@ fn main() {
     println(is_platform('macos'))
     println(is_platform('freebsd'))
 }
+```
+```output
+true
+true
+true
+false
 ```
 ### $assert
 
@@ -154,6 +172,12 @@ fn main() {
     println('Quot: ${quot.x}, ${quot.y}')
 }
 ```
+```output
+Sum: 12.0, 24.0
+Diff: 8.0, 16.0
+Prod: 20.0, 80.0
+Quot: 5.0, 5.0
+```
 ### موازنہ آپریٹرز
 
 ```v
@@ -173,6 +197,10 @@ fn main() {
     println(a == b)
     println(a == c)
 }
+```
+```output
+true
+false
 ```
 ### اشارہ آپریٹر
 
@@ -196,6 +224,10 @@ fn main() {
     println(g.row_count())
     println(g.get(1, 2))
 }
+```
+```output
+3
+6
 ```
 ## کمپائل ٹائم عکاسی
 
@@ -227,6 +259,13 @@ fn main() {
     }
     println('${u.name} is ${u.age} years old')
 }
+```
+```output
+id is an int field
+name is a string field
+email is a string field
+age is an int field
+Alice is 30 years old
 ```
 ### تصدیقی کوڈ کی تیاری
 
@@ -263,6 +302,9 @@ fn main() {
     }
     println('Config is valid')
 }
+```
+```output
+Config is valid
 ```
 ## خلاصہ
 

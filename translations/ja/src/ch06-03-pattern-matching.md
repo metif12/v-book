@@ -14,6 +14,10 @@ fn main() {
     println(describe(none))
 }
 ```
+```output
+value: 42
+no value
+```
 
 ## Matchの網羅性
 

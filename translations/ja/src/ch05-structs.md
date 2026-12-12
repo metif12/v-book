@@ -15,6 +15,9 @@ fn main() {
     println('(${p.x}, ${p.y})')
 }
 ```
+```output
+(10, 20)
+```
 ## メソッド
 
 ```v
@@ -31,6 +34,9 @@ fn main() {
     p := Point{x: 10, y: 20}
     println(p.str())
 }
+```
+```output
+(10, 20)
 ```
 ## 埋め込みstruct
 
@@ -53,6 +59,9 @@ fn main() {
     println('(${c.x}, ${c.y}) r=${c.radius}')
 }
 ```
+```output
+(0, 0) r=5.0
+```
 ## アクセス修飾子
 
 フィールドはデフォルトでプライベートです。パブリックにするには`pub`を使用します：
@@ -69,6 +78,10 @@ fn main() {
     println(u.name)  // OK: same module
     println(u.age)   // OK: public
 }
+```
+```output
+Alice
+30
 ```
 ## まとめ
 

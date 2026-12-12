@@ -14,6 +14,10 @@ fn main() {
     println(max(3.14, 2.71))
 }
 ```
+```output
+7
+3.14
+```
 ## 泛型结构体
 
 ```v
@@ -40,6 +44,9 @@ fn main() {
     println(s.pop())
 }
 ```
+```output
+Option(2)
+```
 ## 类型约束
 
 ```v
@@ -55,6 +62,10 @@ fn main() {
     println(sum([1, 2, 3]))
     println(sum([1.0, 2.0, 3.0]))
 }
+```
+```output
+6
+6.0
 ```
 ## 小结
 

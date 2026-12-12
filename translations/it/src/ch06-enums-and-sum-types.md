@@ -19,6 +19,10 @@ fn main() {
     }
 }
 ```
+```output
+red
+Red!
+```
 
 ## Tipi Sum
 
@@ -48,6 +52,10 @@ fn main() {
     println(area(r))
 }
 ```
+```output
+78.5
+200.0
+```
 
 ## Pattern Matching
 
@@ -64,6 +72,10 @@ fn main() {
     println(describe(42))
     println(describe(none))
 }
+```
+```output
+value: 42
+no value
 ```
 
 ## Riassunto

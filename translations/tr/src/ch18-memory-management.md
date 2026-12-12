@@ -34,6 +34,10 @@ fn main() {
     println(b.len)
 }
 ```
+```output
+84
+100
+```
 
 ## Autofree modu
 
@@ -49,6 +53,9 @@ fn main() {
     msg := create_user('World')
     println(msg)
 }
+```
+```output
+Hello, World!
 ```
 
 ## -gc none ve manuel bellek
@@ -66,6 +73,9 @@ fn main() {
         data.free()
     }
 }
+```
+```output
+1000
 ```
 
 ## -prealloc arena tahsisi
@@ -123,6 +133,9 @@ fn main() {
     }
 }
 ```
+```output
+10 20 30
+```
 
 ## Performans ayarlama
 
@@ -150,6 +163,9 @@ fn main() {
     println('Mode: ${mode}')
 }
 ```
+```output
+Mode: 0
+```
 
 ### Veri yapılarını optimizasyon
 
@@ -172,6 +188,9 @@ fn main() {
     result := sum_points(points)
     println(result)
 }
+```
+```output
+30000.0
 ```
 
 ## Özet

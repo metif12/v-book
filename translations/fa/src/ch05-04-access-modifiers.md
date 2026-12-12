@@ -15,6 +15,10 @@ fn main() {
     println(u.age)   // OK: public
 }
 ```
+```output
+Alice
+30
+```
 
 ## قابلیت مشاهده
 

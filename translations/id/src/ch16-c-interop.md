@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 Direktif `#flag` meneruskan flag ke kompiler C. Misalnya, `-lm` menghubungkan library math. Direktif `#include` menyertakan file header C agar kompiler mengetahui fungsi C. Deklarasi `fn C.function_name` memberi tahu V tentang signature fungsi C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Memanggil V dari C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callback

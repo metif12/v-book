@@ -44,6 +44,10 @@ fn main() {
 	println(parse_size('7'))
 }
 ```
+```output
+42
+7
+```
 
 That passes, so run it against something that fails and read the report. The extra message is any string expression, so it can interpolate the loop variable:
 
@@ -108,6 +112,10 @@ fn main() {
 	println('${a} ${b}')
 	parse_pair('1') or { println('rejected: ${err.msg()}') }
 }
+```
+```output
+12 34
+rejected: expected exactly two numbers
 ```
 
 ## Test data

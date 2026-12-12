@@ -11,6 +11,10 @@ fn main() {
     println(ages['Alice'])
 }
 ```
+```output
+{'Alice': 30, 'Bob': 25, 'Charlie': 35}
+30
+```
 
 ## ম্যাপ অপারেশন
 
@@ -21,6 +25,10 @@ fn main() {
     println(m)
     println('a' in m)
 }
+```
+```output
+{'b': 2}
+false
 ```
 
 ## পরবর্তী

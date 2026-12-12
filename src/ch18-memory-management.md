@@ -167,10 +167,6 @@ fn main() {
 }
 ```
 ```output
-    1 | fn benchmark_allocations(iterations int) i64 {
-      |                          ~~~~~~~~~~
-    2 |     sw := i64(0)
-    3 |     $if boehm ? {
 Mode: 0
 ```
 

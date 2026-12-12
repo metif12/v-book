@@ -44,6 +44,9 @@ fn main() {
 	println(data_dir())
 }
 ```
+```output
+C:/ProgramData/app
+```
 
 The block above is the reason a cross build works at all: the branch for the wrong platform is never emitted, so it never has to compile for that target.
 
@@ -73,6 +76,9 @@ fn version() string {
 fn main() {
 	println('app ${version()}')
 }
+```
+```output
+app dev
 ```
 
 ```bash

@@ -12,6 +12,9 @@ fn main() {
     println(names.len)
 }
 ```
+```output
+100
+```
 ## GCの無効化
 
 パフォーマンスが重要なコードでは、GCを無効にできます：

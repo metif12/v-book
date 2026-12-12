@@ -20,6 +20,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 ## 次へ
 
 [参照](ch04-04-references.md)

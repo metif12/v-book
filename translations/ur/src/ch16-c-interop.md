@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` ہدایت C کمپائلر کو فلگز دیتی ہے۔ مثال کے طور پر، `-lm` میتھ لائبریری کو جوڑتا ہے۔ `#include` ہدایت C ہیڈر فائلوں کو شامل کرتی ہے تاکہ کمپائلر C فنکشنز کے بارے میں جان سکے۔ `fn C.function_name` تعریف V کو C فنکشن کے دستخط کے بارے میں بتاتی ہے۔
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## C سے V بلانا
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## کال بیکس

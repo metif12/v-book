@@ -7,6 +7,9 @@ fn main() {
     println('Hello, World!')
 }
 ```
+```output
+Hello, World!
+```
 
 Jalankan:
 

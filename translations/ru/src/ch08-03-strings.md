@@ -9,6 +9,12 @@ fn main() {
     println(s.to_upper())
 }
 ```
+```output
+13
+72
+true
+HELLO, WORLD!
+```
 
 ## Методы строк
 
@@ -19,6 +25,11 @@ fn main() {
     println(s.split(','))
     println(s.replace('l', 'L'))
 }
+```
+```output
+hello
+['  hello  ']
+  heLLo
 ```
 
 ## Далее

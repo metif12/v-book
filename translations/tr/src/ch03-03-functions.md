@@ -12,6 +12,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+5
+```
 
 ## Birden fazla dönüş değeri
 
@@ -25,6 +28,9 @@ fn main() {
     println('quotient: ${q}, remainder: ${r}')
 }
 ```
+```output
+quotient: 3, remainder: 2
+```
 
 ## Dönüş değeri yok
 
@@ -36,6 +42,9 @@ fn greet(name string) {
 fn main() {
     greet('World')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Fonksiyon yükseltme
@@ -50,6 +59,9 @@ fn main() {
 fn add(a int, b int) int {
     return a + b
 }
+```
+```output
+5
 ```
 
 ## Sonraki

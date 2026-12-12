@@ -13,6 +13,9 @@ fn main() {
     println(n)
 }
 ```
+```output
+42
+```
 
 ## Распространение ошибок
 
@@ -23,6 +26,19 @@ fn read_file(path string) !string {
     return os.read_file(path)
 }
 
+fn main() {
+    content := read_file('main.v') or {
+        println('Failed to read file')
+        return
+    }
+    println(content)
+}
+```
+```output
+import os
+fn read_file(path string) !string {
+    return os.read_file(path)
+}
 fn main() {
     content := read_file('main.v') or {
         println('Failed to read file')

@@ -20,6 +20,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 
 ## अगला
 

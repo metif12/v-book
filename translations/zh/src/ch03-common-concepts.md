@@ -17,6 +17,9 @@ fn main() {
     println(count)
 }
 ```
+```output
+2
+```
 ## 数据类型
 
 V 有丰富的类型系统：
@@ -42,6 +45,11 @@ fn main() {
     println('${name} ${is_ok} ${letter}')
 }
 ```
+```output
+42 100 255
+3.14 2.71
+V true A
+```
 ## 函数
 
 函数使用 `fn` 声明：
@@ -60,6 +68,10 @@ fn main() {
     println(result)
     greet('World')
 }
+```
+```output
+5
+Hello, World!
 ```
 ## 注释
 
@@ -83,6 +95,9 @@ fn main() {
     }
 }
 ```
+```output
+Adult
+```
 ### For 循环
 
 ```v
@@ -99,6 +114,16 @@ fn main() {
     }
 }
 ```
+```output
+apple
+banana
+cherry
+0
+1
+2
+3
+4
+```
 ### Match
 
 ```v
@@ -110,6 +135,9 @@ fn main() {
         else { println('Other color') }
     }
 }
+```
+```output
+Blue!
 ```
 ## 小结
 

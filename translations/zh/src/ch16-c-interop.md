@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` 指令将标志传递给 C 编译器。例如，`-lm` 链接数学库。`#include` 指令包含 C 头文件，使编译器了解 C 函数。`fn C.function_name` 声明告诉 V 关于 C 函数的签名。
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## 从 C 调用 V
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## 回调

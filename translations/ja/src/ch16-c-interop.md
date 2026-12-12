@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag`ディレクティブはフラグをCコンパイラに渡します。例えば、`-lm`は数学ライブラリをリンクします。`#include`ディレクティブはCヘッダーファイルを含め、コンパイラがC関数を認識できるようにします。`fn C.function_name`宣言はVに関数のシグネチャを伝えます。
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## CからVを呼び出す
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## コールバック

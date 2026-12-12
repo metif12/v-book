@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 التوجيه `#flag` يمرر علامات إلى مُصرِّف C. على سبيل المثال، `-lm` يربط مكتبة الرياضيات. التوجيه `#include` يضمّن ملفات ترويسة C حتى يعرف المُصرِّف عن دوال C. التعريف `fn C.function_name` يخبر V عن توقيع دالة C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## استدعاء V من C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## الاستدعاءات الراجعة (Callbacks)

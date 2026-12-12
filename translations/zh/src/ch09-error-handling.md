@@ -25,6 +25,9 @@ fn main() {
     println(user.name)
 }
 ```
+```output
+User not found
+```
 
 ## Result 类型
 
@@ -40,6 +43,9 @@ fn main() {
     }
     println(n)
 }
+```
+```output
+42
 ```
 
 ## 自定义错误
@@ -64,6 +70,9 @@ fn main() {
     }
     println(result)
 }
+```
+```output
+something went wrong
 ```
 
 ## 小结

@@ -100,11 +100,6 @@ fn main() {
 	assert counts.len == 2
 }
 ```
-```output
-    1 | import strings
-      |        ~~~~~~~
-    3 | fn word_counts(sentence string) map[string]int {
-```
 
 ## Modules and types
 

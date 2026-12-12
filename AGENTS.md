@@ -15,9 +15,10 @@ static compression. Canonical source is Markdown in `src/`, code examples in
 v run site                        # Build the whole site into dist/ (all locales)
 v run site dist-preview           # Build into another directory
 v run site serve                  # Build, then preview at http://localhost:8090/v-book/
-v run tools/code_check.vsh         # Compile + run every `v` code block (src + all translations)
+v run tools/code_check.vsh         # Check the English source (the default)
 v run tools/code_check.vsh src     # Same, English source only — what CI runs
 v run tools/show_outputs.v        # Write the `output` fence under every deterministic `v` block
+v run tools/show_outputs.v --clean  # Normalize existing fences (drop compiler excerpts, no compiles)
 v run tools/validate.vsh          # Lint book structure (CI references this)
 v test .                          # Run V unit tests
 ```

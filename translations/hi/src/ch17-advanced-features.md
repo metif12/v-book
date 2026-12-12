@@ -34,6 +34,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+25
+```
 ### [unsafe]
 
 फ़ंक्शन को असुरक्षित के रूप में चिह्नित करता है, जिससे कॉलर को भी असुरक्षित चिह्नित किए बिना `unsafe` ब्लॉक का उपयोग करने की अनुमति मिलती है।
@@ -50,6 +53,9 @@ fn main() {
     println(val)
 }
 ```
+```output
+42
+```
 ### [if]
 
 कंपाइल टाइम पर सशर्त कंपाइलेशन। ब्लॉक केवल तब शामिल होता है जब शर्त सत्य हो।
@@ -60,6 +66,9 @@ $if debug {
 } $else {
     println('Release mode')
 }
+```
+```output
+Release mode
 ```
 ## कंपाइल-टाइम कोड
 
@@ -84,6 +93,9 @@ fn main() {
     println('Running on ${os_name}')
 }
 ```
+```output
+Running on Windows
+```
 ### $for
 
 कंपाइल टाइम पर ऐरे, struct फ़ील्ड्स या रेंज पर पुनरावृत्ति करता है। दोहराए जाने वाले कोड को जनरेट करने के लिए उपयोगी।
@@ -101,6 +113,12 @@ fn main() {
     println(is_platform('macos'))
     println(is_platform('freebsd'))
 }
+```
+```output
+true
+true
+true
+false
 ```
 ### $assert
 
@@ -154,6 +172,12 @@ fn main() {
     println('Quot: ${quot.x}, ${quot.y}')
 }
 ```
+```output
+Sum: 12.0, 24.0
+Diff: 8.0, 16.0
+Prod: 20.0, 80.0
+Quot: 5.0, 5.0
+```
 ### तुलना ऑपरेटर
 
 ```v
@@ -173,6 +197,10 @@ fn main() {
     println(a == b)
     println(a == c)
 }
+```
+```output
+true
+false
 ```
 ### इंडेक्स ऑपरेटर
 
@@ -196,6 +224,10 @@ fn main() {
     println(g.row_count())
     println(g.get(1, 2))
 }
+```
+```output
+3
+6
 ```
 ## कंपाइल-टाइम रिफ्लेक्शन
 
@@ -227,6 +259,13 @@ fn main() {
     }
     println('${u.name} is ${u.age} years old')
 }
+```
+```output
+id is an int field
+name is a string field
+email is a string field
+age is an int field
+Alice is 30 years old
 ```
 ### वैलिडेशन कोड जनरेट करना
 
@@ -263,6 +302,9 @@ fn main() {
     }
     println('Config is valid')
 }
+```
+```output
+Config is valid
 ```
 ## सारांश
 

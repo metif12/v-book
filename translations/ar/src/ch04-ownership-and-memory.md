@@ -21,6 +21,9 @@ fn main() {
     println('${x} ${arr} ${big.len}')
 }
 ```
+```output
+42 [1, 2, 3] 1000
+```
 
 ## جمع القمامة
 
@@ -35,6 +38,9 @@ fn main() {
     // Memory is automatically freed when no longer referenced
     println(names.len)
 }
+```
+```output
+100
 ```
 
 ## التحرير التلقائي
@@ -59,6 +65,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 
 ## المراجع
 
@@ -74,6 +83,9 @@ fn main() {
     modify(mut data)
     println(data)
 }
+```
+```output
+[1, 2, 3, 42]
 ```
 
 ## أوضاع إدارة الذاكرة

@@ -12,6 +12,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+5
+```
 
 ## 다중 반환 값
 
@@ -25,6 +28,9 @@ fn main() {
     println('quotient: ${q}, remainder: ${r}')
 }
 ```
+```output
+quotient: 3, remainder: 2
+```
 
 ## 반환 값 없음
 
@@ -36,6 +42,9 @@ fn greet(name string) {
 fn main() {
     greet('World')
 }
+```
+```output
+Hello, World!
 ```
 
 ## 함수 호이스팅
@@ -50,6 +59,9 @@ fn main() {
 fn add(a int, b int) int {
     return a + b
 }
+```
+```output
+5
 ```
 
 ## 다음

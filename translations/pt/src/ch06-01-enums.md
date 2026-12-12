@@ -17,6 +17,10 @@ fn main() {
     }
 }
 ```
+```output
+red
+Red!
+```
 
 ## Próximo
 

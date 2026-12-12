@@ -21,6 +21,9 @@ fn main() {
     println(user.name)
 }
 ```
+```output
+User not found
+```
 
 ## আনর‍্যাপিং
 
@@ -30,6 +33,9 @@ fn main() {
     y := x or { 0 }
     println(y)
 }
+```
+```output
+42
 ```
 
 ## পরবর্তী

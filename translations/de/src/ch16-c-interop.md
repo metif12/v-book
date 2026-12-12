@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 Die `#flag`-Direktive übergibt Flags an den C-Compiler. Zum Beispiel verknüpft `-lm` die Mathematikbibliothek. Die `#include`-Direktive bindet C-Header-Dateien ein, damit der Compiler die C-Funktionen kennt. Die Deklaration `fn C.function_name` teilt V die C-Funktionssignatur mit.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## V aus C aufrufen
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callbacks

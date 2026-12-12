@@ -15,6 +15,10 @@ fn main() {
     println(u.age)   // OK: public
 }
 ```
+```output
+Alice
+30
+```
 ## 可见性
 
 | 修饰符 | 作用域 |

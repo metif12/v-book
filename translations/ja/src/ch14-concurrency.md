@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 チャネルの方向はチャネルの使用方法を制限します。`chan<- T`は送信専用、`<-chan T`は受信専用です：
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock`はミューテックスが利用可能になるまでブロックし、ブロックのスコープで保持します。クリティカルセクションは短く保ちます。
 
 読み取りが書き込みよりも頻繁な場合は、`sync.RwMutex`を使用します。複数の読み取りを同時に許可します：
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 単一の値の場合は、ロックの代わりに`sync.stdatomic`からアトミック操作を使用します：
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select文
 

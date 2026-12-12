@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 Channel 方向限制 channel 的使用方式。`chan<- T` 仅发送，`<-chan T` 仅接收：
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock` 阻塞直到互斥锁可用，然后在代码块作用域内持有它。保持临界区简短。
 
 当读操作比写操作更频繁时，使用 `sync.RwMutex`。它允许多个读者同时访问：
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 对于单个值，使用 `sync.stdatomic` 中的原子操作代替锁：
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select 语句
 

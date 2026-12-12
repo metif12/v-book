@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 La direttiva `#flag` passa flag al compilatore C. Ad esempio, `-lm` collega la libreria matematica. La direttiva `#include` include i file header C affinché il compilatore conosca le funzioni C. La dichiarazione `fn C.function_name` informa V della firma della funzione C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Chiamare V da C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callback

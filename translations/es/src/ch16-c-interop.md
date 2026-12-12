@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 La directiva `#flag` pasa opciones al compilador de C. Por ejemplo, `-lm` enlaza la biblioteca matemática. La directiva `#include` incluye archivos de encabezado C para que el compilador conozca las funciones C. La declaración `fn C.function_name` le dice a V sobre la firma de la función C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Llamando a V desde C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callbacks

@@ -21,6 +21,9 @@ fn main() {
     println('${x} ${arr} ${big.len}')
 }
 ```
+```output
+42 [1, 2, 3] 1000
+```
 
 ## Ramasse-miettes
 
@@ -35,6 +38,9 @@ fn main() {
     // Memory is automatically freed when no longer referenced
     println(names.len)
 }
+```
+```output
+100
 ```
 
 ## Autofree
@@ -59,6 +65,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 
 ## Références
 
@@ -74,6 +83,9 @@ fn main() {
     modify(mut data)
     println(data)
 }
+```
+```output
+[1, 2, 3, 42]
 ```
 
 ## Modes de gestion de la mémoire

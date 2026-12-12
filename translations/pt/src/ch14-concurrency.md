@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 A direção do canal restringe como ele pode ser usado. `chan<- T` é apenas para envio, `<-chan T` é apenas para recebimento:
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock` bloqueia até o mutex estar disponível, depois o retém pelo escopo do bloco. Mantenha a seção crítica curta.
 
 Use `sync.RwMutex` quando leituras são mais frequentes que escritas. Ele permite múltiplos leitores ao mesmo tempo:
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 Para um único valor, use atomicos de `sync.stdatomic` em vez de um lock:
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## Declaração select
 

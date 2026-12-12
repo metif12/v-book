@@ -15,6 +15,9 @@ fn main() {
     println('(${p.x}, ${p.y})')
 }
 ```
+```output
+(10, 20)
+```
 ## 方法
 
 ```v
@@ -31,6 +34,9 @@ fn main() {
     p := Point{x: 10, y: 20}
     println(p.str())
 }
+```
+```output
+(10, 20)
 ```
 ## 内嵌结构体
 
@@ -53,6 +59,9 @@ fn main() {
     println('(${c.x}, ${c.y}) r=${c.radius}')
 }
 ```
+```output
+(0, 0) r=5.0
+```
 ## 访问修饰符
 
 字段默认是私有的。使用 `pub` 使其公开：
@@ -69,6 +78,10 @@ fn main() {
     println(u.name)  // OK: same module
     println(u.age)   // OK: public
 }
+```
+```output
+Alice
+30
 ```
 ## 小结
 

@@ -11,6 +11,11 @@ fn main() {
     println(nums[0])
 }
 ```
+```output
+[1, 2, 3, 4]
+4
+1
+```
 
 ## Mappe
 
@@ -25,6 +30,10 @@ fn main() {
     println(ages['Alice'])
 }
 ```
+```output
+{'Alice': 30, 'Bob': 25, 'Charlie': 35}
+30
+```
 
 ## Stringhe
 
@@ -36,6 +45,12 @@ fn main() {
     println(s.contains('World'))
     println(s.to_upper())
 }
+```
+```output
+13
+72
+true
+HELLO, WORLD!
 ```
 
 ## Riassunto

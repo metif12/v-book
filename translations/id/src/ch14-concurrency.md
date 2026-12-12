@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 Arah channel membatasi bagaimana channel dapat digunakan. `chan<- T` hanya untuk mengirim, `<-chan T` hanya untuk menerima:
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock` memblokir sampai mutex tersedia, lalu memegangnya untuk scope blok tersebut. Jaga critical section tetap pendek.
 
 Gunakan `sync.RwMutex` ketika pembacaan lebih sering daripada penulisan. Ini memungkinkan beberapa pembaca sekaligus:
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 Untuk nilai tunggal, gunakan atomics dari `sync.stdatomic` sebagai ganti lock:
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select statement
 

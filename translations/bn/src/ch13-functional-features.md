@@ -12,6 +12,9 @@ fn main() {
     println(add(2, 3))
 }
 ```
+```output
+5
+```
 
 ## হায়ার-অর্ডার ফাংশন
 
@@ -27,6 +30,9 @@ fn main() {
     println(apply(double, 5))
 }
 ```
+```output
+10
+```
 
 ## বেনামী ফাংশন
 
@@ -38,6 +44,9 @@ fn main() {
     })
     println(doubled)
 }
+```
+```output
+[2, 4, 6, 8, 10]
 ```
 
 ## সারসংক্ষেপ

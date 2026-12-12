@@ -21,6 +21,9 @@ fn main() {
     println('${x} ${arr} ${big.len}')
 }
 ```
+```output
+42 [1, 2, 3] 1000
+```
 ## 垃圾回收
 
 V 默认使用垃圾回收器。你不需要手动释放内存：
@@ -34,6 +37,9 @@ fn main() {
     // Memory is automatically freed when no longer referenced
     println(names.len)
 }
+```
+```output
+100
 ```
 ## 自动释放
 
@@ -57,6 +63,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 ## 引用
 
 你可以使用引用来避免复制大量数据：
@@ -71,6 +80,9 @@ fn main() {
     modify(mut data)
     println(data)
 }
+```
+```output
+[1, 2, 3, 42]
 ```
 ## 内存管理模式
 

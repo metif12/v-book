@@ -12,6 +12,9 @@ fn main() {
     println(add(2, 3))
 }
 ```
+```output
+5
+```
 
 ## हायर-ऑर्डर फ़ंक्शन
 
@@ -27,6 +30,9 @@ fn main() {
     println(apply(double, 5))
 }
 ```
+```output
+10
+```
 
 ## अनोनिमस फ़ंक्शन
 
@@ -38,6 +44,9 @@ fn main() {
     })
     println(doubled)
 }
+```
+```output
+[2, 4, 6, 8, 10]
 ```
 
 ## सारांश

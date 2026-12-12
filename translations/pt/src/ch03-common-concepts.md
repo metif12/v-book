@@ -17,6 +17,9 @@ fn main() {
     println(count)
 }
 ```
+```output
+2
+```
 ## Tipos de Dados
 
 V tem um sistema de tipos rico:
@@ -42,6 +45,11 @@ fn main() {
     println('${name} ${is_ok} ${letter}')
 }
 ```
+```output
+42 100 255
+3.14 2.71
+V true A
+```
 ## Funções
 
 Funções são declaradas com `fn`:
@@ -60,6 +68,10 @@ fn main() {
     println(result)
     greet('World')
 }
+```
+```output
+5
+Hello, World!
 ```
 ## Comentários
 
@@ -83,6 +95,9 @@ fn main() {
     }
 }
 ```
+```output
+Adult
+```
 ### Loop For
 
 ```v
@@ -99,6 +114,16 @@ fn main() {
     }
 }
 ```
+```output
+apple
+banana
+cherry
+0
+1
+2
+3
+4
+```
 ### Match
 
 ```v
@@ -110,6 +135,9 @@ fn main() {
         else { println('Other color') }
     }
 }
+```
+```output
+Blue!
 ```
 ## Resumo
 

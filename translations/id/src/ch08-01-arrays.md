@@ -9,6 +9,11 @@ fn main() {
     println(nums[0])
 }
 ```
+```output
+[1, 2, 3, 4]
+4
+1
+```
 
 ## Operasi array
 
@@ -20,6 +25,10 @@ fn main() {
     println(a)
     println(a[1..3])
 }
+```
+```output
+[1, 2, 3, 4, 5, 6]
+[2, 3]
 ```
 
 ## Berikutnya

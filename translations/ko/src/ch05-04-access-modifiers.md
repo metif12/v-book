@@ -15,6 +15,10 @@ fn main() {
     println(u.age)   // OK: public
 }
 ```
+```output
+Alice
+30
+```
 ## 가시성
 
 | 제어자 | 범위 |

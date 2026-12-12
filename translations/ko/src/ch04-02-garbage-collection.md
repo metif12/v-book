@@ -12,6 +12,9 @@ fn main() {
     println(names.len)
 }
 ```
+```output
+100
+```
 ## GC 비활성화
 
 성능이 중요한 코드에서는 GC를 비활성화할 수 있습니다:

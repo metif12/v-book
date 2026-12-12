@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` डायरेक्टिव C कंपाइलर को फ़्लैग पास करता है। उदाहरण के लिए, `-lm` मैथ लाइब्रेरी को लिंक करता है। `#include` डायरेक्टिव C हेडर फ़ाइलों को शामिल करता है ताकि कंपाइलर C फ़ंक्शनों के बारे में जान सके। `fn C.function_name` घोषणा V को C फ़ंक्शन सिग्नेचर के बारे में बताती है।
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## C से V कॉल करना
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## कॉलबैक

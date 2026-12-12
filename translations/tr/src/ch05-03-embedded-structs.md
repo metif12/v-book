@@ -19,6 +19,9 @@ fn main() {
     println('(${c.x}, ${c.y}) r=${c.radius}')
 }
 ```
+```output
+(0, 0) r=5.0
+```
 
 ## Sonraki
 

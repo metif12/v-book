@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 Die Channel-Richtung beschränkt, wie ein Channel verwendet werden kann. `chan<- T` ist nur zum Senden, `<-chan T` nur zum Empfangen:
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock` blockiert, bis das Mutex verfügbar ist, und hält es dann für den Gültigkeitsbereich des Blocks. Halten Sie den kritischen Abschnitt kurz.
 
 Verwenden Sie `sync.RwMutex`, wenn Lesevorgänge häufiger sind als Schreibvorgänge. Er ermöglicht mehrere Leser gleichzeitig:
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 Für einen einzelnen Wert verwenden Sie Atomics aus `sync.stdatomic` statt eines Locks:
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select-Anweisung
 

@@ -12,6 +12,9 @@ fn main() {
     }
 }
 ```
+```output
+Adult
+```
 ## If 作为表达式
 
 ```v
@@ -20,6 +23,9 @@ fn main() {
     category := if age >= 18 { 'adult' } else { 'minor' }
     println(category)
 }
+```
+```output
+adult
 ```
 ## For 循环
 
@@ -42,6 +48,19 @@ fn main() {
     }
 }
 ```
+```output
+apple
+banana
+cherry
+0
+1
+2
+3
+4
+0: apple
+1: banana
+2: cherry
+```
 ## Match
 
 ```v
@@ -53,6 +72,9 @@ fn main() {
         else { println('Other color') }
     }
 }
+```
+```output
+Blue!
 ```
 ## 下一步
 

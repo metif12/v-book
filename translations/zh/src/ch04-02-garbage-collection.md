@@ -12,6 +12,9 @@ fn main() {
     println(names.len)
 }
 ```
+```output
+100
+```
 ## 禁用 GC
 
 对于性能关键型代码，你可以禁用 GC：

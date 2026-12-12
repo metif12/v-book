@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` ডিরেক্টিভ C কম্পাইলারে ফ্ল্যাগ পাঠায়। উদাহরণস্বরূপ, `-lm` ম্যাথ লাইব্রেরি লিংক করে। `#include` ডিরেক্টিভ C হেডার ফাইল অন্তর্ভুক্ত করে যাতে কম্পাইলার C ফাংশন সম্পর্কে জানে। `fn C.function_name` ঘোষণা V-কে C ফাংশন সিগনেচার সম্পর্কে জানায়।
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## C থেকে V কল করা
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## কলব্যাক

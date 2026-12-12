@@ -56,12 +56,6 @@ fn main() {
 }
 ```
 ```output
-    6 | fn main() {
-    7 |     x := 42
-    8 |     val := read_pointer(&x)
-      |            ~~~~~~~~~~~~~~~~
-    9 |     println(val)
-   10 | }
 42
 ```
 

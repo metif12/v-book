@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 La directive `#flag` passe des options au compilateur C. Par exemple, `-lm` lie la bibliothèque mathématique. La directive `#include` inclut les fichiers d'en-tête C pour que le compilateur connaisse les fonctions C. La déclaration `fn C.function_name` informe V de la signature de la fonction C.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## Appeler V depuis C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callbacks

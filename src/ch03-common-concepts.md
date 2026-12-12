@@ -18,10 +18,6 @@ fn main() {
 }
 ```
 ```output
-    1 | fn main() {
-    2 |     name := 'V'
-      |     ~~~~
-    3 |     // name = 'Go'  // Error: name is immutable
 2
 ```
 

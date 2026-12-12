@@ -26,6 +26,10 @@ fn main() {
     println(area(r))
 }
 ```
+```output
+78.5
+200.0
+```
 
 ## Suivant
 

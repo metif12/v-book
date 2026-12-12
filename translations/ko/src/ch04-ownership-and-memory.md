@@ -21,6 +21,9 @@ fn main() {
     println('${x} ${arr} ${big.len}')
 }
 ```
+```output
+42 [1, 2, 3] 1000
+```
 ## 가비지 컬렉션
 
 V는 기본적으로 가비지 컬렉터를 사용합니다. 메모리를 수동으로 해제할 필요가 없습니다:
@@ -34,6 +37,9 @@ fn main() {
     // Memory is automatically freed when no longer referenced
     println(names.len)
 }
+```
+```output
+100
 ```
 ## Autofree
 
@@ -57,6 +63,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 ## 참조
 
 큰 데이터의 복사를 피하기 위해 참조를 사용할 수 있습니다:
@@ -71,6 +80,9 @@ fn main() {
     modify(mut data)
     println(data)
 }
+```
+```output
+[1, 2, 3, 42]
 ```
 ## 메모리 관리 모드
 

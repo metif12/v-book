@@ -15,6 +15,10 @@ fn main() {
     println(u.age)   // OK: public
 }
 ```
+```output
+Alice
+30
+```
 ## 可視性
 
 | 修飾子 | スコープ |

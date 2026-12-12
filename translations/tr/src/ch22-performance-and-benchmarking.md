@@ -123,6 +123,9 @@ fn main() {
 	assert r.lines.len == 3
 }
 ```
+```output
+3 lines
+```
 
 `&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
 

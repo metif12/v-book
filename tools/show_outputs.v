@@ -4,7 +4,10 @@ import os
 
 // Write the output of every `v` code block into the book.
 //
-// Usage: v run tools/show_outputs.v [file.md ...]
+// Usage: v run tools/show_outputs.v [--clean] [file.md | directory ...]
+//
+// --clean rewrites the existing `output` fences only: compiler excerpts are
+// dropped and a fence left with nothing is removed. It compiles nothing.
 //
 // A lesson that shows a program but not what it prints leaves the reader to run
 // it and hope. This tool runs each `v` block, and when the output is something a
@@ -76,6 +79,25 @@ fn run_block(code string) !string {
 	return res.output
 }
 
+// is_diagnostic_frame tells a compiler source excerpt from real output: V
+// prints "  12 | code" for a source line and "     | ^^^" under it.
+fn is_diagnostic_frame(line string) bool {
+	t := line.trim_space()
+	if t.starts_with('|') {
+		return true
+	}
+	if idx := t.index(' | ') {
+		head := t[..idx]
+		return head != '' && head.trim_left('0123456789') == ''
+	}
+	// A numbered line with an empty source line after it: "4 |".
+	if t.ends_with(' |') {
+		head := t[..t.len - 2]
+		return head != '' && head.trim_left('0123456789') == ''
+	}
+	return false
+}
+
 // clean_output drops the compiler's diagnostics and the source excerpts that
 // come with them, so a fence holds what the program printed and nothing else.
 fn clean_output(s string) string {
@@ -90,10 +112,7 @@ fn clean_output(s string) string {
 			|| t.contains('Compiler output from the default V compiler') {
 			continue
 		}
-		if t.starts_with('~~~') || t.trim_left('0123456789 ') == '|' {
-			continue
-		}
-		if t.ends_with('|') {
+		if t.starts_with('~~~') || is_diagnostic_frame(line) {
 			continue
 		}
 		kept << line
@@ -148,20 +167,70 @@ fn drop_last_newline(s string) string {
 	return s
 }
 
+// collect_markdown gathers the Markdown pages under a path: a directory is
+// walked, a file is taken as given.
+fn collect_markdown(path string, mut files []string) {
+	if os.is_dir(path) {
+		for entry in os.ls(path) or { []string{} } {
+			collect_markdown(os.join_path(path, entry), mut files)
+		}
+		return
+	}
+	if path.ends_with('.md') && !path.ends_with('SUMMARY.md') {
+		files << path
+	}
+}
+
+// stable_output is what a reader would see under the block, or '' when there
+// is nothing worth showing: no output, an error, or output that moves between
+// runs.
+fn stable_output(code string, path string, mut skipped []string) string {
+	if may_be_concurrent(code) {
+		skipped << '${path}: the block starts goroutines'
+		return ''
+	}
+	first := clean_output(run_block(code) or {
+		skipped << '${path}: ${err.msg()}'
+		return ''
+	})
+	if first.trim_space() == '' {
+		return ''
+	}
+	if looks_like_an_address(first) {
+		skipped << '${path}: output looks like a memory address'
+		return ''
+	}
+	second := clean_output(run_block(code) or { return '' })
+	// A block whose output moves between runs is not one a book can show, so
+	// it is left to the reader.
+	if first.trim_space() != second.trim_space() {
+		skipped << '${path}: output is not stable'
+		return ''
+	}
+	return first
+}
+
 fn main() {
 	mut args := os.args[1..].clone()
+	// --clean only rewrites existing fences; it compiles nothing.
+	mut generate := true
+	if args.len > 0 && args[0] == '--clean' {
+		generate = false
+		args = args[1..]
+	}
 	if args.len == 0 {
-		mut found := []string{}
-		for name in os.ls('src') or { []string{} } {
-			if name.ends_with('.md') && name != 'SUMMARY.md' {
-				found << os.join_path('src', name)
-			}
-		}
-		args = found.clone()
+		args = ['src']
+	}
+	mut files := []string{}
+	for arg in args {
+		collect_markdown(arg, mut files)
 	}
 	mut added := 0
 	mut skipped := []string{}
-	for path in args {
+	// The output of a block depends on its code and nothing else, so an
+	// identical block in another language is answered from the first run.
+	mut cache := map[string]string{}
+	for path in files {
 		text := os.read_file(path) or { continue }
 		lines := text.replace('\r\n', '\n').split('\n')
 		blocks := find_blocks(lines)
@@ -170,41 +239,42 @@ fn main() {
 		for b := 0; b < blocks.len; b++ {
 			block := blocks[b]
 			out << lines[at..block.start]
+			at = block.end + 1
+			if block.lang == 'output' {
+				// An `output` fence from an earlier run can still hold compiler
+				// diagnostics; keep only the lines a reader should see, and
+				// drop the fence when nothing is left.
+				cleaned := clean_output(block.body.join('\n')).trim_space()
+				if cleaned != '' {
+					out << lines[block.start]
+					out << cleaned.split('\n')
+					out << lines[block.end]
+				}
+				continue
+			}
 			for l in block.start .. block.end + 1 {
 				out << lines[l]
 			}
-			at = block.end + 1
-			if block.lang != 'v' {
+			if block.lang != 'v' || !generate {
 				continue
 			}
-			if b + 1 < blocks.len && blocks[b + 1].lang == 'output' {
+			if b + 1 < blocks.len && blocks[b + 1].lang == 'output'
+				&& clean_output(blocks[b + 1].body.join('\n')).trim_space() != '' {
 				continue
 			}
 			code := block.body.join('\n')
-			if may_be_concurrent(code) {
-				skipped << '${path}: the block starts goroutines'
-				continue
+			mut shown := ''
+			if code in cache {
+				shown = cache[code]
+			} else {
+				shown = stable_output(code, path, mut skipped)
+				cache[code] = shown
 			}
-			first := clean_output(run_block(code) or {
-				skipped << '${path}: ${err.msg()}'
-				continue
-			})
-			if first.trim_space() == '' {
-				continue
-			}
-			if looks_like_an_address(first) {
-				skipped << '${path}: output looks like a memory address'
-				continue
-			}
-			second := clean_output(run_block(code) or { continue })
-			// A block whose output moves between runs is not one a book can
-			// show, so it is left to the reader.
-			if first.trim_space() != second.trim_space() {
-				skipped << '${path}: output is not stable'
+			if shown == '' {
 				continue
 			}
 			out << '```output'
-			out << drop_last_newline(first).split('\n')
+			out << drop_last_newline(shown).split('\n')
 			out << '```'
 			added++
 		}

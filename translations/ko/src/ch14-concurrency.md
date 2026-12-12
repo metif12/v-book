@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 채널 방향은 채널 사용 방식을 제한합니다. `chan<- T`는 전송 전용, `<-chan T`는 수신 전용입니다:
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock`은 뮤텍스를 사용할 수 있을 때까지 블로킹한 후 블록 스코프 동안 유지합니다. 임계 영역을 짧게 유지하세요.
 
 읽기가 쓰기보다 빈번할 때는 `sync.RwMutex`를 사용하세요. 여러 읽기를 동시에 허용합니다:
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 단일 값의 경우 잠금 대신 `sync.stdatomic`의 아톱을 사용하세요:
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select 문
 

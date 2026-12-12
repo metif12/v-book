@@ -29,7 +29,7 @@ fn main() {
 ```output
 hello
 ['  hello  ']
-  heLLo  
+  heLLo
 ```
 
 ## Next

@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 دستور `#flag` پرچم‌ها را به کامپایلر C منتقل می‌کند. به عنوان مثال، `-lm` کتابخانه ریاضی را لینک می‌کند. دستور `#include` فایل‌های هدر C را شامل می‌کند تا کامپایلر از توابع C مطلع شود. اعلام `fn C.function_name` امضای تابع C را به V معرفی می‌کند.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## فراخوانی V از C
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## بازگشت‌ها (Callbacks)

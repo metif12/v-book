@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` 지시문은 C 컴파일러에 플래그를 전달합니다. 예를 들어 `-lm`은 수학 라이브러리를 링크합니다. `#include` 지시문은 C 헤더 파일을 포함하여 컴파일러가 C 함수를 인식할 수 있게 합니다. `fn C.function_name` 선언은 V에 C 함수 시그니처를 알려줍니다.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## C에서 V 호출하기
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## 콜백

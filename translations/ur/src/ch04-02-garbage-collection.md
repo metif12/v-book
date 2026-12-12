@@ -12,6 +12,9 @@ fn main() {
     println(names.len)
 }
 ```
+```output
+100
+```
 
 ## GC کو غیر فعال کرنا
 

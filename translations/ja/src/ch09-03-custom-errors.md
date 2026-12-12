@@ -21,6 +21,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+something went wrong
+```
 
 ## 次へ
 

@@ -46,6 +46,9 @@ fn main() {
 	assert describe(c) == 'debug=true path=/tmp/app'
 }
 ```
+```output
+debug=true path=/tmp/app
+```
 
 ## The style V enforces
 
@@ -64,6 +67,9 @@ fn shout(s string) string {
 fn main() {
 	println(shout('hello formats'))
 }
+```
+```output
+HELLO FORMATS
 ```
 
 A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:

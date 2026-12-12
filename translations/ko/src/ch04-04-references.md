@@ -13,6 +13,9 @@ fn main() {
     println(data)
 }
 ```
+```output
+[1, 2, 3, 42]
+```
 
 ## 다음
 

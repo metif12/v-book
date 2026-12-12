@@ -15,6 +15,9 @@ fn main() {
     println('(${p.x}, ${p.y})')
 }
 ```
+```output
+(10, 20)
+```
 ## 메서드
 
 ```v
@@ -31,6 +34,9 @@ fn main() {
     p := Point{x: 10, y: 20}
     println(p.str())
 }
+```
+```output
+(10, 20)
 ```
 ## 임베디드 Struct
 
@@ -53,6 +59,9 @@ fn main() {
     println('(${c.x}, ${c.y}) r=${c.radius}')
 }
 ```
+```output
+(0, 0) r=5.0
+```
 ## 접근 제어자
 
 필드는 기본적으로 private입니다. `pub`을 사용하여 public으로 만드세요:
@@ -69,6 +78,10 @@ fn main() {
     println(u.name)  // OK: same module
     println(u.age)   // OK: public
 }
+```
+```output
+Alice
+30
 ```
 ## 요약
 

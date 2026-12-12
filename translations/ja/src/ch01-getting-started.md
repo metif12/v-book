@@ -42,6 +42,9 @@ fn main() {
     println('Hello, World!')
 }
 ```
+```output
+Hello, World!
+```
 
 Run it:
 
@@ -67,6 +70,10 @@ fn main() {
     println('Hello, ${name}!')
     println('${name} is a great language.')
 }
+```
+```output
+Hello, V!
+V is a great language.
 ```
 
 Run it:

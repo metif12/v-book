@@ -29,6 +29,15 @@ struct Failure {
 	message string
 }
 
+// RunResult is one block's answer. A block's result depends only on its code
+// and mode, so an identical block in another language reuses it instead of
+// being compiled again.
+struct RunResult {
+	ok  bool
+	msg string
+	out string
+}
+
 fn collect_md_files(dir string, mut files []string) {
 	entries := os.ls(dir) or { return }
 	for entry in entries {
@@ -96,6 +105,25 @@ fn extract_v_code_blocks(content string, file string) []CodeBlock {
 	return blocks
 }
 
+// is_diagnostic_frame tells a compiler source excerpt from real output: V
+// prints "  12 | code" for a source line and "     | ^^^" under it.
+fn is_diagnostic_frame(line string) bool {
+	t := line.trim_space()
+	if t.starts_with('|') {
+		return true
+	}
+	if idx := t.index(' | ') {
+		head := t[..idx]
+		return head != '' && head.trim_left('0123456789') == ''
+	}
+	// A numbered line with an empty source line after it: "4 |".
+	if t.ends_with(' |') {
+		head := t[..t.len - 2]
+		return head != '' && head.trim_left('0123456789') == ''
+	}
+	return false
+}
+
 // clean_output drops the compiler's diagnostics and the source excerpts that
 // come with them, so a comparison is between two runs of the program rather
 // than between a run and a warning.
@@ -111,7 +139,7 @@ fn clean_output(s string) string {
 			|| t.contains('Compiler output from the default V compiler') {
 			continue
 		}
-		if t.starts_with('~~~') || t.ends_with('|') {
+		if t.starts_with('~~~') || is_diagnostic_frame(line) {
 			continue
 		}
 		kept << line
@@ -157,6 +185,7 @@ fn main() {
 	mut passed := 0
 	mut skipped := 0
 	mut failures := []Failure{}
+	mut cache := map[string]RunResult{}
 	for dir in dirs {
 		if !os.is_dir(dir) {
 			eprintln('code_check: no such directory: ${dir}')
@@ -169,7 +198,19 @@ fn main() {
 			seen := total
 			for block in extract_v_code_blocks(content, file) {
 				total++
-				ok, msg, out := run_block(block)
+				key := '${block.lang}\n${block.code}'
+				if key !in cache {
+					ok, msg, out := run_block(block)
+					cache[key] = RunResult{
+						ok:  ok
+						msg: msg
+						out: out
+					}
+				}
+				res := cache[key]
+				ok := res.ok
+				msg := res.msg
+				out := res.out
 				if ok {
 					passed++
 					if msg == 'skipped' {

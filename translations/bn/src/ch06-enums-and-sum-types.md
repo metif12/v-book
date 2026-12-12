@@ -19,6 +19,10 @@ fn main() {
     }
 }
 ```
+```output
+red
+Red!
+```
 
 ## sum type
 
@@ -48,6 +52,10 @@ fn main() {
     println(area(r))
 }
 ```
+```output
+78.5
+200.0
+```
 
 ## প্যাটার্ন ম্যাচিং
 
@@ -64,6 +72,10 @@ fn main() {
     println(describe(42))
     println(describe(none))
 }
+```
+```output
+value: 42
+no value
 ```
 
 ## সারসংক্ষেপ

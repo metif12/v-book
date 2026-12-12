@@ -15,6 +15,9 @@ fn main() {
 	assert name in ['hello', 'world']
 }
 ```
+```output
+hello
+```
 
 **2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
 
@@ -69,6 +72,9 @@ fn main() {
 	assert out[2] == 'fizz'
 	assert out[14] == 'fizzbuzz'
 }
+```
+```output
+1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
 **4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
@@ -152,6 +158,9 @@ fn main() {
 	assert empty == -1
 }
 ```
+```output
+42 -1 -1
+```
 
 ## Concurrency
 
@@ -211,6 +220,9 @@ fn main() {
 	assert s.words == 3
 	assert s.chars == 14
 }
+```
+```output
+lines 2 words 3 chars 14
 ```
 
 ## Where to go next

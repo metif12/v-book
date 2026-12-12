@@ -71,6 +71,11 @@ fn main() {
     println(<-ch)
 }
 ```
+```output
+1
+2
+3
+```
 Kanal yönü, kanalın nasıl kullanılabileceğini kısıtlar. `chan<- T` yalnızca gönderme, `<-chan T` yalnızca alım içindir:
 
 ```v ignore
@@ -126,6 +131,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 `lock`, mutex kullanılabilir olana kadar engeller, ardından bloğun kapsamı için onu tutar. Kritik bölümü kısa tutun.
 
 Okumalar yazmalardan daha sık olduğunda `sync.RwMutex` kullanın. Aynı anda birden fazla okuyucuya izin verir:
@@ -164,6 +172,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 Tek bir değer için kilit yerine `sync.stdatomic` atomiklerini kullanın:
 
 ```v
@@ -175,6 +187,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 ## select ifadesi
 

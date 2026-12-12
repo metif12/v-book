@@ -17,6 +17,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+4.0
+```
 
 `#flag` yönergesi bayrakları C derleyicisine geçirir. Örneğin, `-lm` matematik kütüphanesini bağlar. `#include` yönergesi C başlık dosyalarını dahil eder, böylece derleyici C fonksiyonlarını bilir. `fn C.function_name` bildirimi V'ye C fonksiyon imzasını söyler.
 
@@ -31,6 +34,9 @@ fn C.puts(byteptr) int
 fn main() {
     C.puts(c'Hello, World!')
 }
+```
+```output
+Hello, World!
 ```
 
 ## C'den V'yi çağırma
@@ -73,6 +79,10 @@ fn main() {
     println(x)
     println(y)
 }
+```
+```output
+42
+3.14
 ```
 
 ## Callback'ler

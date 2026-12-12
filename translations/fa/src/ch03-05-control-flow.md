@@ -12,6 +12,9 @@ fn main() {
     }
 }
 ```
+```output
+Adult
+```
 
 ## If به عنوان عبارت
 
@@ -21,6 +24,9 @@ fn main() {
     category := if age >= 18 { 'adult' } else { 'minor' }
     println(category)
 }
+```
+```output
+adult
 ```
 
 ## حلقه For
@@ -44,6 +50,19 @@ fn main() {
     }
 }
 ```
+```output
+apple
+banana
+cherry
+0
+1
+2
+3
+4
+0: apple
+1: banana
+2: cherry
+```
 
 ## Match
 
@@ -56,6 +75,9 @@ fn main() {
         else { println('Other color') }
     }
 }
+```
+```output
+Blue!
 ```
 
 ## بعدی

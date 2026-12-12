@@ -21,6 +21,9 @@ fn main() {
     println('${x} ${arr} ${big.len}')
 }
 ```
+```output
+42 [1, 2, 3] 1000
+```
 ## ガベージコレクション
 
 Vはデフォルトでガベージコレクタを使用します。メモリを手動で解放する必要はありません：
@@ -34,6 +37,9 @@ fn main() {
     // Memory is automatically freed when no longer referenced
     println(names.len)
 }
+```
+```output
+100
 ```
 ## Autofree
 
@@ -57,6 +63,9 @@ fn main() {
     println('done')
 }
 ```
+```output
+done
+```
 ## 参照
 
 大きなデータのコピーを避けるために参照を使用できます：
@@ -71,6 +80,9 @@ fn main() {
     modify(mut data)
     println(data)
 }
+```
+```output
+[1, 2, 3, 42]
 ```
 ## メモリ管理モード
 

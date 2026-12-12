@@ -13,6 +13,9 @@ fn main() {
     println(count)
 }
 ```
+```output
+2
+```
 ## 声明
 
 使用 `:=` 声明和初始化：
