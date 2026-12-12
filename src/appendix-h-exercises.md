@@ -101,6 +101,36 @@ fn main() {
 }
 ```
 
+## Memory
+
+**9. Copy or share?** Predict each line before running it: does changing the copy change the original? *(Chapter 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+A struct is a value: `q` is a copy. An array variable is a header pointing at shared data: `other[0] = 99` is visible through `arr` too.
+
 ## Modules and types
 
 **5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
@@ -161,6 +191,75 @@ fn main() {
 ```output
 42 -1 -1
 ```
+
+**10. A generic stack.** Write `Stack[T]` with `push(item T)` and `pop() ?T`, then use it for `int` and `string`. *(Chapter 10)*
+
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop` returns `?T`, so an empty stack is `none` - and the `or` block at the call site decides what that means.
+
+**11. Field names at compile time.** Write a generic function that returns the names of a struct's fields, using `$for`. *(Chapter 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` runs while compiling, once per field, and disappears from the running program.
 
 ## Concurrency
 

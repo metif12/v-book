@@ -63,7 +63,7 @@ v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
 `v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
