@@ -17,6 +17,7 @@ v run site dist-preview           # Build into another directory
 v run site serve                  # Build, then preview at http://localhost:8090/v-book/
 v run tools/code_check.vsh         # Compile + run every `v` code block (src + all translations)
 v run tools/code_check.vsh src     # Same, English source only — what CI runs
+v run tools/show_outputs.v        # Write the `output` fence under every deterministic `v` block
 v run tools/validate.vsh          # Lint book structure (CI references this)
 v test .                          # Run V unit tests
 ```
@@ -26,11 +27,17 @@ v test .                          # Run V unit tests
 - `v` — compiled and run in CI (must pass)
 - `v ignore` — not compiled (pseudocode, incomplete)
 - `v no_run` — compiled but not run (blocking examples, templates that need files)
+- `output` — what the `v` block above it prints; `tools/code_check.vsh` fails
+  when the two disagree, so never hand-edit it to match a broken program
 
 The tester (`tools/code_check.vsh`) extracts fenced code blocks and writes each
 `v` / `v no_run` block to its own temp `main.v`, then runs it with `v run` (or
-`v -check` for `no_run`). A failing block fails CI. Blocks with no language, or
-`bash`/`sh`/`console`, are skipped.
+`v -check` for `no_run`). A failing block fails CI. When the block is followed by
+an `output` fence, the printed text is compared against it too.
+`tools/show_outputs.v` generates those fences by running a block twice and
+keeping the output only when it is stable, so time, goroutine order, map order
+and printed memory addresses never make it into the book. Blocks with no
+language, or `bash`/`sh`/`console`, are skipped.
 
 ## Structure
 
@@ -53,7 +60,7 @@ The tester (`tools/code_check.vsh`) extracts fenced code blocks and writes each
   - `logo.svg`, `favicon.png`, `icon-192.png`, `icon-512.png`, `og-image.png`
   - `manifest.webmanifest`, `sw.js` (the offline shell)
   - `codemirror/`
-- `tools/code_check.vsh`, `tools/validate.vsh` — CI gates
+- `tools/code_check.vsh`, `tools/show_outputs.v`, `tools/validate.vsh` — CI gates
 - `tools/make_icons.vsh` — draws the PWA icons and the social card as PNGs
 - `.github/workflows/` — `main.yml` (tests, build, validate) and `pages.yml`
   (deploy `dist/` to GitHub Pages)
@@ -70,7 +77,8 @@ local preview (`v run site serve`) mounts it identically.
 - V code blocks must be self-contained (each block is written to a temp
   `main.v` and run independently).
 - String interpolation in V uses `${...}` inside single-quoted strings.
-- The `v` code block language must be exactly `v`, `v ignore`, or `v no_run`.
+- The code block language must be exactly `v`, `v ignore`, `v no_run`, or
+  `output` (which must directly follow the `v` block it describes).
 - `site/site.v` holds static strings with double quotes inside single-quoted V
   strings; keep that quoting when editing HTML there.
 - A translation's `SUMMARY.md` drives that locale's pages, so a page absent

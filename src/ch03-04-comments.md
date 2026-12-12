@@ -16,6 +16,9 @@ fn main() {
 	}
 }
 ```
+```output
+Discount applies
+```
 
 V has no block comment. A comment that would be four lines long is a hint that the code needs renaming, or that the explanation belongs in the README.
 
@@ -34,6 +37,9 @@ fn main() {
 	assert norm(3, 4) == 5.0
 }
 ```
+```output
+5.0
+```
 
 Doc comments start with the name of the thing they document, in third person present tense: "returns", not "Return". They describe what the caller gets, not how the function works inside.
 
@@ -51,6 +57,9 @@ fn area(r f64) f64 {
 fn main() {
 	println('${area(2):.2f}')
 }
+```
+```output
+12.57
 ```
 
 The module comment sits between the `module` line and the first declaration, and describes the module as a whole rather than any one function.
@@ -74,6 +83,9 @@ fn main() {
 	println(total)
 }
 ```
+```output
+1225
+```
 
 Keep them next to the line they describe, and include a reason — "TODO: support negative widths (#42)" is a task, "TODO" is a decoration.
 
@@ -90,6 +102,12 @@ fn main() {
 		println('attempt ${attempt} waits ${delay_ms} ms')
 	}
 }
+```
+```output
+attempt 1 waits 100 ms
+attempt 2 waits 200 ms
+attempt 3 waits 400 ms
+attempt 4 waits 800 ms
 ```
 
 The next reader can see that the delay doubles. They cannot see that this is deliberate.

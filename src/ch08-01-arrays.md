@@ -18,6 +18,9 @@ fn main() {
 	assert names[2] == 'Alan'
 }
 ```
+```output
+3 names, first is Ada
+```
 
 The `<<` operator appends an element. Appending reallocates when the backing store is full, which is why the array has to be `mut` to append to it.
 
@@ -39,6 +42,9 @@ fn main() {
 	assert grid[1][1] == 5
 }
 ```
+```output
+4 c 5
+```
 
 `[]T{len: n}` creates an array of `n` zero values, and `[]T{len: n, init: expr}` fills it with the result of the expression. The two-dimensional array above is a nested array, where each row is an array of its own.
 
@@ -58,6 +64,9 @@ fn main() {
 	assert numbers == [1, 2, 3]
 }
 ```
+```output
+[1, 2, 3]
+```
 
 Without `mut` the argument is immutable, and the compiler refuses to compile `list << value` — that error is the language telling you the caller would never see the change.
 
@@ -74,6 +83,9 @@ fn main() {
 	assert buf[0] == 7
 	assert buf[3] == 0
 }
+```
+```output
+15
 ```
 
 Use a fixed array for a buffer whose size is part of the specification — a 4-byte header, a 3-component colour, a stack of fixed depth. Use `[]T` for everything that grows.
@@ -96,6 +108,9 @@ fn main() {
 	assert head == [1, 2]
 	assert tail == [4, 5]
 }
+```
+```output
+[2, 3, 4]
 ```
 
 The `all[n]` form drops the first `n` elements, and `..all` means "from `n` to the end".
@@ -136,6 +151,9 @@ fn main() {
 	assert nums.last() == 9
 }
 ```
+```output
+4 elements, sum 18
+```
 
 `it` is the current element in `filter`, `map` and `any`. `sort` takes an optional comparator, and `sort(a > b)` sorts descending.
 
@@ -160,6 +178,9 @@ fn main() {
 	assert cart.items.len == 2
 	println(cart.items)
 }
+```
+```output
+['book', 'pencil']
 ```
 
 ## Exercises

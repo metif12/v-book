@@ -7,6 +7,12 @@ fn function_name(param1 int, param2 string) int {
     return param1
 }
 ```
+```output
+    1 | fn function_name(param1 int, param2 string) int {
+      |                              ~~~~~~
+    2 |     return param1
+    3 | }
+```
 
 ## Structs
 

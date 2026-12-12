@@ -37,6 +37,9 @@ fn main() {
 	}
 }
 ```
+```output
+100: invalid age: must not be negative
+```
 
 Two methods make a struct an error: `msg() string` returns what the caller sees, and `code() int` returns the numeric code. A function that can fail returns a result: `!` for a result with no success value, or `!T` for a result that carries one.
 
@@ -79,6 +82,9 @@ fn main() {
 	assert bad == 'no such dish: soup'
 }
 ```
+```output
+table 4: one pizza / no such dish: soup
+```
 
 `or { return err }` is the whole point of the propagation syntax: it forwards the failure unchanged.
 
@@ -102,6 +108,9 @@ fn main() {
 	assert port == 8080
 	assert bad == 0
 }
+```
+```output
+8080 0
 ```
 
 `?int` is an option: either a value, or `none`.
@@ -156,6 +165,9 @@ fn main() {
 		}
 	}
 }
+```
+```output
+missing cache
 ```
 
 A `match` on `err` is exhaustive over the error types the function returns, and the compiler checks the arms cover them.

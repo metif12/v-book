@@ -793,6 +793,36 @@ mark {
   font-size: 12.5px;
 }
 
+/* The output of the block above it, shown in the book rather than left to the
+   reader to run and hope. The pale plate keeps it in the code shell's family
+   without competing with the code. */
+.code-block[data-lang="output"] {
+  border-style: dashed;
+  background: var(--surface-2);
+}
+
+.code-block[data-lang="output"]::before {
+  content: "output";
+}
+
+.code-block[data-lang="output"] pre.output {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.code-block[data-lang="output"] pre.output code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
 /* Narrow screens ------------------------------------------------------ */
 
 @media (max-width: 1180px) {

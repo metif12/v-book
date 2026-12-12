@@ -9,6 +9,10 @@ fn main() {
     println('${name} is a great language.')
 }
 ```
+```output
+Hello, V!
+V is a great language.
+```
 
 Run it:
 
@@ -35,6 +39,10 @@ fn main() {
     println('a + 10 = ${a + 10}')
 }
 ```
+```output
+a = 42, b = 3.14
+a + 10 = 52
+```
 
 ## Variables
 
@@ -47,6 +55,9 @@ fn main() {
     is_awesome := true
     println('${name} v${version} is awesome: ${is_awesome}')
 }
+```
+```output
+V v0.5 is awesome: true
 ```
 
 ## Next

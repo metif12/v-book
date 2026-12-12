@@ -17,6 +17,13 @@ fn main() {
     println(count)
 }
 ```
+```output
+    1 | fn main() {
+    2 |     name := 'V'
+      |     ~~~~
+    3 |     // name = 'Go'  // Error: name is immutable
+2
+```
 
 ## Data Types
 
@@ -43,6 +50,11 @@ fn main() {
     println('${name} ${is_ok} ${letter}')
 }
 ```
+```output
+42 100 255
+3.14 2.71
+V true A
+```
 
 ## Functions
 
@@ -62,6 +74,10 @@ fn main() {
     println(result)
     greet('World')
 }
+```
+```output
+5
+Hello, World!
 ```
 
 ## Comments
@@ -87,6 +103,9 @@ fn main() {
     }
 }
 ```
+```output
+Adult
+```
 
 ### For loop
 
@@ -104,6 +123,16 @@ fn main() {
     }
 }
 ```
+```output
+apple
+banana
+cherry
+0
+1
+2
+3
+4
+```
 
 ### Match
 
@@ -116,6 +145,9 @@ fn main() {
         else { println('Other color') }
     }
 }
+```
+```output
+Blue!
 ```
 
 ## Summary

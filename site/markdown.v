@@ -267,7 +267,13 @@ fn render_code_block(lang string, lines []string) string {
 		'v', 'v ignore', 'v no_run' {
 			sb.write_string('<textarea class="code-source">${escape_html(body)}</textarea>\n')
 		}
-		'bash', 'sh', 'powershell', 'console' {
+		'output', 'console' {
+			// The output of the block above it, printed in the book rather than
+			// left to the reader to run and hope. tools/code_check.vsh checks
+			// that it is still what V really prints.
+			sb.write_string('<pre class="output"><code>${escape_html(body)}</code></pre>\n')
+		}
+		'bash', 'sh', 'powershell' {
 			sb.write_string('<pre class="shell"><code>${escape_html(body)}</code></pre>\n')
 		}
 		else {

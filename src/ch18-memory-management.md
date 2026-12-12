@@ -34,6 +34,10 @@ fn main() {
     println(b.len)
 }
 ```
+```output
+84
+100
+```
 
 ## Autofree mode
 
@@ -49,6 +53,9 @@ fn main() {
     msg := create_user('World')
     println(msg)
 }
+```
+```output
+Hello, World!
 ```
 
 ## -gc none and manual memory
@@ -66,6 +73,9 @@ fn main() {
         data.free()
     }
 }
+```
+```output
+1000
 ```
 
 ## -prealloc arena allocation
@@ -91,6 +101,9 @@ fn main() {
     result := process_items(10000)
     println(result)
 }
+```
+```output
+333283335000
 ```
 
 ## Unsafe code
@@ -123,6 +136,9 @@ fn main() {
     }
 }
 ```
+```output
+10 20 30
+```
 
 ## Performance tuning
 
@@ -150,6 +166,13 @@ fn main() {
     println('Mode: ${mode}')
 }
 ```
+```output
+    1 | fn benchmark_allocations(iterations int) i64 {
+      |                          ~~~~~~~~~~
+    2 |     sw := i64(0)
+    3 |     $if boehm ? {
+Mode: 0
+```
 
 ### Optimizing data structures
 
@@ -172,6 +195,9 @@ fn main() {
     result := sum_points(points)
     println(result)
 }
+```
+```output
+30000.0
 ```
 
 ## Summary

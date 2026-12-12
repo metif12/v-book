@@ -30,6 +30,9 @@ fn main() {
 	assert p.age == 36
 }
 ```
+```output
+Ada Lovelace, 36
+```
 
 A field is promoted only if it is exported — `pub` or the same module. An outer struct also reaches the inner one by name: `p.Name.first`.
 
@@ -62,6 +65,9 @@ fn main() {
 	assert note.age_seconds(160) == 60
 	assert note.text == 'buy milk'
 }
+```
+```output
+60
 ```
 
 `Note` now has `text` of its own and `age_seconds` from `Timestamp`, without declaring anything.

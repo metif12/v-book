@@ -15,6 +15,9 @@ fn main() {
     println(p.str())
 }
 ```
+```output
+(10, 20)
+```
 
 ## Mutable receivers
 
@@ -34,6 +37,9 @@ fn main() {
     c.increment()
     println(c.count)
 }
+```
+```output
+2
 ```
 
 ## Next

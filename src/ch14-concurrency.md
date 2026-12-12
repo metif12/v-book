@@ -60,6 +60,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+42
+```
 
 An unbuffered channel blocks on send until a receiver is ready. A buffered channel has a capacity and does not block until full:
 
@@ -73,6 +76,11 @@ fn main() {
     println(<-ch)
     println(<-ch)
 }
+```
+```output
+1
+2
+3
 ```
 
 Channel direction restricts how a channel can be used. `chan<- T` is send-only, `<-chan T` is receive-only:
@@ -131,6 +139,9 @@ fn main() {
     println(c.get())
 }
 ```
+```output
+8
+```
 
 `lock` blocks until the mutex is available, then holds it for the scope of the block. Keep the critical section short.
 
@@ -170,6 +181,10 @@ fn main() {
     println(c.get('b'))
 }
 ```
+```output
+1
+2
+```
 
 For a single value, use atomics from `sync.stdatomic` instead of a lock:
 
@@ -182,6 +197,9 @@ fn main() {
     counter.add(1)
     println(counter.load())
 }
+```
+```output
+2
 ```
 
 ## select statement
@@ -212,6 +230,9 @@ fn main() {
         }
     }
 }
+```
+```output
+Got string hello
 ```
 
 ## Summary

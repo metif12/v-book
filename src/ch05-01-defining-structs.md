@@ -31,6 +31,9 @@ fn main() {
 	assert u.notes.count == 12
 }
 ```
+```output
+Ada is 36
+```
 
 Field names carry no `:` separator in a literal — the key and value sit on one line, and `v fmt` aligns the names.
 
@@ -83,6 +86,9 @@ fn main() {
 	assert custom.label == 'custom'
 }
 ```
+```output
+true 3 default
+```
 
 A struct with a field that has no default is created with all defaults filled in, so `Options{}` is valid even though not every field is listed.
 
@@ -110,6 +116,13 @@ fn main() {
 	assert a == b
 }
 ```
+```output
+Point{
+    x: 1
+    y: 2
+}
+true
+```
 
 A struct that contains an array field is not comparable with `==` — arrays compare by identity in that context, so the compiler refuses the comparison. Give such a type a method instead.
 
@@ -136,6 +149,9 @@ fn main() {
 	println(describe(p))
 	assert describe(p) == '(3, 4)'
 }
+```
+```output
+(3, 4)
 ```
 
 ## Exercises

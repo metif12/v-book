@@ -35,6 +35,9 @@ fn main() {
     println(result)
 }
 ```
+```output
+25
+```
 
 ### [unsafe]
 
@@ -52,6 +55,15 @@ fn main() {
     println(val)
 }
 ```
+```output
+    6 | fn main() {
+    7 |     x := 42
+    8 |     val := read_pointer(&x)
+      |            ~~~~~~~~~~~~~~~~
+    9 |     println(val)
+   10 | }
+42
+```
 
 ### [if]
 
@@ -63,6 +75,9 @@ $if debug {
 } $else {
     println('Release mode')
 }
+```
+```output
+Release mode
 ```
 
 ## Compile-time code
@@ -88,6 +103,9 @@ fn main() {
     println('Running on ${os_name}')
 }
 ```
+```output
+Running on Windows
+```
 
 ### $for
 
@@ -106,6 +124,12 @@ fn main() {
     println(is_platform('macos'))
     println(is_platform('freebsd'))
 }
+```
+```output
+true
+true
+true
+false
 ```
 
 ### $assert
@@ -161,6 +185,12 @@ fn main() {
     println('Quot: ${quot.x}, ${quot.y}')
 }
 ```
+```output
+Sum: 12.0, 24.0
+Diff: 8.0, 16.0
+Prod: 20.0, 80.0
+Quot: 5.0, 5.0
+```
 
 ### Comparison operators
 
@@ -181,6 +211,10 @@ fn main() {
     println(a == b)
     println(a == c)
 }
+```
+```output
+true
+false
 ```
 
 ### Index operator
@@ -205,6 +239,10 @@ fn main() {
     println(g.row_count())
     println(g.get(1, 2))
 }
+```
+```output
+3
+6
 ```
 
 ## Compile-time reflection
@@ -237,6 +275,13 @@ fn main() {
     }
     println('${u.name} is ${u.age} years old')
 }
+```
+```output
+id is an int field
+name is a string field
+email is a string field
+age is an int field
+Alice is 30 years old
 ```
 
 ### Generating validation code
@@ -274,6 +319,9 @@ fn main() {
     }
     println('Config is valid')
 }
+```
+```output
+Config is valid
 ```
 
 ## Summary

@@ -30,6 +30,9 @@ fn main() {
 	assert steps == .down
 }
 ```
+```output
+up
+```
 
 Note the shorthand: inside a `match` branch, `.up` means `Direction.up`. The same shorthand works in an assignment when the type is already known (`steps = .left`).
 
@@ -49,6 +52,9 @@ fn main() {
 	assert int(HttpStatus.not_found) == 404
 	assert int(HttpStatus.error) == 500
 }
+```
+```output
+200
 ```
 
 An enum can also carry strings, which is how a value gets a name that differs from its identifier:
@@ -77,6 +83,9 @@ fn main() {
 	assert level.str() == 'warn'
 }
 ```
+```output
+WARN
+```
 
 `error_` is spelled with an underscore because `error` is a V keyword. `str()` returns the identifier as a string.
 
@@ -98,6 +107,9 @@ fn main() {
 	println(labels[Theme.dark])
 	assert labels[Theme.light] == 'Light'
 }
+```
+```output
+Dark
 ```
 
 ## Enums with data

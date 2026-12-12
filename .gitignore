@@ -6,4 +6,6 @@ site.exe
 site-build.log
 .preview/
 *.exe
+*.exe.*/
+*.exe.manifest
 __pycache__/

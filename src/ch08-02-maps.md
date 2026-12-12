@@ -16,6 +16,9 @@ fn main() {
 	println('${ages.len} people, Ada is ${ages['Ada']}')
 }
 ```
+```output
+2 people, Ada is 36
+```
 
 Reading a key that was never set returns the zero value of `V`, so `ages['Nobody']` is `0`. That behaviour is deliberate: it lets a counter be written as `m[k]++` without a check first. When you need to know whether a key was set, use the `in` operator or an indexing expression with a result:
 
@@ -31,6 +34,9 @@ fn main() {
 	assert 'Ada' in ages
 	assert 'Alan Turing' !in ages
 }
+```
+```output
+Ada is in the map
 ```
 
 A map literal is written `{key: value, ...}` with the keys and values on their own lines when the map is long.
@@ -64,6 +70,9 @@ fn main() {
 	assert missing == 'unknown'
 }
 ```
+```output
+paris / unknown
+```
 
 ## Values of any type
 
@@ -85,6 +94,9 @@ fn main() {
 	assert groups[2] == ['to', 'of', 'go', 'be']
 }
 ```
+```output
+['a']
+```
 
 `out[word.len] << word` works because a missing key reads as an empty array, which `<<` then fills. The same shape counts occurrences:
 
@@ -103,6 +115,9 @@ fn main() {
 	assert counts[`b`] == 1
 	println('a: ${counts[`a`]}')
 }
+```
+```output
+a: 2
 ```
 
 ## Iterating
@@ -127,6 +142,10 @@ fn main() {
 	}
 	assert total == 14
 }
+```
+```output
+book: 12
+pencil: 2
 ```
 
 ## Deleting and resizing
@@ -179,6 +198,9 @@ fn main() {
 	assert wc.total() == 3
 	println('total words: ${wc.total()}')
 }
+```
+```output
+total words: 3
 ```
 
 ## Exercises
