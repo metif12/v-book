@@ -1,102 +1,100 @@
 # Chapter 4: Ownership and Memory
 
-V takes a different approach to memory management than many languages. Instead of manual memory management or garbage collection alone, V offers multiple strategies.
+Every program manages memory: it creates values, uses them, and eventually
+must let them go. Languages differ in who is responsible for that last step.
+V's answer is safe by default - a garbage collector - with explicit ways to
+take control when you need it.
 
-## Stack and Heap
+This chapter builds the mental model. The four sections go deeper:
 
-V automatically decides whether to allocate on the stack or heap:
+- [Stack and Heap](ch04-01-stack-and-heap.md) - where values live.
+- [Garbage Collection](ch04-02-garbage-collection.md) - the default policy for freeing memory.
+- [Autofree](ch04-03-autofree.md) - freeing without a collector.
+- [References](ch04-04-references.md) - how values are shared and changed.
 
-```v
-fn main() {
-    // Stack-allocated (small, fixed size)
-    x := 42
-    arr := [1, 2, 3]
+## The model in one picture
 
-    // Heap-allocated (large, dynamic)
-    mut big := []int{}
-    for i in 0 .. 1000 {
-        big << i
-    }
+Three questions cover the whole chapter:
 
-    println('${x} ${arr} ${big.len}')
-}
-```
-```output
-42 [1, 2, 3] 1000
-```
+1. **Where does a value live?** On the stack (fast, small, freed on return) or on the heap (dynamic, shared, freed by a policy).
+2. **Who frees heap memory?** By default the Boehm garbage collector. You can choose `-gc none`, `-prealloc` or `-autofree` instead.
+3. **Who may change a value?** Only a `mut` variable or `mut` argument - and for a struct field, only a field declared `mut`.
 
-## Garbage Collection
+## Copying versus sharing
 
-V uses a garbage collector by default. You don't need to free memory manually:
+Value types copy on assignment:
 
 ```v
-fn main() {
-    mut names := []string{}
-    for i in 0 .. 100 {
-        names << 'name ${i}'
-    }
-    // Memory is automatically freed when no longer referenced
-    println(names.len)
-}
-```
-```output
-100
-```
-
-## Autofree
-
-V has an autofree mode that automatically frees memory when variables go out of scope:
-
-```bash
-v -autofree main.v
-```
-
-```v
-fn process() {
-    mut data := []int{}
-    for i in 0 .. 1000 {
-        data << i
-    }
-    // data is automatically freed here
+struct Point {
+mut:
+    x int
+    y int
 }
 
 fn main() {
-    process()
-    println('done')
+    a := Point{x: 1, y: 2}
+    mut b := a
+    b.x = 99
+    println(a)
+    println(b)
 }
 ```
 ```output
-done
+Point{
+    x: 1
+    y: 2
+}
+Point{
+    x: 99
+    y: 2
+}
 ```
 
-## References
+`a` is unchanged: `b` is an independent copy.
 
-You can use references to avoid copying large data:
+Arrays behave differently - the variable is a header pointing at a shared
+buffer:
 
 ```v
-fn modify(mut arr []int) {
-    arr << 42
-}
-
 fn main() {
-    mut data := [1, 2, 3]
-    modify(mut data)
-    println(data)
+    mut a := [1, 2, 3]
+    mut b := a
+    b[0] = 99
+    println(a)
 }
 ```
 ```output
-[1, 2, 3, 42]
+[99, 2, 3]
 ```
 
-## Memory management modes
+Both print `[99, 2, 3]`. Use `.clone()` when you want an independent array.
+[References](ch04-04-references.md) explains the details.
 
-| Mode | Flag | Description |
-|------|------|-------------|
-| GC (default) | `-gc boehm` | Boehm garbage collector |
-| Autofree | `-autofree` | Automatic memory freeing |
-| None | `-gc none` | Manual memory management |
-| Prealloc | `-prealloc` | Arena allocation |
+## Choosing a memory policy
+
+| Your situation | Use |
+|---|---|
+| An ordinary program, a server | The default GC - do nothing |
+| A short-lived tool or batch job | `-gc none` |
+| One-shot, single-threaded batch work | `-prealloc` |
+| You cannot ship a collector | `-autofree` |
+| Catch use-after-move at compile time | `-ownership` |
+| You want to race-test | The default GC plus `-race` |
+
+The modes are compared in [Garbage Collection](ch04-02-garbage-collection.md).
+
+## New in 0.5.x
+
+V 0.5.2 added VGC (a concurrent mark-and-sweep collector) and the optional
+`-ownership` checker that rejects using a value after it has been moved. Both
+are covered in [Garbage Collection](ch04-02-garbage-collection.md).
 
 ## Summary
 
-In this chapter, you learned about V's memory management options. In the next chapter, we'll explore structs.
+You now know the shape of V's memory story: stack and heap placement, a GC by
+default, optional manual modes, and `mut` controlling what can change. In the
+next chapter we look at structs - the main way to group data in V.
+
+## Next
+
+[Chapter 5: Structs](ch05-structs.md)

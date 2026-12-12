@@ -1,28 +1,69 @@
 # Autofree
 
-V has an autofree mode that automatically frees memory:
+Autofree is a mode where the compiler inserts `free` calls for you, tracking
+each value's lifetime at compile time instead of running a garbage collector.
 
 ```bash
 v -autofree main.v
 ```
 
+## How it thinks
+
+Every heap value has an owner. When the owner goes out of scope, the compiler
+places a free at the end of that scope. Returning a value moves ownership to
+the caller; storing it in a struct moves it there.
+
 ```v
-fn process() {
+fn build(n int) []int {
     mut data := []int{}
-    for i in 0 .. 1000 {
+    for i in 0 .. n {
         data << i
     }
-    // data is automatically freed here
+    return data // ownership moves to the caller
 }
 
 fn main() {
-    process()
-    println('done')
+    result := build(4)
+    println(result)
 }
 ```
 ```output
-done
+[0, 1, 2, 3]
 ```
+
+## What it costs you
+
+The compiler can only free what it can follow. Code that shares a value in a
+way the analysis cannot prove safe is rejected rather than leaked, and the
+rules are stricter than those of a tracing collector. That is why autofree is a
+choice for constrained environments, not the default.
+
+## When to use it
+
+- You must not ship a collector (embedded targets, WASM, realtime-ish code).
+- You want memory released deterministically at the end of a scope.
+- Not for ordinary programs - the collector is more forgiving
+  ([Garbage Collection](ch04-02-garbage-collection.md)).
+
+## Compared with the collector
+
+| | GC (default) | Autofree |
+|---|---|---|
+| Who frees | The collector at run time | The compiler, statically |
+| Follows shared data | Yes | Only what it can prove |
+| Pauses | Tracing pauses | None |
+| Restrictions on your code | None | Stricter rules |
+
+## Reference
+
+| Flag | Effect |
+|---|---|
+| `-autofree` | Insert frees at scope end instead of collecting |
+
+## Exercises
+
+1. Build the example with and without `-autofree` and observe that both print the same result.
+2. Explain why autofree cannot follow an array stored in two places.
 
 ## Next
 

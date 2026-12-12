@@ -62,7 +62,8 @@ fn find_blocks(lines []string) []Fenced {
 
 // run_block runs one V block in its own directory and returns its stdout.
 fn run_block(code string) !string {
-	work := os.join_path(os.vtmp_dir(), 'vbook-outputs')
+	// One directory per process: several agents may generate output at once.
+	work := os.join_path(os.vtmp_dir(), 'vbook-outputs-${os.getpid()}')
 	os.mkdir_all(work) or { return error('cannot make a work directory') }
 	file := os.join_path(work, 'main.v')
 	os.write_file(file, code) or { return error('cannot write the block') }
