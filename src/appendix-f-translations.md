@@ -4,52 +4,44 @@ This book is available in 16 languages. The English source is canonical: every
 other language is a tree of Markdown that mirrors `src/` and is built from the
 same table of contents.
 
-| Code | Language | Direction | Status |
-|------|----------|-----------|--------|
-| en | English | LTR | Complete (canonical) |
-| de | Deutsch | LTR | Complete |
-| es | Español | LTR | Complete |
-| fr | Français | LTR | Complete |
-| zh | 简体中文 | LTR | Complete |
-| ru | Русский | LTR | Complete |
-| ja | 日本語 | LTR | Complete |
-| ko | 한국어 | LTR | Complete |
-| pt | Português | LTR | Complete |
-| it | Italiano | LTR | Complete |
-| ar | العربية | RTL | Complete |
-| fa | فارسی | RTL | Complete |
-| hi | हिन्दी | LTR | Complete |
-| bn | বাংলা | LTR | Complete |
-| ur | اردو | RTL | Complete |
-| id | Bahasa Indonesia | LTR | Complete |
-| tr | Türkçe | LTR | Complete |
+| Code | Language | Direction | State |
+|------|----------|-----------|-------|
+| en | English | LTR | Canonical |
+| de | Deutsch | LTR | Behind the English edition |
+| es | Español | LTR | Behind the English edition |
+| fr | Français | LTR | Behind the English edition |
+| zh | 简体中文 | LTR | Behind the English edition |
+| ru | Русский | LTR | Behind the English edition |
+| ja | 日本語 | LTR | Behind the English edition |
+| ko | 한국어 | LTR | Behind the English edition |
+| pt | Português | LTR | Behind the English edition |
+| it | Italiano | LTR | Behind the English edition |
+| ar | العربية | RTL | Behind the English edition |
+| fa | فارسی | RTL | Behind the English edition |
+| hi | हिन्दी | LTR | Behind the English edition |
+| bn | বাংলা | LTR | Behind the English edition |
+| ur | اردو | RTL | Behind the English edition |
+| id | Bahasa Indonesia | LTR | Behind the English edition |
+| tr | Türkçe | LTR | Behind the English edition |
 
-The three right-to-left languages are the ones to watch when changing the site's
-shell: `book.css` carries the RTL rules, and the page's `dir` attribute is what
-switches the sidebar, the pager and the reading column.
+The three right-to-left languages are the ones to watch when changing the
+site's shell: `book.css` carries the RTL rules, and the page's `dir` attribute
+is what switches the sidebar, the pager and the reading column.
 
-## Pages that are still English
+## What "behind" means
 
-A lesson whose English source was rewritten leaves the translation describing a
-command that no longer exists, so those lessons ship in English in every
-language until a translator redoes them. The language menu still links to them
-and the pager still walks through them:
+Every locale has all the pages, but they were translated from an earlier
+edition. The current English has roughly 430 V code blocks; each translation
+has about 166. A translation that describes an older edition is still useful,
+but its prose can disagree with the code shown next to it.
 
-| Page | Status |
-|------|--------|
-| Chapter 1: Getting Started | English after the install rewrite |
-| Installation | English after the install rewrite |
-| Chapter 2: Formatting with v fmt | English after the `v fmt` review |
-| Chapter 7: VPM | English after the toolchain review |
-| Chapter 11: Testing | English after the testing review |
-| Chapter 19: Tooling | English after the toolchain review |
-| Chapter 21: Cross-Compilation and Deployment | new |
-| Chapter 22: Performance and Benchmarking | new |
-| Appendix H: Exercises | new |
+Two rules make an update safe:
 
-Everything else keeps its translation. The V code blocks inside a translation
-always come from the English source, so no language can show code CI does not
-compile.
+- **Never translate code.** A V block is copied from English unchanged,
+  including its fence (`v`, `v ignore`, `v no_run`) and any `output` fence
+  under it.
+- **Translate only the prose around it.** Headings, paragraphs, tables and
+  link text - the code carries the meaning itself.
 
 ## Building one language
 
@@ -66,10 +58,20 @@ language's site. `tools/validate.vsh` checks that every translation lists every
 page the English source lists, and reports the ones that do not.
 
 ```bash
-v run tools/validate.vsh   # lists the pages a translation is missing
-v run site                 # builds every language into dist/
+v run tools/validate.vsh             # structure: every translation lists every page
+v run tools/code_check.vsh translations/zh/src   # compile every V block in one language
+v run site                          # builds every language into dist/
 ```
+
+## Updating a page
+
+1. Read the English page and the existing translation side by side.
+2. Copy every code fence from English exactly as it is, `output` fences included.
+3. Translate the prose around them.
+4. Run `v run tools/code_check.vsh translations/<code>/src` to prove the code and its shown output still agree.
+5. Build with `v run site` and read the page in your language.
 
 ## Contributing
 
-See [translations/README.md](../translations/README.md) for how to contribute a translation.
+See [translations/README.md](../translations/README.md) for the workflow and
+how to add a new locale.

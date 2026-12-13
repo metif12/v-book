@@ -10,26 +10,28 @@ name := os.args[2]
 native := os.args[3]
 rtl := '--rtl' in os.args
 
-dir := os.join_path('translations', code)
-os.mkdir(dir) or { panic(err) }
+locale_src := os.join_path('translations', code, 'src')
+os.mkdir_all(locale_src) or { panic(err) }
 
-summary := '# Summary\n\n'
-summary += '[Introduction](../src/ch00-introduction.md)\n\n'
-summary += 'TODO: Add translated chapter links.\n'
-
-os.write_file(os.join_path(dir, 'SUMMARY.md'), summary) or { panic(err) }
-
-book_toml := '[book]\ntitle = "The V Programming Language"\nauthors = ["The V Community"]\ndescription = "A comprehensive book for the V programming language"\nlanguage = "${code}"\nmultilingual = true\nsrc = "src"\n\n[build]\nbuild-dir = "book"\ncreate-missing = true\n'
-
-os.write_file(os.join_path(dir, 'book.toml'), book_toml) or { panic(err) }
-
-println('Created translation directory: ${dir}')
-println('Language: ${name} (${native})')
-if rtl {
-	println('RTL: yes')
+mut copied := 0
+for page in os.ls('src') or { panic(err) } {
+	if !page.ends_with('.md') {
+		continue
+	}
+	content := os.read_file(os.join_path('src', page)) or { panic(err) }
+	os.write_file(os.join_path(locale_src, page), content) or { panic(err) }
+	copied++
 }
+
+println('Created ${locale_src} with ${copied} pages copied from the English source')
+println('Language: ${name} (${native})')
 println('')
 println('Next steps:')
-println('1. Copy src/ to ${dir}/src/')
-println('2. Translate SUMMARY.md')
-println('3. Translate chapters progressively')
+println('1. Translate ${locale_src}/SUMMARY.md')
+println('2. Translate the chapters progressively - code blocks stay in English')
+if rtl {
+	println("3. Add '${code}' to the locales list in site/site.v with dir 'rtl'")
+} else {
+	println("3. Add '${code}' to the locales list in site/site.v")
+}
+println('4. Build and check: v run site')

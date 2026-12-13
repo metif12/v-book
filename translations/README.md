@@ -1,78 +1,79 @@
 # Translations
 
-This directory contains translations of The V Programming Language Book.
+Translated editions of the book. The English source in `src/` is canonical:
+each locale mirrors it under `translations/<code>/src/` and is built by the
+same site generator.
 
 ## Available translations
 
-| Code | Language | Status |
-|------|----------|--------|
-| en | English | Complete (canonical) |
-| zh | 简体中文 | TODO |
-| hi | हिन्दी | TODO |
-| es | Español | TODO |
-| fa | فارسی | TODO |
-| ar | العربية | TODO |
-| fr | Français | TODO |
-| bn | বাংলা | TODO |
-| pt | Português | TODO |
-| ru | Русский | TODO |
-| ur | اردو | TODO |
-| id | Bahasa Indonesia | TODO |
-| de | Deutsch | TODO |
-| ja | 日本語 | TODO |
-| tr | Türkçe | TODO |
-| ko | 한국어 | TODO |
+| Code | Language | Direction |
+|------|----------|-----------|
+| zh | 简体中文 | LTR |
+| hi | हिन्दी | LTR |
+| es | Español | LTR |
+| fa | فارسی | RTL |
+| ar | العربية | RTL |
+| fr | Français | LTR |
+| bn | বাংলা | LTR |
+| pt | Português | LTR |
+| ru | Русский | LTR |
+| ur | اردو | RTL |
+| id | Bahasa Indonesia | LTR |
+| de | Deutsch | LTR |
+| ja | 日本語 | LTR |
+| ko | 한국어 | LTR |
+| tr | Türkçe | LTR |
 
-## Quick start for translators
+Every locale has all the pages, but they were translated from an earlier
+edition of the book - see [Appendix F](../src/appendix-f-translations.md) for
+what that means and how to update a page.
+
+## Layout
+
+```
+translations/
+└── zh/
+    └── src/
+        ├── SUMMARY.md
+        ├── ch00-introduction.md
+        └── ...
+```
+
+There is no per-locale config file: the site builder reads each locale's
+`src/SUMMARY.md`, and a page that is not in it is not in that language's site.
+
+## Adding a locale
 
 ```bash
-# 1. Create a new locale directory
 v run scripts/new_locale.vsh <code> <english-name> <native-name> [--rtl]
-
-# 2. Copy the English source
-cp -r src/ translations/<code>/src/
-
-# 3. Translate SUMMARY.md first, then chapters progressively
-
-# 4. Build and verify
-cd translations/<code>
-mdbook build
 ```
 
-## Translation workflow
+The script copies the English pages into `translations/<code>/src/`. Then:
 
-1. **Start with `SUMMARY.md`** — translate chapter titles and structure.
-2. **Translate chapters progressively** — untranslated chapters fall back to English automatically.
-3. **Code blocks are never translated** — only prose around them.
-4. **Keep V syntax intact** — keywords, `${...}` interpolation, and code stay as-is.
-5. **Test your translation** — `cd translations/<code> && mdbook build`
+1. Translate `translations/<code>/src/SUMMARY.md`.
+2. Translate the chapters progressively.
+3. Add the locale to the locales list in `site/site.v` (with `dir: 'rtl'` for a
+   right-to-left language).
+4. Build and check: `v run site`.
 
-## File structure per translation
+## Rules
 
-```
-translations/<code>/
-├── book.toml          # Per-locale mdBook config
-├── SUMMARY.md         # Translated table of contents
-└── src/               # Translated Markdown files
-    ├── ch00-introduction.md
-    ├── ch01-getting-started.md
-    └── ...
-```
+- **Never translate code.** Copy every code fence exactly as it is in English,
+  including its fence (`v`, `v ignore`, `v no_run`) and any `output` fence under it.
+- Translate prose, headings, tables and link text only.
+- Keep the same file names and structure as `src/`.
+- Use `v ignore` for pseudocode and `v no_run` for examples that would block.
 
-## Guidelines
-
-- Use `v ignore` for code blocks that are pseudocode or incomplete.
-- Use `v no_run` for examples that would block (e.g., waiting for input).
-- Keep the same file structure as `src/` — only translate the prose.
-- Do not modify code examples unless fixing bugs.
-- Run `v run tools/mdbook-v-test .` from the repo root to verify code blocks still compile.
-
-## RTL languages
-
-For RTL languages (fa, ar, ur), pass `--rtl` when creating the locale:
+## Building and checking
 
 ```bash
-v run scripts/new_locale.vsh fa Persian فارسی --rtl
+v run site                                     # build every language into dist/
+v run tools/validate.vsh                        # every locale lists every page
+v run tools/code_check.vsh translations/zh/src  # compile one language's code blocks
 ```
 
-This sets `dir="rtl"` in the page template.
+## Right-to-left languages
+
+`ar`, `fa` and `ur` are right-to-left. The `dir` field of the locale in
+`site/site.v` sets the page's `dir` attribute, and `static/book.css` carries the
+RTL rules for the shell, the sidebar and the pager.
