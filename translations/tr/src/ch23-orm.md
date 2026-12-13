@@ -1,19 +1,17 @@
-# Chapter 23: ORM and Databases
+# Bölüm 23: ORM ve Veritabanları
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+Çoğu program eninde sonunda bir şey saklar: bir kullanıcı, bir sipariş, bir not. Olağan yanıt ilişkisel bir veritabanıdır ve V, sorguları V'nin kendisinde yazmanıza izin veren bir ORM (nesne-ilişkisel eşleme) ile gelir.
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM **alfa durumundadır**: çalışır, ama değişmesini bekleyin.
 
-## What the ORM gives you
+## ORM size ne verir
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- Birkaç SQL veritabanı için tek sözdizimi - bugün SQLite, MySQL ve Postgres.
+- V ile yazılmış, derleyici tarafından kontrol edilen sorgular.
+- Parametreli sorgular, böylece kullanıcı girdisi SQL enjekte edemez.
+- Tipli struct'lar olarak sonuçlar - elle satır ayrıştırma yok.
 
-## Connecting
+## Bağlanma
 
 ```v ignore
 import db.sqlite
@@ -22,12 +20,11 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` örnekler ve testler için mükemmeldir: program bitince veritabanı kaybolur. Gerçek bir uygulama bir dosya kullanır.
 
-## A struct is a table
+## Bir struct bir tablodur
 
-Each field is a column, and the struct name is the table name:
+Her alan bir sütundur ve struct adı tablo adıdır:
 
 ```v
 struct Customer {
@@ -38,13 +35,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- Tamsayı tipli `id` adlı bir alan ilk alan olmalıdır; `@[primary; serial]`
+  onu otomatik artan birincil anahtar yapar.
+- `?string`, `NULL` olabilecek bir sütuna dönüşür.
+- Struct'ın üstündeki `@[table: 'customers']` tabloyu yeniden adlandırır
+  (varsayılan struct adıdır, büyük/küçük harfe duyarlı).
 
-## A complete example
+## Tam bir örnek
 
 ```v
 import db.sqlite
@@ -124,55 +121,51 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+Her `sql db { ... }` bloğu bir ifadedir. Bir veritabanı hatasını yaymak için `!` ekleyin (ya da `or { ... }` ile ele alın).
 
-## Reading the results
+## Sonuçları okuma
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` `[]Customer` döndürür - döngüye sokabileceğiniz tipli bir dizi.
+- `select count from Customer` bir `int` döndürür.
+- `select id, name from Customer` yine `[]Customer` döndürür; seçmediğiniz alanlar sıfır değerlerini korur.
+- Option bir alan `Option(...)` içinde sarılı yazdırılır - ayarlı bir değer için `Option('uk')`.
 
-## Query reference
+## Sorgu başvurusu
 
-| Statement | Example |
+| İfade | Örnek |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| Bir tablo oluştur | `create table Customer` |
+| Bir satır ekle | `insert customer into Customer` |
+| Güncelle | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| Sil | `delete from Customer where name == 'Bob'` |
+| Hepsi seç | `select from Customer` |
+| Filtrele ve sırala | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| Say | `select count from Customer` |
+| Bazı sütunlar | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+Koşullar V operatörlerini kullanır: `==`, `!=`, `<`, `>`, `&&`, `||`.
 
-## Going deeper
+## Derinlemesine
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM bloğunuzu derleme zamanında SQL'e çevirir: struct üzerinde var olmayan bir alan adı çalışma zamanı değil, derleme hatasıdır.
+- Eski fonksiyon çağrısı API'si (`orm.new_query`, `QueryBuilder`) kullanımdan kaldırılmıştır ve 2027-08-17'den sonra kaldırılacaktır; yeni kod için `sql db { ... }` sözdizimini kullanın.
+- Başvuru ve sürücü listesi `vlib/orm/` ve `vlib/db/` içinde yaşar.
 
-## Common mistakes
+## Yaygın hatalar
 
-| Mistake | What happens | Fix |
+| Hata | Ne olur | Çözüm |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | Derleme hatası: ORM insert requires a variable | Önce struct'ı bir değişkene atayın |
+| Başta `id` alanı yok | Tablonun ORM'un kullanabileceği birincil anahtarı yok | `id int @[primary; serial]` ile başlayın |
+| `!` ya da `or` unutmak | Derleme hatası: the query returns a result | `!` ya da `or { ... }` ekleyin |
+| Bir `?string`'i `string` sanmak | O bir option'dır | `or { '' }` ile açın ya da match edin |
 
-## Exercises
+## Alıştırmalar
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. Başlık, yazar ve yıl ile bir `Book` modelleyin, ikisini ekleyin ve 2000'den sonrakileri seçin.
+2. Bir `?string` alan ekleyin ve onun `none` olduğu satırları yazdırın.
+3. Bir satırı güncelleyin ve değişikliği yeni bir select ile gösterin.
 
-## Next
+## Sonraki
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[Bölüm 24: Formal Doğrulama ve V](ch24-formal-verification.md)

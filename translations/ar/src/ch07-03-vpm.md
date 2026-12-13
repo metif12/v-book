@@ -1,60 +1,192 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM هو سجل حزم V، والأدوات التي تتحدث إليه تأتي مع
+المصرِّف. لا شيء آخر يُثبَّت: `v install` و `v search` و `v update`
+والباقي أوامر فرعية لـ `v`. الحزمة مجرد وحدة، لذا استخدامها
+يبدو تماماً كاستيراد وحدة من المكتبة القياسية.
 
-## Installing a module
+## الأساسيات
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### التثبيت
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+تُنزَّل الحزمة إلى VMODULES - مجلد الوحدات العام. شغّل
+`v env` لترى مكانه بالضبط؛ على Windows هو تحت ملف المستخدم
+(`...\.vmodules`)، ومتغير البيئة `VMODULES` يتجاوزه.
+
+بعد التثبيت، استورد الوحدة باسمها:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+لا يظهر أي مسار في المصدر. تحلّ V الاسم عبر مسار بحث الوحدات:
+مجلد المشروع أولاً، ثم `vlib`، ثم VMODULES.
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### البحث
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` يستعلم السجل ويطبع الحزم المطابقة. الفهرس
+يتغير باستمرار، لذا ابحث قبل التثبيت بدلاً من الثقة باسم
+تتذكره.
+
+### إدارة ما هو مثبّت
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` و `v remove` يعيدان كتابة `v.mod.lock` الخاص بالمشروع أيضاً عندما
+يُشغّلان داخل مشروع، فيبقى ملف القفل متسقاً مع ما هو مثبّت.
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### الاعتماديات في v.mod
+
+يسجّل المشروع ما يحتاجه في `v.mod`:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+وبعد إدراج الحزم هناك، يثبّت `v install` بلا وسائط كلها:
+
+```bash
+v install
+```
+
+تُسجَّل الالتزامات المحلولة في `v.mod.lock`، بجانب `v.mod`. التزم بملف القفل
+عندما تريد أن يبني كل نسخة من المشروع بإصدارات الاعتماديات نفسها.
+
+## التعمق أكثر
+
+### التثبيتات المحلية
+
+`v install --local` يضع الحزمة في مجلد الوحدات الخاص بالمشروع -
+المجلد الذي يحمل `v.mod` - بدلاً من VMODULES:
+
+```bash
+v install --local PACKAGE
+```
+
+هذا يبقي المشروع مكتفياً بذاته ويجعل الاعتمادية جزءاً من
+النسخة. و`--locked` يرفض حل اعتمادية بشكل مختلف عن
+`v.mod.lock`، وهذا عادةً ما يريده CI.
+
+### ربط وحدة تطوّرها
+
+الوحدة التي تعدّلها غير مثبّتة - بل مربوطة. `v link` ينشئ رابطاً رمزياً
+للمشروع الحالي في VMODULES، باستخدام حقل `name` في `v.mod`:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+هذا سير العمل لتطوير مكتبة ومستهلك في الوقت نفسه:
+عدّل المكتبة، شغّل المستهلك، ورَ التغيير فوراً.
 
-## Next
+### لماذا هذه الوحدة هنا؟
 
-[Chapter 8: Collections](ch08-collections.md)
+أمران يجيبان أسئلة متشابهة من مصادر مختلفة:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` يقرأ عبارات `import` الفعلية، فيشرح البناء.
+أما `v why` فيقرأ بيانات `v.mod`، ولا يلمس الشبكة أبداً، ويشرح
+الاعتماديات المعلنة - بما فيها ما لم يعد شيء يستورده.
+
+### نطاقات الإصدار ومصادر أخرى
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+النطاقات تختار الوسوم التي تحقق كل شرط، وترجع عبر الإصدارات
+عند الحاجة. الحل الفاشل يطبع سلاسل الشروط قبل تغيير
+أي شيء مثبّت.
+
+### تشغيل الأدوات
+
+يمكن أن تكون الحزمة برنامجاً لا مكتبة:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` يحلّ الاسم كما يفعل الاستيراد، فتنطبق قواعد البحث
+نفسها. يبني ويشغّل كوداً من مسار بحث الوحدات - الثقة نفسها التي
+تمنحها لحزمة عندما تثبّتها.
+
+## أخطاء شائعة
+
+| الخطأ | ما يحدث | الإصلاح |
+|---|---|---|
+| استيراد وحدة غير مثبّتة | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| تعديل ملفات في VMODULES مباشرة | تختفي تغييراتك في التحديث التالي وليست في التحكم بالإصدارات | طوّر في مجلد ثم `v link` له |
+| نسيان إدراج اعتمادية في `v.mod` | لا يستطيع جهاز آخر إعادة إنتاج البناء | أضفها إلى `dependencies` والتزم بـ `v.mod.lock` |
+| توقع أن `v why` يقرأ الاستيرادات | يقرأ بيانات `v.mod` فقط | استخدم `v mod why` |
+| تشغيل `v update` داخل مشروع وتجاهل فرق القفل | يتغير `v.mod.lock` مع التحديث | راجع تغيير القفل والتزم به |
+| افتراض أن اسم حزمة متاح | يتغير السجل؛ قد يكون الاسم مأخوذاً | `v search` أولاً |
+
+## مرجع
+
+| الأمر | الغرض |
+|---|---|
+| `v install PACKAGE` | ثبّت حزمة واحدة في VMODULES |
+| `v install` | ثبّت كل ما في `v.mod` |
+| `v install --local PACKAGE` | ثبّت في مجلد المشروع |
+| `v search TERM` | ابحث في VPM |
+| `v list` | اسرد الحزم المثبّتة |
+| `v outdated` | اسرد الحزم التي لها تحديثات |
+| `v show PACKAGE` | اعرض تفاصيل حزمة |
+| `v update [PACKAGE]` | حدّث واحدة أو الكل |
+| `v upgrade` | ارقِ كل الوحدات القديمة |
+| `v remove [PACKAGE]` | أزل واحدة أو الكل |
+| `v link` / `v unlink` | أضف / أزل المشروع الحالي في VMODULES |
+| `v mod why MODULE` | اعرض سلسلة الاستيراد لوحدة |
+| `v why` | اعرض رسم اعتماديات `v.mod` |
+| `v tool [NAME]` | اسرد أو شغّل وحدات الأدوات |
+| `v env` | اطبع VMODULES و VROOT والمسارات ذات الصلة |
+
+## تمارين
+
+1. شغّل `v search` عن موضوع يهمك، ثبّت حزمة، واستوردها
+   في مشروع تجريبي.
+2. أضف اعتمادية إلى `v.mod`، ثم شغّل `v install` المجرد وتأكد من ظهور
+   `v.mod.lock`.
+3. أنشئ وحدة صغيرة، اربطها بـ `v link` في VMODULES، استخدمها من مشروع
+   ثانٍ، ثم `v unlink` ولاحظ فشل الاستيراد.
+
+## التالي
+
+[الفصل 8: المجموعات](ch08-collections.md)

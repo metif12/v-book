@@ -1,12 +1,21 @@
-# Performance and Benchmarking
+# Производительность и бенчмаркинг
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+Оптимизируйте то, что измерили, и останавливайтесь, когда измерение говорит, что можно
+остановиться. Эта глава показывает, как измерить программу на V, на что обычно указывают
+числа и какие изменения почти всегда стоит делать.
 
-## Measure first
+Через неё проходят два правила. Первое: более быстрая программа всё равно должна вычислять тот же
+ответ - у каждого бенчмарка здесь сохраняется его assert. Второе: число из одного
+запуска - это шум: время меняется с машиной, сборкой и погодой, поэтому
+книга никогда не обещает вам конкретного ускорения, только способ найти своё.
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## Основы
 
-```v
+### Микробенчмарк
+
+Секундомер, цикл и достаточно итераций, чтобы шум таймера исчез:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,39 +45,85 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` запускает часы, а `sw.elapsed()` возвращает
+`time.Duration` с аксессорами `nanoseconds()`, `microseconds()` и
+`milliseconds()`. Блок помечен `v no_run`, потому что его вывод - данные о времени;
+запустите его сами, несколько раз.
 
-## The build matters more than the code
+Запускайте несколько раз и берите лучшее число, а не среднее: шум
+только добавляет время, поэтому минимум ближе всего к истине.
 
-The single biggest win is usually the release build:
+### Сборка важнее кода
+
+Самое большое ускорение обычно даёт релизная сборка:
 
 ```bash
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+Вторая, меньшая ручка - сборщик мусора, выбираемый через `-gc`. По умолчанию
+Boehm в стандартном режиме; `v help build-c` перечисляет варианты:
 
-Compare the numbers you get, in that order, before touching a line of code:
+| Режим | Что говорит справка |
+|---|---|
+| (по умолчанию) `-gc boehm` | Сборщик мусора по умолчанию |
+| `-gc boehm_full` / `boehm_full_opt` | Полная сборка, при желании оптимизированная |
+| `-gc boehm_incr` / `boehm_incr_opt` | Инкрементальная/поколенческая, при желании оптимизированная |
+| `-gc boehm_leak` | Режим поиска утечек, для отладки |
+| `-gc none` | Совсем без сборщика мусора |
+
+Сравните полученные числа в этом порядке, прежде чем трогать хоть строку кода:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### Сохраняйте assert
 
-Four things account for most slow paths in a V program:
-
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
-
-## Fixing an allocation in a loop
-
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+Бенчмарк, который быстро вычисляет неверный ответ, бесполезен. Каждый
+пример, сравнивающий две реализации, заканчивается `assert`:
 
 ```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## Глубже
+
+### Куда обычно уходит время
+
+Четыре вещи объясняют большинство медленных путей в программе на V:
+
+1. **Выделение в цикле.** Каждое `s += 'x'`, каждый литерал массива внутри
+   цикла и интерполяции строк, о которых предупреждает компилятор, выделяют память.
+2. **Копия, переданная по ошибке.** Большая структура, переданная без `&`, копируется
+   при каждом вызове.
+3. **Поиск линейный, хотя мог бы быть поиском по ключу.** Ключ словаря - хеш-поиск;
+   просмотр среза - `O(n)`.
+4. **Коллекция пересобирается при каждом использовании.** Сортировка одного и того же среза дважды,
+   повторный разбор одного и того же файла.
+
+### Строки: `+=` против `strings.Builder`
+
+`slow += part` может выделять новый буфер и копировать старое содержимое на каждой
+итерации. `strings.Builder` вместо этого растит один буфер:
+
+```v no_run
 import strings
 import time
 
@@ -94,11 +149,41 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` принимает начальную ёмкость, `write_string` дописывает,
+а `str()` возвращает готовую строку. Та же форма применима к массивам.
 
-## Passing without copying
+### Срезы и ёмкость
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+Массив растёт, перевыделяя память и копируя, когда кончается ёмкость.
+Резервирование заранее превращает много мелких перевыделений в одно:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` - сколько элементов хранится; `cap` - сколько поместится, прежде чем буфер
+должен вырасти. `[]T{cap: n}` резервирует, не меняя `len`. Используйте это, когда
+итоговый размер известен - список из 10 000 записей стоит зарезервировать на 10 000.
+
+### Ссылки вместо копий
+
+Структура в несколько десятков байт дёшево копируется; структура с массивом,
+словарём или длинной строкой - нет. Передача ссылки делает вызов дешёвым, не
+отказываясь от неизменяемости:
 
 ```v
 struct Report {
@@ -127,26 +212,148 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` - только для чтения: вызываемый не может изменить значение вызывающего, поэтому
+копия исчезает без риска изменяемости. `mut`-приёмник - другая
+половина: он тоже передаётся по ссылке, поэтому `add` не копирует
+срез при каждом вызове.
 
-## Letting the compiler help
+### Сначала алгоритм
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+Поиск в словаре заменяет линейный просмотр, когда коллекция большая:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+Версия со словарём платит за построение словаря один раз, а затем отвечает за константное время;
+линейная версия платит за каждый запрос. Для одного поиска выигрывает просмотр, для многих -
+словарь, и именно такие решения должно принимать измерение, а не чутьё.
+
+### Пусть компилятор помогает
+
+`-warn-about-allocs` предупреждает о выделениях, которых не видно в исходнике:
+инициализация массивов, интерполяция строк, конкатенация строк, приведение к
+интерфейсам и локалы, перенесённые в кучу из-за утечки адреса:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+Прочитайте список один раз перед релизом; каждое предупреждение называет строку и вид
+(`allocation (array initialization)`, `allocation (string interpolation)`),
+и многие из них безвредны. Смысл - увидеть те, что внутри циклов.
 
-## A rule of thumb
+`-profile file.txt` пишет профиль по функциям после работы программы. Каждая
+строка содержит число вызовов, общее время, среднее на вызов и имя функции,
+отсортированные по имени:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
 
-## Exercises
+Читайте по общему времени, а не по среднему: функция, потребившая больше всего
+времени суммарно, - та, над которой стоит работать. Профилировщик не потокобезопасен, поэтому к
+профилям конкурентных программ относитесь с подозрением. `-profile -` пишет в stdout,
+а `-profile-fns a,b` ограничивает отчёт выбранными функциями и их вызываемыми.
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+### Атрибуты, которые помогают - осторожно
+
+Два атрибута стоит знать:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` просит компилятор встроить небольшую функцию.
+`@[direct_array_access]` отключает проверку границ внутри этой функции, поэтому она должна
+содержать только код, который доказуемо остаётся в пределах диапазона. Флаг компилятора
+`-no-bounds-checking` делает то же глобально, а справка отмечает, что
+влияние проверки границ на производительность обычно меньше 3% - так что это последнее
+средство после профилирования, а не первый шаг.
+
+### Честный бенчмаркинг
+
+- Сначала прогрейтесь, потом измеряйте: первые итерации платят за кэши и ленивую настройку.
+- Фиксируйте входные данные; бенчмарк, меняющий свои данные между запусками, измеряет данные.
+- Замеряйте работу, а не подготовку: запускайте секундомер после построения входных данных.
+- Сравнивайте одинаковый режим сборки и одинаковую машину.
+- Оставляйте assert в измеряемой программе.
+- Если изменение не видно за пределами шума, его не было.
+
+## Частые ошибки
+
+| Ошибка | Что происходит | Исправление |
+|---|---|---|
+| Замер отладочной сборки | Числа описывают не тот бинарник | Сравнивайте сборки `-prod` |
+| Один запуск, одно число | Шум решает, кто «победил» | Запускайте несколько раз, берите лучшее |
+| Подготовка входит в замеряемый участок | Разбор затмевает тестируемый код | Запускайте секундомер после подготовки |
+| Бенчмарк без assert | Быстрые неверные ответы | Проверяйте результат `assert` |
+| `arr.len` используется как ёмкость | Неожиданные перевыделения | Резервируйте через `[]T{cap: n}` |
+| Оптимизация до профилирования | Время тратится на холодный код | `-profile`, затем работайте с верхом |
+| `-prod` с TinyCC | `tcc is not allowed with -prod` | Используйте gcc или clang |
+| `@[direct_array_access]` на небезопасном коде | Выход за границы больше не ловится | Проверяйте индексы сами |
+
+## Справочник
+
+| Элемент | Значение |
+|---|---|
+| `time.new_stopwatch()` | Запустить таймер |
+| `sw.elapsed()` | `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | Аксессоры длительности |
+| `strings.new_builder(cap)` | Растущий строковый буфер |
+| `b.write_string(s)` / `b.str()` | Дописать / завершить |
+| `[]T{cap: n}` | Массив с зарезервированной ёмкостью |
+| `-prod` | Релизная сборка |
+| `-gc none` | Без сборщика мусора |
+| `-profile file.txt` | Профиль по функциям |
+| `-profile-fns a,b` | Ограничить профилирование функциями |
+| `-warn-about-allocs` | Предупреждать там, где код выделяет память |
+| `-no-bounds-checking` | Отключить проверки границ глобально |
+| `@[inline]` | Предложить встраивание |
+| `@[direct_array_access]` | Без проверок границ в этой функции |
+
+## Упражнения
+
+1. Замерьте линейный поиск по срезу, затем ту же задачу через словарь и
+   сравните - при каком размере входа побеждает словарь?
+2. Перепишите цикл `s += part` через `strings.Builder` и подтвердите, что результат
+   идентичен, через `assert`.
+3. Запустите `v -profile out.txt` на одной из ваших программ и назовите три
+   функции с наибольшим общим временем.

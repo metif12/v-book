@@ -1,47 +1,54 @@
-# Chapter 11: Testing
+# Capítulo 11: Testes
 
-V's test framework is built in: a `_test.v` file, functions that start with `test_`, and one command. There is no test runner to install, no assertion library to choose, and no test doubles to wire.
+O framework de testes de V é embutido: um arquivo `_test.v`, funções que começam com
+`test_`, e um comando. Não há test runner para instalar, nem biblioteca de asserção
+para escolher, nem test doubles para conectar.
 
-## The shape of a test
+## A forma de um teste
 
-A test lives in a file whose name ends in `_test.v`, in a function whose name starts with `test_`:
+Um teste vive em um arquivo cujo nome termina em `_test.v`, em uma função cujo nome
+começa com `test_`:
 
 ```v ignore
 // math_test.v
 module main
 
 fn add(a int, b int) int {
-	return a + b
+    return a + b
 }
 
 fn test_add() {
-	assert add(2, 3) == 5
-	assert add(-1, 1) == 0
+    assert add(2, 3) == 5
+    assert add(-1, 1) == 0
 }
 ```
 
-Run the file, or the directory:
+Rode o arquivo, ou o diretório:
 
 ```bash
 v math_test.v
 v test .
 ```
 
-A `_test.v` file is compiled as its own program, so it does not affect the normal build at all. That is also why every example in this chapter is a plain `main.v` when it can be: the interesting part — what is being asserted — is the same either way.
+Um arquivo `_test.v` é compilado como seu próprio programa, então ele não afeta o
+build normal de forma alguma. `v test .` percorre a árvore de diretórios e executa todo
+arquivo `_test.v` abaixo dela.
 
-## What an assert prints
+## O que um assert imprime
 
-An `assert` checks that its expression is true, and when it fails the program aborts. The values on each side of a comparison are printed, so an unexpected value names itself:
+Um `assert` verifica que sua expressão é verdadeira, e quando ela falha o programa
+aborta. Os valores de cada lado de uma comparação são impressos, então um valor inesperado
+se nomeia:
 
 ```v
 fn parse_size(text string) int {
-	assert text.len > 0, 'the size must not be empty'
-	return text.int()
+    assert text.len > 0, 'the size must not be empty'
+    return text.int()
 }
 
 fn main() {
-	println(parse_size('42'))
-	println(parse_size('7'))
+    println(parse_size('42'))
+    println(parse_size('7'))
 }
 ```
 ```output
@@ -49,103 +56,165 @@ fn main() {
 7
 ```
 
-That passes, so run it against something that fails and read the report. The extra message is any string expression, so it can interpolate the loop variable:
-
-```v ignore
-for i in 0 .. 100 {
-	assert i * 2 < 75 + 10, 'assertion failed for i: ${i}'
-}
-```
-
-## Asserts that keep going
-
-While prototyping, an assert that aborts hides everything after the first failure. Tag the function with `@[assert_continues]` and every failing assert prints and the function carries on:
-
-```v ignore
-@[assert_continues]
-fn check(values []int) {
-	assert values.len > 2
-	assert values[0] == 0
-}
-
-fn main() {
-	check([1, 2])
-}
-```
+Isso passa. Um assert que falha reporta a expressão, ambos os valores, e sua
+mensagem. Para `assert i < 1, 'assertion failed for i: ${i}'` com `i = 1`:
 
 ```console
-FAIL: fn main.check: assert values.len > 2
-FAIL: fn main.check: assert values[0] == 0
+FAIL: fn main.main: assert i < 1, 'assertion failed for i: ${i}'
+   left value: i = 1
+  right value: 1
+      message: assertion failed for i: 1
+V panic: Assertion failed...
 ```
 
-The command line flag `-assert continues` does the same for every assert in the program, which is what you want while chasing a failing invariant.
+A mensagem é qualquer expressão string, então ela pode interpolar a variável do laço.
 
-> **Note**
-> Every `assert` is removed when the program is compiled with `-prod`. Asserts document an invariant during development; they are not a validation layer, and production builds leave them out.
+## Arquivos de teste em detalhe
 
-## Test files in detail
+Um arquivo de teste geralmente declara o mesmo módulo que o código que testa, então ele pode
+chamar funções privadas:
 
-Two kinds exist, and the difference is what a test can reach:
+```v ignore
+// math_test.v
+module main
 
-- **Internal** tests declare the same module as the code they test — `module main` next to a `module main` program — so they can call private functions. Most of your tests are internal.
-- **External** tests import the module they test, so they see only the public API. They are what a module ships to prove its public surface.
-
-A test file may also define `testsuite_begin` and `testsuite_end`, which run before and after all the other tests — the place to open a shared fixture and close it again.
-
-## Tests that can fail
-
-A test function may return an error. If the error propagates out of the function, the test fails, which makes it possible to test the failure path without asserting on the error's type:
-
-```v
-import strconv
-
-fn parse_pair(text string) !(int, int) {
-	parts := text.split('-')
-	if parts.len != 2 {
-		return error('expected exactly two numbers')
-	}
-	return strconv.atoi(parts[0])!, strconv.atoi(parts[1])!
-}
-
-fn main() {
-	a, b := parse_pair('12-34') or { panic(err) }
-	println('${a} ${b}')
-	parse_pair('1') or { println('rejected: ${err.msg()}') }
+fn test_add() {
+    assert add(2, 3) == 5
 }
 ```
-```output
-12 34
-rejected: expected exactly two numbers
+
+Duas funções rodam em volta de toda a suíte: `testsuite_begin` antes do primeiro
+teste e `testsuite_end` depois do último - o lugar para abrir um fixture compartilhado
+e fechá-lo de novo.
+
+Uma função de teste pode retornar um erro. Se o erro se propaga para fora da
+função, o teste falha, o que torna possível testar o caminho de falha
+sem asseverar sobre o tipo do erro:
+
+```v ignore
+// suite_test.v
+module main
+
+import os
+
+fn test_reads_fixture() ! {
+    content := os.read_file('testdata/input.txt')!
+    assert content.len > 0
+}
 ```
 
-## Test data
-
-A folder named `testdata` next to your `_test.v` files is ignored by the test runner, so it can hold fixtures: text files to parse, V sources that are deliberately broken, and anything else a test needs to read. `@VEXE` holds the path to the compiler, so a test can even start a second test file of its own:
+Uma pasta chamada `testdata` ao lado dos seus arquivos `_test.v` é ignorada pelo test
+runner, então ela pode guardar fixtures: arquivos de texto para fazer parse, códigos V
+deliberadamente quebrados, e qualquer outra coisa que um teste precise ler. `@VEXE` guarda o
+caminho do compilador, então um teste consegue localizar a toolchain sob a qual roda:
 
 ```v ignore
 import os
 
-fn test_subtest() {
-	res := os.exec([@VEXE, 'bad_input_test.v'])
-	assert res.exit_code == 1
-	assert res.output.contains('bad input')
+fn test_compiler_exists() {
+    assert os.exists(@VEXE)
 }
 ```
 
-## Running a subset
+## Executando um subconjunto
 
 ```bash
 v test .                          # everything below this folder
-v test mymodule                   # one module
+v test math_test.v                # one file
 v -stats test .                   # per-test timing and assertion counts
-v test . -run-only test_parse*    # only the matching glob pattern
+v test . -run-only test_add       # only the matching glob pattern
 ```
 
-`-run-only` takes a comma separated list of glob patterns, and a `_test.v` file with no matching function is skipped entirely.
+`-run-only` aceita uma lista separada por vírgulas de padrões glob. Sem wildcard
+um padrão casa exatamente com o nome de um teste; `test_add*` casa `test_add` e
+`test_add_negative`. Um arquivo `_test.v` sem função correspondente é pulado
+por inteiro.
 
-## Exercises
+`-stats` reporta cada teste por nome, seu tempo, e quantas asserções ele fez:
 
-1. Write a `_test.v` file for a function you wrote earlier, with a test for the failure path.
-2. Tag a test function `@[assert_continues]`, give it three asserts that all fail, and read the whole report.
-3. Build a program with `-prod` that contains an `assert` and confirm the assert is gone from the binary.
-4. Add a `testdata/` folder with a fixture file, and read it from a test.
+```console
+OK    [1/3]     0.000 ms     1 assert | main.test_add()
+OK    [2/3]     0.000 ms     1 assert | main.test_add_negative()
+FAIL  [3/3]     0.000 ms     1 assert | main.test_fails_on_purpose()
+```
+
+## Aprofundando
+
+**Asserts podem continuar.** Enquanto prototipa, um assert que aborta esconde
+tudo depois da primeira falha. Marque a função com
+`@[assert_continues]` e todo assert que falha imprime e a função continua:
+
+```v
+@[assert_continues]
+fn check(values []int) {
+    assert values.len > 2
+    assert values[0] == 1
+}
+
+fn main() {
+    check([1, 2, 3])
+    println('all checks done')
+}
+```
+```output
+all checks done
+```
+
+Uma execução que falha reporta cada assert em vez de parar no primeiro:
+
+```console
+FAIL: fn main.check: assert values.len > 2
+   left value: values.len = 2
+  right value: 2
+FAIL: fn main.check: assert values[0] == 0
+   left value: values[0] = 1
+  right value: 0
+```
+
+O atributo funciona em funções de teste também: um teste que falha com ele reporta
+todo assert falho, não só o primeiro.
+
+**Asserts desaparecem de builds de produção.** Todo `assert` é removido quando
+o programa é compilado com `-prod`. Asserts documentam um invariante durante o
+desenvolvimento; eles não são uma camada de validação. Um programa que conta com um
+assert para rejeitar entrada ruim não tem essa verificação em produção.
+
+**`-stats` conta asserções por teste.** A contagem no relatório é o número
+de asserts que rodaram naquela função, o que é uma forma rápida de detectar um teste que
+retorna cedo.
+
+## Erros comuns
+
+| Erro | O que acontece | Correção |
+|---|---|---|
+| Arquivo não nomeado `_test.v` | `v test` o ignora | Renomeie para `name_test.v` |
+| Função não nomeada `test_` | Ela não roda | Prefixe com `test_` |
+| `v -assert continues` | Opção desconhecida | Use `@[assert_continues]` |
+| Contar com um assert em produção | `-prod` o remove | Valide explicitamente |
+| Um teste retornando um erro por acidente | O teste falha com "failed propagation" | Trate, ou assevere sobre ele |
+| Um assert sem mensagem | O relatório mostra só a expressão | Adicione `, 'context ${x}'` |
+
+## Referência
+
+| Forma | Significado |
+|---|---|
+| `_test.v` | O sufixo que marca um arquivo de teste |
+| `fn test_name()` | Uma função de teste |
+| `assert cond, 'message'` | Verifica, aborta na falha |
+| `@[assert_continues]` | Reporta toda falha e continua |
+| `testsuite_begin` / `testsuite_end` | Rodam antes/depois da suíte |
+| `testdata/` | Pasta de fixtures ignorada pelo runner |
+| `@VEXE` | Caminho do compilador V |
+| `v test .` | Executa todo teste abaixo de um diretório |
+| `v test file_test.v` | Executa um arquivo de teste |
+| `v -stats test .` | Tempo por teste e contagens de asserções |
+| `v test . -run-only PAT` | Executa só testes correspondentes |
+| `-prod` | Remove todos os asserts |
+
+## Exercícios
+
+1. Escreva um arquivo `_test.v` para uma função que você escreveu antes, com um teste para
+   o caminho de sucesso e um para o caminho de falha.
+2. Marque uma função de teste com `@[assert_continues]`, dê a ela três asserts que todos
+   falham, e leia o relatório inteiro.
+3. Adicione uma pasta `testdata/` com um arquivo fixture, e leia-o de um teste.

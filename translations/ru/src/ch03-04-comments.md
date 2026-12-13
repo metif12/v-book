@@ -1,28 +1,119 @@
 # Комментарии
 
+Код объясняет себя один раз - тому, кто его пишет. Комментарии объясняют его позже - тому, кто читает его с нуля. Синтаксис комментариев в V минимален, и соглашения ниже - те, которых придерживается стандартная библиотека.
+
 ## Строчные комментарии
 
-```v
-// This is a line comment
-x := 42 // Comment after code
-```
-
-## Блочные комментарии
+`//` начинает комментарий, который тянется до конца строки:
 
 ```v
-/* This is a
-   block comment */
+fn main() {
+	// The discount applies to orders over the threshold.
+	threshold := 100
+	order := 120
+	if order > threshold {
+		println('Discount applies')
+	}
+}
 ```
+```output
+Discount applies
+```
+
+В V нет блочного комментария. Комментарий, который растянулся бы на четыре строки, - намёк на то, что код пора переименовать или что объяснению место в README.
 
 ## Документационные комментарии
 
+Комментарий `//`, стоящий прямо над объявлением, - это его документация. Его читают `v doc` и `v missdoc`, и именно его показывают редакторы при наведении:
+
 ```v
-// add returns the sum of a and b.
-fn add(a int, b int) int {
-    return a + b
+// norm returns the Euclidean length of a point.
+fn norm(x f64, y f64) f64 {
+	return (x * x + y * y) ** 0.5
+}
+
+fn main() {
+	println(norm(3, 4))
+	assert norm(3, 4) == 5.0
 }
 ```
+```output
+5.0
+```
 
-## Далее
+Документационные комментарии начинаются с имени того, что документируют, в третьем лице настоящего времени: «returns», а не «Return». Они описывают, что получает вызывающий, а не как функция устроена внутри.
 
-[Управляющие конструкции](ch03-05-control-flow.md)
+У модуля один документационный комментарий - в начале файла, после строки `module`:
+
+```v
+// Package shapes is this chapter's example, and it computes areas.
+module main
+
+// area returns the area of a circle of radius r.
+fn area(r f64) f64 {
+	return 3.14159 * r * r
+}
+
+fn main() {
+	println('${area(2):.2f}')
+}
+```
+```output
+12.57
+```
+
+Комментарий модуля стоит между строкой `module` и первым объявлением и описывает модуль целиком, а не отдельную функцию.
+
+> **Примечание**
+> В файле `module main` документационный комментарий над `fn main` - это описание самой программы, поэтому держите его в одно предложение.
+
+## Пометки о незавершённой работе
+
+Комментарий `TODO` или `FIXME` - записка следующему читателю, и редакторы её подчёркивают:
+
+```v
+fn main() {
+	// TODO: move this constant into the config module.
+	limit := 50
+	// FIXME: overflow for very large batches.
+	mut total := 0
+	for i in 1 .. limit {
+		total += i
+	}
+	println(total)
+}
+```
+```output
+1225
+```
+
+Держите их рядом со строкой, которую они описывают, и указывайте причину: «TODO: support negative widths (#42)» - это задача, «TODO» - украшение.
+
+## Комментарии, которые оправдывают себя
+
+Полезный комментарий говорит почему, потому что код уже говорит что:
+
+```v
+fn main() {
+	// A retry delay that grows with the attempt keeps the service from
+	// hammering a dependency that is already struggling.
+	for attempt in 1 .. 5 {
+		delay_ms := 100 * (1 << (attempt - 1))
+		println('attempt ${attempt} waits ${delay_ms} ms')
+	}
+}
+```
+```output
+attempt 1 waits 100 ms
+attempt 2 waits 200 ms
+attempt 3 waits 400 ms
+attempt 4 waits 800 ms
+```
+
+Следующий читатель видит, что задержка удваивается. Он не видит, что это сделано намеренно.
+
+## Упражнения
+
+1. Возьмите комментарий, который пересказывает код (`i++ // increment i`), и удалите его. Повторяйте, пока ничего не пересказывает код.
+2. Напишите документационный комментарий для функции, написанной ранее, в стиле, который ожидает `v doc`.
+3. Запустите `v doc` на своём модуле и проверьте, что у каждого экспортируемого объявления есть комментарий.

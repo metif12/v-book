@@ -1,21 +1,21 @@
-# Installation
+# التثبيت
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+يُثبَّت V عبر بنائه من المصدر. مستودع V يتضمن سكربت البناء الذي يقوم بذلك، والنتيجة ملف تنفيذي واحد لا يحتاج إلى بيئة تشغيل تُثبَّت. يتبع هذا الفصل التعليمات الرسمية في [مستودع V](https://github.com/vlang/v#installing-v-from-source).
 
-## What you need
+## ما تحتاجه
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- سلسلة أدوات C: يقوم `make` بتنزيل المصرِّف Tiny C Compiler نيابةً عنك، لذا يكفي عادةً وجود `git` يعمل وصدفة (shell). على Ubuntu و Debian قد تحتاج إلى أدوات البناء أولاً:
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- على Windows، شغّل `makev.bat` بدلاً من `make` — في CMD، أو `./makev.bat` في PowerShell. يبني `makev.bat -msvc` باستخدام Visual Studio بدلاً من ذلك.
+- على FreeBSD و OpenBSD و NetBSD و DragonFly و Solaris، ثبّت GNU `make` وشغّله باسم `gmake`.
 
-## Installing V
+## تثبيت V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+الطريقة المفضلة، على Linux و macOS و Windows و BSDs و WSL سواءً:
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+يستغرق ذلك بضع ثوانٍ. عند الانتهاء، يكون المصرِّف هو الملف التنفيذي `v` في ذلك المجلد، ويمكن أن يكون `[path to V repo]` في أي مكان.
 
-Run the first example, and the compiler has proven itself:
+شغّل المثال الأول، يكون المصرِّف قد أثبت نفسه:
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+على Windows، استخدم `v run examples/hello_world.v` في صدفة CMD، أو `.\v run examples/hello_world.v` في PowerShell.
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **ملاحظة**
+> البناء من المصدر هو الطريقة التي توصي بها وثائق V، وهي التي تنتج دائماً مصرِّفاً يعمل. قد تتأخر حزمة التوزيع — `pkg`، بصرف النظر عن `gmake` — عن ذلك، والمشكلات التي يواجهها الناس تكون تقريباً دائماً مع حزمة قديمة وليس مع البناء من المصدر.
 
-## Putting V on your PATH
+## وضع V على PATH
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+كتابة المسار الكامل في كل مرة تصبح مملاً، لذا ضع V على PATH. تأتي V بأمر لذلك: `v symlink`.
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+على Unix ينشئ رابطاً رمزياً (symlink) باسم `v` في `/usr/local/bin`:
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+مجلد آخر يعمل أيضاً: `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+على Windows، افتح صدفة كمسؤول، وانتقل بـ `cd` إلى مجلد V، وشغّل:
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+أعد تشغيل الصدفة والمحرر بعد ذلك، حتى يلتقطا PATH الجديد. لا حاجة لتشغيل `v symlink` مرة أخرى — يبقى V على PATH عبر `v up` وإعادة التشغيل. شغّله مجدداً فقط إذا نقلت مستودع V.
 
-## Checking that it worked
+## التحقق من نجاح التثبيت
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+يطبع `v version` الإصدار ثم يخرج. إذا طبع إصداراً، فالمصرِّف وسلسلة أدوات C يعملان معاً.
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+لتحقق أقوى، يصرّف `v self` المصرِّف بالمصرِّف الذي بناه للتو:
 
 ```bash
 v self
 ```
 
-## Updating V
+## تحديث V
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+يُحدَّث V كثيراً. يسحب `v up` أحدث المصادر ويعيد البناء في مكانه، كما يحدّث ملفات TCC التنفيذية المرفقة:
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+لا حاجة لتعديل PATH بعد ذلك — ما زال الرابط الرمزي يشير إلى الملف التنفيذي نفسه.
 
-## When something goes wrong
+## عندما يسوء شيء ما
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+يحتفظ فريق V بلوحة مناقشة [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues). ابحث فيها عن نظام التشغيل الخاص بك قبل فتح موضوع، وأرفق مخرجات `v doctor`، التي تطبع إصدار المصرِّف وحالة git وتفاصيل سلسلة أدوات C التي يحتاجها المشرف.
 
-## Exercises
+## تمارين
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. ثبّت V من المصدر، شغّل `v version`، ثم شغّل `v up` وشغّله مرة أخرى.
+2. شغّل `sudo ./v symlink` (أو `v symlink` على Windows)، أعد تشغيل الصدفة، وتحقق من أن `v` يعمل من مجلدك الرئيسي.
+3. ابنِ أحد الأمثلة، `v examples/word_counter/word_counter.v`، وشغّله على ملف العينة الخاص به.

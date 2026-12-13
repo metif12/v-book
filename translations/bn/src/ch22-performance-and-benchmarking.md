@@ -1,12 +1,16 @@
-# Performance and Benchmarking
+# পারফরম্যান্স এবং বেঞ্চমার্কিং
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+যা মেপেছেন তা অপ্টিমাইজ করুন, আর Measurement যখন বলে থামতে পারেন তখন থামুন। এই অধ্যায়ে দেখানো হয় V প্রোগ্রাম কীভাবে মাপবেন, সংখ্যাগুলো সাধারণত কী দেখায়, আর কোন পরিবর্তনগুলো প্রায় সবসময়ই করা উচিত।
 
-## Measure first
+এর মধ্য দিয়ে দুটি নিয়ম চলে। প্রথমত, দ্রুততর প্রোগ্রামকে তবুও একই উত্তর হিসাব করতে হবে - এখানকার প্রতিটি বেঞ্চমার্ক তার assertion রাখে। দ্বিতীয়ত, এক রানের সংখ্যা হল শব্দ (noise): সময় মেশিন, বিল্ড আর আবহাওয়ার সাথে বদলায়, তাই বই কখনো নির্দিষ্ট গতি-উন্নতির প্রতিশ্রুতি দেয় না, শুধু আপনার নিজেরটি খুঁজে বের করার উপায়।
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## মূল বিষয়
 
-```v
+### একটি মাইক্রো-বেঞ্চমার্ক
+
+একটি স্টপওয়াচ, একটি লুপ, আর যথেষ্ট ইটারেশন যাতে টাইমারের শব্দ হারিয়ে যায়:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,39 +40,74 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` ঘড়ি শুরু করে, আর `sw.elapsed()` একটি `time.Duration` দেয়, `nanoseconds()`, `microseconds()` আর `milliseconds()` অ্যাক্সেসরসহ। ব্লকটি `v no_run` কারণ এর আউটপুট টাইমিং ডেটা - নিজে চালান, কয়েকবার।
 
-## The build matters more than the code
+কয়েকবার চালিয়ে গড়ের বদলে সেরা সংখ্যাটি নিন: শব্দ কেবল সময় যোগ করে, তাই সর্বনিম্নটিই সত্যের সবচেয়ে কাছাকাছি।
 
-The single biggest win is usually the release build:
+### বিল্ড কোডের চেয়ে বেশি গুরুত্বপূর্ণ
+
+একক সবচেয়ে বড় লাভ সাধারণত রিলিজ বিল্ড:
 
 ```bash
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+দ্বিতীয়, ছোট নব হল গার্বেজ কালেক্টর, `-gc` দিয়ে বেছে নেওয়া। ডিফল্ট Boehm তার স্ট্যান্ডার্ড মোডে; `v help build-c` রূপগুলো তালিকাভুক্ত করে:
 
-Compare the numbers you get, in that order, before touching a line of code:
+| মোড | Help যা বলে |
+|---|---|
+| (ডিফল্ট) `-gc boehm` | ডিফল্ট গার্বেজ কালেক্টর |
+| `-gc boehm_full` / `boehm_full_opt` | পূর্ণ সংগ্রহ, ঐচ্ছিকভাবে অপ্টিমাইজড |
+| `-gc boehm_incr` / `boehm_incr_opt` | ইনক্রিমেন্টাল/জেনারেশনাল, ঐচ্ছিকভাবে অপ্টিমাইজড |
+| `-gc boehm_leak` | লিক ডিটেকশন মোড, ডিবাগিংয়ের জন্য |
+| `-gc none` | একেবারেই গার্বেজ কালেক্টর নেই |
+
+কোডের একটি লাইনও না ছুঁয়ে, সেই ক্রমে թվগুলো তুলনা করুন:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### একটি assertion রাখুন
 
-Four things account for most slow paths in a V program:
-
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
-
-## Fixing an allocation in a loop
-
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+যে বেঞ্চমার্ক দ্রুত ভুল উত্তর হিসাব করে তা মূল্যহীন। দুটি ইমপ্লিমেন্টেশন তুলনা করা প্রতিটি উদাহরণ `assert` দিয়ে শেষ হয়:
 
 ```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## আরও গভীরে
+
+### সময় সাধারণত কোথায় যায়
+
+চারটি জিনিস V প্রোগ্রামের বেশিরভাগ ধীর পথের জন্য দায়ী:
+
+1. **লুপে অ্যালোকেশন।** প্রতিটি `s += 'x'`, লুপের ভিতরের প্রতিটি অ্যারে লিটারাল, আর কম্পাইলার যে স্ট্রিং ইন্টারপোলেশন চিহ্নিত করে সবই বরাদ্দ করে।
+2. **ভুল করে পাঠানো কপি।** `&` ছাড়া পাঠানো বড় struct প্রতিটি কলে কপি হয়।
+3. **যে খোঁজা লিনিয়ার কিন্তু লুকআপ হতে পারত।** ম্যাপ key hash লুকআপ; slice স্ক্যান `O(n)`।
+4. **প্রতি ব্যবহারে আবার গড়া কালেকশন।** একই slice দুবার সাজানো, একই ফাইল আবার parse।
+
+### স্ট্রিং: `+=` বনাম `strings.Builder`
+
+`slow += part` প্রতিটি ইটারেশনে নতুন বাফার বরাদ্দ করে পুরনো বিষয়বস্তু কপি করতে পারে। `strings.Builder` বদলে একক বাফার বাড়ায়:
+
+```v no_run
 import strings
 import time
 
@@ -94,11 +133,35 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` শুরুর ক্যাপাসিটি নেয়, `write_string` যোগ করে, আর `str()` শেষ স্ট্রিং দেয়। একই আকৃতি অ্যারেতেও প্রযোজ্য।
 
-## Passing without copying
+### Slice আর ক্যাপাসিটি
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+ক্যাপাসিটি শেষ হলে অ্যারে আবার বরাদ্দ করে কপি হয়ে বাড়ে। আগে থেকে জায়গা সংরক্ষণ করলে অনেক ছোট বরাদ্দ একটিতে পরিণত হয়:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` কত এলিমেন্ট রাখা আছে; `cap` বাফার বাড়ানোর আগে কত আঁটে। `[]T{cap: n}` `len` না বদলে জায়গা সংরক্ষণ করে। চূড়ান্ত আকার জানা থাকলে এটি ব্যবহার করুন - ১০ ০০০ রেকর্ডের তালিকা বানালে ১০ ০০০ সংরক্ষণ করা উচিত।
+
+### কপির বদলে রেফারেন্স
+
+কয়েক ডজন বাইটের struct কপি করা সস্তা; অ্যারে, ম্যাপ বা লম্বা স্ট্রিং ধরা struct নয়। রেফারেন্স পাঠালে অপরিবর্তনীয়তা না ছেড়েই কল সস্তা থাকে:
 
 ```v
 struct Report {
@@ -127,26 +190,126 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` রিড-অনলি: callee কলারের মান বদলাতে পারে না, তাই মিউটেবিলিটির ঝুঁকি ছাড়াই কপিটি মিলিয়ে যায়। `mut` receiver অন্য অর্ধেক - এটিও রেফারেন্স দিয়ে পাঠানো হয়, এজন্যই `add` প্রতি কলে slice কপি করে না।
 
-## Letting the compiler help
+### আগে অ্যালগরিদম
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+কালেকশন বড় হলে ম্যাপ লুকআপ লিনিয়ার স্ক্যানের জায়গা নেয়:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+ম্যাপ সংস্করণ একবার ম্যাপ বানানোর খরচ দেয় তারপর ধ্রুব সময়ে উত্তর দেয়; লিনিয়ার সংস্করণ প্রতি query-তে খরচ দেয়। এক লুকআপে স্ক্যান জেতে, অনেক লুকআপে ম্যাপ - আর এটি ঠিক সেই সিদ্ধান্ত যা অনুমান নয়, পরিমাপেরই মেটানো উচিত।
+
+### কম্পাইলারকে সাহায্য করতে দিন
+
+`-warn-about-allocs` সেই অ্যালোকেশনগুলো নিয়ে সতর্ক করে যা সোর্সে দেখা যায় না: অ্যারে আরম্ভকরণ, স্ট্রিং ইন্টারপোলেশন, স্ট্রিং জোড়া লাগানো, interface-এ কাস্ট, আর ঠিকানা এস্কেপ করার কারণে হিপে সরানো লোকাল:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+রিলিজের আগে একবার তালিকাটি পড়ুন; প্রতিটি ওয়ার্নিং লাইন আর ধরন বলে (`allocation (array initialization)`, `allocation (string interpolation)`), আর অনেকগুলো ক্ষতিকারক নয়। উদ্দেশ্য লুপের ভিতরেরগুলো দেখা।
 
-## A rule of thumb
+`-profile file.txt` প্রোগ্রাম চলার পর প্রতি-ফাংশন প্রোফাইল লেখে। প্রতিটি লাইনে কল সংখ্যা, মোট সময়, প্রতি কলে গড় আর ফাংশনের নাম, নাম অনুযায়ী সাজানো:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
 
-## Exercises
+এটি গড় নয়, মোট সময় অনুযায়ী পড়ুন: সামগ্রিকভাবে সবচেয়ে বেশি সময় নেওয়া ফাংশনটিই কাজ করার যোগ্য। প্রোফাইলার থ্রেড-নিরাপদ নয়, তাই কনকারেন্ট প্রোগ্রামের প্রোফাইল সন্দেহের চোখে দেখুন। `-profile -` stdout-এ লেখে, আর `-profile-fns a,b` রিপোর্ট বাছাই করা ফাংশন আর তাদের callee-দের সীমিত করে।
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+### সহায়ক attribute - সাবধানে
+
+দুটি attribute জানা দরকার:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` কম্পাইলারকে ছোট ফাংশন inline করতে বলে। `@[direct_array_access]` সেই ফাংশনের ভিতরে বাউন্ড চেকিং বন্ধ করে, এজন্যই সেখানে শুধু এমন কোড থাকা উচিত যা প্রমাণযোগ্যভাবে পরিসীমার ভিতরে থাকে। কম্পাইলারের `-no-bounds-checking` ফ্ল্যাগ এটি বিশ্বব্যাপী করে, আর help টেক্সট বলে বাউন্ড চেকিংয়ের পারফরম্যান্স প্রভাব সাধারণত ৩%-এর নিচে - তাই এটি প্রোফাইলিংয়ের পর শেষ উপায়, প্রথম পদক্ষেপ নয়।
+
+### সৎভাবে বেঞ্চমার্কিং
+
+- আগে ওয়ার্ম আপ করুন, তারপর মাপুন: প্রথম ইটারেশনগুলো ক্যাশ আর অলস সেটআপের খরচ দেয়।
+- ইনপুট স্থির রাখুন; যে বেঞ্চমার্ক রানের মাঝে তার ডেটা বদলায় সে ডেটাই মাপে।
+- কাজের সময় মাপুন, সেটআপের নয়: ইনপুট বানানোর পরে স্টপওয়াচ শুরু করুন।
+- একই বিল্ড মোড আর একই মেশিন তুলনা করুন।
+- টাইমড প্রোগ্রামে assertion রাখুন।
+- পরিবর্তন যদি শব্দের বাইরে না দেখা যায়, তবে তা ঘটেনি।
+
+## সাধারণ ভুল
+
+| ভুল | যা হয় | সমাধান |
+|---|---|---|
+| ডিবাগ বিল্ডের সময় মাপা | সংখ্যাগুলো ভুল বাইনারি বর্ণনা করে | `-prod` বিল্ড তুলনা করুন |
+| এক রান, এক সংখ্যা | শব্দই "বিজয়ী" ঠিক করে | কয়েকবার চালিয়ে সেরাটি নিন |
+| টাইমড অঞ্চলে সেটআপ ধরা | Parsing টেস্টের নিচের কোডকে ছাপিয়ে যায় | সেটআপের পরে স্টপওয়াচ শুরু করুন |
+| Assertion ছাড়া বেঞ্চমার্ক | দ্রুত, ভুল উত্তর | ফলাফল `assert` করুন |
+| ক্যাপাসিটি হিসেবে `arr.len` ব্যবহার | অপ্রত্যাশিত পুনরায় বরাদ্দ | `[]T{cap: n}` দিয়ে সংরক্ষণ করুন |
+| প্রোফাইলিংয়ের আগে অপ্টিমাইজ | ঠান্ডা কোডে সময় নষ্ট | `-profile`, তারপর উপরেরগুলোতে কাজ করুন |
+| TinyCC দিয়ে `-prod` | `tcc is not allowed with -prod` | gcc বা clang ব্যবহার করুন |
+| অনিরাপদ কোডে `@[direct_array_access]` | পরিসীমার বাইরের অ্যাক্সেস আর ধরা পড়ে না | নিজে ইনডেক্স যাচাই করুন |
+
+## রেফারেন্স
+
+| আইটেম | অর্থ |
+|---|---|
+| `time.new_stopwatch()` | টাইমার শুরু |
+| `sw.elapsed()` | একটি `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | Duration অ্যাক্সেসর |
+| `strings.new_builder(cap)` | বাড়তে পারা স্ট্রিং বাফার |
+| `b.write_string(s)` / `b.str()` | যোগ / শেষ |
+| `[]T{cap: n}` | সংরক্ষিত ক্যাপাসিটিসহ অ্যারে |
+| `-prod` | রিলিজ বিল্ড |
+| `-gc none` | কোনো গার্বেজ কালেক্টর নেই |
+| `-profile file.txt` | প্রতি-ফাংশন প্রোফাইল |
+| `-profile-fns a,b` | প্রোফাইলিং ফাংশনে সীমিত |
+| `-warn-about-allocs` | কোড যেখানে বরাদ্দ করে সেখানে সতর্ক করে |
+| `-no-bounds-checking` | বিশ্বব্যাপী বাউন্ড চেক বন্ধ |
+| `@[inline]` | Inlining প্রস্তাব |
+| `@[direct_array_access]` | সেই ফাংশনে বাউন্ড চেক নেই |
+
+## অনুশীলনী
+
+1. লিনিয়ার slice সার্চ বেঞ্চমার্ক করুন, তারপর ম্যাপ দিয়ে একই কাজ, আর তুলনা করুন - কত ইনপুট আকারে ম্যাপ জেতে?
+2. `s += part` লুপ `strings.Builder` দিয়ে আবার লিখুন আর `assert` দিয়ে নিশ্চিত করুন ফলাফল হুবহু একই।
+3. আপনার একটি প্রোগ্রামে `v -profile out.txt` চালান আর সবচেয়ে বেশি মোট সময় নেওয়া তিনটি ফাংশনের নাম দিন।

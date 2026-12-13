@@ -1,19 +1,19 @@
-# Chapter 23: ORM and Databases
+# الفصل 23: ORM وقواعد البيانات
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+معظم البرامج تخزّن شيئاً في النهاية: مستخدماً، أو طلباً، أو ملاحظة. الجواب المعتاد
+قاعدة بيانات علائقية، وتأتي V مع ORM (object-relational
+mapping) يتيح كتابة الاستعلامات بـ V نفسها.
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+الـ ORM في **حالة alpha**: يعمل، لكن توقّع أن يتغير.
 
-## What the ORM gives you
+## ما يمنحك الـ ORM
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- بناء جملة واحد لعدة قواعد بيانات SQL - SQLite وMySQL وPostgres اليوم.
+- استعلامات مكتوبة بـ V، يفحصها المصرِّف.
+- استعلامات بمعاملات، فلا تستطيع مدخلات المستخدم حقن SQL.
+- نتائج كـ structs مكتوبة الأنواع - بلا تحليل صفوف يدوي.
 
-## Connecting
+## الاتصال
 
 ```v ignore
 import db.sqlite
@@ -22,12 +22,12 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` مثالي للأمثلة والاختبارات: تختفي قاعدة البيانات عند
+انتهاء البرنامج. التطبيق الحقيقي يستخدم ملفاً.
 
-## A struct is a table
+## الـ struct جدول
 
-Each field is a column, and the struct name is the table name:
+كل حقل عمود، واسم الـ struct اسم الجدول:
 
 ```v
 struct Customer {
@@ -38,13 +38,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- الحقل المسمّى `id` من نوع صحيح يجب أن يكون الحقل الأول؛ و`@[primary; serial]`
+  يجعله المفتاح الأساسي المتزايد تلقائياً.
+- `?string` يصبح عموداً يمكن أن يكون `NULL`.
+- `@[table: 'customers']` فوق الـ struct يعيد تسمية الجدول (الافتراضي هو
+  اسم الـ struct، حساس لحالة الأحرف).
 
-## A complete example
+## مثال كامل
 
 ```v
 import db.sqlite
@@ -124,55 +124,55 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+كل بلوك `sql db { ... }` تعبير. أضف `!` لتمرير خطأ قاعدة
+البيانات (أو عالجه بـ `or { ... }`).
 
-## Reading the results
+## قراءة النتائج
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` يعيد `[]Customer` - مصفوفة مكتوبة النوع يمكنك المرور عليها.
+- `select count from Customer` يعيد `int`.
+- `select id, name from Customer` ما زال يعيد `[]Customer`؛ والحقول التي لم
+  تخترها تحتفظ بقيمها الصفرية.
+- الحقل الاختياري يُطبع ملفوفاً في `Option(...)` - `Option('uk')` لقيمة مضبوطة.
 
-## Query reference
+## مرجع الاستعلامات
 
-| Statement | Example |
+| العبارة | المثال |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| أنشئ جدولاً | `create table Customer` |
+| أدرج صفاً | `insert customer into Customer` |
+| حدّث | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| احذف | `delete from Customer where name == 'Bob'` |
+| اختر الكل | `select from Customer` |
+| صفِّ ورتّب | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| عُدّ | `select count from Customer` |
+| بعض الأعمدة | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+الشروط تستخدم معاملات V: `==`، `!=`، `<`، `>`، `&&`، `||`.
 
-## Going deeper
+## التعمق أكثر
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- يحوّل الـ ORM بلوكك إلى SQL وقت التصريف: اسم حقل غير
+  موجود على الـ struct خطأ تصريف، لا خطأ وقت تشغيل.
+- واجهة استدعاء الدوال القديمة (`orm.new_query`، `QueryBuilder`) مهملة و
+  ستُزال بعد 2027-08-17؛ استخدم صيغة `sql db { ... }` للكود الجديد.
+- المرجع وقائمة السائقين في `vlib/orm/` و `vlib/db/`.
 
-## Common mistakes
+## أخطاء شائعة
 
-| Mistake | What happens | Fix |
+| الخطأ | ما يحدث | الإصلاح |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | خطأ تصريف: ORM insert requires a variable | أسند الـ struct إلى متغير أولاً |
+| لا حقل `id` أولاً | الجدول بلا مفتاح أساسي يمكن للـ ORM استخدامه | ابدأ بـ `id int @[primary; serial]` |
+| نسيان `!` أو `or` | خطأ تصريف: الاستعلام يعيد نتيجة | أضف `!` أو `or { ... }` |
+| معاملة `?string` كـ `string` | إنه option | فُكّها بـ `or { '' }` أو match |
 
-## Exercises
+## تمارين
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. موذج `Book` بعنوان ومؤلف وسنة، أدرج كتابين واختر الذين بعد 2000.
+2. أضف حقلاً `?string` واطبع الصفوف التي تكون فيه `none`.
+3. حدّث صفاً وأظهر التغيير باستعلام جديد.
 
-## Next
+## التالي
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[الفصل 24: التحقق الشكلي و V](ch24-formal-verification.md)

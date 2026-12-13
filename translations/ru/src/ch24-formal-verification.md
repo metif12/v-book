@@ -1,34 +1,34 @@
-# Chapter 24: Formal Verification and V
+# Глава 24: Формальная верификация и V
 
-## What formal verification is
+## Что такое формальная верификация
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+Тестирование показывает, что свойство выполняется для случаев, которые вы попробовали. Формальная
+верификация показывает, что оно выполняется для **каждого** выполнения, рассуждая о
+программе как о математическом объекте. Обычные ингредиенты: спецификация
+(предусловия, постусловия, инварианты), модель семантики программы и
+инструмент, доказывающий, что спецификация следует из неё, - проверяющая типов,
+проверяющая моделей, SMT-солвер или ассистент доказательств.
 
-## Where V stands
+## Где находится V
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+В V **нет формального верификатора**: ни контрактов `requires`/`ensures`, ни инвариантов циклов,
+ни интеграции с SMT, ни ассистента доказательств. Что есть - это набор проверок,
+которые устраняют целые классы багов во время компиляции - лёгкая верификация,
+достающаяся без написания доказательства:
 
-| Guarantee | Mechanism |
+| Гарантия | Механизм |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| У каждого значения есть тип | Статическая типизация, без неявных преобразований |
+| Нет разыменования null | Option `?T` |
+| Сбои обработаны | Result `!T` |
+| Закрытые множества обработаны | Суммирующие типы и полный `match` |
+| Нет использования после перемещения (опционально) | `-ownership` |
+| Код для конкретного типа корректен | `$if` с `$compile_error` |
+| Инварианты на границах | `assert` и тесты |
 
-## Exhaustiveness
+## Полнота
 
-An enum plus `match` makes a missing case a compile error:
+Перечисление плюс `match` делают пропущенный случай ошибкой компиляции:
 
 ```v
 enum Color {
@@ -53,13 +53,13 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+Добавьте четвёртый вариант, и эта функция перестанет компилироваться, пока каждый `match`
+его не обработает. Это доказательство конструкцией: компилятор отвергает
+неполную программу.
 
-## Options instead of null
+## Option вместо null
 
-The type system forces the missing case to be handled:
+Система типов заставляет обработать отсутствующий случай:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +83,12 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+Использовать значение, не решив, что означает `none`, невозможно.
 
-## Compile-time guards
+## Защиты времени компиляции
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` выполняется во время компиляции, а `$compile_error` превращает нарушенное условие
+в провал сборки - простая форма контракта для дженерик-кода:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +112,11 @@ integer
 string
 ```
 
-## Invariants with assert
+## Инварианты через assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` утверждает инвариант, который должен выполняться там, где он написан. Он проверяется
+во время выполнения (и удаляется в сборках `-prod`), поэтому документирует и ловит баги
+на границах - но не доказывает инвариант.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +136,10 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## Проверка владения
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` - включаемый по желанию статический анализ, отвергающий использование значения после
+его перемещения - использование после освобождения, пойманное во время компиляции:
 
 ```v ignore
 fn main() {
@@ -149,47 +149,47 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+О режимах см. [Сборщик мусора](ch04-02-garbage-collection.md).
 
-## Designing for verification
+## Проектирование для верификации
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **Делайте нелегальные состояния непредставимыми.** Предпочитайте суммирующий тип структуре,
+  полной флагов, которые могут противоречить друг другу.
+- **Проверяйте на границе, затем доверяйте типу.** Разберите ввод один раз в
+  типы, которые не могут быть неверными.
+- **Утверждайте то, во что верите.** `assert`, который никогда не срабатывает, - документация;
+  сработавший - вовремя найденный баг.
+- **Тестируйте свойства, а не только примеры.** «Для любого списка сортировка дважды равна
+  сортировке один раз» ловит больше, чем один образец.
+- **Включайте проверки, которые у вас есть** (`-ownership`, `-race` для тестов
+  конкурентности).
 
-## What V cannot prove today
+## Что V сегодня доказать не может
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- Контракты функций и инварианты циклов.
+- Отсутствие целочисленного переполнения - арифметика заворачивается молча.
+- Свободу от гонок данных - `-race` обнаруживает гонки во время выполнения, но не доказывает
+  их отсутствие.
+- Завершение.
 
-## Reference
+## Справочник
 
-| You want | V gives you |
+| Вы хотите | V даёт вам |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| Свойство для всех значений перечисления | Полный `match` |
+| Без падений из-за null | `?T` |
+| Обработанные ошибки | `!T` |
+| Предусловие времени компиляции | `$if` + `$compile_error` |
+| Инвариант времени выполнения | `assert` |
+| Перемещение, проверенное статически | `-ownership` |
+| Гонку, найденную при тестировании | `-race` |
 
-## Exercises
+## Упражнения
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. Напишите `match` по перечислению трёх фигур и добавьте четвёртый вариант - прочитайте ошибку компилятора.
+2. Напишите дженерик-функцию, чья ветвь `$else` вызывает `$compile_error`, и попробуйте инстанцировать её с `bool`.
+3. Добавьте `assert` в функцию, вычисляющую максимум, и объясните, какой ввод его сломает.
 
-## Next
+## Далее
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[Приложение A: Ключевые слова](appendix-a-keywords.md)

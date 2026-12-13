@@ -1,98 +1,91 @@
 # 第4章：所有権とメモリ
 
-Vは、多くの言語とは異なるメモリ管理アプローチを採用しています。手動メモリ管理やガベージコレクションだけではなく、複数の戦略を提供しています。
+すべてのプログラムはメモリを管理します：値を作り、使い、やがて手放さなければなりません。その最後の段階に誰が責任を持つかは言語によって違います。Vの答えはデフォルトで安全 - ガベージコレクタ - であり、必要なら明示的に制御を握る方法もあります。
 
-## スタックとヒープ
+この章はそのメンタルモデルを組み立てます。4つのセクションがさらに深く掘ります：
 
-Vはスタックとヒープのどちらに割り当てるかを自動的に決定します：
+- [スタックとヒープ](ch04-01-stack-and-heap.md) - 値がどこに住むか。
+- [ガベージコレクション](ch04-02-garbage-collection.md) - メモリ解放のデフォルトの方針。
+- [Autofree](ch04-03-autofree.md) - コレクタなしで解放する。
+- [参照](ch04-04-references.md) - 値がどう共有され、変更されるか。
 
-```v
-fn main() {
-    // Stack-allocated (small, fixed size)
-    x := 42
-    arr := [1, 2, 3]
+## 1枚の絵で表すモデル
 
-    // Heap-allocated (large, dynamic)
-    mut big := []int{}
-    for i in 0 .. 1000 {
-        big << i
-    }
+3つの問いが章全体をカバーします：
 
-    println('${x} ${arr} ${big.len}')
-}
-```
-```output
-42 [1, 2, 3] 1000
-```
-## ガベージコレクション
+1. **値はどこに住むか？** スタック（速く、小さく、戻るときに解放）か、ヒープ（動的で、共有され、方針によって解放）か。
+2. **ヒープメモリは誰が解放するか？** デフォルトではBoehmガベージコレクタ。代わりに`-gc none`、`-prealloc`、`-autofree`を選べます。
+3. **値を変更できるのは誰か？** `mut`変数か`mut`引数だけ - そしてstructのフィールドは、`mut`で宣言されたフィールドだけ。
 
-Vはデフォルトでガベージコレクタを使用します。メモリを手動で解放する必要はありません：
+## コピーと共有
+
+値型は代入でコピーされます：
 
 ```v
-fn main() {
-    mut names := []string{}
-    for i in 0 .. 100 {
-        names << 'name ${i}'
-    }
-    // Memory is automatically freed when no longer referenced
-    println(names.len)
-}
-```
-```output
-100
-```
-## Autofree
-
-Vには変数のスコープが終了したときにメモリを自動的に解放するautofreeモードがあります：
-
-```bash
-v -autofree main.v
-```
-
-```v
-fn process() {
-    mut data := []int{}
-    for i in 0 .. 1000 {
-        data << i
-    }
-    // data is automatically freed here
+struct Point {
+mut:
+    x int
+    y int
 }
 
 fn main() {
-    process()
-    println('done')
+    a := Point{x: 1, y: 2}
+    mut b := a
+    b.x = 99
+    println(a)
+    println(b)
 }
 ```
 ```output
-done
+Point{
+    x: 1
+    y: 2
+}
+Point{
+    x: 99
+    y: 2
+}
 ```
-## 参照
 
-大きなデータのコピーを避けるために参照を使用できます：
+`a`は変わっていません：`b`は独立したコピーです。
+
+配列は違う振る舞いをします - 変数は共有バッファを指すヘッダです：
 
 ```v
-fn modify(mut arr []int) {
-    arr << 42
-}
-
 fn main() {
-    mut data := [1, 2, 3]
-    modify(mut data)
-    println(data)
+    mut a := [1, 2, 3]
+    mut b := a
+    b[0] = 99
+    println(a)
 }
 ```
 ```output
-[1, 2, 3, 42]
+[99, 2, 3]
 ```
-## メモリ管理モード
 
-| モード | フラグ | 説明 |
-|------|------|-------------|
-| GC（デフォルト） | `-gc boehm` | Boehmガベージコレクタ |
-| Autofree | `-autofree` | 自動メモリ解放 |
-| なし | `-gc none` | 手動メモリ管理 |
-| Prealloc | `-prealloc` | アリーナ割り当て |
+どちらも`[99, 2, 3]`と表示します。独立した配列が欲しいときは`.clone()`を使ってください。[参照](ch04-04-references.md)が詳細を説明します。
+
+## メモリの方針を選ぶ
+
+| あなたの状況 | 使うもの |
+|---|---|
+| 普通のプログラム、サーバー | デフォルトのGC - 何もしない |
+| 短命のツールやバッチジョブ | `-gc none` |
+| 単発・シングルスレッドのバッチ処理 | `-prealloc` |
+| コレクタを同梱できない | `-autofree` |
+| move後の使用をコンパイル時に捕まえる | `-ownership` |
+| レースをテストしたい | デフォルトのGCに`-race`を加える |
+
+モードの比較は[ガベージコレクション](ch04-02-garbage-collection.md)にあります。
+
+## 0.5.xの新機能
+
+V 0.5.2でVGC（並行マークアンドスイープのコレクタ）と、moveされた後の値の使用を拒否する任意の`-ownership`チェッカが追加されました。どちらも[ガベージコレクション](ch04-02-garbage-collection.md)で扱います。
 
 ## まとめ
 
-この章では、Vのメモリ管理オプションについて学びました。次の章では、structを見ていきます。
+これでVのメモリの物語の形が分かりました：スタックとヒープの配置、デフォルトのGC、任意の手動モード、そして何を変更できるかを制御する`mut`。次の章ではstruct - Vでデータをまとめる主な方法 - を見ます。
+
+## 次へ
+
+[第5章：struct](ch05-structs.md)

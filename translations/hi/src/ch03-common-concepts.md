@@ -1,151 +1,53 @@
 # अध्याय 3: सामान्य अवधारणाएँ
 
-यह अध्याय V की सामान्य प्रोग्रामिंग अवधारणाओं को कवर करता है: वेरिएबल, डेटा टाइप्स, फ़ंक्शन, कमेंट्स, और कंट्रोल फ़्लो।
+यह भाषा का मूल है: वे अवधारणाएँ जो हर V प्रोग्राम इस्तेमाल करता है। हर सेक्शन एक पूरा पेज है, इसलिए आप अध्याय क्रम से पढ़ सकते हैं या सीधे किसी विषय पर कूद सकते हैं।
 
-## वेरिएबल और म्यूटेबिलिटी
+## आप क्या सीखेंगे
 
-V में, वेरिएबल डिफ़ॉल्ट रूप से इम्यूटेबल होते हैं। उन्हें म्यूटेबल बनाने के लिए `mut` का उपयोग करें:
+- [वेरिएबल और म्यूटेबिलिटी](ch03-01-variables.md) - `:=`, `mut`, शैडोइंग के नियम, कॉन्स्टेंट्स।
+- [डेटा टाइप्स](ch03-02-data-types.md) - इंटीजर्स, फ़्लोट्स, बूलियन, स्ट्रिंग्स, रून्स, कन्वर्ज़न्स।
+- [फ़ंक्शन](ch03-03-functions.md) - पैरामीटर्स, रिटर्न वैल्यूज़, वेरिएडिक्स, वैल्यू के रूप में फ़ंक्शन।
+- [कमेंट्स](ch03-04-comments.md) - लाइन और ब्लॉक कमेंट्स।
+- [कंट्रोल फ़्लो](ch03-05-control-flow.md) - `if`, `for`, `match`।
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## एक झलक
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## डेटा टाइप्स
-
-V में एक समृद्ध टाइप सिस्टम है:
+इस अध्याय की हर चीज़ एक छोटे प्रोग्राम में दिखती है: एक फ़ंक्शन, एक लूप, एक
+शर्त और स्ट्रिंग इंटरपोलेशन।
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## फ़ंक्शन
-
-फ़ंक्शन `fn` के साथ घोषित किए जाते हैं:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## कमेंट्स
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## कंट्रोल फ़्लो
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### For loop
+## इस अध्याय को कैसे पढ़ें
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **V में नए:** पेज क्रम से पढ़ें। अगर कोई *गहराई में जाना* सेक्शन भारी लगे तो वहीं रुकें और बाद में लौटें।
+- **कुछ खोज रहे हैं:** हर पेज रेफरेंस टेबल्स और गलतियों की टेबल पर खत्म होता है - सीधे उन पर जाएँ।
+- **एडवांस्ड:** *गहराई में जाना* सेक्शन कंपाइलर के व्यवहार, एज केसेस और परफ़ॉर्मेंस को कवर करते हैं।
 
 ## सारांश
 
-इस अध्याय में, आपने V में वेरिएबल, डेटा टाइप्स, फ़ंक्शन, कमेंट्स, और कंट्रोल फ़्लो के बारे में सीखा। अगले अध्याय में, हम ओनरशिप और मेमोरी मैनेजमेंट का पता लगाएंगे।
+इस अध्याय के बाद आप छोटे V प्रोग्राम पढ़ और लिख सकते हैं। अगला अध्याय बताता है कि उनकी मेमोरी के साथ क्या होता है।
+
+## अगला
+
+[अध्याय 4: ओनरशिप और मेमोरी](ch04-ownership-and-memory.md)

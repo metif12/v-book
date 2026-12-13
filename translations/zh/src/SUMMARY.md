@@ -2,7 +2,7 @@
 
 [简介](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[V 学习路线图](roadmap.md)
 
 # 第一部分：入门
 
@@ -64,10 +64,10 @@
 - [第 18 章：内存管理深入](ch18-memory-management.md)
 - [第 19 章：工具链](ch19-tooling.md)
 - [第 20 章：最终项目：Web 应用](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [第 21 章：交叉编译与部署](ch21-cross-compilation-and-deployment.md)
+- [第 22 章：性能与基准测试](ch22-performance-and-benchmarking.md)
+- [第 23 章：ORM 与数据库](ch23-orm.md)
+- [第 24 章：形式化验证与 V](ch24-formal-verification.md)
 
 # 附录
 
@@ -78,4 +78,4 @@
 - [附录 E：V 与 C 互操作参考](appendix-e-c-interop-reference.md)
 - [附录 F：翻译](appendix-f-translations.md)
 - [附录 G：V 的制作方式](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [附录 H：练习](appendix-h-exercises.md)

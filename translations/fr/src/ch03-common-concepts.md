@@ -1,151 +1,52 @@
 # Chapitre 3 : Concepts courants
 
-Ce chapitre couvre les concepts de programmation courants dans V : variables, types de données, fonctions, commentaires et flux de contrôle.
+C'est le cœur du langage : les concepts que tout programme V utilise. Chaque section est une page complète, donc vous pouvez lire le chapitre dans l'ordre ou sauter à un sujet.
 
-## Variables et mutabilité
+## Ce que vous allez apprendre
 
-En V, les variables sont immuables par défaut. Utilisez `mut` pour les rendre mutables :
+- [Variables et mutabilité](ch03-01-variables.md) - `:=`, `mut`, règles de masquage, constantes.
+- [Types de données](ch03-02-data-types.md) - entiers, flottants, booléens, chaînes, runes, conversions.
+- [Fonctions](ch03-03-functions.md) - paramètres, valeurs de retour, variadiques, fonctions comme valeurs.
+- [Commentaires](ch03-04-comments.md) - commentaires de ligne et de bloc.
+- [Flux de contrôle](ch03-05-control-flow.md) - `if`, `for`, `match`.
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## Un avant-goût
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## Types de données
-
-V possède un système de types riche :
+Tout ce chapitre tient dans un court programme : une fonction, une boucle, une condition et l'interpolation de chaînes.
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## Fonctions
-
-Les fonctions sont déclarées avec `fn` :
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## Commentaires
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## Flux de contrôle
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### Boucle for
+## Comment lire ce chapitre
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **Nouveau en V :** lisez les pages dans l'ordre. Arrêtez-vous avant une section *Pour aller plus loin* si elle semble lourde et revenez-y plus tard.
+- **Vous cherchez une information :** chaque page se termine par des tableaux de référence et un tableau des erreurs - allez directement à ceux-ci.
+- **Avancé :** les sections *Pour aller plus loin* couvrent le comportement du compilateur, les cas limites et la performance.
 
 ## Résumé
 
-Dans ce chapitre, vous avez appris les variables, les types de données, les fonctions, les commentaires et le flux de contrôle dans V. Dans le chapitre suivant, nous explorerons la propriété et la gestion de la mémoire.
+Après ce chapitre, vous saurez lire et écrire de petits programmes V. Le chapitre suivant explique ce qui arrive à leur mémoire.
+
+## Suivant
+
+[Chapitre 4 : Propriété et mémoire](ch04-ownership-and-memory.md)

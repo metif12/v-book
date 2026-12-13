@@ -1,6 +1,6 @@
 # Olá, Mundo!
 
-Crie um arquivo chamado `main.v`:
+O primeiro programa com que todo livro começa:
 
 ```v
 fn main() {
@@ -11,34 +11,95 @@ fn main() {
 Hello, World!
 ```
 
-Execute:
+Salve como `hello.v`, depois execute:
 
 ```bash
-v run main.v
+v run hello.v
 ```
 
-Saída:
+## Do que o programa é feito
 
+- `fn main()` - o ponto de entrada. Todo executável tem exatamente uma função `main`;
+  V começa ali e para quando ela retorna.
+- `println(...)` - um builtin que imprime seu argumento e uma nova linha.
+- `'Hello, World!'` - um literal de string. Strings em V são escritas com aspas simples.
+
+## Executando de formas diferentes
+
+| Comando | Faz |
+|---|---|
+| `v run hello.v` | Compila na memória e executa imediatamente |
+| `v hello.v` | Gera `hello.exe` (Windows) ou `hello` |
+| `v -o hello.exe hello.v` | Compila com um nome escolhido |
+| `v -o hello.c hello.v` | Para em C, escreve o código-fonte gerado |
+
+O último vale a pena ver uma vez: V compila através de C. `hello.v` vira C,
+e o compilador C constrói o executável. É por isso que V é rápido de compilar e
+ainda produz um binário nativo pequeno.
+
+## Imprimindo em stderr
+
+`println` escreve na saída padrão; `eprintln` escreve na saída de erro,
+que é onde diagnósticos pertencem:
+
+```v
+fn main() {
+    println('Hello, World!')
+    eprintln('and this goes to stderr')
+}
 ```
+```output
+Hello, World!
+and this goes to stderr
+```
+
+Ambas as linhas aparecem em um terminal, mas um shell pode redirecioná-las
+separadamente (`program > out.txt 2> err.txt`).
+
+## Comentários
+
+```v
+fn main() {
+    // a single-line comment
+    /*
+    a block comment
+       /* it can nest */
+    */
+    println('Hello, World!') // at the end of a line
+}
+```
+```output
 Hello, World!
 ```
 
-## Anatomia de um programa V
+## Uma pequena variação
 
-Vamos analisar o programa:
-
-- `fn main()` — Todo programa V começa com uma função `main`. A palavra-chave `fn` declara uma função.
-- `println(...)` — Uma função imbutida que imprime uma linha na saída padrão.
-- `'Hello, World!'` — Uma string literal. V usa aspas simples para strings.
-
-## Compilando vs executando
-
-`v run` compila e executa em uma só etapa. Você também pode compilar primeiro:
-
-```bash
-v main.v
-./main
+```v
+fn main() {
+    name := 'V'
+    println('Hello, ${name}!')
+}
 ```
+```output
+Hello, V!
+```
+
+`${...}` interpola qualquer expressão em uma string.
+
+## Erros comuns
+
+| Erro | O que acontece | Correção |
+|---|---|---|
+| Falta `fn main()` | O linker não tem ponto de entrada | Adicione |
+| Escrever `main()` sem `fn` | Erro de parse | `fn main() { ... }` |
+| Parênteses desbalanceados | Erro de parse apontando a linha | Conte `(` e `)` |
+| Executar `v run` de outra pasta | O arquivo não é encontrado | Passe o caminho, ou `cd` primeiro |
+
+## Exercícios
+
+1. Mude a saudação e execute com `v run`.
+2. Compile com `v` e execute o executável resultante.
+3. Escreva um programa que imprime seu nome na saída padrão e um aviso na saída de erro.
 
 ## Próximo
 

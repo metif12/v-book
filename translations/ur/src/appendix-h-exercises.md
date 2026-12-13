@@ -1,10 +1,10 @@
-# Exercises
+# مشقیں
 
-Each exercise names the chapter it belongs to. Try the problem before reading the solution — the solution is written the way it would be written in that chapter, and comparing the two is the point.
+ہر مشق اپنا باب بتاتی ہے۔ حل پڑھنے سے پہلے مسئلہ آزمائیں — حل اسی انداز میں لکھا گیا ہے جیسا وہ اس باب میں لکھا جاتا، اور دونوں کا موازنہ ہی اصل مقصود ہے۔
 
-## Getting started
+## آغاز
 
-**1. Hello with a twist.** Write a program that prints the first command-line argument, or `hello` when there is none. *(Chapter 1)*
+**1. ذرا ہٹ کر ہیلو۔** ایسا پروگرام لکھیں جو پہلی کمانڈ لائن دلیل پرنٹ کرے، یا جب کوئی نہ ہو تو `hello`. *(باب 1)*
 
 ```v
 import os
@@ -19,7 +19,7 @@ fn main() {
 hello
 ```
 
-**2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
+**2. ایک مستطیل۔** `w` اور `h` والا `Rect` struct، اور میتھڈز `area() int` اور `is_square() bool` لکھیں۔ *(باب 5)*
 
 ```v
 struct Rect {
@@ -50,9 +50,9 @@ fn main() {
 }
 ```
 
-## Common concepts
+## عام تصورات
 
-**3. FizzBuzz, once.** Print the numbers 1 to 15, replacing multiples of 3 with `fizz`, multiples of 5 with `buzz`, and multiples of both with `fizzbuzz`. *(Chapter 3)*
+**3. FizzBuzz، ایک بار۔** 1 سے 15 تک اعداد پرنٹ کریں، 3 کے مضاعفوں کی جگہ `fizz`، 5 کے مضاعفوں کی جگہ `buzz`، اور دونوں کے مضاعفوں کی جگہ `fizzbuzz`۔ *(باب 3)*
 
 ```v
 fn main() {
@@ -77,7 +77,7 @@ fn main() {
 1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
-**4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
+**4. الفاظ گنیں۔** ایسا فنکشن لکھیں جو ایک جملہ لے اور لفظ سے گنتی کا میپ واپس دے، حروفِ کیس نظر انداز کرتے ہوئے۔ *(باب 8)*
 
 ```v
 import strings
@@ -101,9 +101,39 @@ fn main() {
 }
 ```
 
-## Modules and types
+## میموری
 
-**5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
+**9. کاپی یا شیئر؟** چلانے سے پہلے ہر لائن کا اندازہ لگائیں: کیا کاپی بدلنے سے اصل بدلتا ہے؟ *(باب 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+struct ایک قدر ہے: `q` ایک کاپی ہے۔ ارے متغیر ایک ہیڈر ہے جو مشترکہ ڈیٹا کی طرف اشارہ کرتا ہے: `other[0] = 99`، `arr` کے ذریعے بھی نظر آتا ہے۔
+
+## ماڈیولز اور ٹائپس
+
+**5. ٹریفک لائٹ۔** ٹریفک لائٹ کو enum کے طور پر ماڈل بنائیں جس میں اگلی حالت واپس کرنے والا میتھڈ ہو، اور ایک میتھڈ جو بتائے کہ پار کرنا محفوظ ہے یا نہیں۔ *(باب 6)*
 
 ```v
 enum Light {
@@ -133,7 +163,7 @@ fn main() {
 }
 ```
 
-**6. A linked option.** Write a `?int` function that returns `none` for a non-numeric string, and call it with a default. *(Chapter 9)*
+**6. ایک منسلک آپشن۔** ایسا `?int` فنکشن لکھیں جو غیر عددی اسٹرنگ کے لیے `none` واپس کرے، اور اسے ڈیفالٹ کے ساتھ بلائیں۔ *(باب 9)*
 
 ```v
 fn parse(text string) ?int {
@@ -162,9 +192,78 @@ fn main() {
 42 -1 -1
 ```
 
-## Concurrency
+**10. ایک جنرک اسٹیک۔** `Stack[T]` لکھیں جس میں `push(item T)` اور `pop() ?T` ہوں، پھر اسے `int` اور `string` کے لیے استعمال کریں۔ *(باب 10)*
 
-**7. Parallel sum.** Use a `sync.WaitGroup` to sum the elements of an array on two threads, then combine the results. *(Chapter 14)*
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop`، `?T` واپس کرتا ہے، اس لیے خالی اسٹیک `none` ہے - اور کال کی جگہ پر `or` بلاک طے کرتا ہے کہ اس کا مطلب کیا ہے۔
+
+**11. کمپائل ٹائم پر فیلڈ نام۔** `$for` استعمال کرتے ہوئے ایسا جنرک فنکشن لکھیں جو struct کی فیلڈز کے نام واپس کرے۔ *(باب 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` کمپائل ہوتے وقت چلتا ہے، ہر فیلڈ کے لیے ایک بار، اور چلتے پروگرام سے غائب ہو جاتا ہے۔
+
+## ہم آہنگی
+
+**7. متوازی جمع۔** ارے کے دو نصف حصے الگ تھریڈز پر جمع کریں، پھر نتائج چینل سے ملائیں۔ *(باب 14)*
 
 ```v
 fn sum(part []int, ch chan int) {
@@ -185,10 +284,13 @@ fn main() {
 	assert total == 21
 }
 ```
+```output
+total 21
+```
 
-## A whole program
+## ایک مکمل پروگرام
 
-**8. The command-line word counter.** Write a tool that takes a file name, counts the lines, words and characters in it, and prints a table. It has to handle a missing file without panicking. *(Chapters 12 and 20)*
+**8. کمانڈ لائن ورڈ کاؤنٹر۔** ایسا ٹول لکھیں جو فائل کا نام لے، اس میں لکیریں، الفاظ اور حروف گنے، اور ایک جدول پرنٹ کرے۔ غائب فائل کو پینک کیے بغیر سنبھالنا ہوگا۔ *(باب 12 اور 20)*
 
 ```v
 import os
@@ -225,6 +327,6 @@ fn main() {
 lines 2 words 3 chars 14
 ```
 
-## Where to go next
+## آگے کہاں جائیں
 
-The exercises above are deliberately small; a chapter of the book ends with three more, sized to the topic. When they are easy, the next step is a project of your own: a tool you want to exist, a server that answers a question, or a port of a small program from another language.
+اوپر والی مشقیں جان بوجھ کر چھوٹی ہیں؛ کتاب کا ہر باب تین مزید پر ختم ہوتا ہے، موضوع کے حساب سے۔ جب وہ آسان لگیں، اگلا قدم آپ کا اپنا پروجیکٹ ہے: کوئی ٹول جو آپ چاہتے ہیں کہ موجود ہو، کوئی سرور جو کسی سوال کا جواب دے، یا کسی دوسری زبان کے چھوٹے پروگرام کا پورٹ۔

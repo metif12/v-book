@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# التنسيق مع v fmt
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+التنسيق لم يعد مسألة أسلوب بمجرد أن تفرضه أداة. يعيد `v fmt` كتابة ملف V بالشكل القانوني، وتتوقع سلسلة أدوات V أن يكون كل ملف بهذا الشكل: المصرِّف و`v vet` والمكتبة القياسية تتفق كلها عليه.
 
-## Running it
+## تشغيله
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+يقرأ `v fmt` ملفاً أو مجلداً ويكتب المصدر المنسّق إلى المخرجات القياسية. لتغيير الملفات، مرّر `-w`:
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+للتحقق دون لمس أي شيء — الشكل الذي تريده مهمة CI — استخدم `-verify`، أو الأسرع `-c`:
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+توصي الوثائق بضبط محررك بحيث يعمل `v fmt -w` عند كل حفظ. التشغيل رخيص، عادةً أقل من 30 ميلي ثانية، فلا شيء تنتظره.
 
-## What it fixes
+## ما الذي يصلحه
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+مسافات بادئة بعلامات جدولة (tabs)، ومسافات حول المعاملات الثنائية، ومسافة واحدة بعد الفاصلة، وسطر فارغ بين التعريفات. الملف الذي يفشل في الفحص ملف لا يستطيع شخص آخر قراءته:
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## الأسلوب الذي تفرضه V
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
+- المسافة البادئة علامة جدولة (tab).
+- محاذاة الحقول متروكة لـ `v fmt`: الأسطر المتتالية من الـ struct نفسه تتصف.
+- يمكن لدالة قصيرة أن تبقي قوسها على السطر نفسه، ما دام الجسم كله عبارة واحدة تتسع في 100 عمود:
   `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- يمكن لنصوص الحرف أن تستخدم علامات اقتباس مفردة أو مزدوجة؛ النص الذي يحتوي على علامة مفردة داخله يستخدم المزدوجة.
+- تُجمَّع الاستيرادات: المكتبة القياسية أولاً، ثم الطرف الثالث.
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+الكتلة التي يجب ألا تُلمس أبداً — جدول مرتّب يدوياً، أو نص بمسافات متعمدة — تُغلَّف بتعليقات:
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet` أمر منفصل: يبلّغ عن التراكيب المشبوهة — متغير محجوب، أو نتيجة غير مستخدمة — وهو معنيّ بالصحة لا بالشكل.
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+يشغّل `v vet` فحوص المصرِّف الساكنة على ملف أو مجلد:
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet` هو الفحص الذي تشغّله قبل `v test`، لأنه يلتقط فئة الأخطاء التي يُسمح للمصرِّف بتجاهلها.
 
-## Editor integration
+## التكامل مع المحرر
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+معظم المحررات تنسّق عند الحفظ بإعداد واحد؛ الإعداد الذي تبحث عنه هو `v fmt -w`. القاعدة المهمة واحدة في كل مكان: لا تنسّق يدوياً أبداً، وشغّل `v fmt -verify .` قبل فتح طلب سحب (pull request).
 
-## Exercises
+## تمارين
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. خذ ملفاً فيه خليط من المسافات وعلامات الجدولة وشغّل عليه `v fmt -w`، ثم `git diff` النتيجة.
+2. شغّل `v fmt -verify .` في مشروعك الخاص ولاحظ المخرجات.
+3. غلّف كتلة بـ `// vfmt off` و `// vfmt on`، شغّل `v fmt -w`، وتأكد أن الكتلة حافظت على شكلها.
+4. شغّل `v vet` على ملف فيه متغير غير مستخدم واقرأ ما يقوله.

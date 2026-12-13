@@ -1,21 +1,21 @@
-# Installation
+# Instalasi
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V dipasang dengan membangunnya dari sumber. Repositori V menyertakan skrip build yang melakukannya, dan hasilnya adalah satu executable tanpa runtime yang perlu dipasang. Bab ini mengikuti instruksi resmi di [repositori V](https://github.com/vlang/v#installing-v-from-source).
 
-## What you need
+## Yang Anda butuhkan
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- C toolchain: `make` mengunduh Tiny C Compiler untuk Anda, jadi `git` yang berfungsi dan sebuah shell biasanya sudah cukup. Di Ubuntu dan Debian Anda mungkin perlu memasang build tools terlebih dahulu:
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- Di Windows, jalankan `makev.bat` alih-alih `make` — di CMD, atau `./makev.bat` di PowerShell. `makev.bat -msvc` membangun dengan Visual Studio sebagai gantinya.
+- Di FreeBSD, OpenBSD, NetBSD, DragonFly dan Solaris, pasang GNU `make` dan jalankan sebagai `gmake`.
 
-## Installing V
+## Memasang V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+Metode yang disarankan, sama untuk Linux, macOS, Windows, BSD maupun WSL:
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+Prosesnya hanya beberapa detik. Setelah selesai, kompilernya adalah executable `v` di direktori itu, dan `[path to V repo]` boleh berada di mana saja.
 
-Run the first example, and the compiler has proven itself:
+Jalankan contoh pertama, dan kompiler telah membuktikan dirinya:
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+Di Windows, `v run examples/hello_world.v` di shell CMD, atau `.\v run examples/hello_world.v` di PowerShell.
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **Catatan**
+> Membangun dari sumber adalah metode yang direkomendasikan dokumentasi V, dan yang selalu menghasilkan kompiler yang berfungsi. Paket dari distribusi — `pkg`, di samping `gmake` — mungkin tertinggal, dan masalah yang dialami orang hampir selalu berasal dari paket yang usang, bukan dari build sumber.
 
-## Putting V on your PATH
+## Menaruh V di PATH
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+Mengetik path lengkap setiap kali lama-lama melelahkan, jadi taruh V di PATH. V menyertakan perintah untuk itu: `v symlink`.
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+Di Unix perintah ini membuat symlink `v` di `/usr/local/bin`:
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+Direktori lain juga bisa: `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+Di Windows, buka shell sebagai administrator, `cd` ke direktori V, dan jalankan:
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+Mulai ulang shell dan editor Anda setelahnya, agar keduanya membaca PATH yang baru. Tidak perlu menjalankan `v symlink` lagi — V tetap di PATH sepanjang `v up` dan reboot. Jalankan lagi hanya jika Anda memindahkan repositori V.
 
-## Checking that it worked
+## Memeriksa bahwa semuanya berhasil
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` mencetak versi lalu keluar. Jika ia mencetak versi, kompiler dan C toolchain keduanya berfungsi.
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+Untuk pemeriksaan yang lebih kuat, `v self` mengompilasi kompiler dengan kompiler yang baru saja dibangun:
 
 ```bash
 v self
 ```
 
-## Updating V
+## Memperbarui V
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V sering diperbarui. `v up` menarik sumber terbaru dan membangun ulang di tempat, sekaligus menyegarkan biner TCC yang dibundel:
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+Tidak perlu mengubah PATH setelahnya — symlink tetap menunjuk ke executable yang sama.
 
-## When something goes wrong
+## Ketika ada yang salah
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+Tim V mengelola papan diskusi [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues). Cari sistem operasi Anda di sana sebelum membuka utas, dan sertakan output `v doctor`, yang mencetak versi kompiler, status git dan detail C toolchain yang dibutuhkan maintainer.
 
-## Exercises
+## Latihan
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. Pasang V dari sumber, jalankan `v version`, lalu jalankan `v up` dan jalankan lagi.
+2. Jalankan `sudo ./v symlink` (atau `v symlink` di Windows), mulai ulang shell Anda, dan periksa bahwa `v` berfungsi dari direktori home Anda.
+3. Bangun salah satu contoh, `v examples/word_counter/word_counter.v`, dan jalankan terhadap file sampelnya.

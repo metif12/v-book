@@ -1,144 +1,52 @@
 # 第3章：共通概念
 
-この章では、Vの一般的なプログラミング概念（変数、データ型、関数、コメント、制御フロー）を扱います。
+ここは言語の核心です：すべてのVプログラムが使う概念。各セクションは1つの完全なページなので、章を順に読むことも、1つのトピックへ飛ぶこともできます。
 
-## 変数と可変性
+## この章で学ぶこと
 
-Vでは、変数はデフォルトで不変です。可変にするには`mut`を使用します：
+- [変数と可変性](ch03-01-variables.md) - `:=`、`mut`、シャドーイングのルール、定数。
+- [データ型](ch03-02-data-types.md) - 整数、浮動小数点数、真偽値、文字列、rune、変換。
+- [関数](ch03-03-functions.md) - パラメータ、戻り値、可変長引数、値としての関数。
+- [コメント](ch03-04-comments.md) - 行コメントとブロックコメント。
+- [制御フロー](ch03-05-control-flow.md) - `if`、`for`、`match`。
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## 味見
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-## データ型
-
-Vには豊富な型システムがあります：
+この章のすべてが1つの短いプログラムに現れます：関数、ループ、条件、文字列補間。
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-## 関数
-
-関数は`fn`で宣言します：
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-## コメント
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-## 制御フロー
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
-### Forループ
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
+## この章の読み方
 
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-### Match
+- **Vが初めての方：** ページを順に読んでください。*さらに深く*のセクションが重く感じたら、その前で止めて後で戻ってきましょう。
+- **何かを調べたい方：** 各ページはリファレンス表と間違いの表で終わります - そこへ直接飛んでください。
+- **上級者：** *さらに深く*のセクションはコンパイラの挙動、エッジケース、パフォーマンスを扱います。
 
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
 ## まとめ
 
-この章では、Vの変数、データ型、関数、コメント、制御フローについて学びました。次の章では、所有権とメモリ管理を見ていきます。
+この章を終えれば、小さなVプログラムを読んだり書いたりできます。次の章では、それらのメモリに何が起きるかを説明します。
+
+## 次へ
+
+[第4章：所有権とメモリ](ch04-ownership-and-memory.md)

@@ -1,26 +1,75 @@
 # 부록 G: V는 어떻게 만들어지는가
 
-V는 오픈 소스 프로젝트입니다. 컴파일러는 V 자체로 작성되었습니다.
+V는 V로 작성되었습니다. 여러분이 실행하는 컴파일러는 자신을 컴파일하는 V 프로그램입니다 - *셀프 호스팅*이라 부르는 성질입니다 - 그리고 툴체인 전체가 읽을 수 있는 소스로 배포됩니다.
 
-## 저장소
+## 파이프라인
 
-- GitHub: [vlang/v](https://github.com/vlang/v)
-- 라이선스: MIT
+컴파일러는 텍스트를 다른 프로그램으로 바꿉니다. V는 단계별로 이를 수행하며, 각 단계는 `vlib/v/` 아래의 디렉터리입니다:
 
-## 소스에서 빌드
+| 단계 | 디렉터리 | 하는 일 |
+|---|---|---|
+| 스캔 | `scanner/`, `token/` | 소스 텍스트를 토큰으로 나누기 |
+| 파싱 | `parser/` | 구문 트리 만들기 |
+| 검사 | `checker/` | 타입 검사와 에러 보고 |
+| 변환 | `transform/`, `markused/` | 트리 다시 쓰기와 가지치기 |
+| 생성 | `gen/` | 대상 언어 출력 |
+
+출력은 `gen/`의 백엔드 중 하나로 갑니다:
+
+- `gen/c/` - 주 C 백엔드: V 소스가 C가 되고, C 컴파일러가 바이너리를 만듭니다.
+- `gen/js/` - `-b js`를 위한 JavaScript 출력.
+- `gen/amd64/`, `gen/arm64/` - 네이티브 기계어 백엔드.
+- `gen/wasm/` - WebAssembly.
+- `gen/v/` - V에서 V로 가는 생성기.
+
+기본적으로 V는 빠른 빌드를 위해 함께 배포되는 TCC를 사용해 C를 거쳐 컴파일합니다; `-cc gcc`나 `-cc clang`이 C 컴파일러를 바꾸고, `-b js`나 `-b native`가 백엔드를 바꿉니다.
+
+생성된 C를 직접 볼 수 있습니다:
 
 ```bash
-git clone https://github.com/vlang/v
-cd v
-make
+v -o program.c program.v    # write the C instead of a binary
 ```
 
-## 기여하기
+같은 명령을 컴파일러 자신의 소스에 겨누면 컴파일러의 C가 나옵니다 - 아래의 부트스트랩 파일이 그렇게 만들어졌습니다.
 
-[기여 가이드](https://github.com/vlang/v/blob/master/CONTRIBUTING.md)를 참조하세요.
+## 부트스트랩과 v self
 
-## 커뮤니티
+`vc/v.c`는 컴파일러의 생성된 C 버전으로, 저장소에 커밋되어 있습니다. V 컴파일러가 존재하기 전에 평범한 C 컴파일러로 V를 빌드할 수 있게 하려는 것입니다:
 
-- [포럼](https://forum.vlang.io)
-- [Discord](https://discord.gg/vlang)
-- [Telegram](https://t.me/vlang_en)
+1. C 컴파일러가 `vc/v.c`를 동작하는 `v`로 빌드합니다.
+2. 그 `v`가 진짜 V 소스를 컴파일합니다.
+3. `./v self`가 컴파일러를 자기 소스에서 다시 빌드합니다.
+
+## 명령줄 도구
+
+| 디렉터리 | 무엇인가 |
+|---|---|
+| `cmd/v/` | `v` 프런트 엔드: 인자 파싱과 디스패치 |
+| `cmd/tools/` | 하위 명령 뒤의 도구들: `vpm`, `vcreate` (`v new`/`v init`), `vdoc` 등 |
+| `cmd/v3/` | 개발 중인 차세대 컴파일러 코드베이스 |
+
+도구들은 평범한 V 프로그램입니다: `v install`은 이 책의 `tools/` 스크립트와 똑같이 `vpm` 도구를 실행합니다.
+
+## 테스트 스위트가 명세다
+
+V에는 아직 공식 언어 명세가 없습니다. 기준은 `doc/docs.md`와 컴파일러의 테스트입니다:
+
+- `vlib/v/tests/` - 언어 동작, 기능마다 작은 프로그램 하나.
+- `vlib/v/parser/tests/`, `vlib/v/checker/tests/` - 기대되는 진단 메시지.
+- `vlib/v/slow_tests/` - 더 크고 느린 사례들.
+
+문서와 구현이 어긋날 때는 컴파일러와 그 테스트가 진실의 기준입니다 - 이 책의 모든 주장을 컴파일러로 검증한 이유입니다.
+
+## 소스 읽기
+
+컴파일러는 훑어보기에 충분히 작습니다:
+
+1. `cmd/v/v.v`에서 시작하세요 - 진입점입니다.
+2. 명령 하나를 따라가 보세요, 예를 들어 `v run file.v`를 `vlib/v/driver/`까지.
+3. `scanner` → `parser` → `checker` → `gen/c` 순서로 읽으세요.
+
+`vlib/` 아래의 모든 모듈은 이 책이 가르치는 같은 규칙을 따릅니다: 디렉터리가 모듈이고, `module <name>`이 그것과 일치합니다.
+
+## 다음
+
+[부록 H: 연습 문제](appendix-h-exercises.md)

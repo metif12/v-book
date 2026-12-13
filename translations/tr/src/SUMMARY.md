@@ -2,7 +2,7 @@
 
 [Giriş](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[V Yol Haritası](roadmap.md)
 
 # Bölüm I: Başlangıç
 
@@ -25,7 +25,7 @@
   - [Yorumlar](ch03-04-comments.md)
   - [Kontrol Akışı](ch03-05-control-flow.md)
 - [Bölüm 4: Sahiplik ve Bellek](ch04-ownership-and-memory.md)
-  - [Yığın ve Yığın (Heap)](ch04-01-stack-and-heap.md)
+  - [Yığın ve Heap](ch04-01-stack-and-heap.md)
   - [Çöp Toplama](ch04-02-garbage-collection.md)
   - [Autofree](ch04-03-autofree.md)
   - [Referanslar](ch04-04-references.md)
@@ -44,7 +44,7 @@
   - [VPM](ch07-03-vpm.md)
 - [Bölüm 8: Koleksiyonlar](ch08-collections.md)
   - [Diziler](ch08-01-arrays.md)
-  - [Haritalar](ch08-02-maps.md)
+  - [Map'ler](ch08-02-maps.md)
   - [String'ler](ch08-03-strings.md)
 - [Bölüm 9: Hata Yönetimi](ch09-error-handling.md)
   - [Option Tipi](ch09-01-option-type.md)
@@ -64,10 +64,10 @@
 - [Bölüm 18: Bellek Yönetimi Derinlemesine](ch18-memory-management.md)
 - [Bölüm 19: Araçlar](ch19-tooling.md)
 - [Bölüm 20: Final Projesi: Web Uygulaması](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Bölüm 21: Çapraz Derleme ve Dağıtım](ch21-cross-compilation-and-deployment.md)
+- [Bölüm 22: Performans ve Benchmarking](ch22-performance-and-benchmarking.md)
+- [Bölüm 23: ORM ve Veritabanları](ch23-orm.md)
+- [Bölüm 24: Formal Doğrulama ve V](ch24-formal-verification.md)
 
 # Ekler
 
@@ -78,4 +78,4 @@
 - [Ek E: V ve C Birlikte Çalışma Başvurusu](appendix-e-c-interop-reference.md)
 - [Ek F: Çeviriler](appendix-f-translations.md)
 - [Ek G: V Nasıl Yapılır](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [Ek H: Alıştırmalar](appendix-h-exercises.md)

@@ -1,102 +1,91 @@
 # Chapitre 4 : Propriété et mémoire
 
-V adopte une approche différente de la gestion de la mémoire par rapport à de nombreux langages. Au lieu d'une gestion manuelle de la mémoire ou d'un ramasse-miettes seul, V offre plusieurs stratégies.
+Chaque programme gère de la mémoire : il crée des valeurs, les utilise, et doit finalement les laisser partir. Les langages diffèrent sur qui est responsable de cette dernière étape. La réponse de V est sûre par défaut - un ramasse-miettes - avec des moyens explicites de reprendre le contrôle quand vous en avez besoin.
 
-## Pile et tas
+Ce chapitre construit le modèle mental. Les quatre sections vont plus loin :
 
-V décide automatiquement d'allouer sur la pile ou le tas :
+- [Pile et tas](ch04-01-stack-and-heap.md) - où vivent les valeurs.
+- [Ramasse-miettes](ch04-02-garbage-collection.md) - la politique par défaut de libération de la mémoire.
+- [Autofree](ch04-03-autofree.md) - libérer sans collecteur.
+- [Références](ch04-04-references.md) - comment les valeurs sont partagées et modifiées.
 
-```v
-fn main() {
-    // Stack-allocated (small, fixed size)
-    x := 42
-    arr := [1, 2, 3]
+## Le modèle en une image
 
-    // Heap-allocated (large, dynamic)
-    mut big := []int{}
-    for i in 0 .. 1000 {
-        big << i
-    }
+Trois questions couvrent tout le chapitre :
 
-    println('${x} ${arr} ${big.len}')
-}
-```
-```output
-42 [1, 2, 3] 1000
-```
+1. **Où vit une valeur ?** Sur la pile (rapide, petite, libérée au retour) ou sur le tas (dynamique, partagé, libéré par une politique).
+2. **Qui libère la mémoire du tas ?** Par défaut le ramasse-miettes Boehm. Vous pouvez choisir `-gc none`, `-prealloc` ou `-autofree` à la place.
+3. **Qui peut modifier une valeur ?** Seule une variable `mut` ou un argument `mut` - et pour un champ de struct, seul un champ déclaré `mut`.
 
-## Ramasse-miettes
+## Copier versus partager
 
-V utilise un ramasse-miettes par défaut. Vous n'avez pas besoin de libérer la mémoire manuellement :
+Les types valeur se copient à l'affectation :
 
 ```v
-fn main() {
-    mut names := []string{}
-    for i in 0 .. 100 {
-        names << 'name ${i}'
-    }
-    // Memory is automatically freed when no longer referenced
-    println(names.len)
-}
-```
-```output
-100
-```
-
-## Autofree
-
-V dispose d'un mode autofree qui libère automatiquement la mémoire lorsque les variables sortent de leur portée :
-
-```bash
-v -autofree main.v
-```
-
-```v
-fn process() {
-    mut data := []int{}
-    for i in 0 .. 1000 {
-        data << i
-    }
-    // data is automatically freed here
+struct Point {
+mut:
+    x int
+    y int
 }
 
 fn main() {
-    process()
-    println('done')
+    a := Point{x: 1, y: 2}
+    mut b := a
+    b.x = 99
+    println(a)
+    println(b)
 }
 ```
 ```output
-done
+Point{
+    x: 1
+    y: 2
+}
+Point{
+    x: 99
+    y: 2
+}
 ```
 
-## Références
+`a` est inchangé : `b` est une copie indépendante.
 
-Vous pouvez utiliser des références pour éviter de copier des données volumineuses :
+Les tableaux se comportent différemment - la variable est un en-tête pointant vers un tampon partagé :
 
 ```v
-fn modify(mut arr []int) {
-    arr << 42
-}
-
 fn main() {
-    mut data := [1, 2, 3]
-    modify(mut data)
-    println(data)
+    mut a := [1, 2, 3]
+    mut b := a
+    b[0] = 99
+    println(a)
 }
 ```
 ```output
-[1, 2, 3, 42]
+[99, 2, 3]
 ```
 
-## Modes de gestion de la mémoire
+Les deux afficheraient `[99, 2, 3]`. Utilisez `.clone()` quand vous voulez un tableau indépendant. [Références](ch04-04-references.md) explique les détails.
 
-| Mode | Option | Description |
-|------|--------|-------------|
-| GC (par défaut) | `-gc boehm` | Ramasse-miettes Boehm |
-| Autofree | `-autofree` | Libération automatique de la mémoire |
-| Aucun | `-gc none` | Gestion manuelle de la mémoire |
-| Prealloc | `-prealloc` | Allocation par arène |
+## Choisir une politique mémoire
+
+| Votre situation | À utiliser |
+|---|---|
+| Un programme ordinaire, un serveur | Le GC par défaut - ne rien faire |
+| Un outil éphémère ou une tâche par lots | `-gc none` |
+| Un travail par lots ponctuel et mono-thread | `-prealloc` |
+| Vous ne pouvez pas livrer un collecteur | `-autofree` |
+| Attraper l'usage après déplacement à la compilation | `-ownership` |
+| Vous voulez tester les courses | Le GC par défaut plus `-race` |
+
+Les modes sont comparés dans [Ramasse-miettes](ch04-02-garbage-collection.md).
+
+## Nouveau dans la série 0.5.x
+
+V 0.5.2 a ajouté VGC (un collecteur concurrent mark-and-sweep) et le vérificateur optionnel `-ownership` qui rejette l'usage d'une valeur après son déplacement. Les deux sont couverts dans [Ramasse-miettes](ch04-02-garbage-collection.md).
 
 ## Résumé
 
-Dans ce chapitre, vous avez appris les options de gestion de la mémoire de V. Dans le chapitre suivant, nous explorerons les structs.
+Vous connaissez maintenant la forme de l'histoire mémoire de V : placement sur la pile et le tas, un GC par défaut, des modes manuels optionnels, et `mut` qui contrôle ce qui peut changer. Dans le chapitre suivant, nous regardons les structs - la principale façon de regrouper des données en V.
+
+## Suivant
+
+[Chapitre 5 : Structs](ch05-structs.md)

@@ -1,19 +1,19 @@
-# Chapter 23: ORM and Databases
+# 第 23 章：ORM 与数据库
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+大多数程序最终都要存储一些东西：一个用户、一个订单、一条笔记。通常的
+答案是关系型数据库，而 V 自带一个 ORM（对象关系映射），让你可以用 V 本身
+编写查询。
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM 处于 **alpha 状态**：它能用，但要做好它会变化的准备。
 
-## What the ORM gives you
+## ORM 给你什么
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- 一套语法支持多种 SQL 数据库——目前是 SQLite、MySQL 和 Postgres。
+- 用 V 编写、由编译器检查的查询。
+- 参数化查询，所以用户输入无法注入 SQL。
+- 结果就是带类型的结构体——无需手工解析行。
 
-## Connecting
+## 连接
 
 ```v ignore
 import db.sqlite
@@ -22,12 +22,12 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` 非常适合示例和测试：程序结束时数据库就消失了。
+真实应用使用文件。
 
-## A struct is a table
+## 结构体就是表
 
-Each field is a column, and the struct name is the table name:
+每个字段是一列，结构体名就是表名：
 
 ```v
 struct Customer {
@@ -38,13 +38,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- 名为 `id` 的整数字段必须是第一个字段；`@[primary; serial]`
+  使它成为自增主键。
+- `?string` 变成可以为 `NULL` 的列。
+- 结构体上方的 `@[table: 'customers']` 重命名表（默认是
+  结构体名，区分大小写）。
 
-## A complete example
+## 一个完整的例子
 
 ```v
 import db.sqlite
@@ -124,55 +124,55 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+每个 `sql db { ... }` 块都是表达式。加上 `!` 传播数据库
+错误（或用 `or { ... }` 处理它）。
 
-## Reading the results
+## 读取结果
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` 返回 `[]Customer`——一个可以循环的带类型数组。
+- `select count from Customer` 返回 `int`。
+- `select id, name from Customer` 仍返回 `[]Customer`；未选择的字段
+  保持零值。
+- 可选字段打印时会包在 `Option(...)` 中——已设置的值是 `Option('uk')`。
 
-## Query reference
+## 查询参考
 
-| Statement | Example |
+| 语句 | 示例 |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| 创建表 | `create table Customer` |
+| 插入一行 | `insert customer into Customer` |
+| 更新 | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| 删除 | `delete from Customer where name == 'Bob'` |
+| 查询全部 | `select from Customer` |
+| 过滤与排序 | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| 计数 | `select count from Customer` |
+| 部分列 | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+条件使用 V 运算符：`==`、`!=`、`<`、`>`、`&&`、`||`。
 
-## Going deeper
+## 深入
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM 在编译期把你的块翻译成 SQL：结构体上不存在的字段名
+  是编译错误，而不是运行时错误。
+- 旧的函数调用 API（`orm.new_query`、`QueryBuilder`）已弃用，
+  将在 2027-08-17 之后移除；新代码请使用 `sql db { ... }` 语法。
+- 参考文档和驱动列表位于 `vlib/orm/` 和 `vlib/db/`。
 
-## Common mistakes
+## 常见错误
 
-| Mistake | What happens | Fix |
+| 错误 | 会发生什么 | 修复方法 |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | 编译错误：ORM 插入需要变量 | 先把结构体赋给变量 |
+| 第一个字段不是 `id` | 表没有 ORM 可用的主键 | 以 `id int @[primary; serial]` 开头 |
+| 忘记 `!` 或 `or` | 编译错误：查询返回 result | 加上 `!` 或 `or { ... }` |
+| 把 `?string` 当作 `string` | 它是 option | 用 `or { '' }` 解包或 match |
 
-## Exercises
+## 练习
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. 用标题、作者和年份建模一个 `Book`，插入两本，并查询 2000 年之后的。
+2. 添加一个 `?string` 字段，并打印它为 `none` 的行。
+3. 更新一行，并用新的查询展示变化。
 
-## Next
+## 下一步
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[第 24 章：形式化验证与 V](ch24-formal-verification.md)

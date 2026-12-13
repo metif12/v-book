@@ -1,108 +1,32 @@
-# Chapter 1: Getting Started
+# الفصل 1: البداية
 
-Let's start your V journey! There's a lot to learn, but every journey starts with a small step. In this chapter, you'll learn how to:
+يثبّت هذا الفصل V على جهازك ويشغّل أول برامجك. لا شيء هنا يفترض أنك تعرف V - أو حتى أنك كتبت كوداً من قبل.
 
-- Install V on your system
-- Write a "Hello, World!" program
-- Use the V compiler and its commands
-- Create a V project
+## ما ستتعلمه
 
-## Installation
+- [التثبيت](ch01-01-installation.md) - بناء V من المصدر، ووضعه على PATH، وتحديثه.
+- [مرحباً، عالم!](ch01-02-hello-world.md) - أول برنامج، ومعنى كل كلمة فيه.
+- [مرحباً، V!](ch01-03-hello-v.md) - المتغيرات وتداخل النصوص.
 
-V is built from source, which takes a few seconds and needs a working `git` and a C toolchain ([the full instructions are their own lesson](ch01-01-installation.md)):
-
-```bash
-git clone --depth=1 https://github.com/vlang/v
-cd v
-make
-```
-
-On Windows run `makev.bat` instead of `make`. Then put V on the PATH with `sudo ./v symlink` — or `v symlink` from an administrative shell on Windows — and restart your shell.
-
-## Verifying the installation
-
-After installation, verify V is working:
+## الأوامر التي ستحتاجها
 
 ```bash
-v version
+v version      # which compiler am I running?
+v run hello.v  # compile and run a file
+v up           # update V to the latest version
+v symlink      # put v on the PATH (once)
 ```
 
-You should see output like:
+## كيف تقرأ هذا الفصل
 
-```
-V 0.5.2
-```
+- **أول مرة مع V:** ثبّت أولاً، ثم اكتب كل مثال بنفسك بدلاً من نسخه - الأخطاء المطبعية تعلّمك رسائل الخطأ.
+- **مبرمج خبير:** جداول المرجع في صفحة التثبيت كافية؛ انتقل إلى مرحباً، V! للتفاصيل الخاصة بـ V.
+- **لا توجد سلسلة أدوات C مثبّتة:** صفحة التثبيت تغطي ما تحتاجه كل منصة.
 
-## Hello, World!
+## الملخص
 
-Now let's write our first V program. Create a file called `main.v`:
+في النهاية سيكون لديك مصرِّف يعمل وبرنامجان. الفصل التالي يحوّل ذلك إلى مشروع حقيقي.
 
-```v
-fn main() {
-    println('Hello, World!')
-}
-```
-```output
-Hello, World!
-```
+## التالي
 
-Run it:
-
-```bash
-v run main.v
-```
-
-You should see:
-
-```
-Hello, World!
-```
-
-Congratulations! You've written and run your first V program.
-
-## Hello, V!
-
-Let's look at a slightly more interesting example:
-
-```v
-fn main() {
-    name := 'V'
-    println('Hello, ${name}!')
-    println('${name} is a great language.')
-}
-```
-```output
-Hello, V!
-V is a great language.
-```
-
-Run it:
-
-```bash
-v run main.v
-```
-
-Output:
-
-```
-Hello, V!
-V is a great language.
-```
-
-## The V compiler
-
-The V compiler is invoked with the `v` command. Common commands:
-
-| Command | Description |
-|---------|-------------|
-| `v run file.v` | Compile and run a V file |
-| `v file.v` | Compile a V file to an executable |
-| `v fmt -w file.v` | Format a V file in place |
-| `v test .` | Run the `_test.v` files of a directory |
-| `v doc strings` | Generate the documentation of a module |
-| `v doctor` | Print system details for a bug report |
-| `v up` | Update V to the latest version |
-
-## Summary
-
-In this chapter, you learned how to install V, write a "Hello, World!" program, and use the V compiler. In the next chapter, we'll look at how to structure a V project.
+[الفصل 2: بناء مشروع](ch02-building-a-project.md)

@@ -1,10 +1,10 @@
-# Exercises
+# Latihan
 
-Each exercise names the chapter it belongs to. Try the problem before reading the solution — the solution is written the way it would be written in that chapter, and comparing the two is the point.
+Setiap latihan menyebutkan bab asalnya. Coba soalnya sebelum membaca solusinya — solusinya ditulis seperti cara menulisnya di bab itu, dan membandingkan keduanya adalah intinya.
 
 ## Getting started
 
-**1. Hello with a twist.** Write a program that prints the first command-line argument, or `hello` when there is none. *(Chapter 1)*
+**1. Hello with a twist.** Tulis program yang mencetak argumen command-line pertama, atau `hello` ketika tidak ada. *(Bab 1)*
 
 ```v
 import os
@@ -19,7 +19,7 @@ fn main() {
 hello
 ```
 
-**2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
+**2. A rectangle.** Tulis struct `Rect` dengan `w` dan `h`, serta metode `area() int` dan `is_square() bool`. *(Bab 5)*
 
 ```v
 struct Rect {
@@ -52,7 +52,7 @@ fn main() {
 
 ## Common concepts
 
-**3. FizzBuzz, once.** Print the numbers 1 to 15, replacing multiples of 3 with `fizz`, multiples of 5 with `buzz`, and multiples of both with `fizzbuzz`. *(Chapter 3)*
+**3. FizzBuzz, once.** Cetak angka 1 sampai 15, ganti kelipatan 3 dengan `fizz`, kelipatan 5 dengan `buzz`, dan kelipatan keduanya dengan `fizzbuzz`. *(Bab 3)*
 
 ```v
 fn main() {
@@ -77,7 +77,7 @@ fn main() {
 1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
-**4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
+**4. Count words.** Tulis fungsi yang menerima sebuah kalimat dan mengembalikan map kata ke jumlahnya, mengabaikan huruf besar-kecil. *(Bab 8)*
 
 ```v
 import strings
@@ -101,9 +101,39 @@ fn main() {
 }
 ```
 
+## Memory
+
+**9. Copy or share?** Tebak setiap baris sebelum menjalankannya: apakah mengubah salinannya mengubah aslinya? *(Bab 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+Struct adalah nilai: `q` adalah salinan. Variabel array adalah header yang menunjuk data bersama: `other[0] = 99` juga terlihat melalui `arr`.
+
 ## Modules and types
 
-**5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
+**5. A traffic light.** Modelkan lampu lalu lintas sebagai enum dengan metode yang mengembalikan state berikutnya, dan metode yang menyatakan apakah aman menyeberang. *(Bab 6)*
 
 ```v
 enum Light {
@@ -133,7 +163,7 @@ fn main() {
 }
 ```
 
-**6. A linked option.** Write a `?int` function that returns `none` for a non-numeric string, and call it with a default. *(Chapter 9)*
+**6. A linked option.** Tulis fungsi `?int` yang mengembalikan `none` untuk string non-numerik, dan panggil dengan default. *(Bab 9)*
 
 ```v
 fn parse(text string) ?int {
@@ -162,9 +192,78 @@ fn main() {
 42 -1 -1
 ```
 
+**10. A generic stack.** Tulis `Stack[T]` dengan `push(item T)` dan `pop() ?T`, lalu pakai untuk `int` dan `string`. *(Bab 10)*
+
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop` mengembalikan `?T`, jadi stack kosong adalah `none` - dan blok `or` di titik pemanggilan memutuskan artinya.
+
+**11. Field names at compile time.** Tulis fungsi generik yang mengembalikan nama field sebuah struct, memakai `$for`. *(Bab 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` berjalan saat kompilasi, sekali per field, dan hilang dari program yang berjalan.
+
 ## Concurrency
 
-**7. Parallel sum.** Use a `sync.WaitGroup` to sum the elements of an array on two threads, then combine the results. *(Chapter 14)*
+**7. Parallel sum.** Jumlahkan dua bagian array di thread terpisah, lalu gabungkan hasilnya dengan channel. *(Bab 14)*
 
 ```v
 fn sum(part []int, ch chan int) {
@@ -185,10 +284,13 @@ fn main() {
 	assert total == 21
 }
 ```
+```output
+total 21
+```
 
 ## A whole program
 
-**8. The command-line word counter.** Write a tool that takes a file name, counts the lines, words and characters in it, and prints a table. It has to handle a missing file without panicking. *(Chapters 12 and 20)*
+**8. The command-line word counter.** Tulis alat yang menerima nama file, menghitung baris, kata dan karakter di dalamnya, lalu mencetak tabel. Ia harus menangani file yang tidak ada tanpa panic. *(Bab 12 dan 20)*
 
 ```v
 import os
@@ -225,6 +327,6 @@ fn main() {
 lines 2 words 3 chars 14
 ```
 
-## Where to go next
+## Ke mana berikutnya
 
-The exercises above are deliberately small; a chapter of the book ends with three more, sized to the topic. When they are easy, the next step is a project of your own: a tool you want to exist, a server that answers a question, or a port of a small program from another language.
+Latihan di atas sengaja kecil; setiap bab buku diakhiri tiga latihan lagi, seukuran topiknya. Ketika semuanya mudah, langkah berikutnya adalah proyek Anda sendiri: alat yang ingin Anda ada, server yang menjawab sebuah pertanyaan, atau port program kecil dari bahasa lain.

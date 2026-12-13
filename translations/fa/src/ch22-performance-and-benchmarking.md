@@ -1,12 +1,16 @@
-# Performance and Benchmarking
+# کارایی و بنچمارک
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+چیزی را که اندازه گرفته‌اید بهینه کنید، و وقتی اندازه‌گیری گفت می‌توانید متوقف شوید، متوقف شوید. این فصل نشان می‌دهد چطور یک برنامه V را اندازه بگیرید، اعداد معمولاً به چه چیزی اشاره می‌کنند، و کدام تغییرها تقریباً همیشه ارزش انجام دادن دارند.
 
-## Measure first
+دو قاعده در سراسر آن جریان دارد. اول، برنامه سریع‌تر باید هنوز همان پاسخ را حساب کند - هر بنچمارک اینجا assert خودش را نگه می‌دارد. دوم، عدد یک اجرا نویز است: زمان‌ها با ماشین، ساخت و هوا تغییر می‌کنند، پس کتاب هرگز سرعت مشخصی را به شما وعده نمی‌دهد، فقط راهی برای یافتن سرعت خودتان.
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## مبانی
 
-```v
+### یک بنچمارک خرد
+
+یک کرنومتر، یک حلقه، و تکرارهای کافی که نویز تایمر ناپدید شود:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,39 +40,74 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` یک ساعت را شروع می‌کند و `sw.elapsed()` یک `time.Duration` با دسترسی‌های `nanoseconds()`، `microseconds()` و `milliseconds()` برمی‌گرداند. بلوک `v no_run` است چون خروجی‌اش داده زمان‌بندی است - خودتان چند بار اجرایش کنید.
 
-## The build matters more than the code
+چند بار اجرا کنید و بهترین عدد را به جای میانگین بگیرید: نویز فقط زمان اضافه می‌کند، پس کمینه نزدیک‌ترین به حقیقت است.
 
-The single biggest win is usually the release build:
+### ساخت مهم‌تر از کد است
+
+بزرگ‌ترین برد معمولاً ساخت انتشار است:
 
 ```bash
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+دومین اهرم کوچک‌تر جمع‌آورنده زباله است، که با `-gc` انتخاب می‌شود. پیش‌فرض Boehm با حالت استانداردش است؛ `v help build-c` گونه‌ها را فهرست می‌کند:
 
-Compare the numbers you get, in that order, before touching a line of code:
+| حالت | آنچه help می‌گوید |
+|---|---|
+| (پیش‌فرض) `-gc boehm` | جمع‌آورنده زباله پیش‌فرض |
+| `-gc boehm_full` / `boehm_full_opt` | جمع‌آوری کامل، به‌صورت اختیاری بهینه‌شده |
+| `-gc boehm_incr` / `boehm_incr_opt` | افزایشی/نسلی، به‌صورت اختیاری بهینه‌شده |
+| `-gc boehm_leak` | حالت تشخیص نشت، برای اشکال‌زدایی |
+| `-gc none` | هیچ جمع‌آورنده زباله‌ای |
+
+اعدادی که می‌گیرید را، به همین ترتیب، پیش از دست زدن به یک خط کد مقایسه کنید:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### یک assert نگه دارید
 
-Four things account for most slow paths in a V program:
-
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
-
-## Fixing an allocation in a loop
-
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+بنچمارکی که پاسخ غلط را سریع حساب می‌کند بی‌ارزش است. هر مثالی که دو پیاده‌سازی را مقایسه می‌کند با `assert` تمام می‌شود:
 
 ```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## عمیق‌تر
+
+### زمان معمولاً کجا می‌رود
+
+چهار چیز بیشتر مسیرهای کند یک برنامه V را توضیح می‌دهند:
+
+1. **تخصیص در یک حلقه.** هر `s += 'x'`، هر literal آرایه داخل حلقه، و درون‌یابی‌های رشته‌ای که کامپایلر علامت می‌زند تخصیص می‌دهند.
+2. **کپی‌ای که اشتباهی پاس داده شده.** struct بزرگ بدون `&` در هر فراخوانی کپی می‌شود.
+3. **جستجویی که خطی است اما می‌توانست جستجو باشد.** کلید نقشه یک جستجوی هش است؛ پیمایش برش `O(n)` است.
+4. **مجموعه‌ای که در هر استفاده دوباره ساخته می‌شود.** مرتب کردن دوباره همان برش، تجزیه دوباره همان فایل.
+
+### رشته‌ها: `+=` در برابر `strings.Builder`
+
+`slow += part` می‌تواند در هر تکرار بافر جدیدی تخصیص دهد و محتوای قبلی را کپی کند. `strings.Builder` در عوض یک بافر واحد را رشد می‌دهد:
+
+```v no_run
 import strings
 import time
 
@@ -94,11 +133,35 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` یک ظرفیت شروع می‌گیرد، `write_string` ضمیمه می‌کند، و `str()` رشته تمام‌شده را برمی‌گرداند. همین شکل برای آرایه‌ها هم صادق است.
 
-## Passing without copying
+### برش‌ها و ظرفیت
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+آرایه وقتی ظرفیتش تمام شود با تخصیص دوباره و کپی رشد می‌کند. رزرو از قبل، بسیاری تخصیص کوچک را به یکی تبدیل می‌کند:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` تعداد عناصر ذخیره‌شده است؛ `cap` تعداد عناصری که جا می‌شوند پیش از اینکه بافر مجبور به رشد شود. `[]T{cap: n}` بدون تغییر `len` رزرو می‌کند. وقتی اندازه نهایی معلوم است از آن استفاده کنید - ساختن فهرستی از ۱۰۰۰۰ رکورد باید ۱۰۰۰۰ رزرو کند.
+
+### مراجع به جای کپی‌ها
+
+struct چند ده بایتی ارزان کپی می‌شود؛ structی که آرایه، نقشه یا رشته بلندی نگه می‌دارد نه. پاس دادن مرجع فراخوانی را ارزان نگه می‌دارد بدون از دست دادن تغییرناپذیری:
 
 ```v
 struct Report {
@@ -127,26 +190,126 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` فقط‌خواندنی است: فراخوان نمی‌تواند مقدار فراخوان را تغییر دهد، پس کپی ناپدید می‌شود بدون خطر تغییرپذیری. گیرنده `mut` نیمه دیگر است - آن هم به‌صورت مرجع پاس داده می‌شود، به همین دلیل `add` در هر فراخوانی برش را کپی نمی‌کند.
 
-## Letting the compiler help
+### اول الگوریتم
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+وقتی مجموعه بزرگ است، جستجوی نقشه جای پیمایش خطی را می‌گیرد:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+نسخه نقشه هزینه ساختن نقشه را یک بار می‌پردازد و سپس در زمان ثابت پاسخ می‌دهد؛ نسخه خطی به ازای هر جستجو هزینه می‌دهد. برای یک جستجو پیمایش برنده است، برای جستجوهای زیاد نقشه - و این دقیقاً نوع تصمیمی است که یک اندازه‌گیری باید حل کند، نه یک حدس.
+
+### بگذارید کامپایلر کمک کند
+
+`-warn-about-allocs` درباره تخصیص‌هایی هشدار می‌دهد که سورس نشانشان نمی‌دهد: مقداردهی اولیه آرایه، درون‌یابی رشته، الحاق رشته، تبدیل به interface ها، و متغیرهای محلی که به خاطر فرار نشانی‌شان به هیپ منتقل می‌شوند:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+پیش از یک انتشار یک بار فهرست را بخوانید؛ هر هشدار یک خط و یک نوع را نام می‌برد (`allocation (array initialization)`، `allocation (string interpolation)`)، و بسیاری از آن‌ها بی‌ضررند. نکته دیدن آن‌هایی است که داخل حلقه‌ها هستند.
 
-## A rule of thumb
+`-profile file.txt` پروفایلی به ازای هر تابع پس از اجرای برنامه می‌نویسد. هر خط تعداد فراخوانی، زمان کل، میانگین هر فراخوانی و نام تابع را دارد، مرتب‌شده بر اساس نام:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
 
-## Exercises
+آن را بر اساس زمان کل بخوانید، نه میانگین: تابعی که در مجموع بیشترین زمان را مصرف کرده همان است که ارزش کار دارد. پروفایلر thread-safe نیست، پس با پروفایل برنامه‌های همزمان با بدگمانی رفتار کنید. `-profile -` به stdout می‌نویسد و `-profile-fns a,b` گزارش را به توابع انتخاب‌شده و فراخوانده‌هایشان محدود می‌کند.
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+### ویژگی‌هایی که کمک می‌کنند - با احتیاط
+
+دو ویژگی ارزش دانستن دارند:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` از کامپایلر می‌خواهد تابع کوچکی را inline کند. `@[direct_array_access]` بررسی محدوده را داخل آن تابع خاموش می‌کند، به همین دلیل باید فقط کدی را در خود داشته باشد که اثبات‌پذیر در محدوده می‌ماند. فلگ `-no-bounds-checking` کامپایلر همین کار را سراسری انجام می‌دهد، و متن help یادداشت می‌کند اثر کارایی بررسی محدوده معمولاً زیر ۳٪ است - پس این آخرین چاره پس از پروفایلینگ است، نه اولین حرکت.
+
+### بنچمارک صادقانه
+
+- اول گرم کنید، بعد اندازه بگیرید: اولین تکرارها هزینه کش‌ها و راه‌اندازی تنبل را می‌پردازند.
+- ورودی را ثابت کنید؛ بنچمارکی که داده‌اش بین اجراها تغییر می‌کند، داده را اندازه می‌گیرد.
+- کار را زمان بگیرید، نه آماده‌سازی را: کرنومتر را بعد از ساختن ورودی شروع کنید.
+- همان حالت ساخت و همان ماشین را مقایسه کنید.
+- assertion را در برنامه زمان‌گرفته‌شده نگه دارید.
+- اگر تغییری بیرون نویز دیده نمی‌شود، رخ نداده است.
+
+## اشتباهات رایج
+
+| اشتباه | چه اتفاقی می‌افتد | اصلاح |
+|---|---|---|
+| زمان گرفتن از یک ساخت دیباگ | اعداد باینری اشتباه را توصیف می‌کنند | ساخت‌های `-prod` را مقایسه کنید |
+| یک اجرا، یک عدد | نویز «برنده» را تعیین می‌کند | چند بار اجرا کنید، بهترین را بگیرید |
+| گنجاندن آماده‌سازی در ناحیه زمان‌گیری | تجزیه کد تحت آزمون را تحت‌الشعاع قرار می‌دهد | کرنومتر را بعد از آماده‌سازی شروع کنید |
+| بنچمارک بدون assertion | پاسخ‌های سریع و غلط | نتیجه را `assert` کنید |
+| استفاده از `arr.len` به عنوان ظرفیت | تخصیص‌های مجدد غیرمنتظره | با `[]T{cap: n}` رزرو کنید |
+| بهینه‌سازی پیش از پروفایلینگ | زمان صرف کد سرد | `-profile`، سپس بالای فهرست را کار کنید |
+| `-prod` با TinyCC | `tcc is not allowed with -prod` | از gcc یا clang استفاده کنید |
+| `@[direct_array_access]` روی کد ناامن | دسترسی خارج از محدوده دیگر گرفته نمی‌شود | خودتان اندیس‌ها را بررسی کنید |
+
+## مرجع
+
+| مورد | معنی |
+|---|---|
+| `time.new_stopwatch()` | شروع یک تایمر |
+| `sw.elapsed()` | یک `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | دسترسی‌های مدت زمان |
+| `strings.new_builder(cap)` | بافر رشته رشدپذیر |
+| `b.write_string(s)` / `b.str()` | ضمیمه / پایان |
+| `[]T{cap: n}` | آرایه با ظرفیت رزروشده |
+| `-prod` | ساخت انتشار |
+| `-gc none` | بدون جمع‌آورنده زباله |
+| `-profile file.txt` | پروفایل به ازای هر تابع |
+| `-profile-fns a,b` | محدود کردن پروفایلینگ به توابع |
+| `-warn-about-allocs` | هشدار هر جا کد تخصیص می‌دهد |
+| `-no-bounds-checking` | غیرفعال کردن بررسی محدوده به صورت سراسری |
+| `@[inline]` | پیشنهاد inline کردن |
+| `@[direct_array_access]` | بدون بررسی محدوده در آن تابع |
+
+## تمرین‌ها
+
+1. یک جستجوی خطی در برش را بنچمارک کنید، سپس همان کار را با نقشه، و مقایسه کنید - در چه اندازه ورودی نقشه برنده می‌شود؟
+2. یک حلقه `s += part` را با `strings.Builder` بازنویسی کنید و با یک `assert` تأیید کنید نتیجه یکسان است.
+3. `v -profile out.txt` را روی برنامه‌ای از خودتان اجرا کنید و سه تابع با بیشترین زمان کل را نام ببرید.

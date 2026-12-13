@@ -1,24 +1,16 @@
-# The V Roadmap
+# Roadmap V
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+Sebuah jalur melalui buku ini, dari `println` pertama hingga program yang layak Anda tunjukkan kepada orang lain. Setiap langkah menyebutkan bab yang mengajarkannya, jadi roadmap dan buku dapat dibaca bersamaan.
 
-## What a V developer builds
+## Apa yang dibangun seorang developer V
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V adalah bahasa terkompilasi bertipe statis untuk perangkat lunak yang mudah dipelihara, dengan standard library yang mencakup sebagian besar kebutuhan sebuah program. V mengompilasi ke C, sehingga binernya secepat C dan tidak memiliki runtime yang perlu dipasang. Developer memakainya untuk alat command-line, layanan web, utilitas lintas platform, dan perangkat lunak yang harus berbicara dengan C — driver, kernel, grafis, embedded.
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+Perannya sebagian besar adalah pekerjaan bahasa terkompilasi pada umumnya: tulis kode, jaga strukturnya sederhana, uji, profil, kirim satu biner. Yang berbeda di V adalah betapa sedikitnya lapisan antara niat dan kode mesin.
 
-## The path
+## Jalurnya
 
-Work through the stages in order. Each one ends with something you can run.
+Lalui tahapan-tahapan secara berurutan. Setiap tahap berakhir dengan sesuatu yang bisa Anda jalankan.
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,34 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## Pilih jalur
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+Tahapan di atas berlaku untuk setiap program V. Apa yang Anda bangun selanjutnya bergantung pada tujuan Anda memakai V, dan setiap jalur memakai bagian buku yang berbeda.
 
-| Track | What it needs | Where in this book |
+| Jalur | Yang dibutuhkan | Di mana di buku ini |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| Alat CLI | modul `os`, argumen, kode keluar, tes | [Proyek I/O](ch12-io-project.md), [Testing](ch11-testing.md) |
+| Layanan web | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
+| Sistem dan level rendah | memori, unsafe, C interop | [Interop C](ch16-c-interop.md), [Manajemen Memori](ch18-memory-management.md) |
+| Grafis dan game | `gg`, `sokol`, modul UI | [Fitur Lanjutan](ch17-advanced-features.md) |
+| Skrip dan otomasi | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
+| Kompiler dan metaprogramming | comptime `$for`, `$if`, reflection | [Fitur Lanjutan](ch17-advanced-features.md), [Generics](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## Proyek, menurut tingkat kesulitan
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **Penghitung kata** — masukan berupa file, keluaran berupa tabel. Tahap 3.
+2. **API JSON dengan veb dan SQLite** — rute, persistensi, penanganan error.
+   Tahap 3.
+3. **Generator situs statis** — masukan Markdown, keluaran HTML, CLI di sekelilingnya. Buku ini adalah salah satunya.
+4. **Server chat** — goroutine, channel, satu port.
+5. **Harness benchmark** — stopwatch, `v -profile`, dan laporan yang layak Anda tunjukkan. Tahap 4.
 
-## Frequently asked questions
+## Pertanyaan yang sering diajukan
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**Apakah V dipakai di produksi?** V masih pra-1.0 dan bahasanya stabil, tetapi perubahan yang memutus kompatibilitas masih terjadi sebelum pembekuan 1.0, dan standard library bertumbuh setelahnya tanpa memutus kompatibilitas. Pin sebuah versi jika Anda bergantung padanya, dan bersiaplah membaca changelog.
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**Apa keunggulan V sebenarnya?** Program cepat dengan biner kecil, kode yang tetap mudah dibaca, dan pemanggilan C. Jika sebuah proyek adalah alat command-line, layanan, atau bagian mesin yang harus berbicara dengan library C yang sudah ada, di situlah V paling unggul.
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**Bisakah saya memakai V untuk <hal>?** Ada aplikasi veb, UI terminal, program grafis, dan komponen sistem operasi yang ditulis dalam V. Yang belum ada adalah ekosistem paket yang dalam: standard library sudah mencakup banyak hal, dan VPM masih kecil, jadi sisihkan waktu untuk kode yang biasanya tinggal Anda pasang.
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**Berapa lama buku ini dibutuhkan?** Dokumentasi V dirancang untuk dibaca dalam satu akhir pekan; buku ini melangkah lebih jauh, dengan lebih banyak contoh dan alasan di baliknya. Membaca dan menjalankan setiap bab adalah kerja beberapa malam, bukan beberapa jam.

@@ -1,19 +1,17 @@
-# Chapter 23: ORM and Databases
+# অধ্যায় 23: ORM এবং ডেটাবেস
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+বেশিরভাগ প্রোগ্রাম একসময় কিছু সংরক্ষণ করে: একজন user, একটি order, একটি note। স্বাভাবিক উত্তর রিলেশনাল ডেটাবেস, আর V-এর সাথে একটি ORM (object-relational mapping) আসে যা দিয়ে V-তেই query লেখা যায়।
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM **alpha অবস্থায়** আছে: এটি কাজ করে, কিন্তু বদলাবে বলে ধরে নিন।
 
-## What the ORM gives you
+## ORM যা দেয়
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- কয়েকটি SQL ডেটাবেসের জন্য এক সিনট্যাক্স - আজ SQLite, MySQL আর Postgres।
+- V-তে লেখা query, কম্পাইলার যাচাই করে।
+- Parameterised query, তাই ব্যবহারকারীর ইনপুট SQL ইনজেক্ট করতে পারে না।
+- Typed struct হিসেবে ফলাফল - হাতে row parse করতে হয় না।
 
-## Connecting
+## সংযোগ
 
 ```v ignore
 import db.sqlite
@@ -22,12 +20,11 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` উদাহরণ আর টেস্টের জন্য আদর্শ: প্রোগ্রাম শেষ হলে ডেটাবেস মিলিয়ে যায়। আসল অ্যাপ্লিকেশন ফাইল ব্যবহার করে।
 
-## A struct is a table
+## struct-ই টেবিল
 
-Each field is a column, and the struct name is the table name:
+প্রতিটি ফিল্ড একটি কলাম, আর struct-এর নামই টেবিলের নাম:
 
 ```v
 struct Customer {
@@ -38,13 +35,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- ইন্টিজার টাইপের `id` নামের ফিল্ড প্রথমে থাকতে হবে; `@[primary; serial]`
+  এটিকে স্বয়ংক্রিয়ভাবে বাড়া primary key বানায়।
+- `?string` এমন কলাম হয় যা `NULL` হতে পারে।
+- struct-এর উপরে `@[table: 'customers']` টেবিলের নাম বদলায় (ডিফল্ট struct-এর
+  নাম, কেস-সংবেদনশীল)।
 
-## A complete example
+## একটি সম্পূর্ণ উদাহরণ
 
 ```v
 import db.sqlite
@@ -124,55 +121,51 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+প্রতিটি `sql db { ... }` ব্লক একটি এক্সপ্রেশন। ডেটাবেস এরর প্রোপাগেট করতে `!` যোগ করুন (বা `or { ... }` দিয়ে সামলান)।
 
-## Reading the results
+## ফলাফল পড়া
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` ফেরত দেয় `[]Customer` - typed অ্যারে যা লুপ করতে পারেন।
+- `select count from Customer` ফেরত দেয় `int`।
+- `select id, name from Customer` তবুও `[]Customer` ফেরত দেয়; যে ফিল্ড select করেননি সেগুলো তাদের শূন্য মান ধরে রাখে।
+- ঐচ্ছিক ফিল্ড `Option(...)`-এ মোড়া অবস্থায় প্রিন্ট হয় - সেট মানের জন্য `Option('uk')`।
 
-## Query reference
+## Query রেফারেন্স
 
-| Statement | Example |
+| স্টেটমেন্ট | উদাহরণ |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| টেবিল তৈরি | `create table Customer` |
+| সারি ঢোকানো | `insert customer into Customer` |
+| আপডেট | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| ডিলিট | `delete from Customer where name == 'Bob'` |
+| সব select | `select from Customer` |
+| ফিল্টার ও সাজানো | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| গণনা | `select count from Customer` |
+| কিছু কলাম | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+শর্তে V অপারেটর ব্যবহার হয়: `==`, `!=`, `<`, `>`, `&&`, `||`।
 
-## Going deeper
+## আরও গভীরে
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM কম্পাইল টাইমে আপনার ব্লক SQL-এ অনুবাদ করে: struct-এ না থাকা ফিল্ডের নাম রানটাইম নয়, কম্পাইল এরর।
+- পুরনো ফাংশন-কল API (`orm.new_query`, `QueryBuilder`) ডিপ্রিকেটেড এবং 2027-08-17-এর পরে সরানো হবে; নতুন কোডে `sql db { ... }` সিনট্যাক্স ব্যবহার করুন।
+- রেফারেন্স আর ড্রাইভারের তালিকা আছে `vlib/orm/` আর `vlib/db/`-এ।
 
-## Common mistakes
+## সাধারণ ভুল
 
-| Mistake | What happens | Fix |
+| ভুল | যা হয় | সমাধান |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | কম্পাইল এরর: ORM insert requires a variable | আগে struct একটি ভেরিয়েবলে অ্যাসাইন করুন |
+| প্রথমে `id` ফিল্ড না থাকা | ORM যে primary key ব্যবহার করতে পারে তা টেবিলে নেই | `id int @[primary; serial]` দিয়ে শুরু করুন |
+| `!` বা `or` ভোলা | কম্পাইল এরর: the query returns a result | `!` বা `or { ... }` যোগ করুন |
+| `?string`-কে `string` ভাবা | এটি option | `or { '' }` দিয়ে বা match দিয়ে খুলুন |
 
-## Exercises
+## অনুশীলনী
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. title, author আর year সহ `Book` মডেল করুন, দুটি ঢুকিয়ে 2000-এর পরেরগুলো select করুন।
+2. একটি `?string` ফিল্ড যোগ করুন আর যেসব সারিতে তা `none` সেগুলো প্রিন্ট করুন।
+3. একটি সারি আপডেট করে নতুন select দিয়ে পরিবর্তনটি দেখান।
 
-## Next
+## পরবর্তী
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[অধ্যায় 24: ফরমাল ভেরিফিকেশন এবং V](ch24-formal-verification.md)

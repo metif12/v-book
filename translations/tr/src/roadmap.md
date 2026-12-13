@@ -1,24 +1,16 @@
-# The V Roadmap
+# V Yol Haritası
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+Bu kitap boyunca bir yol: ilk `println`'den, başkasının önüne koyacağınız bir programa. Her adım, onu öğreten bölümü adlandırır; böylece yol haritası ve kitap birlikte okunabilir.
 
-## What a V developer builds
+## Bir V geliştiricisi ne inşa eder
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V, standart kütüphanesi bir programın ihtiyaç duyduğu şeylerin çoğunu kapsayan, bakımı yapılabilir yazılımlar için statik tipli, derlenmiş bir dildir. C'ye derlenir, bu yüzden ikili dosyalar C kadar hızlıdır ve kurulacak bir çalışma zamanı yoktur. Geliştiriciler onu komut satırı araçları, web servisleri, platformlar arası yardımcı programlar ve C ile konuşması gereken yazılımlar için kullanır — sürücüler, çekirdekler, grafikler, gömülü sistemler.
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+Rol çoğunlukla herhangi bir derlenmiş dilin işidir: kodu yaz, yapıyı basit tut, test et, profil çıkar, tek bir ikili dosya gönder. V'de değişen şey, niyet ile makine kodu arasında ne kadar az şeyin durduğudur.
 
-## The path
+## Yol
 
-Work through the stages in order. Each one ends with something you can run.
+Aşamaları sırayla tamamlayın. Her biri çalıştırabileceğiniz bir şeyle biter.
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,48 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## Bir izlek seçin
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+Yukarıdaki aşamalar her V programında ortaktır. Sonra ne inşa edeceğiniz V'yi ne için kullanmak istediğinize bağlıdır ve her izlek kitabın farklı bölümlerini yeniden kullanır.
 
-| Track | What it needs | Where in this book |
+| İzlek | Neye ihtiyaç duyar | Bu kitapta nerede |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| Komut satırı araçları | `os` modülü, argümanlar, çıkış kodları, testler | [I/O Projesi](ch12-io-project.md), [Test Etme](ch11-testing.md) |
+| Web servisleri | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
+| Sistemler ve alt seviye | bellek, unsafe, C birlikte çalışma | [C Birlikte Çalışma](ch16-c-interop.md), [Bellek Yönetimi](ch18-memory-management.md) |
+| Grafikler ve oyunlar | `gg`, `sokol`, UI modülü | [Gelişmiş Özellikler](ch17-advanced-features.md) |
+| Script'ler ve otomasyon | `.vsh`, `os.exec`, `os.system` | [Araçlar](ch19-tooling.md) |
+| Derleyiciler ve üst programlama | comptime `$for`, `$if`, reflection | [Gelişmiş Özellikler](ch17-advanced-features.md), [Generics](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## Projeler, zorluk sırasına göre
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **Bir kelime sayacı** — bir dosya girer, bir tablo çıkar. Aşama 3.
+2. **veb ve SQLite ile bir JSON API** — rotalar, kalıcılık, hata yönetimi.
+   Aşama 3.
+3. **Bir statik site üreticisi** — Markdown girer, HTML çıkar, etrafında bir CLI.
+   Bu kitap bunlardan biridir.
+4. **Bir sohbet sunucusu** — goroutine'ler, kanallar, tek port.
+5. **Bir benchmark düzeneği** — kronometreler, `v -profile` ve birine
+   göstereceğiniz bir rapor. Aşama 4.
 
-## Frequently asked questions
+## Sıkça sorulan sorular
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**V üretimde kullanılıyor mu?** V 1.0 öncesidir ve dil kararlıdır, ancak 1.0
+donmasından önce hâlâ kırıcı değişiklikler olur ve standart kütüphane sonrasında
+kırmadan büyür. Bir sürüme bağlıysanız sürümü sabitleyin ve bir değişiklik
+günlüğü okumayı bekleyin.
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**V aslında neyi iyi yapar?** Küçük ikili dosyalarla hızlı programları, okunabilir
+kalan kodu ve C'yi çağırmayı. Bir proje bir komut satırı aracı, bir servis ya da
+mevcut bir C kütüphanesiyle konuşması gereken bir makine parçasıysa V en iyi
+oradadır.
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**V'yi <thing> için kullanabilir miyim?** V ile yazılmış veb uygulamaları, terminal
+UI'ları, grafik programları ve işletim sistemi bileşenleri var. Henüz olmayan şey
+derin bir paket ekosistemidir: standart kütüphane çok şeyi kapsar ve VPM küçüktür,
+bu yüzden normalde kuracağınız kod için zaman ayırın.
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**Bu kitap ne kadar sürer?** V'nin dokümantasyonu bir hafta sonunda okunacak
+şekilde tasarlanmıştır; bu kitap daha ileri gider: daha çok örnek ve arkalarındaki
+gerekçelerle. Her bölümü okuyup çalıştırmak birkaç saat değil, birkaç akşam
+sürer.

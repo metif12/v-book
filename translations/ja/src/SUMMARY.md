@@ -2,7 +2,7 @@
 
 [はじめに](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[Vロードマップ](roadmap.md)
 
 # 第I部：はじめに
 
@@ -64,10 +64,10 @@
 - [第18章：メモリ管理の詳細](ch18-memory-management.md)
 - [第19章：ツール](ch19-tooling.md)
 - [第20章：最終プロジェクト：Webアプリケーション](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [第21章：クロスコンパイルとデプロイ](ch21-cross-compilation-and-deployment.md)
+- [第22章：パフォーマンスとベンチマーク](ch22-performance-and-benchmarking.md)
+- [第23章：ORMとデータベース](ch23-orm.md)
+- [第24章：形式検証とV](ch24-formal-verification.md)
 
 # 付録
 
@@ -78,4 +78,4 @@
 - [付録E：VとCの相互運用リファレンス](appendix-e-c-interop-reference.md)
 - [付録F：翻訳](appendix-f-translations.md)
 - [付録G：Vの作られ方](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [付録H：演習](appendix-h-exercises.md)

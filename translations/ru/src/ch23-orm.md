@@ -1,19 +1,19 @@
-# Chapter 23: ORM and Databases
+# Глава 23: ORM и базы данных
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+Большинство программ в конце концов что-то хранят: пользователя, заказ, заметку. Обычный
+ответ - реляционная база данных, и V поставляется с ORM (объектно-реляционным
+отображением), которое позволяет писать запросы на самом V.
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM находится в **альфа-состоянии**: он работает, но ожидайте изменений.
 
-## What the ORM gives you
+## Что даёт ORM
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- Один синтаксис для нескольких SQL-баз - сегодня SQLite, MySQL и Postgres.
+- Запросы, написанные на V и проверенные компилятором.
+- Параметризованные запросы, поэтому пользовательский ввод не может внедрить SQL.
+- Результаты в виде типизированных структур - без ручного разбора строк.
 
-## Connecting
+## Подключение
 
 ```v ignore
 import db.sqlite
@@ -22,12 +22,12 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` идеален для примеров и тестов: база исчезает, когда программа
+завершается. Настоящее приложение использует файл.
 
-## A struct is a table
+## Структура - это таблица
 
-Each field is a column, and the struct name is the table name:
+Каждое поле - столбец, а имя структуры - имя таблицы:
 
 ```v
 struct Customer {
@@ -38,13 +38,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- Поле `id` целочисленного типа должно быть первым; `@[primary; serial]`
+  делает его автоинкрементным первичным ключом.
+- `?string` становится столбцом, который может быть `NULL`.
+- `@[table: 'customers']` над структурой переименовывает таблицу (по умолчанию
+  используется имя структуры с учётом регистра).
 
-## A complete example
+## Полный пример
 
 ```v
 import db.sqlite
@@ -124,55 +124,55 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+Каждый блок `sql db { ... }` - выражение. Добавьте `!`, чтобы распространить ошибку
+базы данных (или обработайте её через `or { ... }`).
 
-## Reading the results
+## Чтение результатов
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` возвращает `[]Customer` - типизированный массив, по которому можно итерировать.
+- `select count from Customer` возвращает `int`.
+- `select id, name from Customer` всё равно возвращает `[]Customer`; поля, которые вы
+  не выбрали, сохраняют нулевые значения.
+- Необязательное поле печатается обёрнутым в `Option(...)` - `Option('uk')` для заданного значения.
 
-## Query reference
+## Справочник запросов
 
-| Statement | Example |
+| Оператор | Пример |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| Создать таблицу | `create table Customer` |
+| Вставить строку | `insert customer into Customer` |
+| Обновить | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| Удалить | `delete from Customer where name == 'Bob'` |
+| Выбрать всё | `select from Customer` |
+| Фильтр и сортировка | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| Подсчёт | `select count from Customer` |
+| Некоторые столбцы | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+Условия используют операторы V: `==`, `!=`, `<`, `>`, `&&`, `||`.
 
-## Going deeper
+## Глубже
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM переводит ваш блок в SQL во время компиляции: имя поля, которого нет у
+  структуры, - ошибка компиляции, а не времени выполнения.
+- Старый API вызовов функций (`orm.new_query`, `QueryBuilder`) устарел и
+  будет удалён после 2027-08-17; для нового кода используйте синтаксис `sql db { ... }`.
+- Справочник и список драйверов живут в `vlib/orm/` и `vlib/db/`.
 
-## Common mistakes
+## Частые ошибки
 
-| Mistake | What happens | Fix |
+| Ошибка | Что происходит | Исправление |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | Ошибка компиляции: ORM insert требует переменную | Сначала присвойте структуру переменной |
+| Нет поля `id` первым | У таблицы нет первичного ключа, который может использовать ORM | Начните с `id int @[primary; serial]` |
+| Забыты `!` или `or` | Ошибка компиляции: запрос возвращает result | Добавьте `!` или `or { ... }` |
+| `?string` трактуется как `string` | Это option | Разверните через `or { '' }` или match |
 
-## Exercises
+## Упражнения
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. Смоделируйте `Book` с заголовком, автором и годом, вставьте две книги и выберите те, что после 2000 года.
+2. Добавьте поле `?string` и напечатайте строки, где оно `none`.
+3. Обновите строку и покажите изменение новым select.
 
-## Next
+## Далее
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[Глава 24: Формальная верификация и V](ch24-formal-verification.md)

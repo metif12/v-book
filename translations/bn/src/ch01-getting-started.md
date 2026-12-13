@@ -1,108 +1,32 @@
-# Chapter 1: Getting Started
+# অধ্যায় 1: শুরু করা
 
-Let's start your V journey! There's a lot to learn, but every journey starts with a small step. In this chapter, you'll learn how to:
+এই অধ্যায়ে V আপনার মেশিনে বসানো হবে এবং আপনার প্রথম প্রোগ্রামগুলো চলবে। এখানে কিছুই ধরে নেওয়া হয় না যে আপনি V জানেন - এমনকি আগে কোড লিখেছেনও।
 
-- Install V on your system
-- Write a "Hello, World!" program
-- Use the V compiler and its commands
-- Create a V project
+## যা শিখবেন
 
-## Installation
+- [ইনস্টলেশন](ch01-01-installation.md) - সোর্স থেকে V বিল্ড করুন, PATH-এ বসান, আপডেট করুন।
+- [হ্যালো, ওয়ার্ল্ড!](ch01-02-hello-world.md) - প্রথম প্রোগ্রাম, আর এর প্রতিটি শব্দের অর্থ।
+- [হ্যালো, V!](ch01-03-hello-v.md) - ভেরিয়েবল এবং স্ট্রিং ইন্টারপোলেশন।
 
-V is built from source, which takes a few seconds and needs a working `git` and a C toolchain ([the full instructions are their own lesson](ch01-01-installation.md)):
-
-```bash
-git clone --depth=1 https://github.com/vlang/v
-cd v
-make
-```
-
-On Windows run `makev.bat` instead of `make`. Then put V on the PATH with `sudo ./v symlink` — or `v symlink` from an administrative shell on Windows — and restart your shell.
-
-## Verifying the installation
-
-After installation, verify V is working:
+## যে কমান্ডগুলো লাগবে
 
 ```bash
-v version
+v version      # which compiler am I running?
+v run hello.v  # compile and run a file
+v up           # update V to the latest version
+v symlink      # put v on the PATH (once)
 ```
 
-You should see output like:
+## এই অধ্যায় কীভাবে পড়বেন
 
-```
-V 0.5.2
-```
+- **V-তে প্রথমবার:** আগে ইনস্টল করুন, তারপর প্রতিটি উদাহরণ কপি না করে নিজে টাইপ করুন - ভুলগুলোই আপনাকে এরর মেসেজ শেখায়।
+- **অভিজ্ঞ প্রোগ্রামার:** ইনস্টলেশন পৃষ্ঠার রেফারেন্স টেবিলগুলোই যথেষ্ট; V-নির্দিষ্ট খুঁটিনাটির জন্য হ্যালো, V!-তে ঝাঁপ দিন।
+- **C টুলচেইন ইনস্টল নেই:** ইনস্টলেশন পৃষ্ঠায় প্রতিটি প্ল্যাটফর্মে কী দরকার তা আছে।
 
-## Hello, World!
+## সারসংক্ষেপ
 
-Now let's write our first V program. Create a file called `main.v`:
+শেষে আপনার হাতে একটি কাজ করা কম্পাইলার আর দুটি প্রোগ্রাম থাকবে। পরের অধ্যায় সেটিকে একটি আসল প্রজেক্টে পরিণত করবে।
 
-```v
-fn main() {
-    println('Hello, World!')
-}
-```
-```output
-Hello, World!
-```
+## পরবর্তী
 
-Run it:
-
-```bash
-v run main.v
-```
-
-You should see:
-
-```
-Hello, World!
-```
-
-Congratulations! You've written and run your first V program.
-
-## Hello, V!
-
-Let's look at a slightly more interesting example:
-
-```v
-fn main() {
-    name := 'V'
-    println('Hello, ${name}!')
-    println('${name} is a great language.')
-}
-```
-```output
-Hello, V!
-V is a great language.
-```
-
-Run it:
-
-```bash
-v run main.v
-```
-
-Output:
-
-```
-Hello, V!
-V is a great language.
-```
-
-## The V compiler
-
-The V compiler is invoked with the `v` command. Common commands:
-
-| Command | Description |
-|---------|-------------|
-| `v run file.v` | Compile and run a V file |
-| `v file.v` | Compile a V file to an executable |
-| `v fmt -w file.v` | Format a V file in place |
-| `v test .` | Run the `_test.v` files of a directory |
-| `v doc strings` | Generate the documentation of a module |
-| `v doctor` | Print system details for a bug report |
-| `v up` | Update V to the latest version |
-
-## Summary
-
-In this chapter, you learned how to install V, write a "Hello, World!" program, and use the V compiler. In the next chapter, we'll look at how to structure a V project.
+[অধ্যায় 2: প্রজেক্ট তৈরি](ch02-building-a-project.md)

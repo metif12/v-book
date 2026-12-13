@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# v fmtによるフォーマット
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+ツールが強制するようになれば、フォーマットはもうスタイルではありません。`v fmt`はVファイルを正規の形に書き換え、Vのツールチェーンはすべてのファイルがその形であることを期待します：コンパイラ、`v vet`、標準ライブラリがすべてそれに合意しています。
 
-## Running it
+## 実行する
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt`はファイルかディレクトリを読み、フォーマット済みのソースを標準出力に書きます。ファイルを変更するには`-w`を渡します：
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+何も触らずにチェックするには - CIジョブが欲しがる形 - `-verify`、またはより手早い`-c`を使います：
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+ドキュメントは、保存のたびに`v fmt -w`が走るようにエディタを設定することを勧めています。実行は安く、ふつう30ミリ秒未満なので、待つものはありません。
 
-## What it fixes
+## 何を直すか
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+インデントはタブ、二項演算子の前後にはスペース、カンマの後ろにはスペース1つ、宣言の間には空行。チェックに失敗するファイルは、他の誰かが読めないファイルです：
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## Vが強制するスタイル
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
-  `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- インデントはタブです。
+- フィールドの整列は`v fmt`に任せます：同じstructの連続した行が揃います。
+- 短い関数は、本体全体が1つの文で100桁に収まるなら、波括弧を同じ行に残せます：
+  `fn add(a int, b int) int { return a + b }`。
+- 文字列リテラルはシングルクォートでもダブルクォートでもかまいません。中にシングルクォートを含む文字列はダブルクォートを使います。
+- インポートはグループ化します：標準ライブラリが先、次にサードパーティ。
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+決して触れてほしくないブロック - 手で並べた表、意図的な空白を含む文字列 - はコメントで囲みます：
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet`は別のコマンドです：疑わしい構文 - 隠された変数、使われていない結果 - を報告し、形ではなく正しさに関わります。
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet`はコンパイラ自身の静的チェックをファイルやディレクトリに対して実行します：
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet`は`v test`の前に走らせるチェックです。コンパイラが無視してよい種類の間違いを捕まえてくれるからです。
 
-## Editor integration
+## エディタ連携
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+ほとんどのエディタは1つの設定で保存時にフォーマットします。探すべき設定は`v fmt -w`です。大事なルールはどこでも同じです：手でフォーマットせず、プルリクエストを開く前に`v fmt -verify .`を実行すること。
 
-## Exercises
+## 演習
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. タブとスペースが混ざったファイルを用意し、`v fmt -w`を実行してから結果を`git diff`してください。
+2. 自分のプロジェクトで`v fmt -verify .`を実行し、出力に注目してください。
+3. ブロックを`// vfmt off`と`// vfmt on`で囲み、`v fmt -w`を実行して、ブロックが形を保ったことを確認してください。
+4. 使われていない変数があるファイルに`v vet`を実行し、何と言うか読んでください。

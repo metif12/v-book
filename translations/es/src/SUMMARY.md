@@ -2,7 +2,7 @@
 
 [Introducción](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[La Hoja de Ruta de V](roadmap.md)
 
 # Parte I: Primeros Pasos
 
@@ -64,10 +64,10 @@
 - [Capítulo 18: Gestión de Memoria en Profundidad](ch18-memory-management.md)
 - [Capítulo 19: Herramientas](ch19-tooling.md)
 - [Capítulo 20: Proyecto Final: Aplicación Web](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Capítulo 21: Compilación Cruzada y Despliegue](ch21-cross-compilation-and-deployment.md)
+- [Capítulo 22: Rendimiento y Benchmarking](ch22-performance-and-benchmarking.md)
+- [Capítulo 23: ORM y Bases de Datos](ch23-orm.md)
+- [Capítulo 24: Verificación Formal y V](ch24-formal-verification.md)
 
 # Apéndices
 
@@ -78,4 +78,4 @@
 - [Apéndice E: Referencia de Interoperabilidad entre V y C](appendix-e-c-interop-reference.md)
 - [Apéndice F: Traducciones](appendix-f-translations.md)
 - [Apéndice G: Cómo se Hace V](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [Apéndice H: Ejercicios](appendix-h-exercises.md)

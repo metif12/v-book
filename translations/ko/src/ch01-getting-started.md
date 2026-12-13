@@ -1,108 +1,32 @@
-# Chapter 1: Getting Started
+# Chapter 1: 시작하기
 
-Let's start your V journey! There's a lot to learn, but every journey starts with a small step. In this chapter, you'll learn how to:
+이 장에서는 V를 여러분의 컴퓨터에 설치하고 첫 프로그램을 실행합니다. 여기서는 V를 안다고 가정하지 않습니다 - 코드를 작성해 본 적이 있다고도 가정하지 않습니다.
 
-- Install V on your system
-- Write a "Hello, World!" program
-- Use the V compiler and its commands
-- Create a V project
+## 배우게 될 것
 
-## Installation
+- [설치](ch01-01-installation.md) - 소스에서 V를 빌드하고, PATH에 넣고, 업데이트하기.
+- [Hello, World!](ch01-02-hello-world.md) - 첫 프로그램, 그리고 그 안의 각 단어가 의미하는 것.
+- [Hello, V!](ch01-03-hello-v.md) - 변수와 문자열 보간.
 
-V is built from source, which takes a few seconds and needs a working `git` and a C toolchain ([the full instructions are their own lesson](ch01-01-installation.md)):
-
-```bash
-git clone --depth=1 https://github.com/vlang/v
-cd v
-make
-```
-
-On Windows run `makev.bat` instead of `make`. Then put V on the PATH with `sudo ./v symlink` — or `v symlink` from an administrative shell on Windows — and restart your shell.
-
-## Verifying the installation
-
-After installation, verify V is working:
+## 필요한 명령어
 
 ```bash
-v version
+v version      # which compiler am I running?
+v run hello.v  # compile and run a file
+v up           # update V to the latest version
+v symlink      # put v on the PATH (once)
 ```
 
-You should see output like:
+## 이 장을 읽는 방법
 
-```
-V 0.5.2
-```
+- **V가 처음이라면:** 먼저 설치하고, 예제는 복사하지 말고 직접 타이핑하세요 - 오타가 에러 메시지를 가르쳐 줍니다.
+- **경험 있는 프로그래머라면:** Installation 페이지의 참조 표만으로 충분합니다. V 특유의 세부 사항은 Hello, V!로 건너뛰세요.
+- **C 툴체인이 설치되어 있지 않다면:** Installation 페이지가 각 플랫폼에 필요한 것을 다룹니다.
 
-## Hello, World!
+## 요약
 
-Now let's write our first V program. Create a file called `main.v`:
+이 장을 마치면 동작하는 컴파일러와 두 개의 프로그램을 갖게 됩니다. 다음 장에서는 그것을 실제 프로젝트로 발전시킵니다.
 
-```v
-fn main() {
-    println('Hello, World!')
-}
-```
-```output
-Hello, World!
-```
+## 다음
 
-Run it:
-
-```bash
-v run main.v
-```
-
-You should see:
-
-```
-Hello, World!
-```
-
-Congratulations! You've written and run your first V program.
-
-## Hello, V!
-
-Let's look at a slightly more interesting example:
-
-```v
-fn main() {
-    name := 'V'
-    println('Hello, ${name}!')
-    println('${name} is a great language.')
-}
-```
-```output
-Hello, V!
-V is a great language.
-```
-
-Run it:
-
-```bash
-v run main.v
-```
-
-Output:
-
-```
-Hello, V!
-V is a great language.
-```
-
-## The V compiler
-
-The V compiler is invoked with the `v` command. Common commands:
-
-| Command | Description |
-|---------|-------------|
-| `v run file.v` | Compile and run a V file |
-| `v file.v` | Compile a V file to an executable |
-| `v fmt -w file.v` | Format a V file in place |
-| `v test .` | Run the `_test.v` files of a directory |
-| `v doc strings` | Generate the documentation of a module |
-| `v doctor` | Print system details for a bug report |
-| `v up` | Update V to the latest version |
-
-## Summary
-
-In this chapter, you learned how to install V, write a "Hello, World!" program, and use the V compiler. In the next chapter, we'll look at how to structure a V project.
+[Chapter 2: 프로젝트 구성하기](ch02-building-a-project.md)

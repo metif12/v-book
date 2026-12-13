@@ -2,7 +2,7 @@
 
 [تعارف](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[V کا روڈ میپ](roadmap.md)
 
 # حصہ اول: آغاز
 
@@ -64,10 +64,10 @@
 - [باب ۱۸: میموری مینجمنٹ گہرا جائزہ](ch18-memory-management.md)
 - [باب ۱۹: ٹولنگ](ch19-tooling.md)
 - [باب ۲۰: حتمی پروجیکٹ: ویب ایپلیکیشن](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [باب ۲۱: کراس کمپائلیشن اور تعیناتی](ch21-cross-compilation-and-deployment.md)
+- [باب ۲۲: کارکردگی اور بینچ مارکنگ](ch22-performance-and-benchmarking.md)
+- [باب ۲۳: ORM اور ڈیٹا بیسز](ch23-orm.md)
+- [باب ۲۴: رسمی تصدیق اور V](ch24-formal-verification.md)
 
 # ضمائم
 
@@ -78,4 +78,4 @@
 - [ضمیمہ E: V اور C انٹراپ کا حوالہ](appendix-e-c-interop-reference.md)
 - [ضمیمہ F: ترجمے](appendix-f-translations.md)
 - [ضمیمہ G: V کیسے بنایا گیا](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [ضمیمہ H: مشقیں](appendix-h-exercises.md)

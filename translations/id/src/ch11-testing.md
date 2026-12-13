@@ -1,47 +1,54 @@
-# Chapter 11: Testing
+# Bab 11: Testing
 
-V's test framework is built in: a `_test.v` file, functions that start with `test_`, and one command. There is no test runner to install, no assertion library to choose, and no test doubles to wire.
+Framework test V sudah bawaan: file `_test.v`, fungsi yang diawali
+`test_`, dan satu perintah. Tidak ada test runner yang perlu dipasang, tidak ada
+library assertion yang perlu dipilih, dan tidak ada test double yang perlu dirangkai.
 
-## The shape of a test
+## Bentuk sebuah test
 
-A test lives in a file whose name ends in `_test.v`, in a function whose name starts with `test_`:
+Test berada di file yang namanya berakhiran `_test.v`, di fungsi yang namanya
+diawali `test_`:
 
 ```v ignore
 // math_test.v
 module main
 
 fn add(a int, b int) int {
-	return a + b
+    return a + b
 }
 
 fn test_add() {
-	assert add(2, 3) == 5
-	assert add(-1, 1) == 0
+    assert add(2, 3) == 5
+    assert add(-1, 1) == 0
 }
 ```
 
-Run the file, or the directory:
+Jalankan file-nya, atau direktorinya:
 
 ```bash
 v math_test.v
 v test .
 ```
 
-A `_test.v` file is compiled as its own program, so it does not affect the normal build at all. That is also why every example in this chapter is a plain `main.v` when it can be: the interesting part — what is being asserted — is the same either way.
+File `_test.v` dikompilasi sebagai program tersendiri, jadi sama sekali tidak
+memengaruhi build normal. `v test .` menelusuri pohon direktori dan menjalankan setiap
+file `_test.v` di bawahnya.
 
-## What an assert prints
+## Apa yang dicetak assert
 
-An `assert` checks that its expression is true, and when it fails the program aborts. The values on each side of a comparison are printed, so an unexpected value names itself:
+`assert` memeriksa bahwa ekspresinya benar, dan ketika gagal program
+dibatalkan. Nilai di setiap sisi perbandingan dicetak, jadi nilai yang tak terduga
+menyebut dirinya sendiri:
 
 ```v
 fn parse_size(text string) int {
-	assert text.len > 0, 'the size must not be empty'
-	return text.int()
+    assert text.len > 0, 'the size must not be empty'
+    return text.int()
 }
 
 fn main() {
-	println(parse_size('42'))
-	println(parse_size('7'))
+    println(parse_size('42'))
+    println(parse_size('7'))
 }
 ```
 ```output
@@ -49,103 +56,166 @@ fn main() {
 7
 ```
 
-That passes, so run it against something that fails and read the report. The extra message is any string expression, so it can interpolate the loop variable:
-
-```v ignore
-for i in 0 .. 100 {
-	assert i * 2 < 75 + 10, 'assertion failed for i: ${i}'
-}
-```
-
-## Asserts that keep going
-
-While prototyping, an assert that aborts hides everything after the first failure. Tag the function with `@[assert_continues]` and every failing assert prints and the function carries on:
-
-```v ignore
-@[assert_continues]
-fn check(values []int) {
-	assert values.len > 2
-	assert values[0] == 0
-}
-
-fn main() {
-	check([1, 2])
-}
-```
+Itu lulus. Assert yang gagal melaporkan ekspresinya, kedua nilainya, dan pesan Anda.
+Untuk `assert i < 1, 'assertion failed for i: ${i}'` dengan `i = 1`:
 
 ```console
-FAIL: fn main.check: assert values.len > 2
-FAIL: fn main.check: assert values[0] == 0
+FAIL: fn main.main: assert i < 1, 'assertion failed for i: ${i}'
+   left value: i = 1
+  right value: 1
+      message: assertion failed for i: 1
+V panic: Assertion failed...
 ```
 
-The command line flag `-assert continues` does the same for every assert in the program, which is what you want while chasing a failing invariant.
+Pesannya adalah ekspresi string apa pun, jadi ia bisa menginterpolasi variabel loop.
 
-> **Note**
-> Every `assert` is removed when the program is compiled with `-prod`. Asserts document an invariant during development; they are not a validation layer, and production builds leave them out.
+## File test secara detail
 
-## Test files in detail
+File test biasanya mendeklarasikan modul yang sama dengan kode yang diujinya, sehingga bisa
+memanggil fungsi privat:
 
-Two kinds exist, and the difference is what a test can reach:
+```v ignore
+// math_test.v
+module main
 
-- **Internal** tests declare the same module as the code they test — `module main` next to a `module main` program — so they can call private functions. Most of your tests are internal.
-- **External** tests import the module they test, so they see only the public API. They are what a module ships to prove its public surface.
-
-A test file may also define `testsuite_begin` and `testsuite_end`, which run before and after all the other tests — the place to open a shared fixture and close it again.
-
-## Tests that can fail
-
-A test function may return an error. If the error propagates out of the function, the test fails, which makes it possible to test the failure path without asserting on the error's type:
-
-```v
-import strconv
-
-fn parse_pair(text string) !(int, int) {
-	parts := text.split('-')
-	if parts.len != 2 {
-		return error('expected exactly two numbers')
-	}
-	return strconv.atoi(parts[0])!, strconv.atoi(parts[1])!
-}
-
-fn main() {
-	a, b := parse_pair('12-34') or { panic(err) }
-	println('${a} ${b}')
-	parse_pair('1') or { println('rejected: ${err.msg()}') }
+fn test_add() {
+    assert add(2, 3) == 5
 }
 ```
-```output
-12 34
-rejected: expected exactly two numbers
+
+Dua fungsi berjalan di sekitar seluruh suite: `testsuite_begin` sebelum test
+pertama dan `testsuite_end` setelah yang terakhir - tempat membuka fixture bersama
+lalu menutupnya lagi.
+
+Fungsi test boleh mengembalikan error. Jika error itu keluar dari
+fungsi, test-nya gagal, yang memungkinkan pengujian jalur kegagalan
+tanpa meng-assert tipe error-nya:
+
+```v ignore
+// suite_test.v
+module main
+
+import os
+
+fn test_reads_fixture() ! {
+    content := os.read_file('testdata/input.txt')!
+    assert content.len > 0
+}
 ```
 
-## Test data
-
-A folder named `testdata` next to your `_test.v` files is ignored by the test runner, so it can hold fixtures: text files to parse, V sources that are deliberately broken, and anything else a test needs to read. `@VEXE` holds the path to the compiler, so a test can even start a second test file of its own:
+Folder bernama `testdata` di samping file `_test.v` Anda diabaikan test
+runner, jadi ia bisa menyimpan fixture: file teks untuk di-parse, sumber V yang
+sengaja rusak, dan apa pun yang perlu dibaca sebuah test. `@VEXE` menyimpan
+path ke kompiler, sehingga test bisa menemukan toolchain tempat ia berjalan:
 
 ```v ignore
 import os
 
-fn test_subtest() {
-	res := os.exec([@VEXE, 'bad_input_test.v'])
-	assert res.exit_code == 1
-	assert res.output.contains('bad input')
+fn test_compiler_exists() {
+    assert os.exists(@VEXE)
 }
 ```
 
-## Running a subset
+## Menjalankan sebagian
 
 ```bash
 v test .                          # everything below this folder
-v test mymodule                   # one module
+v test math_test.v                # one file
 v -stats test .                   # per-test timing and assertion counts
-v test . -run-only test_parse*    # only the matching glob pattern
+v test . -run-only test_add       # only the matching glob pattern
 ```
 
-`-run-only` takes a comma separated list of glob patterns, and a `_test.v` file with no matching function is skipped entirely.
+`-run-only` menerima daftar pola glob yang dipisahkan koma. Tanpa wildcard,
+pola mencocokkan nama test secara persis; `test_add*` mencocokkan `test_add` dan
+`test_add_negative`. File `_test.v` tanpa fungsi yang cocok dilewati
+sepenuhnya.
 
-## Exercises
+`-stats` melaporkan setiap test berdasarkan nama, waktunya, dan berapa banyak assertion yang dibuatnya:
 
-1. Write a `_test.v` file for a function you wrote earlier, with a test for the failure path.
-2. Tag a test function `@[assert_continues]`, give it three asserts that all fail, and read the whole report.
-3. Build a program with `-prod` that contains an `assert` and confirm the assert is gone from the binary.
-4. Add a `testdata/` folder with a fixture file, and read it from a test.
+```console
+OK    [1/3]     0.000 ms     1 assert | main.test_add()
+OK    [2/3]     0.000 ms     1 assert | main.test_add_negative()
+FAIL  [3/3]     0.000 ms     1 assert | main.test_fails_on_purpose()
+```
+
+## Menyelam lebih dalam
+
+**Assert bisa terus berjalan.** Saat prototipe, assert yang membatalkan menyembunyikan
+semua setelah kegagalan pertama. Tandai fungsinya dengan
+`@[assert_continues]` dan setiap assert yang gagal tercetak sementara fungsinya
+terus berjalan:
+
+```v
+@[assert_continues]
+fn check(values []int) {
+    assert values.len > 2
+    assert values[0] == 1
+}
+
+fn main() {
+    check([1, 2, 3])
+    println('all checks done')
+}
+```
+```output
+all checks done
+```
+
+Run yang gagal melaporkan setiap assert alih-alih berhenti di yang pertama:
+
+```console
+FAIL: fn main.check: assert values.len > 2
+   left value: values.len = 2
+  right value: 2
+FAIL: fn main.check: assert values[0] == 0
+   left value: values[0] = 1
+  right value: 0
+```
+
+Atribut itu juga bekerja di fungsi test: test yang gagal dengannya melaporkan
+setiap assert yang gagal, bukan hanya yang pertama.
+
+**Assert hilang dari build produksi.** Setiap `assert` dihapus ketika
+program dikompilasi dengan `-prod`. Assert mendokumentasikan invarian selama
+pengembangan; mereka bukan lapisan validasi. Program yang mengandalkan
+assert untuk menolak input buruk tidak punya pemeriksaan semacam itu di produksi.
+
+**`-stats` menghitung assertion per test.** Angka dalam laporan adalah jumlah
+assert yang berjalan di fungsi itu, cara cepat menemukan test yang
+return lebih awal.
+
+## Kesalahan umum
+
+| Kesalahan | Yang terjadi | Perbaikan |
+|---|---|---|
+| File tidak bernama `_test.v` | `v test` mengabaikannya | Ganti nama menjadi `name_test.v` |
+| Fungsi tidak bernama `test_` | Ia tidak dijalankan | Awali dengan `test_` |
+| `v -assert continues` | Opsi tidak dikenal | Pakai `@[assert_continues]` |
+| Mengandalkan assert di produksi | `-prod` menghapusnya | Validasi secara eksplisit |
+| Test mengembalikan error tanpa sengaja | Test gagal dengan "failed propagation" | Tangani, atau assert padanya |
+| Assert tanpa pesan | Laporan hanya menampilkan ekspresinya | Tambahkan `, 'context ${x}'` |
+
+## Referensi
+
+| Bentuk | Arti |
+|---|---|
+| `_test.v` | Akhiran yang menandai file test |
+| `fn test_name()` | Fungsi test |
+| `assert cond, 'message'` | Periksa, batalkan jika gagal |
+| `@[assert_continues]` | Laporkan setiap kegagalan dan lanjutkan |
+| `testsuite_begin` / `testsuite_end` | Berjalan sebelum/sesudah suite |
+| `testdata/` | Folder fixture yang diabaikan runner |
+| `@VEXE` | Path ke kompiler V |
+| `v test .` | Jalankan semua test di bawah sebuah direktori |
+| `v test file_test.v` | Jalankan satu file test |
+| `v -stats test .` | Waktu dan jumlah assertion per test |
+| `v test . -run-only PAT` | Hanya jalankan test yang cocok |
+| `-prod` | Menghapus semua assert |
+
+## Latihan
+
+1. Tulis file `_test.v` untuk fungsi yang Anda tulis sebelumnya, dengan satu test untuk
+   jalur sukses dan satu untuk jalur gagal.
+2. Tandai fungsi test `@[assert_continues]`, beri tiga assert yang semuanya
+   gagal, dan baca seluruh laporannya.
+3. Tambahkan folder `testdata/` dengan file fixture, dan baca dari sebuah test.

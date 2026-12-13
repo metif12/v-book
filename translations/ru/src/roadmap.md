@@ -1,24 +1,16 @@
-# The V Roadmap
+# Дорожная карта V
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+Путь через эту книгу, от первого `println` до программы, которую вы покажете другим. Каждый шаг называет главу, которая ему учит, поэтому дорожную карту и книгу можно читать вместе.
 
-## What a V developer builds
+## Что создаёт разработчик на V
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V — статически типизированный компилируемый язык для поддерживаемого программного обеспечения, со стандартной библиотекой, покрывающей большую часть того, что нужно программе. Он компилируется в C, поэтому бинарники так же быстры, как C, и не требуют установки рантайма. Разработчики используют его для инструментов командной строки, веб-сервисов, кроссплатформенных утилит и программ, которым нужно общаться с C: драйверов, ядер, графики, встраиваемых систем.
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+Роль в основном та же, что и у любого компилируемого языка: пишите код, держите структуру простой, тестируйте, профилируйте, выпускайте один бинарник. В V меняется то, как мало стоит между замыслом и машинным кодом.
 
-## The path
+## Путь
 
-Work through the stages in order. Each one ends with something you can run.
+Проходите этапы по порядку. Каждый заканчивается чем-то, что можно запустить.
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,36 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## Выберите направление
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+Этапы выше общие для любой программы на V. Что строить дальше, зависит от того, для чего вы хотите использовать V, и каждое направление задействует разные части книги.
 
-| Track | What it needs | Where in this book |
+| Направление | Что нужно | Где в этой книге |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| CLI-инструменты | модуль `os`, аргументы, коды выхода, тесты | [Проект ввода-вывода](ch12-io-project.md), [Тестирование](ch11-testing.md) |
+| Веб-сервисы | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
+| Системное программирование и низкий уровень | память, unsafe, интероперабельность с C | [Интероперабельность с C](ch16-c-interop.md), [Управление памятью](ch18-memory-management.md) |
+| Графика и игры | `gg`, `sokol`, модуль UI | [Продвинутые возможности](ch17-advanced-features.md) |
+| Скрипты и автоматизация | `.vsh`, `os.exec`, `os.system` | [Инструменты](ch19-tooling.md) |
+| Компиляторы и метапрограммирование | comptime `$for`, `$if`, рефлексия | [Продвинутые возможности](ch17-advanced-features.md), [Дженерики](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## Проекты по возрастанию сложности
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **Счётчик слов** — файл на входе, таблица на выходе. Этап 3.
+2. **JSON API на veb и SQLite** — маршруты, сохранение данных, обработка ошибок.
+   Этап 3.
+3. **Генератор статического сайта** — Markdown на входе, HTML на выходе, CLI вокруг этого. Эта
+   книга и есть такой генератор.
+4. **Чат-сервер** — горутины, каналы, один порт.
+5. **Стенд для бенчмарков** — секундомеры, `v -profile` и отчёт, который не стыдно
+   показать. Этап 4.
 
-## Frequently asked questions
+## Часто задаваемые вопросы
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**Используется ли V в продакшене?** V до версии 1.0, и язык стабилен, но ломающие изменения всё ещё случаются до заморозки 1.0, а стандартная библиотека растёт и после неё без ломающих изменений. Закрепляйте версию, если от неё зависите, и будьте готовы читать changelog.
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**В чём V действительно хорош?** Быстрые программы с небольшими бинарниками, код, который остаётся читаемым, и вызов C. Если проект - это инструмент командной строки, сервис или часть механизма, которой нужно общаться с существующей библиотекой на C, V там в лучшей форме.
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**Можно ли использовать V для <чего-то>?** На V написаны приложения на veb, терминальные интерфейсы, графические программы и компоненты операционных систем. Чего пока нет - так это глубокой экосистемы пакетов: стандартная библиотека покрывает многое, а VPM невелик, поэтому закладывайте время на код, который иначе просто установили бы.
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**Сколько времени займёт эта книга?** Документация V рассчитана на прочтение за выходные; эта книга идёт дальше, с большим числом примеров и объяснением причин за ними. Прочитать и запустить каждую главу - это несколько вечеров работы, а не несколько часов.

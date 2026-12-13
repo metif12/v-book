@@ -1,35 +1,77 @@
-# Cross-Compilation and Deployment
+# ক্রস-কম্পাইলেশন এবং ডেপ্লয়মেন্ট
 
-A compiled language is worth its keep at the end of the pipeline: one command produces a binary with no runtime to install. This chapter covers targeting other operating systems, building a production binary, and packaging the result.
+কম্পাইলড ভাষা তার মূল্য প্রমাণ করে পাইপলাইনের শেষে: একটি কমান্ড এমন বাইনারি বানায় যা চালাতে রানটাইম ইনস্টল করতে হয় না। এই অধ্যায়ে অন্য অপারেটিং সিস্টেমকে টার্গেট করা, রিলিজ বাইনারি বিল্ড করা, আর যা বেরোয় তা প্যাকেজ করা।
 
-## Building for the host
+এখানকার সবকিছুর পেছনের এক ধারণা: V *টার্গেটের* জন্য C উৎপন্ন করে, আর একটি C টুলচেইন তা লিংক করে। `-os` আর `-arch` টার্গেট বেছে নেয়; এক্সিকিউটেবল পাবেন কি না তা নির্ভর করে মিলতে যাওয়া লিংকার আছে কি না।
 
-Without flags, `v file.v` writes an executable next to the source, and `-o` says where:
+## মূল বিষয়
+
+### হোস্টের জন্য বিল্ড
+
+ফ্ল্যাগ ছাড়া `v file.v` সোর্সের পাশে এক্সিকিউটেবল লেখে, আর `-o` বলে কোথায়:
 
 ```bash
-v main.v              # ./main next to main.v
-v -o build/app main.v # the path is created if needed
-v run main.v          # build, run, and delete the binary afterwards
+v main.v               # ./main next to main.v
+v -o build/app main.v  # the parent directory is created if needed
+v run main.v           # build, run, and delete the binary afterwards
 ```
 
-## Targeting another OS
+`-o build/app` `build/` তৈরি করা অনুমান নয়: V আউটপুট পাথ তৈরি করে।
 
-The `-os` flag selects the target operating system, and `-arch` the CPU architecture. V cross-compiles pure V programs on its own:
+### টার্গেট বেছে নেওয়া
+
+`-os` অপারেটিং সিস্টেম আর `-arch` CPU আর্কিটেকচার বেছে নেয়:
 
 ```bash
 v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch arm64 -o app-linux-arm64 main.v
-v -os macos   -arch arm64 -o app-macos-arm64 main.v
+v -os linux   -arch amd64 -o app-linux main.v
+v -os macos   -arch arm64 -o app-macos main.v
 ```
 
-The three targets tested continuously are `windows`, `linux` and `macos`. Others — `freebsd`, `android`, `ios`, `haiku` and more — are supported, but change over time, so check `v help build-c` for the current list.
+নিরন্তর টেস্ট করা টার্গেটগুলো `windows`, `linux` আর `macos`। `v help
+build-c` বাকিগুলো তালিকাভুক্ত করে - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
+`wasm32` ইত্যাদি - কিন্তু তাদের সমর্থন সময়ের সাথে বদলায়, তাই আপনার নিজের `v`-এর help আউটপুটই কর্তৃপক্ষ।
 
-> **Note**
-> Programs that call C through FFI need a cross toolchain for the target, and the platform files of the standard library follow the target, so a program that reads the registry on Windows still compiles to Linux as long as the call is behind `$if windows`.
+আসলে কী ঘটে তা হোস্টের উপর নির্ভর করে। শুধু খাঁটি V ব্যবহার করা প্রোগ্রামের কোড *উৎপন্ন করতে* টার্গেট লাইব্রেরি লাগে না, কিন্তু শেষ লিংক তবুও টার্গেটের জন্য একটি C কম্পাইলার চালায়। ডিফল্ট কম্পাইলারসহ Windows হোস্টে Linux টার্গেট লিংকে থেমে যায়:
 
-Platform-specific code is written with the compile-time `$if` blocks, so a program that behaves differently per OS compiles on all of them:
+```text
+linking target linux/amd64 from host windows/amd64 is not supported by the
+default C compiler; use -o file.c and compile it with a target toolchain
+```
 
-```v
+বার্তাটিই নির্দেশনা। C উৎপন্ন করে টার্গেট চেনে এমন টুলচেইনে দিন:
+
+```bash
+v -os linux -o app.c main.v
+```
+
+মিলতে যাওয়া ক্রস কম্পাইলার ইনস্টল থাকা হোস্টে একই কমান্ড সরাসরি লিংক করতে পারে; `-cc` C কম্পাইলার বেছে নেয়, আর `VCROSS_COMPILER_NAME` এনভায়রনমেন্ট ভেরিয়েবল একটি সেশনের জন্য ডিফল্ট ক্রস কম্পাইলার ওভাররাইড করে (help Windows টার্গেটের জন্য `x86_64-w64-mingw32-gcc` আর Linux টার্গেটের জন্য `clang` উল্লেখ করে)।
+
+### `cross` ছদ্ম-টার্গেট
+
+`-os cross` বাইনারির বদলে পোর্টেবল C চায়:
+
+```bash
+v -os cross -o app.c main.v
+```
+
+Help টেক্সট এতে স্পষ্ট: জেনারেট করার সময় V টার্গেট-নির্ভর `$if` রিজলভ করে না; প্রতিটি শাখা রাখে আর শর্তটি C প্রিপ্রসেসর guard হিসেবে লেখে। জেনারেট হওয়া ফাইলে প্রভাব দেখতে পাবেন - `-os linux` বিল্ডে শুধু Linux শাখার লিটারাল থাকে, অথচ `-os cross` বিল্ডে সবগুলোই থাকে। Guard-গুলোর আকৃতি এমন:
+
+```c
+#if (defined(__linux__) && !defined(__ANDROID__))
+...
+#else
+...
+#endif
+```
+
+এভাবেই বুটস্ট্র্যাপ `vc/v.c` তৈরি হয়: একটি C ফাইল যা যেকোনো প্ল্যাটফর্মের কম্পাইলার শেষ করতে পারে।
+
+### প্ল্যাটফর্ম-নির্দিষ্ট কোড
+
+`$if` কম্পাইল টাইম: টার্গেটের জন্য শুধু মেলা শাখা উৎপন্ন হয়।
+
+```v no_run
 fn data_dir() string {
 	$if windows {
 		return 'C:/ProgramData/app'
@@ -44,29 +86,32 @@ fn main() {
 	println(data_dir())
 }
 ```
-```output
-C:/ProgramData/app
-```
 
-The block above is the reason a cross build works at all: the branch for the wrong platform is never emitted, so it never has to compile for that target.
+ব্লকটি `v no_run` কারণ আউটপুট প্ল্যাটফর্ম অনুযায়ী আলাদা, কিন্তু মূল কথাই সেটিই: ভুল প্ল্যাটফর্মের শাখা কখনো উৎপন্ন হয় না, তাই ক্রস বিল্ডে Linux-এ রেজিস্ট্রি কল বা Windows-এ `epoll` কল কম্পাইল করতে হয় না।
 
-## Production builds
+## আরও গভীরে
 
-`-prod` turns on the optimisations V has: dead code elimination, tighter generated C, and more aggressive inlining. Warnings become errors in `-prod`, so it doubles as a quality gate:
+### প্রোডাকশন বিল্ড
+
+`-prod` V-এর অপ্টিমাইজেশন চালু করে আর বেশিরভাগ ওয়ার্নিংকে এররে বদলায়:
 
 ```bash
 v -prod -o app main.v
 ```
 
-Trade-offs worth knowing:
+দ্বিতীয় অংশটিই বাস্তবে কাজে লাগে: সাধারণ বিল্ডে ওয়ার্নিং হওয়া অব্যবহৃত ভেরিয়েবল প্রোডাকশন বিল্ড থামায়, তাই `-prod` একইসাথে কোয়ালিটি গেট। ওয়ার্নিং চুপ করানোর বদলে ঠিক করুন।
 
-- Compile time goes up.
-- Warnings are errors — fix them rather than silencing them.
-- Production mode is not meant for `v -prod run`; build first, then run the binary.
+এটির উপর নির্ভর করার আগে জানা ভালো:
 
-## Custom defines
+- কম্পাইল সময় বাড়ে।
+- `-prod` একটি বিল্ড ফ্ল্যাগ, রান মোড নয়: আগে বিল্ড, তারপর বাইনারি চালান।
+- TinyCC `-prod` কম্পাইলার নয়; V থামে `tcc is not allowed with
+  -prod` বলে।
+- অপ্টিমাইজড C তবুও আপনার C কম্পাইলারের মধ্য দিয়ে যায়। টুলচেইন নিজেই ভুল কনফিগার থাকলে এররটি C এরর, V এরর নয়।
 
-`-d flag=value` sets a compile-time define, read in V with `$d('flag', default)`. This is how a build carries its version, or turns on a debug path:
+### বিল্ড-টাইম কনফিগারেশন
+
+`-d flag=value` কম্পাইল-টাইম ফ্ল্যাগ সংজ্ঞায়িত করে, `$d('flag', default)` দিয়ে পড়া হয়:
 
 ```v
 fn version() string {
@@ -83,29 +128,80 @@ app dev
 
 ```bash
 v -d version=1.4.2 -o app main.v
-./app   # app 1.4.2
 ```
 
-`$if prod { }` and `$if debug { }` are the same mechanism with predefined flags, so expensive checks can live in one branch and disappear from the release build.
+একই ব্যবস্থা `$if` চালায়, এমন ফ্ল্যাগসহ যা শুধু কিছু বিল্ডে থাকে। `?` প্রত্যয় মানে "অনির্ধারিত হতে পারে":
 
-## A release pipeline
+```v
+fn main() {
+	$if trace ? {
+		println('trace on')
+	} $else {
+		println('trace off')
+	}
+}
+```
+```output
+trace off
+```
 
-A typical release for a small command-line tool:
+সাধারণভাবে চালালে এটি `trace off` প্রিন্ট করে; `v -d trace run trace.v` প্রিন্ট করে `trace on`। বিল্ড মোড থেকে দুটি পূর্বনির্ধারিত ফ্ল্যাগ আসে: `$if prod` `-prod` বিল্ডে সত্য, আর `$if debug` `-g` বিল্ডে সত্য।
+
+### ডিবাগ বিল্ড আর প্রোফাইল
+
+`-g` ডিবাগ তথ্য রাখে আর `$if debug` সেট করে, যা ব্যয়বহুল চেকের জায়গা:
+
+```v
+fn main() {
+	$if debug {
+		println('checks enabled')
+	} $else {
+		println('checks disabled')
+	}
+}
+```
+```output
+checks disabled
+```
+
+`v -g` প্রিন্ট করে `checks enabled`; সাধারণ বিল্ড `checks disabled`। একই ভাগাভাগি `-profile file.txt` দিয়ে প্রতি-ফাংশন টাইমিং লিপিবদ্ধ করে - দেখুন [অধ্যায় 22](ch22-performance-and-benchmarking.md)।
+
+### Backend
+
+ডিফল্ট backend `c`। `v help build` বাকিগুলো তালিকাভুক্ত করে, আর তাদের পরিপক্বতা আলাদা:
+
+- `-b native` C ছাড়া মেশিন কোডে কম্পাইল করে। amd64 হোস্টে এটি Linux/amd64-তে সীমিত: Windows-এ থেমে যায় `the amd64 backend currently
+  supports only linux/amd64` বলে।
+- `-b js` Node-এর মতো JS রানটাইমের জন্য JavaScript বের করে। আপনার বিল্ড কী সমর্থন করে তা `v help
+  build-js`-এ দেখুন - backend পরীক্ষামূলক আর প্রতিটি V গঠন যাত্রায় টেকে না।
+
+ডেপ্লয়মেন্টের জন্য নিরাপদ ডিফল্ট C backend-ই থাকে: এটি V-সমর্থিত প্রতিটি প্ল্যাটফর্মে পৌঁছায়, আর বাইনারি সাধারণ নেটিভ এক্সিকিউটেবল।
+
+### বাইনারি শিপ করা
+
+ছোট CLI-র জন্য একটি রিলিজ পাইপলাইন:
 
 ```bash
 set -e
 v fmt -verify .
 v vet .
 v -prod -o dist/app-linux-amd64 -os linux -arch amd64 main.v
-v -prod -o dist/app-linux-arm64 -os linux -arch arm64 main.v
 v -prod -o dist/app-windows-amd64.exe -os windows -arch amd64 main.v
 ```
 
-Archive each binary with a checksum, and give the files names a user can install without a README. The V repository itself is built this way, which is why one `v` binary works on three operating systems.
+`v fmt -verify` ব্যর্থ হয় যখন কোনো ফাইল ফরম্যাটিং দরকার, আর `v vet` সন্দেহজনক গঠন রিপোর্ট করে - দুটোই ভালো গেট। প্রতিটি বাইনারি checksum সহ আর্কাইভ করুন আর ফাইলের নাম এমন রাখুন যাতে ব্যবহারকারী README ছাড়াই ইনস্টল করতে পারে।
 
-## Container images
+প্রোডাকশন V বাইনারি ভিতরে V রানটাইম বহন করে; যা এখনো লিংক হয় তা অপারেটিং সিস্টেমের C লাইব্রেরি। Static linking সেটিও সরায় আর তা C টুলচেইনের কাজ, V পাশ দিয়ে পাঠায়:
 
-Since a production binary needs nothing else, the runtime stage is trivial. A multi-stage build keeps the compiler out of the final image:
+```bash
+v -cflags "-static" -o app main.v
+```
+
+`-cflags` আর `-ldflags` হুবহু C কম্পাইলারে পাঠানো হয়। musl-ভিত্তিক Linux-এ `-musl` দিয়ে libc পিনও করতে পারেন, যা লাইব্রেরি কোডে `$if musl ?` শাখা যাচাই করে।
+
+### কন্টেইনার ইমেজ
+
+রিলিজ বাইনারি স্বনির্ভর, তাই রানটাইম ধাপ তুচ্ছ। মাল্টি-স্টেজ বিল্ড কম্পাইলারকে চূড়ান্ত ইমেজের বাইরে রাখে:
 
 ```dockerfile ignore
 FROM vlang/v:latest AS build
@@ -118,10 +214,70 @@ COPY --from=build /out/server /usr/local/bin/server
 CMD ["server"]
 ```
 
-A one-file program plus a couple of static files is a common shape for a container, which is why embedding them in the binary is attractive: `v bin2v assets/public/` turns a directory into a V source file, and the resulting binary has no working-directory surprises.
+### অ্যাসেট এমবেড করা
 
-## Exercises
+CSS ফাইল আর favicon দরকার এমন সার্ভার শিপ করা সহজ হয় যখন সেগুলো বাইনারির ভিতরে থাকে। `v bin2v` ফাইলকে V সোর্সে বদলায়:
 
-1. Cross-compile a "hello, world" for Windows from your machine, and check the binary type with `file app.exe`.
-2. Add a `-d version=` define to a program and print it from `$d`.
-3. Write a program that prints the OS it was *compiled* for, and build it for two targets to compare.
+```bash
+v bin2v -m main -w assets.v static/style.css static/logo.png
+```
+
+জেনারেট হওয়া ফাইল প্রতিটি ফাইলকে কনস্ট্যান্ট হিসেবে ধরে:
+
+```v ignore
+const style_css = [u8(104), 101, ...]!
+
+fn main() {
+	println(style_css.bytestr()) // the original bytes as a string
+}
+```
+
+`bytestr()` বাইট অ্যারেকে আবার `string`-এ বদলায়। জেনারেট হওয়া কনস্ট্যান্ট তাদের module-এ প্রাইভেট, তাই যেই module ব্যবহার করে সেখানেই জেনারেট করুন - সাধারণত `main`, যেমন উপরে। তখন বাইনারিতে ওয়ার্কিং-ডিরেক্টরি নিয়ে চমক নেই: অ্যাসেট সবসময় উপস্থিত।
+
+### টুলচেইন আপডেট
+
+`v up` V রিপোজিটরি থেকে কম্পাইলারকে সর্বশেষ সংস্করণে আপডেট করে, আর সাথে সাথে bundled TinyCC-ও যাচাই করে:
+
+```bash
+v up
+```
+
+রিলিজগুলোর মাঝে এটি চালান, কোনো রিলিজের মাঝখানে নয় - নতুন কম্পাইলার এমন ওয়ার্নিং যোগ করতে পারে যা `-prod` বিল্ড এররে বদলায়।
+
+## সাধারণ ভুল
+
+| ভুল | যা হয় | সমাধান |
+|---|---|---|
+| টার্গেট টুলচেইন ছাড়া অন্য OS-এ ক্রস-লিংক | `linking target linux/amd64 from host windows/amd64 is not supported by the default C compiler` | `-o app.c` করে টার্গেট টুলচেইনে বিল্ড করুন, বা টার্গেটে বিল্ড করুন |
+| Windows হোস্ট থেকে `-os linux -arch arm64` | bundled sysroot-এ শুধু x86_64 রানটাইম ফাইল | টার্গেটে বা CI-তে arm64-এর জন্য বিল্ড করুন |
+| `-os` বাইনারি চালাবে ভাবা | ক্রস বিল্ড এমন ফাইল দেয় যা হোস্টে চালানো যায় না | টার্গেটে (বা এমুলেটরে) চালান |
+| ডিফল্ট TinyCC দিয়ে `-prod` | `tcc is not allowed with -prod` | gcc বা clang ব্যবহার করুন |
+| টেস্টে প্ল্যাটফর্ম-নির্ভর আউটপুট | প্রত্যাশিত আউটপুট OS অনুযায়ী আলাদা | `$if` দিয়ে প্ল্যাটফর্ম শাখা টেস্ট করুন আর প্রতি শাখায় assert করুন |
+| ফরম্যাট করার আগে commit | `v fmt -verify` পাইপলাইন ফেল করে | `v fmt -w .` চালান |
+
+## রেফারেন্স
+
+| ফ্ল্যাগ / কমান্ড | অর্থ |
+|---|---|
+| `-o path` | আউটপুট পাথ; মূল ডিরেক্টরি তৈরি হয় |
+| `-os <os>` | টার্গেট অপারেটিং সিস্টেম |
+| `-os cross` | পোর্টেবল C, প্রতিটি `$if` শাখা guard হিসেবে রাখা |
+| `-arch <arch>` | টার্গেট CPU আর্কিটেকচার |
+| `-cc <compiler>` | ব্যবহার করার C কম্পাইলার |
+| `-prod` | অপ্টিমাইজড বিল্ড; বেশিরভাগ ওয়ার্নিং এরর হয় |
+| `-g` | ডিবাগ বিল্ড; `$if debug` সেট করে |
+| `-d flag[=value]` | কম্পাইল-টাইম define, `$d` দিয়ে পড়া |
+| `-gc <mode>` | গার্বেজ কালেক্টরের পছন্দ; `-gc none` বন্ধ করে |
+| `-cflags <flag>` | C কম্পাইলারে ফ্ল্যাগ পাঠায় |
+| `-ldflags <flag>` | লিংকারে ফ্ল্যাগ পাঠায় |
+| `-musl` / `-glibc` | টার্গেট libc পিন করে |
+| `-b <backend>` | `c` (ডিফল্ট), `native`, `js`, ... |
+| `v bin2v` | ফাইল V সোর্স হিসেবে এমবেড করে |
+| `v up` | V কম্পাইলার আপডেট করে |
+| `v fmt -verify .` / `v vet .` | ফরম্যাটিং আর lint গেট |
+
+## অনুশীলনী
+
+1. আপনার মেশিন থেকে Windows-এর জন্য একটি "hello, world" ক্রস-কম্পাইল করুন, আর `file app.exe` দিয়ে বাইনারির ধরন দেখুন।
+2. একটি প্রোগ্রামে `-d version=` define যোগ করুন আর `$d` থেকে তা প্রিন্ট করুন।
+3. এমন প্রোগ্রাম লিখুন যা যে OS-এর জন্য *কম্পাইল* হয়েছে তা প্রিন্ট করে, দুটি টার্গেটের জন্য `.c` আউটপুটে বিল্ড করুন, আর প্রতিটি জেনারেট হওয়া ফাইলে বাছাই করা শাখাটি খুঁজুন।

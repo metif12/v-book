@@ -1,47 +1,47 @@
-# Chapter 11: Testing
+# فصل ۱۱: تست‌نویسی
 
-V's test framework is built in: a `_test.v` file, functions that start with `test_`, and one command. There is no test runner to install, no assertion library to choose, and no test doubles to wire.
+فریم‌ورک تست V توکار است: یک فایل `_test.v`، توابعی که با `test_` شروع می‌شوند، و یک دستور. اجراکننده تستی برای نصب نیست، کتابخانه assertی برای انتخاب نیست، و test doubleی برای سیم‌کشی نیست.
 
-## The shape of a test
+## شکل یک تست
 
-A test lives in a file whose name ends in `_test.v`, in a function whose name starts with `test_`:
+یک تست در فایلی زندگی می‌کند که نامش به `_test.v` ختم می‌شود، در تابعی که نامش با `test_` شروع می‌شود:
 
 ```v ignore
 // math_test.v
 module main
 
 fn add(a int, b int) int {
-	return a + b
+    return a + b
 }
 
 fn test_add() {
-	assert add(2, 3) == 5
-	assert add(-1, 1) == 0
+    assert add(2, 3) == 5
+    assert add(-1, 1) == 0
 }
 ```
 
-Run the file, or the directory:
+فایل، یا پوشه را اجرا کنید:
 
 ```bash
 v math_test.v
 v test .
 ```
 
-A `_test.v` file is compiled as its own program, so it does not affect the normal build at all. That is also why every example in this chapter is a plain `main.v` when it can be: the interesting part — what is being asserted — is the same either way.
+فایل `_test.v` به عنوان برنامه مستقل خودش کامپایل می‌شود، بنابراین اصلاً بر ساخت معمولی اثر ندارد. `v test .` درخت پوشه را می‌پیماید و هر فایل `_test.v` زیر آن را اجرا می‌کند.
 
-## What an assert prints
+## assert چه چاپ می‌کند
 
-An `assert` checks that its expression is true, and when it fails the program aborts. The values on each side of a comparison are printed, so an unexpected value names itself:
+یک `assert` بررسی می‌کند که عبارت آن درست است، و وقتی شکست بخورد برنامه متوقف می‌شود. مقادیر هر طرف مقایسه چاپ می‌شوند، بنابراین مقدار غیرمنتظره خودش را نام می‌برد:
 
 ```v
 fn parse_size(text string) int {
-	assert text.len > 0, 'the size must not be empty'
-	return text.int()
+    assert text.len > 0, 'the size must not be empty'
+    return text.int()
 }
 
 fn main() {
-	println(parse_size('42'))
-	println(parse_size('7'))
+    println(parse_size('42'))
+    println(parse_size('7'))
 }
 ```
 ```output
@@ -49,103 +49,143 @@ fn main() {
 7
 ```
 
-That passes, so run it against something that fails and read the report. The extra message is any string expression, so it can interpolate the loop variable:
-
-```v ignore
-for i in 0 .. 100 {
-	assert i * 2 < 75 + 10, 'assertion failed for i: ${i}'
-}
-```
-
-## Asserts that keep going
-
-While prototyping, an assert that aborts hides everything after the first failure. Tag the function with `@[assert_continues]` and every failing assert prints and the function carries on:
-
-```v ignore
-@[assert_continues]
-fn check(values []int) {
-	assert values.len > 2
-	assert values[0] == 0
-}
-
-fn main() {
-	check([1, 2])
-}
-```
+این موفق می‌شود. assert شکست‌خورده عبارت، هر دو مقدار و پیام شما را گزارش می‌دهد. برای `assert i < 1, 'assertion failed for i: ${i}'` با `i = 1`:
 
 ```console
-FAIL: fn main.check: assert values.len > 2
-FAIL: fn main.check: assert values[0] == 0
+FAIL: fn main.main: assert i < 1, 'assertion failed for i: ${i}'
+   left value: i = 1
+  right value: 1
+      message: assertion failed for i: 1
+V panic: Assertion failed...
 ```
 
-The command line flag `-assert continues` does the same for every assert in the program, which is what you want while chasing a failing invariant.
+پیام هر عبارت رشته‌ای است، پس می‌تواند متغیر حلقه را درون‌یابی کند.
 
-> **Note**
-> Every `assert` is removed when the program is compiled with `-prod`. Asserts document an invariant during development; they are not a validation layer, and production builds leave them out.
+## فایل‌های تست با جزئیات
 
-## Test files in detail
+یک فایل تست معمولاً همان ماژول کدی که تست می‌کند را اعلان می‌کند، تا بتواند توابع خصوصی را صدا بزند:
 
-Two kinds exist, and the difference is what a test can reach:
+```v ignore
+// math_test.v
+module main
 
-- **Internal** tests declare the same module as the code they test — `module main` next to a `module main` program — so they can call private functions. Most of your tests are internal.
-- **External** tests import the module they test, so they see only the public API. They are what a module ships to prove its public surface.
-
-A test file may also define `testsuite_begin` and `testsuite_end`, which run before and after all the other tests — the place to open a shared fixture and close it again.
-
-## Tests that can fail
-
-A test function may return an error. If the error propagates out of the function, the test fails, which makes it possible to test the failure path without asserting on the error's type:
-
-```v
-import strconv
-
-fn parse_pair(text string) !(int, int) {
-	parts := text.split('-')
-	if parts.len != 2 {
-		return error('expected exactly two numbers')
-	}
-	return strconv.atoi(parts[0])!, strconv.atoi(parts[1])!
-}
-
-fn main() {
-	a, b := parse_pair('12-34') or { panic(err) }
-	println('${a} ${b}')
-	parse_pair('1') or { println('rejected: ${err.msg()}') }
+fn test_add() {
+    assert add(2, 3) == 5
 }
 ```
-```output
-12 34
-rejected: expected exactly two numbers
+
+دو تابع دور کل مجموعه اجرا می‌شوند: `testsuite_begin` پیش از اولین تست و `testsuite_end` بعد از آخرین - جای باز کردن یک fixture مشترک و بستن دوباره آن.
+
+تابع تست می‌تواند خطا برگرداند. اگر خطا از تابع منتشر شود، تست شکست می‌خورد، که تست مسیر شکست را بدون assert کردن روی نوع خطا ممکن می‌کند:
+
+```v ignore
+// suite_test.v
+module main
+
+import os
+
+fn test_reads_fixture() ! {
+    content := os.read_file('testdata/input.txt')!
+    assert content.len > 0
+}
 ```
 
-## Test data
-
-A folder named `testdata` next to your `_test.v` files is ignored by the test runner, so it can hold fixtures: text files to parse, V sources that are deliberately broken, and anything else a test needs to read. `@VEXE` holds the path to the compiler, so a test can even start a second test file of its own:
+پوشه‌ای به نام `testdata` کنار فایل‌های `_test.v` شما توسط اجراکننده تست نادیده گرفته می‌شود، بنابراین می‌تواند fixture نگه دارد: فایل‌های متنی برای تجزیه، سورس‌های V که عمداً شکسته‌اند و هر چیز دیگری که یک تست باید بخواند. `@VEXE` مسیر کامپایلر را نگه می‌دارد، بنابراین یک تست می‌تواند زنجیره ابزاری که زیر آن اجرا می‌شود را پیدا کند:
 
 ```v ignore
 import os
 
-fn test_subtest() {
-	res := os.exec([@VEXE, 'bad_input_test.v'])
-	assert res.exit_code == 1
-	assert res.output.contains('bad input')
+fn test_compiler_exists() {
+    assert os.exists(@VEXE)
 }
 ```
 
-## Running a subset
+## اجرای زیرمجموعه‌ای
 
 ```bash
 v test .                          # everything below this folder
-v test mymodule                   # one module
+v test math_test.v                # one file
 v -stats test .                   # per-test timing and assertion counts
-v test . -run-only test_parse*    # only the matching glob pattern
+v test . -run-only test_add       # only the matching glob pattern
 ```
 
-`-run-only` takes a comma separated list of glob patterns, and a `_test.v` file with no matching function is skipped entirely.
+`-run-only` فهرستی جداشده با ویرگول از الگوهای glob می‌گیرد. بدون نویسه عام، الگو دقیقاً یک نام تست را تطبیق می‌دهد؛ `test_add*` هم `test_add` و هم `test_add_negative` را تطبیق می‌دهد. فایل `_test.v` بدون تابع منطبق کاملاً رد می‌شود.
 
-## Exercises
+`-stats` هر تست را با نام، زمانش و تعداد assertهایی که زده گزارش می‌دهد:
 
-1. Write a `_test.v` file for a function you wrote earlier, with a test for the failure path.
-2. Tag a test function `@[assert_continues]`, give it three asserts that all fail, and read the whole report.
-3. Build a program with `-prod` that contains an `assert` and confirm the assert is gone from the binary.
-4. Add a `testdata/` folder with a fixture file, and read it from a test.
+```console
+OK    [1/3]     0.000 ms     1 assert | main.test_add()
+OK    [2/3]     0.000 ms     1 assert | main.test_add_negative()
+FAIL  [3/3]     0.000 ms     1 assert | main.test_fails_on_purpose()
+```
+
+## عمیق‌تر
+
+**assert ها می‌توانند ادامه دهند.** هنگام نمونه‌سازی اولیه، assertی که متوقف می‌کند همه چیز بعد از اولین شکست را پنهان می‌کند. تابع را با `@[assert_continues]` علامت بزنید تا هر assert شکست‌خورده چاپ شود و تابع ادامه دهد:
+
+```v
+@[assert_continues]
+fn check(values []int) {
+    assert values.len > 2
+    assert values[0] == 1
+}
+
+fn main() {
+    check([1, 2, 3])
+    println('all checks done')
+}
+```
+```output
+all checks done
+```
+
+اجرای شکست‌خورده هر assert را گزارش می‌دهد به جای توقف در اولی:
+
+```console
+FAIL: fn main.check: assert values.len > 2
+   left value: values.len = 2
+  right value: 2
+FAIL: fn main.check: assert values[0] == 0
+   left value: values[0] = 1
+  right value: 0
+```
+
+این ویژگی در توابع تست هم کار می‌کند: تست شکست‌خورده با آن هر assert شکست‌خورده را گزارش می‌دهد، نه فقط اولی را.
+
+**assert ها از ساخت‌های تولیدی ناپدید می‌شوند.** هر `assert` وقتی برنامه با `-prod` کامپایل شود حذف می‌شود. assert ها یک ناوردا را در طول توسعه مستند می‌کنند؛ لایه اعتبارسنجی نیستند. برنامه‌ای که برای رد کردن ورودی بد به یک assert تکیه کند در تولید چنین بررسی‌ای ندارد.
+
+**`-stats` assert ها را به ازای هر تست می‌شمارد.** تعداد در گزارش تعداد assertهایی است که در آن تابع اجرا شدند، که راهی سریع برای یافتن تستی است که زودتر return می‌کند.
+
+## اشتباهات رایج
+
+| اشتباه | چه اتفاقی می‌افتد | اصلاح |
+|---|---|---|
+| فایلی که `_test.v` نام ندارد | `v test` نادیده‌اش می‌گیرد | به `name_test.v` تغییر نام دهید |
+| تابعی که `test_` نام ندارد | اجرا نمی‌شود | پیشوند `test_` بگذارید |
+| `v -assert continues` | گزینه ناشناخته | از `@[assert_continues]` استفاده کنید |
+| تکیه بر assert در تولید | `-prod` آن را حذف می‌کند | صریح اعتبارسنجی کنید |
+| تستی که تصادفاً خطا برمی‌گرداند | تست با «failed propagation» شکست می‌خورد | مدیریتش کنید، یا روی آن assert کنید |
+| assertی بدون پیام | گزارش فقط عبارت را نشان می‌دهد | `, 'context ${x}'` را اضافه کنید |
+
+## مرجع
+
+| شکل | معنی |
+|---|---|
+| `_test.v` | پسوندی که یک فایل تست را علامت می‌زند |
+| `fn test_name()` | یک تابع تست |
+| `assert cond, 'message'` | بررسی، توقف در صورت شکست |
+| `@[assert_continues]` | گزارش هر شکست و ادامه |
+| `testsuite_begin` / `testsuite_end` | اجرا پیش/پس از مجموعه |
+| `testdata/` | پوشه fixture که اجراکننده نادیده می‌گیرد |
+| `@VEXE` | مسیر کامپایلر V |
+| `v test .` | اجرای همه تست‌های زیر یک پوشه |
+| `v test file_test.v` | اجرای یک فایل تست |
+| `v -stats test .` | زمان هر تست و تعداد assert |
+| `v test . -run-only PAT` | اجرای فقط تست‌های منطبق |
+| `-prod` | همه assert ها را حذف می‌کند |
+
+## تمرین‌ها
+
+1. برای تابعی که قبلاً نوشتید یک فایل `_test.v` بنویسید، با یک تست برای مسیر موفقیت و یکی برای مسیر شکست.
+2. یک تابع تست را `@[assert_continues]` علامت بزنید، سه assert که همه شکست می‌خورند به آن بدهید و کل گزارش را بخوانید.
+3. یک `testdata/` با فایل fixture اضافه کنید و آن را از یک تست بخوانید.

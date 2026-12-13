@@ -2,7 +2,7 @@
 
 [مقدمه](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[نقشه راه V](roadmap.md)
 
 # بخش اول: شروع کار
 
@@ -64,10 +64,10 @@
 - [فصل ۱۸: بررسی عمیق مدیریت حافظه](ch18-memory-management.md)
 - [فصل ۱۹: ابزارها](ch19-tooling.md)
 - [فصل ۲۰: پروژه پایانی: برنامه وب](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [فصل ۲۱: کامپایل متقابل و انتشار](ch21-cross-compilation-and-deployment.md)
+- [فصل ۲۲: کارایی و بنچمارک](ch22-performance-and-benchmarking.md)
+- [فصل ۲۳: ORM و پایگاه‌های داده](ch23-orm.md)
+- [فصل ۲۴: تأیید رسمی و V](ch24-formal-verification.md)
 
 # پیوست‌ها
 
@@ -78,4 +78,4 @@
 - [پیوست E: مرجع همکاری V و C](appendix-e-c-interop-reference.md)
 - [پیوست F: ترجمه‌ها](appendix-f-translations.md)
 - [پیوست G: V چگونه ساخته شده است](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [پیوست H: تمرین‌ها](appendix-h-exercises.md)

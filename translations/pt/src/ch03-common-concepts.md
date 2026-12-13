@@ -1,144 +1,53 @@
 # Capítulo 3: Conceitos Comuns
 
-Este capítulo cobre os conceitos comuns de programação em V: variáveis, tipos de dados, funções, comentários e fluxo de controle.
+Este é o núcleo da linguagem: os conceitos que todo programa V usa. Cada seção é uma página completa, então você pode ler o capítulo em ordem ou pular para um tópico.
 
-## Variáveis e Mutabilidade
+## O que você vai aprender
 
-Em V, variáveis são imutáveis por padrão. Use `mut` para torná-las mutáveis:
+- [Variáveis e Mutabilidade](ch03-01-variables.md) - `:=`, `mut`, regras de sombreamento, constantes.
+- [Tipos de Dados](ch03-02-data-types.md) - inteiros, floats, booleanos, strings, runes, conversões.
+- [Funções](ch03-03-functions.md) - parâmetros, valores de retorno, variádicos, funções como valores.
+- [Comentários](ch03-04-comments.md) - comentários de linha e de bloco.
+- [Fluxo de Controle](ch03-05-control-flow.md) - `if`, `for`, `match`.
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## Uma amostra
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-## Tipos de Dados
-
-V tem um sistema de tipos rico:
+Tudo neste capítulo aparece em um programa curto: uma função, um laço, uma
+condição e interpolação de strings.
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-## Funções
-
-Funções são declaradas com `fn`:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-## Comentários
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-## Fluxo de Controle
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
-### Loop For
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
+## Como ler este capítulo
 
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-### Match
+- **Novo em V:** leia as páginas em ordem. Pare antes de uma seção *Aprofundando* se ela parecer pesada e volte depois.
+- **Consultando algo:** cada página termina com tabelas de referência e uma tabela de erros - pule direto para elas.
+- **Avançado:** as seções *Aprofundando* cobrem comportamento do compilador, casos extremos e desempenho.
 
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
 ## Resumo
 
-Neste capítulo, você aprendeu sobre variáveis, tipos de dados, funções, comentários e fluxo de controle em V. No próximo capítulo, vamos explorar posse e gerenciamento de memória.
+Depois deste capítulo você consegue ler e escrever pequenos programas V. O próximo capítulo explica o que acontece com a memória deles.
+
+## Próximo
+
+[Capítulo 4: Posse e Memória](ch04-ownership-and-memory.md)

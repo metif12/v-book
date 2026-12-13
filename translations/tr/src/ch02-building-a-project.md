@@ -1,71 +1,48 @@
 # Bölüm 2: Proje Oluşturma
 
-Bu bölümde bir V projesini nasıl yapılandıracağınızı, `v.mod` dosyasını nasıl kullanacağınızı, `v fmt` ile kod biçimlendirmeyi ve `v test` ile test yazmayı öğreneceksiniz.
+Bir program birden fazla dosyadan fazlasıdır. Bir V projesinin bir klasör düzeni, bir manifest, bir biçimlendirici ve testleri vardır - ve `v` size dördünü de verir. Bu bölüm, sonraki her projede kullanacağınız iş akışını kurar.
 
-## Proje yapısı
+## Neler öğreneceksiniz
 
-Bir V projesi, bir `v.mod` dosyası ve bir veya daha fazla `.v` dosyası içeren bir dizindir:
+- [Proje Yapısı](ch02-01-project-structure.md) - klasörler, modüller ve giriş noktası.
+- [v.mod](ch02-02-vmod.md) - proje manifesti ve bağımlılıkları.
+- [v fmt ile Biçimlendirme](ch02-03-formatting.md) - araç tarafından yazılan tek kanonik stil.
+- [v test ile Test Etme](ch02-04-testing.md) - tek komutla çalışan testler.
 
-```
-my_project/
-├── v.mod
-├── main.v
-└── my_module.v
-```
+## Bir tat
 
-## v.mod
-
-Her V projesinde projeyi tanımlayan bir `v.mod` dosyası vardır:
-
-```v ignore
-Module {
-    name: 'my_project'
-    description: 'My first V project'
-    version: '0.1.0'
-    license: 'MIT'
-    dependencies: []
-}
-```
-
-Yeni bir proje oluşturmak için:
-
-```bash
-v init
-```
-
-Bu, temel bir şablon içeren bir `v.mod` ve bir `main.v` dosyası oluşturur.
-
-## v fmt ile biçimlendirme
-
-V'nin yerleşik bir kod biçimlendiricisi vardır. Projenizde çalıştırın:
-
-```bash
-v fmt -w .
-```
-
-`-w` bayrağı, biçimlendirilmiş kodu dosyaların üzerine yazar.
-
-## v test ile test etme
-
-V'nin yerleşik bir test çerçevesi vardır. `_test.v` ile biten bir dosya oluşturun:
+`v init` geçerli dizinde bir proje iskeleti oluşturur. `main.v` dosyası zaten bildiğiniz programdır:
 
 ```v
-fn add(a int, b int) int {
-    return a + b
-}
+module main
 
-fn test_add() {
-    assert add(2, 3) == 5
-    assert add(-1, 1) == 0
+fn main() {
+    println('Hello World!')
 }
 ```
+```output
+Hello World!
+```
 
-Testleri çalıştırın:
+Sonra bölümün dört komutu:
 
 ```bash
-v test .
+v run .        # run the project
+v fmt -w .     # format it
+v test .       # run its tests
+v mod graph    # inspect its dependencies
 ```
+
+## Bu bölüm nasıl okunur
+
+- **V'ye yeni:** dört sayfayı sırayla izleyin - birbirinin üzerine kurulurlar.
+- **Başka bir dilden gelen:** ilginç farklar V'nin "dizin başına bir modül" kuralı ve `v.mod` dışında bir paket yöneticisi dosyasının olmamasıdır.
+- **Yeni bir proje kuruyor:** [Proje Yapısı](ch02-01-project-structure.md) ve [v.mod](ch02-02-vmod.md) içindeki başvuru tabloları ihtiyacınız olan her şeydir.
 
 ## Özet
 
-Bu bölümde bir V projesini yapılandırmayı, `v.mod` dosyasını kullanmayı, kod biçimlendirmeyi ve test yazmayı öğrendiniz. Sonraki bölümde V'deki ortak programlama kavramlarına dalacağız.
+Artık çalışan, biçimlenen ve kendini test eden bir projeniz var. Sonraki bölüm dilin kendisidir.
+
+## Sonraki
+
+[Bölüm 3: Ortak Kavramlar](ch03-common-concepts.md)

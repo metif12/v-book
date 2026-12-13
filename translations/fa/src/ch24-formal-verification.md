@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# فصل ۲۴: تأیید رسمی و V
 
-## What formal verification is
+## تأیید رسمی چیست
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+تست نشان می‌دهد که یک ویژگی برای مواردی که امتحان کردید برقرار است. تأیید رسمی نشان می‌دهد که برای **هر** اجرا برقرار است، با استدلال درباره برنامه به عنوان یک شیء ریاضی. اجزای معمول آن یک مشخصات (پیش‌شرط‌ها، پس‌شرط‌ها، ناورداها)، یک مدل از معناشناسی برنامه، و ابزاری است که اثبات می‌کند مشخصات نتیجه می‌شود - یک بررسی‌کننده نوع، یک بررسی‌کننده مدل، یک حل‌کننده SMT یا یک دستیار اثبات.
 
-## Where V stands
+## جایگاه V کجاست
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V **هیچ تأییدکننده رسمی‌ای ندارد**: نه قراردادهای `requires`/`ensures`، نه ناورداهای حلقه، نه یکپارچه‌سازی SMT، نه دستیار اثبات. آنچه دارد مجموعه‌ای از بررسی‌هاست که کلاس‌هایی از باگ را در زمان کامپایل حذف می‌کنند - تأیید سبک‌وزنی که بدون نوشتن اثبات به دست می‌آید:
 
-| Guarantee | Mechanism |
+| تضمین | سازوکار |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| هر مقدار یک نوع دارد | تایپ ایستا، بدون تبدیل ضمنی |
+| بدون ارجاع‌زدایی null | option های `?T` |
+| شکست‌ها مدیریت می‌شوند | result های `!T` |
+| مجموعه‌های بسته مدیریت می‌شوند | انواع جمع و `match` کامل |
+| بدون استفاده پس از جابه‌جایی (اختیاری) | `-ownership` |
+| کد مخصوص نوع معتبر است | `$if` با `$compile_error` |
+| ناورداها در مرزها | `assert` و تست‌ها |
 
-## Exhaustiveness
+## کامل بودن
 
-An enum plus `match` makes a missing case a compile error:
+یک enum به همراه `match` یک مورد گمشده را به خطای کامپایل تبدیل می‌کند:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+یک واریانت چهارم اضافه کنید و این تابع دیگر کامپایل نمی‌شود تا هر `match` آن را مدیریت کند. این یک اثبات با ساخت است: کامپایلر برنامه ناقص را رد می‌کند.
 
-## Options instead of null
+## option ها به جای null
 
-The type system forces the missing case to be handled:
+سیستم نوع مدیریت مورد گمشده را اجباری می‌کند:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+هیچ راهی برای استفاده از مقدار بدون تصمیم درباره معنای `none` وجود ندارد.
 
-## Compile-time guards
+## گاردهای زمان کامپایل
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` هنگام کامپایل اجرا می‌شود و `$compile_error` یک شرط نقض‌شده را به شکست ساخت تبدیل می‌کند - شکل ساده‌ای از قرارداد روی کد ژنریک:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## ناورداها با assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` یک ناوردا را بیان می‌کند که باید همان‌جا که نوشته شده برقرار باشد. در زمان اجرا بررسی می‌شود (و در ساخت‌های `-prod` حذف می‌شود)، بنابراین باگ‌ها را مستند و در مرزها می‌گیرد - اثبات ناوردا نیست.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## بررسی مالکیت
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` یک تحلیل ایستای اختیاری است که استفاده از یک مقدار پس از جابه‌جایی‌اش را رد می‌کند - یک استفاده پس از آزادسازی که در زمان کامپایل گرفته می‌شود:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+برای حالت‌ها به [جمع‌آوری زباله](ch04-02-garbage-collection.md) مراجعه کنید.
 
-## Designing for verification
+## طراحی برای تأیید
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **حالت‌های غیرقانونی را غیرقابل نمایش کنید.** نوع جمع را به structی پر از فلگ‌هایی که می‌توانند همدیگر را نقض کنند ترجیح دهید.
+- **در مرز اعتبارسنجی کنید، سپس به نوع اعتماد کنید.** ورودی را یک بار به انواعی تجزیه کنید که نمی‌توانند غلط باشند.
+- **آنچه باور دارید را assert کنید.** `assert`ی که هرگز رخ نمی‌دهد مستندات است؛ یکی که رخ می‌دهد باگی است که زود پیدا شد.
+- **ویژگی‌ها را تست کنید، نه فقط مثال‌ها.** «برای هر فهرست، دو بار مرتب کردن برابر یک بار مرتب کردن است» بیش از یک نمونه را می‌گیرد.
+- **بررسی‌کننده‌هایی که دارید را روشن کنید** (`-ownership`، `-race` برای تست‌های همزمانی).
 
-## What V cannot prove today
+## آنچه V امروز نمی‌تواند اثبات کند
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- قراردادهای تابع و ناورداهای حلقه.
+- نبود سرریز عدد صحیح - حساب بی‌صدا می‌پیچد.
+- نبود مسابقه داده - `-race` مسابقه‌ها را در زمان اجرا تشخیص می‌دهد، نبودشان را اثبات نمی‌کند.
+- خاتمه.
 
-## Reference
+## مرجع
 
-| You want | V gives you |
+| می‌خواهید | V به شما می‌دهد |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| ویژگی‌ای برای همه مقادیر یک enum | `match` کامل |
+| بدون کرش null | `?T` |
+| خطاهای مدیریت‌شده | `!T` |
+| یک پیش‌شرط زمان کامپایل | `$if` + `$compile_error` |
+| یک ناوردای زمان اجرا | `assert` |
+| جابه‌جایی‌ای که ایستا بررسی شود | `-ownership` |
+| مسابقه‌ای که هنگام تست پیدا شود | `-race` |
 
-## Exercises
+## تمرین‌ها
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. یک `match` روی enumی از سه شکل بنویسید و یک واریانت چهارم اضافه کنید - خطای کامپایلر را بخوانید.
+2. تابع ژنریکی بنویسید که شاخه `$else` آن `$compile_error` را صدا می‌زند، و سعی کنید آن را با `bool` نمونه‌سازی کنید.
+3. یک `assert` به تابعی که بیشینه را حساب می‌کند اضافه کنید و توضیح دهید چه ورودی‌ای آن را می‌شکند.
 
-## Next
+## بعدی
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[پیوست A: کلمات کلیدی](appendix-a-keywords.md)

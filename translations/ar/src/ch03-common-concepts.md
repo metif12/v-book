@@ -1,151 +1,53 @@
 # الفصل 3: المفاهيم الشائعة
 
-يغطي هذا الفصل مفاهيم البرمجة الشائعة في V: المتغيرات، أنواع البيانات، الدوال، التعليقات، والتحكم في التدفق.
+هذا هو قلب اللغة: المفاهيم التي يستخدمها كل برنامج V. كل قسم صفحة كاملة، لذا يمكنك قراءة الفصل بالترتيب أو الانتقال إلى موضوع واحد.
 
-## المتغيرات والتغيير
+## ما ستتعلمه
 
-في V، المتغيرات غير قابلة للتغيير افتراضياً. استخدم `mut` لجعلها قابلة للتغيير:
+- [المتغيرات والتغيير](ch03-01-variables.md) - `:=`، و`mut`، وقواعد الحجب (shadowing)، والثوابت.
+- [أنواع البيانات](ch03-02-data-types.md) - الأعداد الصحيحة، والعشرية، والقيم المنطقية، والنصوص، والـ runes، والتحويلات.
+- [الدوال](ch03-03-functions.md) - المعاملات، والقيم المعادة، والمعاملات المتغيرة العدد (variadics)، والدوال كقيم.
+- [التعليقات](ch03-04-comments.md) - تعليقات السطر والكتلة.
+- [التحكم في التدفق](ch03-05-control-flow.md) - `if`، و`for`، و`match`.
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## لمحة
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## أنواع البيانات
-
-V لديه نظام أنواع غني:
+كل شيء في هذا الفصل يظهر في برنامج واحد قصير: دالة، وحلقة،
+وشرط، واستيفاء نصوص.
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## الدوال
-
-الدوال تُعرّف بـ `fn`:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## التعليقات
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## التحكم في التدفق
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### For loop
+## كيف تقرأ هذا الفصل
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **جديد على V:** اقرأ الصفحات بالترتيب. توقف قبل قسم *التعمق أكثر* إذا بدا ثقيلاً وعد إليه لاحقاً.
+- **تبحث عن شيء:** كل صفحة تنتهي بجداول مرجع وجدول أخطاء - انتقل إليها مباشرة.
+- **متقدم:** تغطي أقسام *التعمق أكثر* سلوك المصرِّف والحالات الحدّية والأداء.
 
 ## الملخص
 
-في هذا الفصل، تعلمت عن المتغيرات، أنواع البيانات، الدوال، التعليقات، والتحكم في التدفق في V. في الفصل التالي، سنستكشف الملكية وإدارة الذاكرة.
+بعد هذا الفصل تستطيع قراءة وكتابة برامج V صغيرة. الفصل التالي يشرح ما يحدث لذاكرتها.
+
+## التالي
+
+[الفصل 4: الملكية والذاكرة](ch04-ownership-and-memory.md)

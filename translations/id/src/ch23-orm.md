@@ -1,19 +1,17 @@
-# Chapter 23: ORM and Databases
+# Bab 23: ORM dan Database
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+Sebagian besar program akhirnya menyimpan sesuatu: pengguna, pesanan, catatan. Jawaban yang biasa adalah database relasional, dan V menyertakan ORM (object-relational mapping) yang memungkinkan Anda menulis query dalam V sendiri.
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM ini berstatus **alpha**: ia bekerja, tetapi harapkan perubahannya.
 
-## What the ORM gives you
+## Apa yang diberikan ORM
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- Satu sintaks untuk beberapa database SQL - SQLite, MySQL dan Postgres saat ini.
+- Query ditulis dalam V, diperiksa kompiler.
+- Query terparameterisasi, sehingga input pengguna tidak bisa menyuntikkan SQL.
+- Hasil sebagai struct bertipe - tanpa parsing baris manual.
 
-## Connecting
+## Menghubungkan
 
 ```v ignore
 import db.sqlite
@@ -22,12 +20,11 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` sempurna untuk contoh dan test: database-nya hilang saat program berakhir. Aplikasi sungguhan memakai file.
 
-## A struct is a table
+## Struct adalah tabel
 
-Each field is a column, and the struct name is the table name:
+Setiap field adalah kolom, dan nama struct adalah nama tabel:
 
 ```v
 struct Customer {
@@ -38,13 +35,11 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- Field bernama `id` bertipe integer harus menjadi field pertama; `@[primary; serial]` menjadikannya primary key yang bertambah otomatis.
+- `?string` menjadi kolom yang boleh `NULL`.
+- `@[table: 'customers']` di atas struct mengganti nama tabel (default-nya nama struct, peka huruf besar-kecil).
 
-## A complete example
+## Contoh lengkap
 
 ```v
 import db.sqlite
@@ -124,55 +119,51 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+Setiap blok `sql db { ... }` adalah ekspresi. Tambahkan `!` untuk meneruskan error database (atau tangani dengan `or { ... }`).
 
-## Reading the results
+## Membaca hasilnya
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` mengembalikan `[]Customer` - array bertipe yang bisa Anda loop.
+- `select count from Customer` mengembalikan `int`.
+- `select id, name from Customer` tetap mengembalikan `[]Customer`; field yang tidak dipilih tetap bernilai nol.
+- Field opsional tercetak terbungkus `Option(...)` - `Option('uk')` untuk nilai yang terisi.
 
-## Query reference
+## Referensi query
 
-| Statement | Example |
+| Statement | Contoh |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
+| Buat tabel | `create table Customer` |
+| Sisipkan baris | `insert customer into Customer` |
 | Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
 | Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| Pilih semua | `select from Customer` |
+| Filter dan urutkan | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| Hitung | `select count from Customer` |
+| Beberapa kolom | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+Kondisi memakai operator V: `==`, `!=`, `<`, `>`, `&&`, `||`.
 
-## Going deeper
+## Menyelam lebih dalam
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM menerjemahkan blok Anda ke SQL saat kompilasi: nama field yang tidak ada pada struct adalah compile error, bukan error runtime.
+- API lama berbasis pemanggilan fungsi (`orm.new_query`, `QueryBuilder`) sudah deprecated dan akan dihapus setelah 2027-08-17; pakai sintaks `sql db { ... }` untuk kode baru.
+- Referensi dan daftar driver ada di `vlib/orm/` dan `vlib/db/`.
 
-## Common mistakes
+## Kesalahan umum
 
-| Mistake | What happens | Fix |
+| Kesalahan | Yang terjadi | Perbaikan |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign struct ke variabel dulu |
+| Tidak ada field `id` di awal | Tabel tidak punya primary key yang bisa dipakai ORM | Mulai dengan `id int @[primary; serial]` |
+| Lupa `!` atau `or` | Compile error: query mengembalikan result | Tambahkan `!` atau `or { ... }` |
+| Memperlakukan `?string` sebagai `string` | Ia option | Buka dengan `or { '' }` atau match |
 
-## Exercises
+## Latihan
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. Modelkan `Book` dengan title, author dan year, sisipkan dua, lalu pilih yang terbit setelah 2000.
+2. Tambahkan field `?string` dan cetak baris yang nilainya `none`.
+3. Perbarui satu baris dan tunjukkan perubahannya dengan select baru.
 
-## Next
+## Berikutnya
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[Bab 24: Formal Verification dan V](ch24-formal-verification.md)

@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# Bölüm 24: Formal Doğrulama ve V
 
-## What formal verification is
+## Formal doğrulama nedir
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+Test, bir özelliğin denediğiniz durumlar için geçerli olduğunu gösterir. Formal doğrulama, programı matematiksel bir nesne olarak ele alarak onun **her** çalıştırma için geçerli olduğunu gösterir. Olağan bileşenler bir şartname (ön koşullar, son koşullar, değişmezler), programın anlambiliminin bir modeli ve şartnamenin sağlandığını kanıtlayan bir araçtır - bir tip denetleyicisi, bir model denetleyicisi, bir SMT çözücüsü ya da bir ispat asistanı.
 
-## Where V stands
+## V'nin durduğu yer
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V'de **formal bir doğrulayıcı yoktur**: `requires`/`ensures` sözleşmeleri, döngü değişmezleri, SMT entegrasyonu, ispat asistanı yoktur. Sahip olduğu şey, derleme zamanında bütün hata sınıflarını ortadan kaldıran bir kontroller kümesidir - bir ispat yazmadan elde ettiğiniz hafif doğrulama:
 
-| Guarantee | Mechanism |
+| Garanti | Mekanizma |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| Her değerin bir tipi vardır | Statik tiplendirme, örtük dönüşüm yok |
+| Null başvuru çözme yok | `?T` option'ları |
+| Başarısızlıklar ele alınır | `!T` result'ları |
+| Kapalı kümeler ele alınır | Toplam tipler ve kapsayıcı `match` |
+| Taşıma sonrası kullanım yok (isteğe bağlı) | `-ownership` |
+| Tipe özgü kod geçerlidir | `$compile_error` ile `$if` |
+| Sınırlarda değişmezler | `assert` ve testler |
 
-## Exhaustiveness
+## Kapsayıcılık
 
-An enum plus `match` makes a missing case a compile error:
+Bir enum artı `match`, eksik bir durumu derleme hatası yapar:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+Dördüncü bir varyant ekleyin ve her `match` onu ele alana kadar bu fonksiyon derlenmeyi bırakır. Bu, inşa yoluyla bir ispattır: derleyici eksik programı reddeder.
 
-## Options instead of null
+## Null yerine option'lar
 
-The type system forces the missing case to be handled:
+Tip sistemi eksik durumun ele alınmasını zorunlu kılar:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+`none`'ın ne anlama geldiğine karar vermeden değeri kullanmanın yolu yoktur.
 
-## Compile-time guards
+## Derleme zamanı korumaları
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` derleme sırasında çalışır ve `$compile_error` ihlal edilen bir koşulu derleme hatasına çevirir - generic kod üzerinde basit bir sözleşme biçimi:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## assert ile değişmezler
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert`, yazıldığı yerde geçerli olması gereken bir değişmez belirtir. Çalışma zamanında kontrol edilir (ve `-prod` derlemelerinde kaldırılır), yani hataları belgeler ve sınırlarda yakalar - değişmezi kanıtlamaz.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## Sahiplik denetimi
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership`, bir değerin taşınmasından sonra kullanılmasını reddeden isteğe bağlı bir statik analizdir - derleme zamanında yakalanan bir use-after-free:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+Modlar için [Çöp Toplama](ch04-02-garbage-collection.md) sayfasına bakın.
 
-## Designing for verification
+## Doğrulama için tasarlamak
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **Geçersiz durumları temsil edilemez kılın.** Birbiriyle çelişebilecek bayraklarla dolu bir struct yerine toplam tipi tercih edin.
+- **Sınırda doğrulayın, sonra tipe güvenin.** Girdiyi bir kez yanlış olamayacak tiplere ayrıştırın.
+- **İnandığınızı assert edin.** Hiç tetiklenmeyen bir `assert` dokümantasyondur; tetiklenen ise erken bulunmuş bir hatadır.
+- **Yalnızca örnekleri değil özellikleri test edin.** "Her liste için, iki kez sıralamak bir kez sıralamaya eşittir" tek bir örnekten fazlasını yakalar.
+- **Sahip olduğunuz denetleyicileri açın** (`-ownership`, eşzamanlılık testleri için `-race`).
 
-## What V cannot prove today
+## V'nin bugün kanıtlayamadığı şeyler
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- Fonksiyon sözleşmeleri ve döngü değişmezleri.
+- Tamsayı taşmasının olmaması - aritmetik sessizce sarmalar.
+- Veri yarışından azade olma - `-race` yarışları çalışma zamanında tespit eder, yokluklarını kanıtlamaz.
+- Sonlanma.
 
-## Reference
+## Başvuru
 
-| You want | V gives you |
+| İstediğiniz | V'nin verdiği |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| Bir enum'un tüm değerleri için bir özellik | Kapsayıcı `match` |
+| Null çökmeleri olmadan | `?T` |
+| Ele alınmış hatalar | `!T` |
+| Derleme zamanı ön koşulu | `$if` + `$compile_error` |
+| Çalışma zamanı değişmezi | `assert` |
+| Statik olarak denetlenen bir taşıma | `-ownership` |
+| Test sırasında bulunan bir yarış | `-race` |
 
-## Exercises
+## Alıştırmalar
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. Üç şekilden oluşan bir enum üzerinde bir `match` yazın ve dördüncü bir varyant ekleyin - derleyici hatasını okuyun.
+2. `$else` dalı `$compile_error` çağıran generic bir fonksiyon yazın ve onu `bool` ile örneklemeye çalışın.
+3. Bir maksimum hesaplayan fonksiyona bir `assert` ekleyin ve hangi girdinin onu bozacağını açıklayın.
 
-## Next
+## Sonraki
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[Ek A: Anahtar Kelimeler](appendix-a-keywords.md)

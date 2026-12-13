@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# 使用 v fmt 格式化
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+一旦有工具强制实施，格式就不再是风格问题。`v fmt` 会把 V 文件重写为规范形态，而 V 工具链期望每个文件都处于该形态：编译器、`v vet` 和标准库对此的看法完全一致。
 
-## Running it
+## 运行它
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt` 读取一个文件或目录，并把格式化后的源码写到标准输出。要修改文件，传入 `-w`：
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+若只想检查而不改动任何东西——CI 任务需要的形式——请使用 `-verify`，或更快的 `-c`：
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+文档建议把编辑器配置为每次保存时运行 `v fmt -w`。一次运行很便宜，通常不到 30 毫秒，所以没什么好等的。
 
-## What it fixes
+## 它修复什么
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+用制表符缩进、二元运算符两侧加空格、逗号后加一个空格、声明之间空一行。通不过检查的文件，是别人读不了的文件：
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## V 强制的风格
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
-  `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- 缩进使用制表符。
+- 字段对齐交给 `v fmt`：同一结构体的连续行会对齐。
+- 短函数可以把大括号留在同一行，只要整个函数体是一条能放进 100 列的语句：
+  `fn add(a int, b int) int { return a + b }`。
+- 字符串字面量可以用单引号或双引号；内部含有单引号的字符串使用双引号。
+- 导入会分组：先标准库，再第三方。
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+绝不应被触碰的代码块——手工排版的表格、带刻意空白的字符串——用注释包起来：
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet` 是另一个命令：它报告可疑的构造——被遮蔽的变量、未使用的结果——关注的是正确性而不是形态。
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet` 对文件或目录运行编译器自带的静态检查：
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet` 是在 `v test` 之前要运行的检查，因为它能抓住编译器允许忽略的那类错误。
 
-## Editor integration
+## 编辑器集成
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+大多数编辑器只需一个设置就能在保存时格式化；要找的设置是 `v fmt -w`。真正重要的规则在哪里都一样：绝不手工排版，并在提交拉取请求之前运行 `v fmt -verify .`。
 
-## Exercises
+## 练习
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. 拿一个混用制表符和空格的文件，对它运行 `v fmt -w`，然后对结果执行 `git diff`。
+2. 在你自己的项目中运行 `v fmt -verify .`，并记下输出。
+3. 用 `// vfmt off` 和 `// vfmt on` 包住一个代码块，运行 `v fmt -w`，确认该块保持了原样。
+4. 对一个含有未使用变量的文件运行 `v vet`，读一读它说了什么。

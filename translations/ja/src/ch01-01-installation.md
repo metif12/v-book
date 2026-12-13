@@ -1,21 +1,21 @@
-# Installation
+# インストール
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+Vはソースからビルドしてインストールします。Vのリポジトリにはそれを実行するビルドスクリプトが含まれており、出来上がるのは実行時に何もインストールしなくてよい単一の実行ファイルです。この章は[Vリポジトリ](https://github.com/vlang/v#installing-v-from-source)の公式手順に従っています。
 
-## What you need
+## 必要なもの
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- Cツールチェーン：`make`がTiny C Compilerをダウンロードしてくれるので、通常は動く`git`とシェルで十分です。UbuntuとDebianでは、先にビルドツールが必要かもしれません：
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- Windowsでは、`make`の代わりに`makev.bat`を実行します — CMDではそのまま、PowerShellでは`./makev.bat`。`makev.bat -msvc`はVisual Studioでビルドします。
+- FreeBSD、OpenBSD、NetBSD、DragonFly、Solarisでは、GNUの`make`をインストールし、`gmake`として実行します。
 
-## Installing V
+## Vのインストール
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+推奨される方法です。Linux、macOS、Windows、BSD系、WSLのどれでも同じです：
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+数秒で終わります。完了すると、コンパイラはそのディレクトリ内の`v`実行ファイルになります。`[path to V repo]`はどこに置いてもかまいません。
 
-Run the first example, and the compiler has proven itself:
+最初の例を実行すれば、コンパイラが正しく動くことが証明されます：
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+WindowsではCMDシェルで`v run examples/hello_world.v`、PowerShellでは`.\v run examples/hello_world.v`。
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **注意**
+> ソースからのビルドはVのドキュメントが推奨する方法で、常に動くコンパイラが得られる方法です。ディストリビューションのパッケージは — `pkg`、`gmake`は別として — 遅れていることがあり、人が遭遇する問題はほぼすべて古いパッケージによるもので、ソースビルドの問題ではありません。
 
-## Putting V on your PATH
+## VをPATHに通す
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+毎回フルパスを打つのは面倒なので、VをPATHに通しましょう。Vにはそのためのコマンドが同梱されています：`v symlink`。
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+Unixでは`/usr/local/bin`に`v`のシンボリックリンクを作ります：
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+別のディレクトリでもかまいません：`./v symlink ~/.local/bin`。
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+Windowsでは、管理者としてシェルを開き、Vのディレクトリに`cd`して次を実行します：
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+そのあとシェルとエディタを再起動して、両方が新しいPATHを読み込むようにしてください。`v symlink`を再度実行する必要はありません — Vは`v up`や再起動を経てもPATH上に残ります。Vのリポジトリを移動したときだけ、もう一度実行してください。
 
-## Checking that it worked
+## 成功したか確認する
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version`はバージョンを表示して終了します。バージョンが表示されれば、コンパイラとCツールチェーンの両方が動いています。
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+より強力な確認には`v self`があります。たった今ビルドしたコンパイラで、コンパイラ自体をコンパイルします：
 
 ```bash
 v self
 ```
 
-## Updating V
+## Vの更新
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+Vは頻繁に更新されます。`v up`は最新のソースを取得してその場で再ビルドし、同梱のTCCバイナリも更新します：
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+あとでPATHを変更する必要はありません — シンボリックリンクは同じ実行ファイルを指したままです。
 
-## When something goes wrong
+## うまくいかないとき
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+Vチームは[Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues)のディスカッションボードを運営しています。スレッドを立てる前に自分のOSで検索し、`v doctor`の出力を添えてください。コンパイラのバージョン、gitの状態、Cツールチェーンの詳細など、メンテナが必要とする情報が表示されます。
 
-## Exercises
+## 演習
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. ソースからVをインストールし、`v version`を実行してから`v up`を実行し、もう一度`v version`を実行してください。
+2. `sudo ./v symlink`（Windowsでは`v symlink`）を実行し、シェルを再起動して、ホームディレクトリから`v`が動くことを確認してください。
+3. 例の1つ、`v examples/word_counter/word_counter.v`をビルドし、付属のサンプルファイルに対して実行してください。

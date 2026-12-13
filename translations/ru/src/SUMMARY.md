@@ -2,7 +2,7 @@
 
 [Введение](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[Дорожная карта V](roadmap.md)
 
 # Часть I: Начало работы
 
@@ -64,10 +64,10 @@
 - [Глава 18: Углублённое управление памятью](ch18-memory-management.md)
 - [Глава 19: Инструменты](ch19-tooling.md)
 - [Глава 20: Финальный проект: веб-приложение](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Глава 21: Кросс-компиляция и развёртывание](ch21-cross-compilation-and-deployment.md)
+- [Глава 22: Производительность и бенчмаркинг](ch22-performance-and-benchmarking.md)
+- [Глава 23: ORM и базы данных](ch23-orm.md)
+- [Глава 24: Формальная верификация и V](ch24-formal-verification.md)
 
 # Приложения
 
@@ -78,4 +78,4 @@
 - [Приложение E: Справочник по интероперабельности V и C](appendix-e-c-interop-reference.md)
 - [Приложение F: Переводы](appendix-f-translations.md)
 - [Приложение G: Как устроен V](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [Приложение H: Упражнения](appendix-h-exercises.md)

@@ -1,24 +1,16 @@
-# The V Roadmap
+# V کا روڈ میپ
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+اس کتاب سے گزرنے کا راستہ، پہلے `println` سے اس پروگرام تک جسے آپ کسی اور کے سامنے رکھیں۔ ہر مرحلہ وہ باب بتاتا ہے جو اسے سکھاتا ہے، تاکہ روڈ میپ اور کتاب ایک ساتھ پڑھے جا سکیں۔
 
-## What a V developer builds
+## V ڈویلپر کیا بناتا ہے
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V قابلِ دیکھ بھال سافٹ ویئر کے لیے ایک جامد طور پر ٹائپ شدہ کمپائل شدہ زبان ہے، جس کی معیاری لائبریری پروگرام کی زیادہ تر ضروریات پوری کرتی ہے۔ یہ C میں کمپائل ہوتی ہے، اس لیے بائنریز C جیسی تیز ہیں اور کوئی رن ٹائم انسٹال کرنے کی ضرورت نہیں۔ ڈویلپر اسے کمانڈ لائن ٹولز، ویب سروسز، کراس پلیٹ فارم یوٹیلیٹیز، اور ایسے سافٹ ویئر کے لیے استعمال کرتے ہیں جسے C سے بات کرنی ہو — ڈرائیورز، کرنلز، گرافکس، ایمبیڈڈ۔
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+یہ کردار زیادہ تر کسی بھی کمپائل شدہ زبان کے کام جیسا ہے: کوڈ لکھیں، ڈھانچہ سادہ رکھیں، ٹیسٹ کریں، پروفائل کریں، ایک بائنری بھیجیں۔ V میں جو بدلتا ہے وہ یہ ہے کہ ارادے اور مشین کوڈ کے درمیان کتنا کم ہے۔
 
-## The path
+## راستہ
 
-Work through the stages in order. Each one ends with something you can run.
+مراحل ترتیب سے طے کریں۔ ہر ایک کچھ ایسا پر ختم ہوتا ہے جو آپ چلا سکیں۔
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,36 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## ٹریک چنیں
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+اوپر والے مراحل ہر V پروگرام کے لیے عام ہیں۔ آپ آگے کیا بناتے ہیں اس پر منحصر ہے کہ آپ V کس لیے استعمال کرنا چاہتے ہیں، اور ہر ٹریک کتاب کے مختلف حصے دوبارہ استعمال کرتا ہے۔
 
-| Track | What it needs | Where in this book |
+| ٹریک | کیا درکار | اس کتاب میں کہاں |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| CLI ٹولز | `os` ماڈیول، دلیلیں، ایگزٹ کوڈز، ٹیسٹس | [I/O پروجیکٹ](ch12-io-project.md)، [ٹیسٹنگ](ch11-testing.md) |
+| ویب سروسز | veb، JSON، SQL | [Veb](ch15-veb-web-framework.md)، [ORM](ch23-orm.md) |
+| سسٹمز اور نچلی سطح | میموری، unsafe، C انٹراپ | [C انٹراپ](ch16-c-interop.md)، [میموری مینجمنٹ](ch18-memory-management.md) |
+| گرافکس اور گیمز | `gg`، `sokol`، UI ماڈیول | [جدید خصوصیات](ch17-advanced-features.md) |
+| اسکرپٹس اور آٹومیشن | `.vsh`، `os.exec`، `os.system` | [ٹولنگ](ch19-tooling.md) |
+| کمپائلرز اور میٹا پروگرامنگ | comptime `$for`، `$if`، ریفلیکشن | [جدید خصوصیات](ch17-advanced-features.md)، [جنرکس](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## پروجیکٹس، مشکل کی ترتیب سے
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **ایک ورڈ کاؤنٹر** — فائل اندر، جدول باہر۔ مرحلہ 3۔
+2. **veb اور SQLite کے ساتھ JSON API** — روٹس، پرسٹنس، خرابی کی عاملہ کاری۔
+   مرحلہ 3۔
+3. **ایک اسٹیٹک سائٹ جنریٹر** — Markdown اندر، HTML باہر، اس کے گرد ایک CLI۔ یہ
+   کتاب خود ایک ہے۔
+4. **ایک چیٹ سرور** — گورٹینز، چینلز، ایک پورٹ۔
+5. **ایک بینچ مارک ہارنیس** — اسٹاپ واچز، `v -profile`، اور ایسی رپورٹ جو آپ کسی کو
+   دکھائیں۔ مرحلہ 4۔
 
-## Frequently asked questions
+## اکثر پوچھے جانے والے سوالات
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**کیا V پروڈکشن میں استعمال ہوتا ہے؟** V 1.0 سے پہلے ہے اور زبان مستحکم ہے، لیکن 1.0 کے فریز سے پہلے توڑنے والی تبدیلیاں اب بھی ہوتی ہیں، اور معیاری لائبریری اس کے بعد بغیر توڑے بڑھتی ہے۔ اگر آپ کسی ورژن پر انحصار کریں تو اسے پن کریں، اور توقع رکھیں کہ چینج لاگ پڑھنا پڑے گا۔
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**V اصل میں کس چیز میں اچھا ہے؟** چھوٹی بائنریز کے ساتھ تیز پروگرام، کوڈ جو پڑھنے کے قابل رہے، اور C کو بلانا۔ اگر پروجیکٹ کمانڈ لائن ٹول، سروس، یا ایسی مشینری ہو جسے موجودہ C لائبریری سے بات کرنی ہو، V وہاں اپنی بہترین حالت میں ہے۔
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**کیا میں V <چیز> کے لیے استعمال کر سکتا ہوں؟** V میں veb ایپس، ٹرمینل UIs، گرافکس پروگرام، اور آپریٹنگ سسٹم کے اجزاء لکھے گئے ہیں۔ جو ابھی نہیں ہے وہ گہرا پیکج ایکو سسٹم ہے: معیاری لائبریری بہت کچھ ڈھانپ لیتی ہے، اور VPM چھوٹا ہے، اس لیے اس کوڈ کے لیے وقت رکھیں جو آپ ورنہ انسٹال کرتے۔
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**یہ کتاب کتنا وقت لے گی؟** V کی دستاویزات ایک ویک اینڈ میں پڑھنے کے لیے بنائی گئی ہیں؛ یہ کتاب آگے جاتی ہے، زیادہ مثالوں اور ان کے پیچھے کی وجہ کے ساتھ۔ ہر باب پڑھنا اور چلانا چند شاموں کا کام ہے، چند گھنٹوں کا نہیں۔

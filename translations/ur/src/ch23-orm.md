@@ -1,19 +1,19 @@
-# Chapter 23: ORM and Databases
+# باب ۲۳: ORM اور ڈیٹا بیسز
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+زیادہ تر پروگرام بالآخر کچھ نہ کچھ محفوظ کرتے ہیں: ایک صارف، ایک آرڈر، ایک نوٹ۔ عام
+جواب ریلیشنل ڈیٹا بیس ہوتا ہے، اور V میں ایک ORM (object-relational
+mapping) آتا ہے جو آپ کو V میں ہی کوئریز لکھنے دیتا ہے۔
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM **الفا حالت** میں ہے: یہ کام کرتا ہے، لیکن توقع رکھیں کہ بدلے گا۔
 
-## What the ORM gives you
+## ORM آپ کو کیا دیتا ہے
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- کئی SQL ڈیٹا بیسز کے لیے ایک ہی نحو - آج SQLite، MySQL اور Postgres۔
+- V میں لکھی کوئریز، جو کمپائلر جانچتا ہے۔
+- پیرامیٹرائزڈ کوئریز، اس لیے صارف کا ان پٹ SQL انجیکٹ نہیں کر سکتا۔
+- نتائج ٹائپ شدہ structs کے طور پر - کوئی دستی قطار پارسنگ نہیں۔
 
-## Connecting
+## کنیکٹ کرنا
 
 ```v ignore
 import db.sqlite
@@ -22,12 +22,11 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` مثالیوں اور ٹیسٹس کے لیے بہترین ہے: پروگرام ختم ہونے پر ڈیٹا بیس غائب ہو جاتا ہے۔ حقیقی ایپلیکیشن فائل استعمال کرتی ہے۔
 
-## A struct is a table
+## struct ہی جدول ہے
 
-Each field is a column, and the struct name is the table name:
+ہر فیلڈ ایک کالم ہے، اور struct کا نام جدول کا نام:
 
 ```v
 struct Customer {
@@ -38,13 +37,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- انٹیجر ٹائپ کی `id` نامی فیلڈ پہلی ہونی چاہیے؛ `@[primary; serial]`
+  اسے خود بڑھنے والی پرائمری کلید بناتا ہے۔
+- `?string` ایسا کالم بنتا ہے جو `NULL` ہو سکتا ہے۔
+- struct کے اوپر `@[table: 'customers']` جدول کا نام بدل دیتا ہے (ڈیفالٹ
+  struct کا نام ہے، حروف کے فرق کے ساتھ)۔
 
-## A complete example
+## ایک مکمل مثال
 
 ```v
 import db.sqlite
@@ -124,55 +123,53 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+ہر `sql db { ... }` بلاک ایک اظہار ہے۔ ڈیٹا بیس کی خرابی آگے بھیجنے کے لیے `!` لگائیں (یا اسے `or { ... }` سے سنبھالیں)۔
 
-## Reading the results
+## نتائج پڑھنا
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer`، `[]Customer` واپس کرتا ہے - ٹائپ شدہ ارے جس پر لوپ کر سکتے ہیں۔
+- `select count from Customer` ایک `int` واپس کرتا ہے۔
+- `select id, name from Customer` پھر بھی `[]Customer` واپس کرتا ہے؛ جو فیلڈز منتخب نہیں کیں وہ اپنی صفر قدریں رکھتی ہیں۔
+- اختیاری فیلڈ `Option(...)` میں لپٹی پرنٹ ہوتی ہے - سیٹ قدر کے لیے `Option('uk')`۔
 
-## Query reference
+## کوئری حوالہ
 
-| Statement | Example |
+| اسٹیٹمنٹ | مثال |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| جدول بنائیں | `create table Customer` |
+| قطار داخل کریں | `insert customer into Customer` |
+| اپ ڈیٹ | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| حذف | `delete from Customer where name == 'Bob'` |
+| سب منتخب کریں | `select from Customer` |
+| فلٹر اور ترتیب | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| گنتی | `select count from Customer` |
+| کچھ کالم | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+شرائط V آپریٹرز استعمال کرتی ہیں: `==`، `!=`، `<`، `>`، `&&`، `||`۔
 
-## Going deeper
+## گہرا جائزہ
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM آپ کے بلاک کو کمپائل ٹائم پر SQL میں بدلتا ہے: ایسا فیلڈ نام جو struct پر
+  موجود نہ ہو، رن ٹائم کے بجائے کمپائل خرابی ہے۔
+- پرانا فنکشن کال API (`orm.new_query`، `QueryBuilder`) ڈیپریکیٹ ہے اور
+  2027-08-17 کے بعد ہٹا دیا جائے گا؛ نئے کوڈ کے لیے `sql db { ... }` نحو استعمال کریں۔
+- حوالہ اور ڈرائیور فہرست `vlib/orm/` اور `vlib/db/` میں ہے۔
 
-## Common mistakes
+## عام غلطیاں
 
-| Mistake | What happens | Fix |
+| غلطی | کیا ہوتا ہے | حل |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | کمپائل خرابی: ORM insert متغیر چاہتا ہے | پہلے struct کو متغیر میں اسمائن کریں |
+| پہلے `id` فیلڈ نہ ہونا | جدول کے پاس کوئی پرائمری کلید نہیں جو ORM استعمال کر سکے | `id int @[primary; serial]` سے شروع کریں |
+| `!` یا `or` بھول جانا | کمپائل خرابی: کوئری رزلٹ واپس کرتی ہے | `!` یا `or { ... }` شامل کریں |
+| `?string` کو `string` سمجھنا | یہ ایک آپشن ہے | اسے `or { '' }` سے کھولیں یا match کریں |
 
-## Exercises
+## مشقیں
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. تین فیلڈز والا `Book` ماڈل بنائیں: عنوان، مصنف اور سال، اس کے دو اندراج کریں اور 2000 کے بعد والے منتخب کریں۔
+2. ایک `?string` فیلڈ شامل کریں اور وہ قطاریں پرنٹ کریں جہاں وہ `none` ہے۔
+3. ایک قطار اپ ڈیٹ کریں اور نئی select سے تبدیلی دکھائیں۔
 
-## Next
+## اگلا
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[باب ۲۴: رسمی تصدیق اور V](ch24-formal-verification.md)

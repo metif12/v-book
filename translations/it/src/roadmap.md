@@ -1,24 +1,16 @@
-# The V Roadmap
+# La Roadmap di V
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+Un percorso attraverso questo libro, dal primo `println` a un programma che metteresti davanti a qualcun altro. Ogni tappa nomina il capitolo che la insegna, così la roadmap e il libro si leggono insieme.
 
-## What a V developer builds
+## Cosa costruisce uno sviluppatore V
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V è un linguaggio compilato e tipizzato staticamente per software manutenibile, con una libreria standard che copre la maggior parte di ciò che serve a un programma. Compila in C, quindi i binari sono veloci quanto il C e non hanno runtime da installare. Gli sviluppatori lo usano per strumenti da riga di comando, servizi web, utilità multipiattaforma e software che deve parlare con il C — driver, kernel, grafica, embedded.
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+Il ruolo è più o meno il lavoro di qualsiasi linguaggio compilato: scrivere il codice, mantenere la struttura semplice, testarla, profilare, distribuire un unico binario. Quello che cambia in V è quanto poco c'è tra l'intenzione e il codice macchina.
 
-## The path
+## Il percorso
 
-Work through the stages in order. Each one ends with something you can run.
+Affronta le tappe in ordine. Ognuna termina con qualcosa che puoi eseguire.
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,49 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## Scegli un percorso
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+Le tappe qui sopra sono comuni a ogni programma V. Quello che costruisci dopo dipende da cosa vuoi fare con V, e ogni percorso riusa parti diverse del libro.
 
-| Track | What it needs | Where in this book |
+| Percorso | Cosa richiede | Dove in questo libro |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| Strumenti CLI | modulo `os`, argomenti, codici di uscita, test | [Progetto I/O](ch12-io-project.md), [Testing](ch11-testing.md) |
+| Servizi web | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
+| Sistemi e basso livello | memoria, unsafe, interop con C | [Interop con C](ch16-c-interop.md), [Gestione della Memoria](ch18-memory-management.md) |
+| Grafica e giochi | `gg`, `sokol`, il modulo UI | [Funzionalità Avanzate](ch17-advanced-features.md) |
+| Script e automazione | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
+| Compilatori e metaprogrammazione | comptime `$for`, `$if`, reflection | [Funzionalità Avanzate](ch17-advanced-features.md), [Generics](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## Progetti, in ordine di difficoltà
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **Un contatore di parole** — un file in ingresso, una tabella in uscita. Tappa 3.
+2. **Un'API JSON con veb e SQLite** — route, persistenza, gestione degli errori.
+   Tappa 3.
+3. **Un generatore di siti statici** — Markdown in ingresso, HTML in uscita, una CLI
+   attorno. Questo libro è uno di questi.
+4. **Un server di chat** — goroutine, canali, una porta.
+5. **Un harness di benchmark** — cronometri, `v -profile`, e un report che
+   mostreresti a qualcuno. Tappa 4.
 
-## Frequently asked questions
+## Domande frequenti
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**V è usato in produzione?** V è pre-1.0 e il linguaggio è stabile, ma cambiamenti
+incompatibili capitano ancora prima del congelamento della 1.0, e la libreria
+standard cresce dopo senza rompere nulla. Fissa una versione se ne dipendi, e
+aspettati di leggere un changelog.
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**In cosa V è davvero bravo?** Programmi veloci con binari piccoli, codice che
+resta leggibile, e chiamare il C. Se un progetto è uno strumento da riga di
+comando, un servizio o un pezzo di macchinario che deve parlare con una libreria C
+esistente, V dà il meglio lì.
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**Posso usare V per <cosa>?** Esistono app veb, UI per terminale, programmi
+grafici e componenti di sistemi operativi scritti in V. Quello che non esiste
+ancora è un ecosistema di pacchetti profondo: la libreria standard copre molto, e
+VPM è piccolo, quindi metti in conto il tempo per il codice che altrimenti
+installeresti.
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**Quanto tempo richiede questo libro?** La documentazione di V è pensata per
+essere letta in un fine settimana; questo libro va oltre, con più esempi e il
+ragionamento dietro di essi. Leggere ed eseguire ogni capitolo richiede qualche
+sera di lavoro, non qualche ora.

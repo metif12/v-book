@@ -1,71 +1,48 @@
 # Kapitel 2: Ein Projekt aufbauen
 
-In diesem Kapitel lernen Sie, wie Sie ein V-Projekt strukturieren, `v.mod` verwenden, Code mit `v fmt` formatieren und Tests mit `v test` schreiben.
+Ein Programm ist mehr als eine Datei. Ein V-Projekt hat ein Ordnerlayout, ein Manifest, einen Formatierer und Tests - und `v` gibt Ihnen alle vier. Dieses Kapitel richtet den Arbeitsablauf ein, den Sie für jedes weitere Projekt verwenden werden.
 
-## Projektstruktur
+## Was Sie lernen werden
 
-Ein V-Projekt ist ein Verzeichnis mit einer `v.mod`-Datei und einer oder mehreren `.v`-Dateien:
+- [Projektstruktur](ch02-01-project-structure.md) - Ordner, Module und der Einstiegspunkt.
+- [v.mod](ch02-02-vmod.md) - das Projektmanifest und seine Abhängigkeiten.
+- [Formatieren mit v fmt](ch02-03-formatting.md) - ein kanonischer Stil, geschrieben vom Werkzeug.
+- [Testen mit v test](ch02-04-testing.md) - Tests, die mit einem Befehl laufen.
 
-```
-my_project/
-├── v.mod
-├── main.v
-└── my_module.v
-```
+## Ein Vorgeschmack
 
-## v.mod
-
-Jedes V-Projekt hat eine `v.mod`-Datei, die das Projekt beschreibt:
-
-```v ignore
-Module {
-    name: 'my_project'
-    description: 'My first V project'
-    version: '0.1.0'
-    license: 'MIT'
-    dependencies: []
-}
-```
-
-Erstellen Sie ein neues Projekt mit:
-
-```bash
-v init
-```
-
-Dies erstellt eine `v.mod` und eine `main.v` mit einer Grundvorlage.
-
-## Formatierung mit v fmt
-
-V verfügt über einen integrierten Code-Formatierer. Führen Sie ihn in Ihrem Projekt aus:
-
-```bash
-v fmt -w .
-```
-
-Das Flag `-w` schreibt den formatierten Code zurück in die Dateien.
-
-## Testen mit v test
-
-V verfügt über ein integriertes Testframework. Erstellen Sie eine Datei, die mit `_test.v` endet:
+`v init` erzeugt das Gerüst eines Projekts im aktuellen Verzeichnis. Seine `main.v` ist das Programm, das Sie bereits kennen:
 
 ```v
-fn add(a int, b int) int {
-    return a + b
-}
+module main
 
-fn test_add() {
-    assert add(2, 3) == 5
-    assert add(-1, 1) == 0
+fn main() {
+    println('Hello World!')
 }
 ```
+```output
+Hello World!
+```
 
-Tests ausführen:
+Dann die vier Befehle des Kapitels:
 
 ```bash
-v test .
+v run .        # run the project
+v fmt -w .     # format it
+v test .       # run its tests
+v mod graph    # inspect its dependencies
 ```
+
+## Wie Sie dieses Kapitel lesen
+
+- **Neu in V:** folgen Sie den vier Seiten der Reihe nach - sie bauen aufeinander auf.
+- **Aus einer anderen Sprache kommend:** die interessanten Unterschiede sind Vs Regel „ein Modul pro Verzeichnis" und das Fehlen einer Paketmanager-Datei über `v.mod` hinaus.
+- **Ein neues Projekt aufsetzend:** die Referenztabellen in [Projektstruktur](ch02-01-project-structure.md) und [v.mod](ch02-02-vmod.md) sind alles, was Sie brauchen.
 
 ## Zusammenfassung
 
-In diesem Kapitel haben Sie gelernt, wie Sie ein V-Projekt strukturieren, `v.mod` verwenden, Code formatieren und Tests schreiben. Im nächsten Kapitel tauchen wir in die häufigen Programmierkonzepte in V ein.
+Sie haben jetzt ein Projekt, das sich ausführen, formatieren und testen lässt. Das nächste Kapitel behandelt die Sprache selbst.
+
+## Weiter
+
+[Kapitel 3: Häufige Konzepte](ch03-common-concepts.md)

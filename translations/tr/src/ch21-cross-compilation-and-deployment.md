@@ -1,35 +1,78 @@
-# Cross-Compilation and Deployment
+# Çapraz Derleme ve Dağıtım
 
-A compiled language is worth its keep at the end of the pipeline: one command produces a binary with no runtime to install. This chapter covers targeting other operating systems, building a production binary, and packaging the result.
+Derlenmiş bir dil, hattın sonunda karşılığını verir: tek bir komut, kurulacak çalışma zamanı olmayan bir ikili dosya üretir. Bu bölüm başka işletim sistemlerini hedeflemeyi, bir sürüm ikili dosyası derlemeyi ve ortaya çıkanı paketlemeyi kapsar.
 
-## Building for the host
+Buradaki her şeyin arkasındaki tek fikir: V *hedef* için C üretir ve bir C araç zinciri onu bağlar. `-os` ve `-arch` hedefi seçer; bir çalıştırılabilir dosya alıp almayacağınız uygun bir bağlayıcının mevcut olup olmadığına bağlıdır.
 
-Without flags, `v file.v` writes an executable next to the source, and `-o` says where:
+## Temeller
+
+### Ana makine için derleme
+
+Bayraksız `v file.v`, kaynağın yanına bir çalıştırılabilir dosya yazar ve `-o` nereye yazılacağını söyler:
 
 ```bash
-v main.v              # ./main next to main.v
-v -o build/app main.v # the path is created if needed
-v run main.v          # build, run, and delete the binary afterwards
+v main.v               # ./main next to main.v
+v -o build/app main.v  # the parent directory is created if needed
+v run main.v           # build, run, and delete the binary afterwards
 ```
 
-## Targeting another OS
+`-o build/app`'in `build/` oluşturması bir tahmin değildir: V çıktı yolunu oluşturur.
 
-The `-os` flag selects the target operating system, and `-arch` the CPU architecture. V cross-compiles pure V programs on its own:
+### Bir hedef seçme
+
+`-os` işletim sistemini, `-arch` CPU mimarisini seçer:
 
 ```bash
 v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch arm64 -o app-linux-arm64 main.v
-v -os macos   -arch arm64 -o app-macos-arm64 main.v
+v -os linux   -arch amd64 -o app-linux main.v
+v -os macos   -arch arm64 -o app-macos main.v
 ```
 
-The three targets tested continuously are `windows`, `linux` and `macos`. Others — `freebsd`, `android`, `ios`, `haiku` and more — are supported, but change over time, so check `v help build-c` for the current list.
+Sürekli test edilen hedefler `windows`, `linux` ve `macos`'tur. `v help
+build-c` gerisini listeler - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
+`wasm32` ve daha fazlası - ama onlar için destek zamanla değişir, bu yüzden
+kendi `v`'nizin yardım çıktısı yetkilidir.
 
-> **Note**
-> Programs that call C through FFI need a cross toolchain for the target, and the platform files of the standard library follow the target, so a program that reads the registry on Windows still compiles to Linux as long as the call is behind `$if windows`.
+Gerçekte ne olacağı ana makineye bağlıdır. Yalnızca saf V kullanan bir programın kod *üretmek* için hedef kütüphanelere ihtiyacı yoktur, ama son bağlama yine hedef için bir C derleyicisi çalıştırır. Varsayılan derleyiciye sahip bir Windows ana makinede Linux hedefi bağlama adımında durur:
 
-Platform-specific code is written with the compile-time `$if` blocks, so a program that behaves differently per OS compiles on all of them:
+```text
+linking target linux/amd64 from host windows/amd64 is not supported by the
+default C compiler; use -o file.c and compile it with a target toolchain
+```
 
-```v
+Mesaj talimatın kendisidir. C üretin ve onu hedefi bilen bir araç zincirine verin:
+
+```bash
+v -os linux -o app.c main.v
+```
+
+Uygun çapraz derleyicinin kurulu olduğu bir ana makinede aynı komut doğrudan bağlayabilir; `-cc` C derleyicisini seçer ve `VCROSS_COMPILER_NAME` ortam değişkeni bir oturum için varsayılan çapraz derleyiciyi geçersiz kılar (yardım Windows hedefleri için `x86_64-w64-mingw32-gcc` ve Linux hedefleri için `clang` not eder).
+
+### `cross` sözde hedefi
+
+`-os cross` bir ikili dosya yerine taşınabilir C ister:
+
+```bash
+v -os cross -o app.c main.v
+```
+
+Yardım metni bu konuda kesindir: V üretim sırasında hedefe bağlı bir `$if`'i çözmez; her dalı korur ve koşulu bir C ön işlemci koruması olarak yayar. Etkiyi üretilen dosyalarda görebilirsiniz - `-os linux` derlemesi yalnızca Linux dalının sabitlerini içerir, `-os cross` derlemesi ise hepsini içerir. Korumalar şu şekildedir:
+
+```c
+#if (defined(__linux__) && !defined(__ANDROID__))
+...
+#else
+...
+#endif
+```
+
+Bootstrap `vc/v.c` böyle üretilir: her platformun derleyicisinin bitirebileceği tek bir C dosyası.
+
+### Platforma özgü kod
+
+`$if` derleme zamanıdır: hedef için yalnızca eşleşen dal yayılır.
+
+```v no_run
 fn data_dir() string {
 	$if windows {
 		return 'C:/ProgramData/app'
@@ -44,29 +87,32 @@ fn main() {
 	println(data_dir())
 }
 ```
-```output
-C:/ProgramData/app
-```
 
-The block above is the reason a cross build works at all: the branch for the wrong platform is never emitted, so it never has to compile for that target.
+Blok `v no_run`'dur çünkü çıktısı platforma göre değişir, ama mesele tam da budur: yanlış platforma ait dal hiç yayılmaz, yani bir çapraz derleme Linux'ta registry çağrısını ya da Windows'ta `epoll` çağrısını asla derlemek zorunda kalmaz.
 
-## Production builds
+## Derinlemesine
 
-`-prod` turns on the optimisations V has: dead code elimination, tighter generated C, and more aggressive inlining. Warnings become errors in `-prod`, so it doubles as a quality gate:
+### Üretim derlemeleri
+
+`-prod` V'nin optimizasyonlarını etkinleştirir ve uyarıların çoğunu hataya dönüştürür:
 
 ```bash
 v -prod -o app main.v
 ```
 
-Trade-offs worth knowing:
+Pratikte faydalı olan ikinci yarısıdır: normal bir derlemede uyarı olan kullanılmayan bir değişken üretim derlemesini durdurur, yani `-prod` aynı zamanda bir kalite kapısıdır. Uyarıyı susturmak yerine düzeltin.
 
-- Compile time goes up.
-- Warnings are errors — fix them rather than silencing them.
-- Production mode is not meant for `v -prod run`; build first, then run the binary.
+Ona güvenmeden önce bilmeye değer:
 
-## Custom defines
+- Derleme süresi artar.
+- `-prod` bir çalışma modu değil, bir derleme bayrağıdır: önce derleyin, sonra ikili dosyayı çalıştırın.
+- TinyCC bir `-prod` derleyicisi değildir; V `tcc is not allowed with
+  -prod` ile durur.
+- Optimize edilmiş C yine C derleyicinizden geçer. Araç zinciri kendisi yanlış yapılandırılmışsa hata bir C hatasıdır, V hatası değil.
 
-`-d flag=value` sets a compile-time define, read in V with `$d('flag', default)`. This is how a build carries its version, or turns on a debug path:
+### Derleme zamanı yapılandırması
+
+`-d flag=value` bir derleme zamanı bayrağı tanımlar, `$d('flag', default)` ile okunur:
 
 ```v
 fn version() string {
@@ -83,29 +129,80 @@ app dev
 
 ```bash
 v -d version=1.4.2 -o app main.v
-./app   # app 1.4.2
 ```
 
-`$if prod { }` and `$if debug { }` are the same mechanism with predefined flags, so expensive checks can live in one branch and disappear from the release build.
+Aynı mekanizma `$if`'i yürütür, yalnızca bazı derlemelerde var olan bayraklar dahil. `?` soneki "tanımsız olabilir" demektir:
 
-## A release pipeline
+```v
+fn main() {
+	$if trace ? {
+		println('trace on')
+	} $else {
+		println('trace off')
+	}
+}
+```
+```output
+trace off
+```
 
-A typical release for a small command-line tool:
+Düz çalıştırın ve `trace off` yazdırır; `v -d trace run trace.v` `trace on` yazdırır. İki önceden tanımlı bayrak derleme modundan gelir: `$if prod` bir `-prod` derlemesinde doğrudur ve `$if debug` bir `-g` derlemesinde doğrudur.
+
+### Debug derlemeleri ve profiller
+
+`-g` hata ayıklama bilgisini korur ve `$if debug`'ı ayarlar, pahalı kontrollerin yeri burasıdır:
+
+```v
+fn main() {
+	$if debug {
+		println('checks enabled')
+	} $else {
+		println('checks disabled')
+	}
+}
+```
+```output
+checks disabled
+```
+
+`v -g` `checks enabled` yazdırır; düz bir derleme `checks disabled` yazdırır. `-profile file.txt` ile aynı ayrım fonksiyon başına süreleri kaydeder - bkz. [Bölüm 22](ch22-performance-and-benchmarking.md).
+
+### Arka uçlar
+
+Varsayılan arka uç `c`'dir. `v help build` diğerlerini listeler ve olgunlukları değişir:
+
+- `-b native` C olmadan makine koduna derler. Bir amd64 ana makinede Linux/amd64 ile sınırlıdır: Windows'ta `the amd64 backend currently
+  supports only linux/amd64` ile durur.
+- `-b js` Node gibi bir JS çalışma zamanı için JavaScript üretir. Derlemenizin neyi desteklediği için `v help
+  build-js` kontrol edin - arka uç deneyseldir ve her V yapısı yolculuktan sağ çıkmaz.
+
+Dağıtım için güvenli varsayılan C arka ucu olmaya devam eder: V'nin desteklediği her platforma ulaşır ve ikili dosya normal bir yerel çalıştırılabilirdir.
+
+### İkili dosyayı gönderme
+
+Küçük bir CLI için bir sürüm hattı:
 
 ```bash
 set -e
 v fmt -verify .
 v vet .
 v -prod -o dist/app-linux-amd64 -os linux -arch amd64 main.v
-v -prod -o dist/app-linux-arm64 -os linux -arch arm64 main.v
 v -prod -o dist/app-windows-amd64.exe -os windows -arch amd64 main.v
 ```
 
-Archive each binary with a checksum, and give the files names a user can install without a README. The V repository itself is built this way, which is why one `v` binary works on three operating systems.
+`v fmt -verify` bir dosya biçimlendirme gerektirdiğinde başarısız olur ve `v vet` şüpheli yapıları bildirir - ikisi de iyi kapılardır. Her ikili dosyayı bir sağlama toplamıyla arşivleyin ve dosyalara bir kullanıcının README olmadan kurabileceği adlar verin.
 
-## Container images
+Üretim V ikili dosyası V çalışma zamanını içinde taşır; hâlâ bağlandığı şey işletim sisteminin C kütüphanesidir. Statik bağlama o bağımlılığı bile kaldırır ve V'nin geçirdiği C araç zincirinin işidir:
 
-Since a production binary needs nothing else, the runtime stage is trivial. A multi-stage build keeps the compiler out of the final image:
+```bash
+v -cflags "-static" -o app main.v
+```
+
+`-cflags` ve `-ldflags` C derleyicisine olduğu gibi geçirilir. musl tabanlı bir Linux'ta libc'yi `-musl` ile de sabitleyebilirsiniz, kütüphane kodundaki `$if musl ?` dalının kontrol ettiği şey budur.
+
+### Container imajları
+
+Sürüm ikili dosyası kendi kendine yeterli olduğundan çalışma zamanı aşaması önemsizdir. Çok aşamalı bir derleme derleyiciyi son imajın dışında tutar:
 
 ```dockerfile ignore
 FROM vlang/v:latest AS build
@@ -118,10 +215,72 @@ COPY --from=build /out/server /usr/local/bin/server
 CMD ["server"]
 ```
 
-A one-file program plus a couple of static files is a common shape for a container, which is why embedding them in the binary is attractive: `v bin2v assets/public/` turns a directory into a V source file, and the resulting binary has no working-directory surprises.
+### Varlıkları gömme
 
-## Exercises
+Bir CSS dosyasına ve bir favicon'a ihtiyaç duyan bir sunucu, ikili dosyanın içinde yaşadıklarında göndermesi daha kolaydır. `v bin2v` dosyaları V kaynağına çevirir:
 
-1. Cross-compile a "hello, world" for Windows from your machine, and check the binary type with `file app.exe`.
-2. Add a `-d version=` define to a program and print it from `$d`.
-3. Write a program that prints the OS it was *compiled* for, and build it for two targets to compare.
+```bash
+v bin2v -m main -w assets.v static/style.css static/logo.png
+```
+
+Üretilen dosya her dosyayı bir sabit olarak tutar:
+
+```v ignore
+const style_css = [u8(104), 101, ...]!
+
+fn main() {
+	println(style_css.bytestr()) // the original bytes as a string
+}
+```
+
+`bytestr()` bayt dizisini tekrar bir `string`'e çevirir. Üretilen sabitler modüllerine özeldir, bu yüzden onları kullanan modüle üretin - yukarıdaki gibi genellikle `main`. Ardından ikili dosyanın çalışma dizini sürprizi olmaz: varlıklar her zaman oradadır.
+
+### Araç zincirini güncelleme
+
+`v up` derleyiciyi V deposundan en son sürüme günceller ve bu arada gömülü TinyCC'yi de kontrol eder:
+
+```bash
+v up
+```
+
+Onu sürümler arasında çalıştırın, bir sürümün ortasında değil - yeni bir derleyici, `-prod` derlemesinin hataya çevirdiği uyarılar ekleyebilir.
+
+## Yaygın hatalar
+
+| Hata | Ne olur | Çözüm |
+|---|---|---|
+| Hedef araç zinciri olmadan başka bir işletim sistemine çapraz bağlama | `linking target linux/amd64 from host windows/amd64 is not supported by the default C compiler` | `-o app.c` ve hedef araç zinciriyle derleyin, ya da hedefte derleyin |
+| Bir Windows ana makineden `-os linux -arch arm64` | Gömülü sysroot yalnızca x86_64 çalışma zamanı dosyalarına sahiptir | arm64 için hedefte ya da CI'da derleyin |
+| `-os`'un ikili dosyayı çalıştıracağını beklemek | Bir çapraz derleme ana makinede çalıştıramayacağınız bir dosya üretir | Onu hedefte (ya da bir emülatörde) çalıştırın |
+| Varsayılan TinyCC ile `-prod` | `tcc is not allowed with -prod` | gcc ya da clang kullanın |
+| Bir testte platforma bağlı çıktı | Beklenen çıktı işletim sistemine göre değişir | Platforma özgü dalları `$if` ile test edin ve dal başına assert yapın |
+| Biçimlendirmeden önce commit etmek | `v fmt -verify` hattı başarısız kılar | `v fmt -w .` çalıştırın |
+
+## Başvuru
+
+| Bayrak / komut | Anlamı |
+|---|---|
+| `-o path` | Çıktı yolu; üst dizinler oluşturulur |
+| `-os <os>` | Hedef işletim sistemi |
+| `-os cross` | Taşınabilir C, tüm `$if` dalları koruma olarak korunur |
+| `-arch <arch>` | Hedef CPU mimarisi |
+| `-cc <compiler>` | Kullanılacak C derleyicisi |
+| `-prod` | Optimize derleme; uyarıların çoğu hataya dönüşür |
+| `-g` | Debug derlemesi; `$if debug` ayarlar |
+| `-d flag[=value]` | Derleme zamanı tanımı, `$d` ile okunur |
+| `-gc <mode>` | Çöp toplayıcı seçimi; `-gc none` onu kapatır |
+| `-cflags <flag>` | C derleyicisine bir bayrak geçir |
+| `-ldflags <flag>` | Bağlayıcıya bir bayrak geçir |
+| `-musl` / `-glibc` | Hedef libc'yi sabitle |
+| `-b <backend>` | `c` (varsayılan), `native`, `js`, ... |
+| `v bin2v` | Dosyaları V kaynağı olarak göm |
+| `v up` | V derleyicisini güncelle |
+| `v fmt -verify .` / `v vet .` | Biçimlendirme ve lint kapıları |
+
+## Alıştırmalar
+
+1. Makinenizden Windows için bir "hello, world" çapraz derleyin ve ikili
+   dosyanın tipini `file app.exe` ile kontrol edin.
+2. Bir programa `-d version=` tanımı ekleyin ve onu `$d`'den yazdırın.
+3. Derlendiği işletim sistemini yazdıran bir program yazın, onu iki hedef için
+   `.c` çıktısına derleyin ve her üretilen dosyada seçilen dalı bulun.

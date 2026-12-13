@@ -2,7 +2,7 @@
 
 [Pengantar](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[Roadmap V](roadmap.md)
 
 # Bagian I: Memulai
 
@@ -64,10 +64,10 @@
 - [Bab 18: Manajemen Memori Mendalam](ch18-memory-management.md)
 - [Bab 19: Tooling](ch19-tooling.md)
 - [Bab 20: Proyek Akhir: Aplikasi Web](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Bab 21: Kompilasi Silang dan Deployment](ch21-cross-compilation-and-deployment.md)
+- [Bab 22: Performa dan Benchmarking](ch22-performance-and-benchmarking.md)
+- [Bab 23: ORM dan Database](ch23-orm.md)
+- [Bab 24: Formal Verification dan V](ch24-formal-verification.md)
 
 # Lampiran
 
@@ -78,4 +78,4 @@
 - [Lampiran E: Referensi Interop V dan C](appendix-e-c-interop-reference.md)
 - [Lampiran F: Terjemahan](appendix-f-translations.md)
 - [Lampiran G: Cara V Dibuat](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [Lampiran H: Latihan](appendix-h-exercises.md)

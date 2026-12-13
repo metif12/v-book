@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# قالب‌بندی با v fmt
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+وقتی ابزاری قالب‌بندی را اعمال می‌کند، دیگر سبک شخصی نیست. `v fmt` یک فایل V را به شکل متعارف بازنویسی می‌کند، و زنجیره ابزار V انتظار دارد هر فایل در همان شکل باشد: کامپایلر، `v vet` و کتابخانه استاندارد همه روی آن توافق دارند.
 
-## Running it
+## اجرای آن
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt` یک فایل یا پوشه را می‌خواند و سورس قالب‌بندی‌شده را به خروجی استاندارد می‌نویسد. برای تغییر فایل‌ها `-w` را بدهید:
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+برای بررسی بدون دست زدن به چیزی — همان شکلی که یک کار CI می‌خواهد — از `-verify` یا `-c` سریع‌تر استفاده کنید:
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+مستندات توصیه می‌کند ویرایشگر خود را طوری تنظیم کنید که `v fmt -w` در هر ذخیره اجرا شود. اجرای آن ارزان است، معمولاً زیر ۳۰ میلی‌ثانیه، بنابراین چیزی برای انتظار وجود ندارد.
 
-## What it fixes
+## چه چیزی را اصلاح می‌کند
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+تب برای تورفتگی، فاصله دور عملگرهای دودویی، یک فاصله پس از ویرگول و یک خط خالی بین اعلان‌ها. فایلی که در بررسی شکست می‌خورد، فایلی است که شخص دیگری نمی‌تواند بخواند:
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## سبکی که V اعمال می‌کند
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
+- تورفتگی با تب است.
+- تراز فیلدها به `v fmt` سپرده می‌شود: خطوط متوالی یک struct هم‌تراز می‌شوند.
+- یک تابع کوتاه می‌تواند آکولاد خود را در همان خط نگه دارد، تا وقتی کل بدنه یک دستور باشد و در ۱۰۰ ستون جا شود:
   `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- رشته‌ها می‌توانند از نقل‌قول تکی یا دوتایی استفاده کنند؛ رشته‌ای که خودش نقل‌قول تکی دارد از نقل‌قول دوتایی استفاده می‌کند.
+- ایمپورت‌ها گروه‌بندی می‌شوند: اول کتابخانه استاندارد، سپس شخص ثالث.
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+بلوکی که هرگز نباید دست بخورد — جدولی که با دست چیده شده، رشته‌ای با فاصله‌های عمدی — در کامنت پیچیده می‌شود:
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet` دستور جداگانه‌ای است: ساختارهای مشکوک را گزارش می‌دهد — یک متغیر سایه‌انداز، یک نتیجه بی‌استفاده — و به درستی مربوط است نه به شکل.
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet` بررسی‌های ایستای خود کامپایلر را روی یک فایل یا پوشه اجرا می‌کند:
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet` بررسی‌ای است که پیش از `v test` اجرا می‌شود، چون دسته‌ای از اشتباهات را می‌گیرد که کامپایلر مجاز است نادیده بگیرد.
 
-## Editor integration
+## یکپارچه‌سازی با ویرایشگر
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+بیشتر ویرایشگرها با یک تنظیم در زمان ذخیره قالب‌بندی می‌کنند؛ تنظیمی که باید بگردید `v fmt -w` است. قانونی که مهم است همه‌جا یکی است: هرگز دستی قالب‌بندی نکنید، و پیش از باز کردن pull request، `v fmt -verify .` را اجرا کنید.
 
-## Exercises
+## تمرین‌ها
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. فایلی با تب و فاصله ترکیبی بردارید، `v fmt -w` را روی آن اجرا کنید، سپس `git diff` نتیجه را ببینید.
+2. `v fmt -verify .` را در پروژه خودتان اجرا کنید و خروجی را یادداشت کنید.
+3. یک بلوک را بین `// vfmt off` و `// vfmt on` بپیچید، `v fmt -w` را اجرا کنید و تأیید کنید که بلوک شکلش را حفظ کرده است.
+4. `v vet` را روی فایلی با یک متغیر بی‌استفاده اجرا کنید و آنچه می‌گوید را بخوانید.

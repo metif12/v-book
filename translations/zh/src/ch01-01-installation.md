@@ -1,21 +1,21 @@
-# Installation
+# 安装
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V 通过从源码构建来安装。V 仓库自带完成构建的脚本，产物是一个无需安装运行时的单一可执行文件。本章遵循 [V 仓库](https://github.com/vlang/v#installing-v-from-source)中的官方说明。
 
-## What you need
+## 你需要什么
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- 一个 C 工具链：`make` 会为你下载 Tiny C Compiler，所以通常有可用的 `git` 和一个 shell 就够了。在 Ubuntu 和 Debian 上，你可能需要先安装构建工具：
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- 在 Windows 上，用 `makev.bat` 代替 `make`——在 CMD 中直接运行，在 PowerShell 中运行 `./makev.bat`。`makev.bat -msvc` 会用 Visual Studio 构建。
+- 在 FreeBSD、OpenBSD、NetBSD、DragonFly 和 Solaris 上，安装 GNU `make` 并以 `gmake` 运行。
 
-## Installing V
+## 安装 V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+推荐的方法，在 Linux、macOS、Windows、各 BSD 和 WSL 上都一样：
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+这需要几秒钟。完成后，该目录中的 `v` 可执行文件就是编译器，而 `[path to V repo]` 可以位于任何位置。
 
-Run the first example, and the compiler has proven itself:
+运行第一个示例，编译器就证明了自己：
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+在 Windows 上，CMD 中运行 `v run examples/hello_world.v`，PowerShell 中运行 `.\v run examples/hello_world.v`。
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **注意**
+> 从源码构建是 V 文档推荐的方法，也是总能得到可用编译器的方法。发行版的包——`pkg`，暂且不论 `gmake`——可能滞后，人们遇到的问题几乎总是来自过时的包，而不是源码构建。
 
-## Putting V on your PATH
+## 把 V 放到 PATH 上
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+每次都输入完整路径很麻烦，所以把 V 放到 PATH 上。V 自带一个命令：`v symlink`。
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+在 Unix 上，它会在 `/usr/local/bin` 中创建一个 `v` 符号链接：
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+其他目录也可以：`./v symlink ~/.local/bin`。
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+在 Windows 上，以管理员身份打开 shell，`cd` 到 V 目录，然后运行：
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+之后重启你的 shell 和编辑器，让它们都读到新的 PATH。无需再次运行 `v symlink`——经过 `v up` 和重启后，V 仍然在 PATH 上。只有在你移动了 V 仓库时才需要重新运行。
 
-## Checking that it worked
+## 检查是否成功
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` 打印版本号并退出。如果它打印了版本号，说明编译器和 C 工具链都能正常工作。
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+想要更严格的检查，`v self` 会用刚构建的编译器编译编译器本身：
 
 ```bash
 v self
 ```
 
-## Updating V
+## 更新 V
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V 更新频繁。`v up` 拉取最新源码并就地重新构建，同时也会刷新内置的 TCC 二进制文件：
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+之后无需修改 PATH——符号链接仍然指向同一个可执行文件。
 
-## When something goes wrong
+## 出问题时
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+V 团队维护着一个 [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) 讨论板。发帖前先按你的操作系统搜索，并附上 `v doctor` 的输出，它会打印维护者需要的编译器版本、git 状态和 C 工具链信息。
 
-## Exercises
+## 练习
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. 从源码安装 V，运行 `v version`，然后运行 `v up` 再运行一次。
+2. 运行 `sudo ./v symlink`（Windows 上是 `v symlink`），重启 shell，并确认从你的主目录也能使用 `v`。
+3. 构建一个示例，`v examples/word_counter/word_counter.v`，并用它的示例文件运行它。

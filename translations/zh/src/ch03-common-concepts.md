@@ -1,144 +1,53 @@
 # 第 3 章：基本概念
 
-本章涵盖 V 中的通用编程概念：变量、数据类型、函数、注释和控制流。
+这里是语言的核心：每个 V 程序都会用到的概念。每一节都是一整页，所以你可以按顺序阅读本章，也可以跳到某个主题。
 
-## 变量与可变性
+## 你将学到什么
 
-在 V 中，变量默认是不可变的。使用 `mut` 使其可变：
+- [变量与可变性](ch03-01-variables.md) - `:=`、`mut`、遮蔽规则、常量。
+- [数据类型](ch03-02-data-types.md) - 整数、浮点数、布尔值、字符串、rune、转换。
+- [函数](ch03-03-functions.md) - 参数、返回值、可变参数、函数作为值。
+- [注释](ch03-04-comments.md) - 行注释和块注释。
+- [控制流](ch03-05-control-flow.md) - `if`、`for`、`match`。
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## 先尝一口
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-## 数据类型
-
-V 有丰富的类型系统：
+本章的一切都出现在一个短程序中：一个函数、一个循环、一个
+条件以及字符串插值。
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-## 函数
-
-函数使用 `fn` 声明：
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-## 注释
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-## 控制流
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
-### For 循环
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
+## 如何阅读本章
 
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-### Match
+- **初次接触 V：** 按顺序阅读各页。如果某个*深入*部分读起来吃力，就先停下，以后再回来。
+- **查阅某个知识点：** 每页末尾都有参考表格和错误表格——直接跳到那里。
+- **进阶读者：** *深入*部分涵盖编译器行为、边界情况和性能。
 
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
 ## 小结
 
-在本章中，你学习了 V 中的变量、数据类型、函数、注释和控制流。在下一章中，我们将探讨所有权和内存管理。
+读完本章，你就能读写小的 V 程序了。下一章解释它们的内存会发生什么。
+
+## 下一步
+
+[第 4 章：所有权与内存](ch04-ownership-and-memory.md)

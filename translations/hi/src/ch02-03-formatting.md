@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# v fmt के साथ फॉर्मेटिंग
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+जब कोई टूल इसे लागू करता है तो फॉर्मेटिंग स्टाइल नहीं रह जाती। `v fmt` एक V फ़ाइल को मानक आकार में फिर से लिखता है, और V टूलचेन चाहता है कि हर फ़ाइल उसी आकार में हो: कंपाइलर, `v vet`, और स्टैंडर्ड लाइब्रेरी सब इस पर सहमत हैं।
 
-## Running it
+## इसे चलाना
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt` किसी फ़ाइल या डायरेक्टरी को पढ़ता है और फॉर्मेट किया हुआ सोर्स स्टैंडर्ड आउटपुट पर लिखता है। फ़ाइलों को बदलने के लिए `-w` दें:
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+कुछ छुए बिना जाँचने के लिए — वह रूप जो CI जॉब चाहता है — `-verify`, या तेज़ `-c` इस्तेमाल करें:
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+डॉक्युमेंटेशन सलाह देता है कि अपना एडिटर ऐसे सेट करें कि हर सेव पर `v fmt -w` चले। एक रन सस्ता है, आम तौर पर 30 मिलीसेकंड से कम, इसलिए इंतज़ार करने जैसा कुछ नहीं।
 
-## What it fixes
+## यह क्या ठीक करता है
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+इंडेंटेशन के लिए टैब, बाइनरी ऑपरेटर्स के चारों ओर स्पेस, कॉमा के बाद एक स्पेस, और डिक्लेरेशन्स के बीच एक खाली लाइन। जो फ़ाइल जाँच में फ़ेल होती है वह वह फ़ाइल है जिसे कोई और पढ़ नहीं सकता:
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## वह स्टाइल जो V लागू करता है
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
+- इंडेंटेशन एक टैब है।
+- फ़ील्ड अलाइनमेंट `v fmt` पर छोड़ा जाता है: एक ही struct की लगातार लाइनें एक साथ अलाइन होती हैं।
+- एक छोटा फ़ंक्शन अपना ब्रेस उसी लाइन पर रख सकता है, बशर्ते पूरा बॉडी एक स्टेटमेंट हो जो 100 कॉलम में फिट हो:
   `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- स्ट्रिंग लिटरल सिंगल या डबल कोट्स इस्तेमाल कर सकते हैं; जिस स्ट्रिंग के अंदर सिंगल कोट हो वह डबल कोट्स इस्तेमाल करती है।
+- इम्पोर्ट्स समूहों में होते हैं: पहले स्टैंडर्ड लाइब्रेरी, फिर थर्ड-पार्टी।
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+जिस ब्लॉक को कभी छुआ नहीं जाना चाहिए — हाथ से बनाई गई टेबल, जान-बूझकर रखे गए व्हाइटस्पेस वाली स्ट्रिंग — उसे कमेंट्स में लपेट दिया जाता है:
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet` एक अलग कमांड है: यह शक़ वाले निर्माणों की रिपोर्ट करता है — छाया में पड़ा वेरिएबल, बेकार पड़ा नतीजा — और इसका सरोकार शक्ल के बजाय सही होने से है।
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet` किसी फ़ाइल या डायरेक्टरी पर कंपाइलर की अपनी स्टैटिक जाँचें चलाता है:
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet` वह जाँच है जो `v test` से पहले चलानी चाहिए, क्योंकि यह उस श्रेणी की गलतियाँ पकड़ता है जिन्हें कंपाइलर अनदेखा कर सकता है।
 
-## Editor integration
+## एडिटर इंटीग्रेशन
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+ज़्यादातर एडिटर्स एक ही सेटिंग से सेव पर फॉर्मेट करते हैं; जो सेटिंग खोजनी है वह है `v fmt -w`। जो नियम मायने रखता है वह हर जगह एक ही है: हाथ से कभी फॉर्मेट न करें, और पुल रिक्वेस्ट खोलने से पहले `v fmt -verify .` चलाएँ।
 
-## Exercises
+## एक्सरसाइज़
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. टैब और स्पेस मिली-जुली वाली एक फ़ाइल लें और उस पर `v fmt -w` चलाएँ, फिर नतीजे का `git diff` देखें।
+2. अपने प्रोजेक्ट में `v fmt -verify .` चलाएँ और आउटपुट नोट करें।
+3. किसी ब्लॉक को `// vfmt off` और `// vfmt on` में लपेटें, `v fmt -w` चलाएँ, और पुष्टि करें कि ब्लॉक ने अपनी शक्ल बनाए रखी।
+4. किसी बेकार वेरिएबल वाली फ़ाइल पर `v vet` चलाएँ और पढ़ें कि यह क्या कहता है।

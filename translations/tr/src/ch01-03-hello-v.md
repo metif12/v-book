@@ -1,6 +1,6 @@
 # Merhaba, V!
 
-Daha ilginç bir örneğe bakalım:
+Biraz daha ilginç bir program:
 
 ```v
 fn main() {
@@ -14,22 +14,21 @@ Hello, V!
 V is a great language.
 ```
 
-Çalıştırın:
+`hello.v` olarak kaydedin ve çalıştırın:
 
 ```bash
-v run main.v
+v run hello.v
 ```
 
-Çıktı:
-
-```
+```text
 Hello, V!
 V is a great language.
 ```
 
-## String interpolasyonu
+## String enterpolasyonu
 
-V, string interpolasyonu için `${...}` kullanır. `${...}` içindeki herhangi bir ifade değerlendirilir ve string'e dönüştürülür:
+Tek tırnaklı bir string içindeki `${...}` ifadeyi değerlendirir ve
+sonucunu metne dönüştürür:
 
 ```v
 fn main() {
@@ -44,9 +43,52 @@ a = 42, b = 3.14
 a + 10 = 52
 ```
 
+Sadece bir ad değil, herhangi bir ifade çalışır: aritmetik, fonksiyon çağrıları, alan
+erişimi.
+
+Düz bir değişken için süslü parantezler atlanabilir:
+
+```v
+fn main() {
+    name := 'V'
+    println('Hello, $name!')
+    println('Hello, ${name.to_upper()}!')
+}
+```
+```output
+Hello, $name!
+Hello, V!
+```
+
+`$name`, `${name}`'in kısa yoludur; daha karmaşık her şey süslü parantezleri gerektirir.
+
+## Enterpolasyon dönüştürür; `+` dönüştürmez
+
+`+` iki tarafın da aynı tipte olmasını gerektirir, bu yüzden bir sayı bir
+string'e yapıştırılamaz:
+
+```v ignore
+fn main() {
+    n := 1
+    println('n = ' + n) // does not compile: string + int
+}
+```
+
+Enterpolasyon çözümdür - her şeyi dönüştürür:
+
+```v
+fn main() {
+    n := 1
+    println('n = ${n}')
+}
+```
+```output
+n = 1
+```
+
 ## Değişkenler
 
-Bir değişken tanımlamak ve başlatmak için `:=` kullanın:
+`:=` bir değişken bildirir ve başlatır. Tip çıkarılır:
 
 ```v
 fn main() {
@@ -59,6 +101,35 @@ fn main() {
 ```output
 V v0.5 is awesome: true
 ```
+
+Değişkenler varsayılan olarak değişmezdir - `mut` için
+[Değişkenler ve Değişkenlik](ch03-01-variables.md)'e bakın.
+
+## Enterpolasyon `str()` çağırır
+
+Bir struct için `${value}`, varsa `str()` metodunu kullanır:
+
+```v
+struct Point {
+    x int
+    y int
+}
+
+fn (p Point) str() string {
+    return '(${p.x}, ${p.y})'
+}
+
+fn main() {
+    p := Point{x: 1, y: 2}
+    println('point: ${p}')
+}
+```
+```output
+point: (1, 2)
+```
+
+Özel tiplerin kendilerini güzelce yazdırmasının yolu budur - bkz.
+[Metotlar](ch05-02-methods.md).
 
 ## Sonraki
 

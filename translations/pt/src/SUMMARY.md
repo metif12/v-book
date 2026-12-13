@@ -2,7 +2,7 @@
 
 [Introdução](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[O Roadmap de V](roadmap.md)
 
 # Parte I: Primeiros Passos
 
@@ -32,7 +32,7 @@
 - [Capítulo 5: Structs](ch05-structs.md)
   - [Definindo Structs](ch05-01-defining-structs.md)
   - [Métodos](ch05-02-methods.md)
-  - [Structs Aninhadas](ch05-03-embedded-structs.md)
+  - [Structs Embutidas](ch05-03-embedded-structs.md)
   - [Modificadores de Acesso](ch05-04-access-modifiers.md)
 - [Capítulo 6: Enums e Tipos Soma](ch06-enums-and-sum-types.md)
   - [Enums](ch06-01-enums.md)
@@ -64,10 +64,10 @@
 - [Capítulo 18: Aprofundamento em Gerenciamento de Memória](ch18-memory-management.md)
 - [Capítulo 19: Ferramentas](ch19-tooling.md)
 - [Capítulo 20: Projeto Final: Aplicação Web](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Capítulo 21: Compilação Cruzada e Implantação](ch21-cross-compilation-and-deployment.md)
+- [Capítulo 22: Desempenho e Benchmarking](ch22-performance-and-benchmarking.md)
+- [Capítulo 23: ORM e Bancos de Dados](ch23-orm.md)
+- [Capítulo 24: Verificação Formal e V](ch24-formal-verification.md)
 
 # Apêndices
 
@@ -78,4 +78,4 @@
 - [Apêndice E: Referência de Interop V e C](appendix-e-c-interop-reference.md)
 - [Apêndice F: Traduções](appendix-f-translations.md)
 - [Apêndice G: Como V é Feito](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [Apêndice H: Exercícios](appendix-h-exercises.md)

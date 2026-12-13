@@ -1,28 +1,62 @@
 # Autofree
 
-V tiene un modo autofree que libera memoria automáticamente:
+Autofree es un modo en el que el compilador inserta llamadas a `free` por ti, rastreando la vida de cada valor en tiempo de compilación en lugar de ejecutar un recolector de basura.
 
 ```bash
 v -autofree main.v
 ```
 
+## Cómo piensa
+
+Todo valor del heap tiene un dueño. Cuando el dueño sale de ámbito, el compilador coloca un free al final de ese ámbito. Devolver un valor mueve la propiedad al llamador; guardarlo en un struct la mueve allí.
+
 ```v
-fn process() {
+fn build(n int) []int {
     mut data := []int{}
-    for i in 0 .. 1000 {
+    for i in 0 .. n {
         data << i
     }
-    // data is automatically freed here
+    return data // ownership moves to the caller
 }
 
 fn main() {
-    process()
-    println('done')
+    result := build(4)
+    println(result)
 }
 ```
 ```output
-done
+[0, 1, 2, 3]
 ```
+
+## Qué te cuesta
+
+El compilador solo puede liberar lo que puede seguir. El código que comparte un valor de una forma que el análisis no puede probar segura se rechaza en lugar de filtrarse, y las reglas son más estrictas que las de un recolector de rastreo. Por eso autofree es una elección para entornos con restricciones, no el valor por defecto.
+
+## Cuándo usarlo
+
+- No debes enviar un recolector (objetivos embebidos, WASM, código casi de tiempo real).
+- Quieres que la memoria se libere de forma determinista al final de un ámbito.
+- No para programas ordinarios - el recolector es más indulgente ([Recolección de Basura](ch04-02-garbage-collection.md)).
+
+## Comparado con el recolector
+
+| | GC (por defecto) | Autofree |
+|---|---|---|
+| Quién libera | El recolector en tiempo de ejecución | El compilador, estáticamente |
+| Sigue datos compartidos | Sí | Solo lo que puede probar |
+| Pausas | Pausas de rastreo | Ninguna |
+| Restricciones sobre tu código | Ninguna | Reglas más estrictas |
+
+## Referencia
+
+| Bandera | Efecto |
+|---|---|
+| `-autofree` | Inserta liberaciones al final del ámbito en lugar de recolectar |
+
+## Ejercicios
+
+1. Compila el ejemplo con y sin `-autofree` y observa que ambos imprimen el mismo resultado.
+2. Explica por qué autofree no puede seguir un array guardado en dos lugares.
 
 ## Siguiente
 

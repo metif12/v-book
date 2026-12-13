@@ -1,34 +1,34 @@
-# Chapter 24: Formal Verification and V
+# Capítulo 24: Verificação Formal e V
 
-## What formal verification is
+## O que é verificação formal
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+Testes mostram que uma propriedade vale para os casos que você tentou. Verificação
+formal mostra que ela vale para **toda** execução, raciocinando sobre
+o programa como um objeto matemático. Os ingredientes usuais são uma
+especificação (pré-condições, pós-condições, invariantes), um modelo da
+semântica do programa, e uma ferramenta que prova que a especificação decorre -
+um verificador de tipos, um model checker, um solver SMT ou um assistente de provas.
 
-## Where V stands
+## Onde V está
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V **não tem verificador formal**: não há contratos `requires`/`ensures`, nem invariantes de laço,
+nem integração com SMT, nem assistente de provas. O que ele tem é um conjunto de
+verificações que eliminam classes inteiras de bugs em tempo de compilação - verificação
+leve que você ganha sem escrever uma prova:
 
-| Guarantee | Mechanism |
+| Garantia | Mecanismo |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| Todo valor tem um tipo | Tipagem estática, sem conversões implícitas |
+| Sem desreferência de null | Options `?T` |
+| Falhas são tratadas | Results `!T` |
+| Conjuntos fechados são tratados | Tipos soma e `match` exaustivo |
+| Sem uso depois de move (opt-in) | `-ownership` |
+| Código específico de tipo é válido | `$if` com `$compile_error` |
+| Invariantes nas fronteiras | `assert` e testes |
 
-## Exhaustiveness
+## Exaustividade
 
-An enum plus `match` makes a missing case a compile error:
+Um enum mais `match` faz um caso faltante virar erro de compilação:
 
 ```v
 enum Color {
@@ -53,13 +53,13 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+Adicione uma quarta variante e esta função para de compilar até todo `match`
+tratá-la. Isso é uma prova por construção: o compilador recusa o
+programa incompleto.
 
-## Options instead of null
+## Options em vez de null
 
-The type system forces the missing case to be handled:
+O sistema de tipos força o caso faltante a ser tratado:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +83,12 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+Não há como usar o valor sem decidir o que `none` significa.
 
-## Compile-time guards
+## Guardas em tempo de compilação
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` roda enquanto compila, e `$compile_error` transforma uma condição violada
+em uma falha de build - uma forma simples de contrato em código genérico:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +112,11 @@ integer
 string
 ```
 
-## Invariants with assert
+## Invariantes com assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` declara um invariante que precisa valer onde está escrito. Ele é verificado
+em tempo de execução (e removido em builds `-prod`), então documenta e pega bugs
+nas fronteiras - ele não prova o invariante.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +136,10 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## Verificação de posse
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` é uma análise estática opt-in que rejeita usar um valor depois que
+ele foi movido - um use-after-free pego em tempo de compilação:
 
 ```v ignore
 fn main() {
@@ -149,47 +149,47 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+Veja [Coleta de Lixo](ch04-02-garbage-collection.md) para os modos.
 
-## Designing for verification
+## Projetando para verificação
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **Faça estados ilegais inrepresentáveis.** Prefira um tipo soma a uma struct cheia
+  de flags que podem se contradizer.
+- **Valide na fronteira, depois confie no tipo.** Faça parse da entrada uma vez para
+  tipos que não podem estar errados.
+- **Assevere o que você acredita.** Um `assert` que nunca dispara é documentação;
+  um que dispara é um bug encontrado cedo.
+- **Teste propriedades, não só exemplos.** "Para toda lista, ordenar duas vezes é igual
+  a ordenar uma vez" pega mais que uma amostra.
+- **Ligue os verificadores que você tem** (`-ownership`, `-race` para testes de
+  concorrência).
 
-## What V cannot prove today
+## O que V não consegue provar hoje
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- Contratos de função e invariantes de laço.
+- A ausência de estouro de inteiro - aritmética dá a volta silenciosamente.
+- Ausência de data races - `-race` detecta corridas em tempo de execução, ele não prova
+  sua ausência.
+- Terminação.
 
-## Reference
+## Referência
 
-| You want | V gives you |
+| Você quer | V te dá |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| Uma propriedade para todos os valores de um enum | `match` exaustivo |
+| Sem crashes de null | `?T` |
+| Erros tratados | `!T` |
+| Uma pré-condição em tempo de compilação | `$if` + `$compile_error` |
+| Um invariante em tempo de execução | `assert` |
+| Um move verificado estaticamente | `-ownership` |
+| Uma corrida encontrada durante os testes | `-race` |
 
-## Exercises
+## Exercícios
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. Escreva um `match` sobre um enum de três formas e adicione uma quarta variante - leia o erro do compilador.
+2. Escreva uma função genérica cujo ramo `$else` chama `$compile_error`, e tente instanciá-la com `bool`.
+3. Adicione um `assert` a uma função que calcula um máximo, e explique qual entrada o quebraria.
 
-## Next
+## Próximo
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[Apêndice A: Palavras-chave](appendix-a-keywords.md)

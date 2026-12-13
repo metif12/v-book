@@ -2,4 +2,4 @@
 
 La página que buscas no existe.
 
-[Volver al libro](index.html)
+[Volver al libro](./)

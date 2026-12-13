@@ -1,19 +1,17 @@
-# Chapter 23: ORM and Databases
+# Kapitel 23: ORM und Datenbanken
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+Die meisten Programme speichern irgendwann etwas: einen Benutzer, eine Bestellung, eine Notiz. Die übliche Antwort ist eine relationale Datenbank, und V bringt ein ORM (Object-Relational Mapping) mit, mit dem Sie Abfragen in V selbst schreiben können.
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+Das ORM ist in einem **Alpha-Zustand**: Es funktioniert, aber rechnen Sie mit Änderungen.
 
-## What the ORM gives you
+## Was das ORM Ihnen gibt
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- Eine Syntax für mehrere SQL-Datenbanken - heute SQLite, MySQL und Postgres.
+- In V geschriebene Abfragen, vom Compiler geprüft.
+- Parametrisierte Abfragen, sodass Benutzereingabe kein SQL einschleusen kann.
+- Ergebnisse als typisierte Structs - kein manuelles Zeilen-Parsen.
 
-## Connecting
+## Verbinden
 
 ```v ignore
 import db.sqlite
@@ -22,12 +20,11 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` ist perfekt für Beispiele und Tests: Die Datenbank verschwindet, wenn das Programm endet. Eine echte Anwendung verwendet eine Datei.
 
-## A struct is a table
+## Ein Struct ist eine Tabelle
 
-Each field is a column, and the struct name is the table name:
+Jedes Feld ist eine Spalte, und der Struct-Name ist der Tabellenname:
 
 ```v
 struct Customer {
@@ -38,13 +35,11 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- Ein Feld namens `id` eines Ganzzahltyps muss das erste Feld sein; `@[primary; serial]` macht es zum automatisch hochzählenden Primärschlüssel.
+- `?string` wird zu einer Spalte, die `NULL` sein kann.
+- `@[table: 'customers']` über dem Struct benennt die Tabelle um (der Standard ist der Struct-Name, groß-/kleinschreibungssensitiv).
 
-## A complete example
+## Ein vollständiges Beispiel
 
 ```v
 import db.sqlite
@@ -124,55 +119,51 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+Jeder `sql db { ... }`-Block ist ein Ausdruck. Fügen Sie `!` hinzu, um einen Datenbankfehler weiterzureichen (oder behandeln Sie ihn mit `or { ... }`).
 
-## Reading the results
+## Die Ergebnisse lesen
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` gibt `[]Customer` zurück - ein typisiertes Array, das Sie durchlaufen können.
+- `select count from Customer` gibt ein `int` zurück.
+- `select id, name from Customer` gibt weiterhin `[]Customer` zurück; die nicht ausgewählten Felder behalten ihre Nullwerte.
+- Ein optionales Feld wird in `Option(...)` gehüllt ausgegeben - `Option('uk')` für einen gesetzten Wert.
 
-## Query reference
+## Abfrage-Referenz
 
-| Statement | Example |
+| Anweisung | Beispiel |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| Eine Tabelle erzeugen | `create table Customer` |
+| Eine Zeile einfügen | `insert customer into Customer` |
+| Aktualisieren | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| Löschen | `delete from Customer where name == 'Bob'` |
+| Alles auswählen | `select from Customer` |
+| Filtern und sortieren | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| Zählen | `select count from Customer` |
+| Einige Spalten | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+Bedingungen verwenden V-Operatoren: `==`, `!=`, `<`, `>`, `&&`, `||`.
 
-## Going deeper
+## Tiefer gehen
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- Das ORM übersetzt Ihren Block zur Kompilierzeit in SQL: Ein Feldname, den es am Struct nicht gibt, ist ein Kompilierfehler, kein Laufzeitfehler.
+- Die alte Funktionsaufruf-API (`orm.new_query`, `QueryBuilder`) ist veraltet und wird nach dem 2027-08-17 entfernt; verwenden Sie für neuen Code die `sql db { ... }`-Syntax.
+- Die Referenz und die Treiberliste liegen in `vlib/orm/` und `vlib/db/`.
 
-## Common mistakes
+## Häufige Fehler
 
-| Mistake | What happens | Fix |
+| Fehler | Was passiert | Lösung |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | Kompilierfehler: ORM insert requires a variable | Das Struct zuerst einer Variable zuweisen |
+| Kein `id`-Feld zuerst | Die Tabelle hat keinen Primärschlüssel, den das ORM nutzen kann | Mit `id int @[primary; serial]` beginnen |
+| `!` oder `or` vergessen | Kompilierfehler: Die Abfrage gibt ein Result zurück | `!` oder `or { ... }` ergänzen |
+| Ein `?string` als `string` behandeln | Es ist ein Option | Mit `or { '' }` entpacken oder matchen |
 
-## Exercises
+## Übungen
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. Modellieren Sie ein `Book` mit Titel, Autor und Jahr, fügen Sie zwei ein und wählen Sie die nach 2000 aus.
+2. Fügen Sie ein `?string`-Feld hinzu und geben Sie die Zeilen aus, in denen es `none` ist.
+3. Aktualisieren Sie eine Zeile und zeigen Sie die Änderung mit einem neuen Select.
 
-## Next
+## Weiter
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[Kapitel 24: Formale Verifikation und V](ch24-formal-verification.md)

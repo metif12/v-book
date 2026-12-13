@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# Bab 24: Formal Verification dan V
 
-## What formal verification is
+## Apa itu formal verification
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+Testing menunjukkan bahwa sebuah properti berlaku untuk kasus-kasus yang Anda coba. Formal verification menunjukkan bahwa properti itu berlaku untuk **setiap** eksekusi, dengan menalar program sebagai objek matematis. Bahan-bahannya biasanya spesifikasi (precondition, postcondition, invarian), model semantik program, dan alat yang membuktikan spesifikasi itu terpenuhi - type checker, model checker, SMT solver atau proof assistant.
 
-## Where V stands
+## Posisi V saat ini
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V **tidak memiliki formal verifier**: tidak ada kontrak `requires`/`ensures`, tidak ada loop invariant, tidak ada integrasi SMT, tidak ada proof assistant. Yang dimilikinya adalah sekumpulan pemeriksaan yang menghilangkan seluruh kelas bug saat kompilasi - verifikasi ringan yang Anda dapat tanpa menulis pembuktian:
 
-| Guarantee | Mechanism |
+| Jaminan | Mekanisme |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| Setiap nilai punya tipe | Pengetikan statis, tanpa konversi implisit |
+| Tanpa null dereference | Option `?T` |
+| Kegagalan ditangani | Result `!T` |
+| Himpunan tertutup ditangani | Tipe sum dan `match` yang lengkap |
+| Tanpa use after move (opt-in) | `-ownership` |
+| Kode spesifik tipe valid | `$if` dengan `$compile_error` |
+| Invarian di batas | `assert` dan test |
 
-## Exhaustiveness
+## Kelengkapan
 
-An enum plus `match` makes a missing case a compile error:
+Enum plus `match` menjadikan kasus yang hilang compile error:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+Tambahkan varian keempat dan fungsi ini berhenti dikompilasi sampai setiap `match` menanganinya. Itu pembuktian lewat konstruksi: kompiler menolak program yang tidak lengkap.
 
-## Options instead of null
+## Option alih-alih null
 
-The type system forces the missing case to be handled:
+Sistem tipe memaksa kasus yang hilang ditangani:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+Tidak ada cara memakai nilainya tanpa memutuskan arti `none`.
 
-## Compile-time guards
+## Penjaga saat kompilasi
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` berjalan saat kompilasi, dan `$compile_error` mengubah kondisi yang dilanggar menjadi kegagalan build - bentuk kontrak sederhana pada kode generik:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## Invarian dengan assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` menyatakan invarian yang harus berlaku di tempat ia ditulis. Ia diperiksa saat runtime (dan dihapus di build `-prod`), jadi ia mendokumentasikan dan menangkap bug di batas - ia tidak membuktikan invariannya.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## Pemeriksaan kepemilikan
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` adalah analisis statis opt-in yang menolak pemakaian nilai setelah dipindahkan - use-after-free yang tertangkap saat kompilasi:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+Lihat [Garbage Collection](ch04-02-garbage-collection.md) untuk mode-mode-nya.
 
-## Designing for verification
+## Merancang untuk verifikasi
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **Buat state ilegal tidak bisa direpresentasikan.** Utamakan tipe sum daripada struct penuh flag yang bisa saling bertentangan.
+- **Validasi di batas, lalu percayai tipenya.** Parse input sekali menjadi tipe yang tidak mungkin salah.
+- **Assert apa yang Anda yakini.** `assert` yang tidak pernah menyala adalah dokumentasi; yang menyala adalah bug yang ditemukan lebih awal.
+- **Uji properti, bukan hanya contoh.** "Untuk setiap daftar, mengurutkan dua kali sama dengan mengurutkan sekali" menangkap lebih banyak daripada satu sampel.
+- **Aktifkan checker yang Anda punya** (`-ownership`, `-race` untuk test konkurensi).
 
-## What V cannot prove today
+## Apa yang belum bisa dibuktikan V saat ini
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- Kontrak fungsi dan loop invariant.
+- Ketiadaan integer overflow - aritmetika membungkus diam-diam.
+- Bebas data race - `-race` mendeteksi race saat runtime, ia tidak membuktikan ketiadaannya.
+- Terminasi.
 
-## Reference
+## Referensi
 
-| You want | V gives you |
+| Yang Anda inginkan | Yang diberikan V |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| Properti untuk semua nilai enum | `match` yang lengkap |
+| Tanpa crash null | `?T` |
+| Error yang ditangani | `!T` |
+| Precondition saat kompilasi | `$if` + `$compile_error` |
+| Invarian saat runtime | `assert` |
+| Move yang diperiksa statis | `-ownership` |
+| Race yang ditemukan saat testing | `-race` |
 
-## Exercises
+## Latihan
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. Tulis `match` atas enum tiga bentuk lalu tambahkan varian keempat - baca error kompilernya.
+2. Tulis fungsi generik yang cabang `$else`-nya memanggil `$compile_error`, lalu coba instansiasi dengan `bool`.
+3. Tambahkan `assert` ke fungsi yang menghitung maksimum, dan jelaskan input apa yang akan merusaknya.
 
-## Next
+## Berikutnya
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[Lampiran A: Kata Kunci](appendix-a-keywords.md)

@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# Capítulo 24: Verificación Formal y V
 
-## What formal verification is
+## Qué es la verificación formal
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+Las pruebas muestran que una propiedad se cumple para los casos que probaste. La verificación formal muestra que se cumple para **toda** ejecución, razonando sobre el programa como un objeto matemático. Los ingredientes habituales son una especificación (precondiciones, postcondiciones, invariantes), un modelo de la semántica del programa, y una herramienta que demuestra que la especificación se sigue - un comprobador de tipos, un model checker, un solver SMT o un asistente de pruebas.
 
-## Where V stands
+## Dónde está V
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V **no tiene verificador formal**: ni contratos `requires`/`ensures`, ni invariantes de bucle, ni integración con SMT, ni asistente de pruebas. Lo que tiene es un conjunto de comprobaciones que eliminan clases enteras de bugs en tiempo de compilación - verificación ligera que obtienes sin escribir una demostración:
 
-| Guarantee | Mechanism |
+| Garantía | Mecanismo |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| Todo valor tiene un tipo | Tipado estático, sin conversiones implícitas |
+| Sin desreferencia de null | Options `?T` |
+| Los fallos se manejan | Results `!T` |
+| Los conjuntos cerrados se manejan | Tipos suma y `match` exhaustivo |
+| Sin uso después de mover (opcional) | `-ownership` |
+| El código específico de tipo es válido | `$if` con `$compile_error` |
+| Invariantes en las fronteras | `assert` y pruebas |
 
-## Exhaustiveness
+## Exhaustividad
 
-An enum plus `match` makes a missing case a compile error:
+Un enum más `match` hacen que un caso faltante sea un error de compilación:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+Añade una cuarta variante y esta función deja de compilar hasta que cada `match` la maneje. Eso es una demostración por construcción: el compilador rechaza el programa incompleto.
 
-## Options instead of null
+## Options en lugar de null
 
-The type system forces the missing case to be handled:
+El sistema de tipos obliga a manejar el caso ausente:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+No hay forma de usar el valor sin decidir qué significa `none`.
 
-## Compile-time guards
+## Guardas en tiempo de compilación
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` se ejecuta mientras se compila, y `$compile_error` convierte una condición violada en un fallo de compilación - una forma simple de contrato sobre código genérico:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## Invariantes con assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` enuncia un invariante que debe cumplirse donde se escribe. Se comprueba en tiempo de ejecución (y se elimina en compilaciones `-prod`), así que documenta y atrapa bugs en las fronteras - no demuestra el invariante.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## Comprobación de propiedad
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` es un análisis estático opcional que rechaza usar un valor después de haber sido movido - un use-after-free atrapado en tiempo de compilación:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+Consulta [Recolección de Basura](ch04-02-garbage-collection.md) para los modos.
 
-## Designing for verification
+## Diseñar para la verificación
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **Haz los estados ilegales irrepresentables.** Prefiere un tipo suma a un struct lleno de banderas que pueden contradecirse.
+- **Valida en la frontera, luego confía en el tipo.** Parsea la entrada una vez a tipos que no pueden estar mal.
+- **Afirma lo que crees.** Un `assert` que nunca dispara es documentación; uno que dispara es un bug encontrado temprano.
+- **Prueba propiedades, no solo ejemplos.** "Para toda lista, ordenar dos veces equivale a ordenar una vez" atrapa más que una muestra.
+- **Activa los comprobadores que tengas** (`-ownership`, `-race` para pruebas de concurrencia).
 
-## What V cannot prove today
+## Lo que V no puede demostrar hoy
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- Contratos de función e invariantes de bucle.
+- La ausencia de desbordamiento de enteros - la aritmética se envuelve en silencio.
+- Libertad de carreras de datos - `-race` detecta carreras en tiempo de ejecución, no demuestra su ausencia.
+- Terminación.
 
-## Reference
+## Referencia
 
-| You want | V gives you |
+| Quieres | V te da |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| Una propiedad para todos los valores de un enum | `match` exhaustivo |
+| Sin crashes por null | `?T` |
+| Errores manejados | `!T` |
+| Una precondición en tiempo de compilación | `$if` + `$compile_error` |
+| Un invariante en tiempo de ejecución | `assert` |
+| Un movimiento comprobado estáticamente | `-ownership` |
+| Una carrera encontrada al probar | `-race` |
 
-## Exercises
+## Ejercicios
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. Escribe un `match` sobre un enum de tres formas y añade una cuarta variante - lee el error del compilador.
+2. Escribe una función genérica cuya rama `$else` llame `$compile_error`, e intenta instanciarla con `bool`.
+3. Añade un `assert` a una función que calcula un máximo, y explica qué entrada lo rompería.
 
-## Next
+## Siguiente
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[Apéndice A: Palabras Clave](appendix-a-keywords.md)

@@ -1,60 +1,173 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM V'nin paket kayıt defteridir ve onunla konuşan araçlar derleyiciyle birlikte gelir. Kuracak başka bir şey yoktur: `v install`, `v search`, `v update` ve gerisi `v`'nin alt komutlarıdır. Bir paket sadece bir modüldür, yani birini kullanmak tam olarak standart kütüphane modülü import etmeye benzer.
 
-## Installing a module
+## Temeller
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### Kurma
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+Paket VMODULES'e - global modül klasörüne - indirilir. Tam olarak nerede olduğunu görmek için `v env` çalıştırın; Windows'ta kullanıcı profilinizin altındadır
+(`...\.vmodules`) ve `VMODULES` ortam değişkeni onu geçersiz kılar.
+
+Kurduktan sonra modülü adıyla import edin:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+Kaynakta hiçbir yol görünmez. V adı modül arama yolu üzerinden çözer: önce proje klasörü, sonra `vlib`, sonra VMODULES.
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### Arama
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` kayıt defterine sorgu yapar ve eşleşen paketleri yazdırır. Katalog sürekli değişir, bu yüzden hatırladığınız bir ad güvenmek yerine kurmadan önce arama yapın.
+
+### Kurulu olanları yönetme
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` ve `v remove`, bir projenin içinde çalıştırıldıklarında projenin `v.mod.lock` dosyasını da yeniden yazar, böylece kilit dosyası kurulu olanla tutarlı kalır.
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### v.mod içindeki bağımlılıklar
+
+Bir proje ihtiyaç duyduklarını `v.mod` içinde kaydeder:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+Paketler orada listelenmişse argümansız `v install` hepsini kurar:
+
+```bash
+v install
+```
+
+Çözümlenen commit'ler `v.mod`'un yanındaki `v.mod.lock` içinde kaydedilir. Projenin her checkout'unun aynı bağımlılık sürümleriyle derlenmesini istiyorsanız kilit dosyasını commit edin.
+
+## Derinlemesine
+
+### Yerel kurulumlar
+
+`v install --local` paketi VMODULES yerine projenin kendi modül klasörüne - `v.mod`'u tutan klasöre - koyar:
+
+```bash
+v install --local PACKAGE
+```
+
+Bu bir projeyi kendi kendine yeterli tutar ve bağımlılığı checkout'un parçası yapar. `--locked` bir bağımlılığı `v.mod.lock`'tan farklı çözümlemeyi reddeder; CI'ın genellikle istediği budur.
+
+### Geliştirdiğiniz bir modülü bağlama
+
+Düzenlediğiniz bir modül kurulu değildir - bağlanır. `v link`, `v.mod`'unun `name` alanını kullanarak geçerli projeyi VMODULES'e sembolik bağ olarak ekler:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+Bu, bir kütüphane ve bir tüketiciyi aynı anda geliştirmenin iş akışıdır: kütüphaneyi düzenleyin, tüketiciyi çalıştırın, değişikliği hemen görün.
 
-## Next
+### Bu modül neden burada?
 
-[Chapter 8: Collections](ch08-collections.md)
+İki komut benzer soruları farklı kaynaklardan yanıtlar:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` gerçek `import` ifadelerini okur, yani derlemeyi açıklar.
+`v why` `v.mod` manifestlerini okur, ağa asla dokunmaz ve bildirilen bağımlılıkları açıklar - artık hiçbir şeyin import etmediği olanlar dahil.
+
+### Sürüm aralıkları ve diğer kaynaklar
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+Aralıklar her gereksinimi karşılayan etiketleri seçer, gerektiğinde sürümler arasında geri izleme yapar. Başarısız bir çözümleme, kurulu hiçbir şeyi değiştirmeden önce gereksinim zincirlerini yazdırır.
+
+### Araçları çalıştırma
+
+Bir paket bir kütüphane değil bir program olabilir:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` adı bir import'un çözeceği gibi çözer, yani aynı arama kuralları geçerlidir. Kodları modül arama yolundan derler ve çalıştırır - bir paketi kurarken zaten verdiğiniz aynı güven.
+
+## Yaygın hatalar
+
+| Hata | Ne olur | Çözüm |
+|---|---|---|
+| Kurulu olmayan bir modülü import etmek | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| VMODULES içindeki dosyaları doğrudan düzenlemek | Değişiklikleriniz sonraki güncellemede kaybolur ve sürüm kontrolünde değildir | Bir klasörde geliştirin ve `v link` yapın |
+| `v.mod` içinde bir bağımlılığı listelemeyi unutmak | Başka bir makine derlemeyi yeniden üretemez | `dependencies`'e ekleyin ve `v.mod.lock`'u commit edin |
+| `v why`'nin import'ları okuyacağını beklemek | Yalnızca `v.mod` manifestlerini okur | `v mod why` kullanın |
+| Bir projenin içinde `v update` çalıştırıp kilit farkını görmezden gelmek | `v.mod.lock` güncellemeyle değişir | Kilit değişikliğini gözden geçirin ve commit edin |
+| Bir paket adının boş olduğunu varsaymak | Kayıt defteri değişir; bir ad alınmış olabilir | Önce `v search` |
+
+## Başvuru
+
+| Komut | Amacı |
+|---|---|
+| `v install PACKAGE` | Bir paketi VMODULES'e kurar |
+| `v install` | `v.mod` içindeki her şeyi kurar |
+| `v install --local PACKAGE` | Proje klasörüne kurar |
+| `v search TERM` | VPM'de arama yapar |
+| `v list` | Kurulu paketleri listeler |
+| `v outdated` | Güncellemesi olan paketleri listeler |
+| `v show PACKAGE` | Bir paketin ayrıntılarını gösterir |
+| `v update [PACKAGE]` | Birini ya da hepsini günceller |
+| `v upgrade` | Tüm eski modülleri yükseltir |
+| `v remove [PACKAGE]` | Birini ya da hepsini kaldırır |
+| `v link` / `v unlink` | Geçerli projeyi VMODULES'e ekler / kaldırır |
+| `v mod why MODULE` | Bir modül için import zincirini gösterir |
+| `v why` | `v.mod` bağımlılık grafiğini gösterir |
+| `v tool [NAME]` | Araç modüllerini listeler ya da çalıştırır |
+| `v env` | VMODULES, VROOT ve ilgili yolları yazdırır |
+
+## Alıştırmalar
+
+1. Önem verdiğiniz bir konu için `v search` çalıştırın, bir paket kurun ve onu
+   bir deneme projesinde import edin.
+2. `v.mod`'a bir bağımlılık ekleyin, sonra çıplak `v install` çalıştırın ve
+   `v.mod.lock`'un oluştuğunu kontrol edin.
+3. Küçük bir modül oluşturun, onu `v link` ile VMODULES'e bağlayın, ikinci bir
+   projeden kullanın, sonra `v unlink` yapın ve import'un başarısız olduğunu gözlemleyin.
+
+## Sonraki
+
+[Bölüm 8: Koleksiyonlar](ch08-collections.md)

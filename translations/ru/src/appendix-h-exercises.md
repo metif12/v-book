@@ -1,10 +1,10 @@
-# Exercises
+# Упражнения
 
-Each exercise names the chapter it belongs to. Try the problem before reading the solution — the solution is written the way it would be written in that chapter, and comparing the two is the point.
+Каждое упражнение называет главу, к которой относится. Попробуйте решить задачу до чтения решения - решение написано так, как его написали бы в той главе, и сравнение двух вариантов и есть суть.
 
-## Getting started
+## Начало работы
 
-**1. Hello with a twist.** Write a program that prints the first command-line argument, or `hello` when there is none. *(Chapter 1)*
+**1. Привет с изюминкой.** Напишите программу, которая печатает первый аргумент командной строки или `hello`, когда его нет. *(Глава 1)*
 
 ```v
 import os
@@ -19,7 +19,7 @@ fn main() {
 hello
 ```
 
-**2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
+**2. Прямоугольник.** Напишите структуру `Rect` с `w` и `h` и методами `area() int` и `is_square() bool`. *(Глава 5)*
 
 ```v
 struct Rect {
@@ -50,9 +50,9 @@ fn main() {
 }
 ```
 
-## Common concepts
+## Общие концепции
 
-**3. FizzBuzz, once.** Print the numbers 1 to 15, replacing multiples of 3 with `fizz`, multiples of 5 with `buzz`, and multiples of both with `fizzbuzz`. *(Chapter 3)*
+**3. FizzBuzz, один раз.** Напечатайте числа от 1 до 15, заменяя кратные 3 на `fizz`, кратные 5 на `buzz`, а кратные обоим - на `fizzbuzz`. *(Глава 3)*
 
 ```v
 fn main() {
@@ -77,7 +77,7 @@ fn main() {
 1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
-**4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
+**4. Подсчёт слов.** Напишите функцию, которая принимает предложение и возвращает словарь «слово → число», игнорируя регистр. *(Глава 8)*
 
 ```v
 import strings
@@ -101,9 +101,39 @@ fn main() {
 }
 ```
 
-## Modules and types
+## Память
 
-**5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
+**9. Копия или разделение?** Предскажите каждую строку до запуска: изменит ли изменение копии оригинал? *(Глава 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+Структура - это значение: `q` - копия. Переменная массива - это заголовок, указывающий на общие данные: `other[0] = 99` видно и через `arr`.
+
+## Модули и типы
+
+**5. Светофор.** Смоделируйте светофор перечислением с методом, возвращающим следующее состояние, и методом, говорящим, безопасно ли переходить. *(Глава 6)*
 
 ```v
 enum Light {
@@ -133,7 +163,7 @@ fn main() {
 }
 ```
 
-**6. A linked option.** Write a `?int` function that returns `none` for a non-numeric string, and call it with a default. *(Chapter 9)*
+**6. Связанный option.** Напишите функцию `?int`, возвращающую `none` для нечисловой строки, и вызовите её со значением по умолчанию. *(Глава 9)*
 
 ```v
 fn parse(text string) ?int {
@@ -162,9 +192,78 @@ fn main() {
 42 -1 -1
 ```
 
-## Concurrency
+**10. Дженерик-стек.** Напишите `Stack[T]` с `push(item T)` и `pop() ?T`, затем используйте его для `int` и `string`. *(Глава 10)*
 
-**7. Parallel sum.** Use a `sync.WaitGroup` to sum the elements of an array on two threads, then combine the results. *(Chapter 14)*
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop` возвращает `?T`, поэтому пустой стек - это `none`, а блок `or` в месте вызова решает, что это значит.
+
+**11. Имена полей во время компиляции.** Напишите дженерик-функцию, возвращающую имена полей структуры, через `$for`. *(Глава 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` выполняется во время компиляции, по разу на поле, и исчезает из работающей программы.
+
+## Конкурентность
+
+**7. Параллельная сумма.** Просуммируйте две половины массива в отдельных потоках, затем объедините результаты через канал. *(Глава 14)*
 
 ```v
 fn sum(part []int, ch chan int) {
@@ -185,10 +284,13 @@ fn main() {
 	assert total == 21
 }
 ```
+```output
+total 21
+```
 
-## A whole program
+## Целая программа
 
-**8. The command-line word counter.** Write a tool that takes a file name, counts the lines, words and characters in it, and prints a table. It has to handle a missing file without panicking. *(Chapters 12 and 20)*
+**8. Счётчик слов в командной строке.** Напишите инструмент, который принимает имя файла, считает в нём строки, слова и символы и печатает таблицу. Он должен обрабатывать отсутствующий файл без паники. *(Главы 12 и 20)*
 
 ```v
 import os
@@ -225,6 +327,6 @@ fn main() {
 lines 2 words 3 chars 14
 ```
 
-## Where to go next
+## Куда двигаться дальше
 
-The exercises above are deliberately small; a chapter of the book ends with three more, sized to the topic. When they are easy, the next step is a project of your own: a tool you want to exist, a server that answers a question, or a port of a small program from another language.
+Упражнения выше намеренно небольшие; глава книги заканчивается ещё тремя, по размеру темы. Когда они даются легко, следующий шаг - собственный проект: инструмент, который вы хотите видеть существующим, сервер, отвечающий на вопрос, или порт небольшой программы с другого языка.

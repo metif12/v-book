@@ -1,60 +1,168 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM es el registro de paquetes de V, y las herramientas que hablan con él vienen con el compilador. No hay nada más que instalar: `v install`, `v search`, `v update` y el resto son subcomandos de `v`. Un paquete es solo un módulo, así que usar uno se ve exactamente como importar un módulo de la biblioteca estándar.
 
-## Installing a module
+## Lo básico
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### Instalar
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+El paquete se descarga en VMODULES - la carpeta global de módulos. Ejecuta `v env` para ver exactamente dónde está; en Windows está bajo tu perfil de usuario (`...\.vmodules`), y la variable de entorno `VMODULES` la sobrescribe.
+
+Después de instalar, importa el módulo por nombre:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+Ninguna ruta aparece en el código fuente. V resuelve el nombre por la ruta de búsqueda de módulos: primero la carpeta del proyecto, luego `vlib`, luego VMODULES.
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### Buscar
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` consulta el registro e imprime los paquetes que coinciden. El catálogo cambia constantemente, así que busca antes de instalar en lugar de confiar en un nombre que recuerdas.
+
+### Gestionar lo instalado
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` y `v remove` también reescriben el `v.mod.lock` del proyecto cuando se ejecutan dentro de un proyecto, así que el archivo de bloqueo se mantiene consistente con lo instalado.
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### Dependencias en v.mod
+
+Un proyecto registra lo que necesita en `v.mod`:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+Con paquetes listados ahí, `v install` sin argumentos los instala todos:
+
+```bash
+v install
+```
+
+Los commits resueltos se registran en `v.mod.lock`, junto a `v.mod`. Haz commit del archivo de bloqueo cuando quieras que cada checkout del proyecto compile con las mismas versiones de dependencias.
+
+## Profundizando
+
+### Instalaciones locales
+
+`v install --local` pone el paquete en la carpeta de módulos propia del proyecto - la que contiene `v.mod` - en lugar de VMODULES:
+
+```bash
+v install --local PACKAGE
+```
+
+Eso mantiene un proyecto autocontenido y hace la dependencia parte del checkout. `--locked` se niega a resolver una dependencia de forma distinta a `v.mod.lock`, que es lo que normalmente quiere CI.
+
+### Enlazar un módulo que estás desarrollando
+
+Un módulo que estás editando no está instalado - está enlazado. `v link` crea un enlace simbólico del proyecto actual dentro de VMODULES, usando el campo `name` de su `v.mod`:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+Este es el flujo para desarrollar una biblioteca y un consumidor a la vez: edita la biblioteca, ejecuta el consumidor, ve el cambio de inmediato.
 
-## Next
+### ¿Por qué está este módulo aquí?
 
-[Chapter 8: Collections](ch08-collections.md)
+Dos comandos responden preguntas parecidas desde fuentes distintas:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` lee las sentencias `import` reales, así que explica la compilación. `v why` lee los manifiestos `v.mod`, nunca toca la red, y explica las dependencias declaradas - incluidas las que ya nada importa.
+
+### Rangos de versión y otras fuentes
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+Los rangos seleccionan etiquetas que satisfacen cada requisito, retrocediendo entre versiones cuando hace falta. Una resolución fallida imprime las cadenas de requisitos antes de cambiar nada instalado.
+
+### Ejecutar herramientas
+
+Un paquete puede ser un programa en lugar de una biblioteca:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` resuelve el nombre como lo haría una importación, así que aplican las mismas reglas de búsqueda. Compila y ejecuta código de la ruta de búsqueda de módulos - la misma confianza que ya depositas en un paquete cuando lo instalas.
+
+## Errores comunes
+
+| Error | Qué pasa | Solución |
+|---|---|---|
+| Importar un módulo no instalado | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| Editar archivos en VMODULES directamente | Tus cambios desaparecen en la próxima actualización y no están en control de versiones | Desarrolla en una carpeta y enlázala con `v link` |
+| Olvidar listar una dependencia en `v.mod` | Otra máquina no puede reproducir la compilación | Añádela a `dependencies` y haz commit de `v.mod.lock` |
+| Esperar que `v why` lea importaciones | Solo lee manifiestos `v.mod` | Usa `v mod why` |
+| Ejecutar `v update` dentro de un proyecto e ignorar el diff del lock | `v.mod.lock` cambia con la actualización | Revisa y haz commit del cambio del lock |
+| Asumir que un nombre de paquete está libre | El registro cambia; un nombre puede estar tomado | Busca con `v search` primero |
+
+## Referencia
+
+| Comando | Propósito |
+|---|---|
+| `v install PACKAGE` | Instala un paquete en VMODULES |
+| `v install` | Instala todo lo de `v.mod` |
+| `v install --local PACKAGE` | Instala en la carpeta del proyecto |
+| `v search TERM` | Busca en VPM |
+| `v list` | Lista los paquetes instalados |
+| `v outdated` | Lista los paquetes con actualizaciones |
+| `v show PACKAGE` | Muestra los detalles de un paquete |
+| `v update [PACKAGE]` | Actualiza uno o todos |
+| `v upgrade` | Actualiza todos los módulos desactualizados |
+| `v remove [PACKAGE]` | Elimina uno o todos |
+| `v link` / `v unlink` | Añade / quita el proyecto actual en VMODULES |
+| `v mod why MODULE` | Muestra la cadena de importaciones de un módulo |
+| `v why` | Muestra el grafo de dependencias de `v.mod` |
+| `v tool [NAME]` | Lista o ejecuta módulos de herramientas |
+| `v env` | Imprime VMODULES, VROOT y rutas relacionadas |
+
+## Ejercicios
+
+1. Ejecuta `v search` para un tema que te interese, instala un paquete, e impórtalo en un proyecto desechable.
+2. Añade una dependencia a `v.mod`, luego ejecuta `v install` a secas y comprueba que aparece `v.mod.lock`.
+3. Crea un módulo pequeño, enlázalo con `v link` en VMODULES, úsalo desde un segundo proyecto, luego `v unlink` y observa que la importación falla.
+
+## Siguiente
+
+[Capítulo 8: Colecciones](ch08-collections.md)

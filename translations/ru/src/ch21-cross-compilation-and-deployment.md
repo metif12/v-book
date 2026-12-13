@@ -1,35 +1,96 @@
-# Cross-Compilation and Deployment
+# Кросс-компиляция и развёртывание
 
-A compiled language is worth its keep at the end of the pipeline: one command produces a binary with no runtime to install. This chapter covers targeting other operating systems, building a production binary, and packaging the result.
+Компилируемый язык оправдывает себя в конце конвейера: одна команда
+производит бинарник, для которого не нужно устанавливать рантайм. Эта глава охватывает
+работу под другие операционные системы, сборку релизного бинарника и упаковку
+результата.
 
-## Building for the host
+Одна идея стоит за всем этим: V генерирует C для *цели*, а C-инструментальная
+цепочка его линкует. `-os` и `-arch` выбирают цель; получите ли вы исполняемый
+файл, зависит от того, доступен ли подходящий линкер.
 
-Without flags, `v file.v` writes an executable next to the source, and `-o` says where:
+## Основы
+
+### Сборка для хоста
+
+Без флагов `v file.v` пишет исполняемый файл рядом с исходником, а `-o`
+говорит, куда:
 
 ```bash
-v main.v              # ./main next to main.v
-v -o build/app main.v # the path is created if needed
-v run main.v          # build, run, and delete the binary afterwards
+v main.v               # ./main next to main.v
+v -o build/app main.v  # the parent directory is created if needed
+v run main.v           # build, run, and delete the binary afterwards
 ```
 
-## Targeting another OS
+То, что `-o build/app` создаёт `build/`, не догадка: V создаёт выходной путь.
 
-The `-os` flag selects the target operating system, and `-arch` the CPU architecture. V cross-compiles pure V programs on its own:
+### Выбор цели
+
+`-os` выбирает операционную систему, а `-arch` - архитектуру CPU:
 
 ```bash
 v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch arm64 -o app-linux-arm64 main.v
-v -os macos   -arch arm64 -o app-macos-arm64 main.v
+v -os linux   -arch amd64 -o app-linux main.v
+v -os macos   -arch arm64 -o app-macos main.v
 ```
 
-The three targets tested continuously are `windows`, `linux` and `macos`. Others — `freebsd`, `android`, `ios`, `haiku` and more — are supported, but change over time, so check `v help build-c` for the current list.
+Непрерывно тестируются цели `windows`, `linux` и `macos`. `v help
+build-c` перечисляет остальные - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
+`wasm32` и другие - но их поддержка со временем меняется, поэтому справка вашего
+собственного `v` - это источник истины.
 
-> **Note**
-> Programs that call C through FFI need a cross toolchain for the target, and the platform files of the standard library follow the target, so a program that reads the registry on Windows still compiles to Linux as long as the call is behind `$if windows`.
+Что произойдёт на самом деле, зависит от хоста. Программе, использующей только чистый V,
+для *генерации* кода не нужны библиотеки цели, но финальная линковка всё равно запускает
+C-компилятор для цели. На хосте Windows со стандартным компилятором цель Linux
+останавливается на линковке:
 
-Platform-specific code is written with the compile-time `$if` blocks, so a program that behaves differently per OS compiles on all of them:
+```text
+linking target linux/amd64 from host windows/amd64 is not supported by the
+default C compiler; use -o file.c and compile it with a target toolchain
+```
 
-```v
+Сообщение - это инструкция. Сгенерируйте C и отдайте его инструментальной цепочке, которая
+знает цель:
+
+```bash
+v -os linux -o app.c main.v
+```
+
+На хосте с установленным подходящим кросс-компилятором та же команда может
+слинковать напрямую; `-cc` выбирает C-компилятор, а
+переменная окружения `VCROSS_COMPILER_NAME` на сессию переопределяет кросс-компилятор
+по умолчанию (справка упоминает `x86_64-w64-mingw32-gcc` для целей Windows
+и `clang` для целей Linux).
+
+### Псевдоцель `cross`
+
+`-os cross` просит переносимый C вместо бинарника:
+
+```bash
+v -os cross -o app.c main.v
+```
+
+Справка говорит об этом точно: V не разрешает зависящий от цели
+`$if` при генерации; он сохраняет каждую ветвь и выдаёт условие как C-препроцессорную
+защиту. Эффект виден в сгенерированных файлах - сборка `-os linux` содержит только
+литералы ветви Linux, а сборка `-os cross` содержит все. Защиты имеют такой вид:
+
+```c
+#if (defined(__linux__) && !defined(__ANDROID__))
+...
+#else
+...
+#endif
+```
+
+Так производится бутстрап `vc/v.c`: один C-файл, который может доделать компилятор
+любой платформы.
+
+### Код для конкретной платформы
+
+`$if` работает во время компиляции: для цели выдаётся только подходящая ветвь.
+
+```v no_run
 fn data_dir() string {
 	$if windows {
 		return 'C:/ProgramData/app'
@@ -44,29 +105,37 @@ fn main() {
 	println(data_dir())
 }
 ```
-```output
-C:/ProgramData/app
-```
 
-The block above is the reason a cross build works at all: the branch for the wrong platform is never emitted, so it never has to compile for that target.
+Блок помечен `v no_run`, потому что его вывод зависит от платформы, - и в этом как раз
+смысл: ветвь для неверной платформы никогда не выдаётся, поэтому кросс-сборка никогда не
+компилирует вызов реестра в Linux или вызов `epoll` в Windows.
 
-## Production builds
+## Глубже
 
-`-prod` turns on the optimisations V has: dead code elimination, tighter generated C, and more aggressive inlining. Warnings become errors in `-prod`, so it doubles as a quality gate:
+### Продакшен-сборки
+
+`-prod` включает оптимизации V и превращает большинство предупреждений в ошибки:
 
 ```bash
 v -prod -o app main.v
 ```
 
-Trade-offs worth knowing:
+Вторая половина на практике и есть полезная: неиспользуемая переменная, которая в
+обычной сборке предупреждение, останавливает продакшен-сборку, поэтому `-prod` служит
+и проверкой качества. Исправляйте предупреждение, а не заглушайте его.
 
-- Compile time goes up.
-- Warnings are errors — fix them rather than silencing them.
-- Production mode is not meant for `v -prod run`; build first, then run the binary.
+Что стоит знать, прежде чем на это полагаться:
 
-## Custom defines
+- Время компиляции растёт.
+- `-prod` - флаг сборки, а не режим запуска: сначала соберите, затем запускайте бинарник.
+- TinyCC не является `-prod`-компилятором; V останавливается с `tcc is not allowed with
+  -prod`.
+- Оптимизированный C всё равно идёт через ваш C-компилятор. Если инструментальная цепочка
+  настроена неверно, ошибка будет ошибкой C, а не V.
 
-`-d flag=value` sets a compile-time define, read in V with `$d('flag', default)`. This is how a build carries its version, or turns on a debug path:
+### Конфигурация во время сборки
+
+`-d flag=value` определяет флаг времени компиляции, читаемый через `$d('flag', default)`:
 
 ```v
 fn version() string {
@@ -83,29 +152,97 @@ app dev
 
 ```bash
 v -d version=1.4.2 -o app main.v
-./app   # app 1.4.2
 ```
 
-`$if prod { }` and `$if debug { }` are the same mechanism with predefined flags, so expensive checks can live in one branch and disappear from the release build.
+Тот же механизм управляет `$if`, включая флаги, существующие только в некоторых
+сборках. Суффикс `?` означает «может быть не определён»:
 
-## A release pipeline
+```v
+fn main() {
+	$if trace ? {
+		println('trace on')
+	} $else {
+		println('trace off')
+	}
+}
+```
+```output
+trace off
+```
 
-A typical release for a small command-line tool:
+Запустите обычной сборкой - печатает `trace off`; `v -d trace run trace.v` печатает
+`trace on`. Два предопределённых флага приходят из режима сборки: `$if prod` истинно
+в сборке `-prod`, а `$if debug` истинно в сборке `-g`.
+
+### Отладочные сборки и профили
+
+`-g` сохраняет отладочную информацию и устанавливает `$if debug` - это место для
+дорогих проверок:
+
+```v
+fn main() {
+	$if debug {
+		println('checks enabled')
+	} $else {
+		println('checks disabled')
+	}
+}
+```
+```output
+checks disabled
+```
+
+`v -g` печатает `checks enabled`; обычная сборка печатает `checks disabled`. То же
+разделение с `-profile file.txt` записывает время по функциям - см.
+[главу 22](ch22-performance-and-benchmarking.md).
+
+### Бэкенды
+
+Бэкенд по умолчанию - `c`. `v help build` перечисляет остальные, и их
+зрелость различается:
+
+- `-b native` компилирует в машинный код без C. На хосте amd64 он
+  ограничен Linux/amd64: в Windows он останавливается с `the amd64 backend currently
+  supports only linux/amd64`.
+- `-b js` выдаёт JavaScript для среды выполнения JS, например Node. Смотрите `v help
+  build-js` о том, что поддерживает ваша сборка - бэкенд экспериментальный, и
+  не каждая конструкция V переживает путешествие.
+
+Для развёртывания безопасным по умолчанию остаётся C-бэкенд: он достигает каждой
+платформы, поддерживаемой V, а бинарник - обычный нативный исполняемый файл.
+
+### Отправка бинарника
+
+Конвейер релиза небольшого CLI:
 
 ```bash
 set -e
 v fmt -verify .
 v vet .
 v -prod -o dist/app-linux-amd64 -os linux -arch amd64 main.v
-v -prod -o dist/app-linux-arm64 -os linux -arch arm64 main.v
 v -prod -o dist/app-windows-amd64.exe -os windows -arch amd64 main.v
 ```
 
-Archive each binary with a checksum, and give the files names a user can install without a README. The V repository itself is built this way, which is why one `v` binary works on three operating systems.
+`v fmt -verify` падает, когда файл нужно отформатировать, а `v vet` сообщает о
+подозрительных конструкциях - обе хорошие проверки. Архивируйте каждый бинарник с
+контрольной суммой и давайте файлам имена, которые пользователь установит без README.
 
-## Container images
+Продакшен-бинарник V несёт внутри себя рантайм V; линкуется он по-прежнему против
+C-библиотеки операционной системы. Статическая линковка убирает и эту
+зависимость, и это работа C-инструментальной цепочки, которую V просто передаёт:
 
-Since a production binary needs nothing else, the runtime stage is trivial. A multi-stage build keeps the compiler out of the final image:
+```bash
+v -cflags "-static" -o app main.v
+```
+
+`-cflags` и `-ldflags` передаются C-компилятору дословно. В Linux на базе musl можно
+также закрепить libc через `-musl` - это проверяет ветвь `$if musl ?`
+в коде библиотеки.
+
+### Образы контейнеров
+
+Поскольку релизный бинарник самодостаточен, стадия выполнения тривиальна.
+Многоступенчатая сборка держит компилятор вне финального образа:
 
 ```dockerfile ignore
 FROM vlang/v:latest AS build
@@ -118,10 +255,79 @@ COPY --from=build /out/server /usr/local/bin/server
 CMD ["server"]
 ```
 
-A one-file program plus a couple of static files is a common shape for a container, which is why embedding them in the binary is attractive: `v bin2v assets/public/` turns a directory into a V source file, and the resulting binary has no working-directory surprises.
+### Встраивание ресурсов
 
-## Exercises
+Сервер, которому нужны CSS-файл и favicon, легче поставлять, когда они живут
+внутри бинарника. `v bin2v` превращает файлы в исходник V:
 
-1. Cross-compile a "hello, world" for Windows from your machine, and check the binary type with `file app.exe`.
-2. Add a `-d version=` define to a program and print it from `$d`.
-3. Write a program that prints the OS it was *compiled* for, and build it for two targets to compare.
+```bash
+v bin2v -m main -w assets.v static/style.css static/logo.png
+```
+
+Сгенерированный файл содержит каждый файл как константу:
+
+```v ignore
+const style_css = [u8(104), 101, ...]!
+
+fn main() {
+	println(style_css.bytestr()) // the original bytes as a string
+}
+```
+
+`bytestr()` превращает массив байтов обратно в `string`. Сгенерированные константы
+приватны для своего модуля, поэтому генерируйте их в модуль, который их использует, -
+обычно `main`, как выше. Тогда у бинарника нет сюрпризов с рабочим каталогом:
+ресурсы всегда на месте.
+
+### Обновление инструментальной цепочки
+
+`v up` обновляет компилятор до последней версии из репозитория V и
+заодно проверяет встроенный TinyCC:
+
+```bash
+v up
+```
+
+Запускайте его между релизами, а не посреди релиза - новый компилятор может добавить
+предупреждения, которые сборка `-prod` превращает в ошибки.
+
+## Частые ошибки
+
+| Ошибка | Что происходит | Исправление |
+|---|---|---|
+| Кросс-линковка в другую ОС без инструментальной цепочки цели | `linking target linux/amd64 from host windows/amd64 is not supported by the default C compiler` | `-o app.c` и сборка цепочкой цели, или сборка на самой цели |
+| `-os linux -arch arm64` с хоста Windows | У встроенного sysroot только файлы выполнения x86_64 | Собирайте arm64 на цели или в CI |
+| Ожидание, что `-os` запустит бинарник | Кросс-сборка даёт файл, который нельзя запустить на хосте | Запускайте его на цели (или эмуляторе) |
+| `-prod` со стандартным TinyCC | `tcc is not allowed with -prod` | Используйте gcc или clang |
+| Зависящий от платформы вывод в тесте | Ожидаемый вывод различается по ОС | Тестируйте ветви через `$if` и проверяйте каждую |
+| Коммит до форматирования | `v fmt -verify` валит конвейер | Запустите `v fmt -w .` |
+
+## Справочник
+
+| Флаг / команда | Значение |
+|---|---|
+| `-o path` | Выходной путь; родительские каталоги создаются |
+| `-os <os>` | Целевая операционная система |
+| `-os cross` | Переносимый C, все ветви `$if` сохранены как защиты |
+| `-arch <arch>` | Целевая архитектура CPU |
+| `-cc <compiler>` | Используемый C-компилятор |
+| `-prod` | Оптимизированная сборка; большинство предупреждений становятся ошибками |
+| `-g` | Отладочная сборка; устанавливает `$if debug` |
+| `-d flag[=value]` | Определение времени компиляции, читается через `$d` |
+| `-gc <mode>` | Выбор сборщика мусора; `-gc none` отключает его |
+| `-cflags <flag>` | Передать флаг C-компилятору |
+| `-ldflags <flag>` | Передать флаг линкеру |
+| `-musl` / `-glibc` | Закрепить libc цели |
+| `-b <backend>` | `c` (по умолчанию), `native`, `js`, ... |
+| `v bin2v` | Встроить файлы как исходник V |
+| `v up` | Обновить компилятор V |
+| `v fmt -verify .` / `v vet .` | Проверки форматирования и линтинга |
+
+## Упражнения
+
+1. Кросс-скомпилируйте «hello, world» для Windows со своей машины и проверьте
+   тип бинарника через `file app.exe`.
+2. Добавьте в программу определение `-d version=` и напечатайте его из `$d`.
+3. Напишите программу, печатающую ОС, для которой она *скомпилирована*, соберите её для двух
+   целей в вывод `.c` и найдите выбранную ветвь в каждом сгенерированном
+   файле.

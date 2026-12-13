@@ -1,19 +1,19 @@
-# Chapter 23: ORM and Databases
+# अध्याय 23: ORM और डेटाबेस
 
-Most programs eventually store something: a user, an order, a note. The usual
-answer is a relational database, and V ships with an ORM (object-relational
-mapping) that lets you write queries in V itself.
+ज़्यादातर प्रोग्राम आखिरकार कुछ न कुछ संग्रहीत करते हैं: एक यूज़र, एक ऑर्डर, एक नोट। आम
+जवाब एक रिलेशनल डेटाबेस है, और V के साथ एक ORM (object-relational
+mapping) आता है जो आपको V में ही क्वेरी लिखने देता है।
 
-The ORM is in an **alpha state**: it works, but expect it to change.
+ORM **alpha स्थिति** में है: यह काम करता है, लेकिन मानें कि यह बदलेगा।
 
-## What the ORM gives you
+## ORM आपको क्या देता है
 
-- One syntax for several SQL databases - SQLite, MySQL and Postgres today.
-- Queries written in V, checked by the compiler.
-- Parameterised queries, so user input cannot inject SQL.
-- Results as typed structs - no manual row parsing.
+- कई SQL डेटाबेसों के लिए एक सिंटैक्स - आज SQLite, MySQL और Postgres।
+- V में लिखी क्वेरी, जिन्हें कंपाइलर जाँचता है।
+- पैरामीटरयुक्त क्वेरी, इसलिए यूज़र इनपुट SQL नहीं डाल सकता।
+- नतीजे टाइप्ड structs के रूप में - हाथ से पंक्ति पार्स करने की ज़रूरत नहीं।
 
-## Connecting
+## कनेक्ट करना
 
 ```v ignore
 import db.sqlite
@@ -22,12 +22,12 @@ db := sqlite.connect(':memory:')!   // a database in memory
 db2 := sqlite.connect('app.db')!    // or a file
 ```
 
-`:memory:` is perfect for examples and tests: the database disappears when the
-program ends. A real application uses a file.
+`:memory:` उदाहरणों और टेस्टों के लिए बढ़िया है: प्रोग्राम खत्म होते ही डेटाबेस
+गायब हो जाता है। असली एप्लिकेशन फ़ाइल इस्तेमाल करता है।
 
-## A struct is a table
+## एक struct एक टेबल है
 
-Each field is a column, and the struct name is the table name:
+हर फ़ील्ड एक कॉलम है, और struct का नाम टेबल का नाम है:
 
 ```v
 struct Customer {
@@ -38,13 +38,13 @@ struct Customer {
 }
 ```
 
-- A field named `id` of an integer type must be the first field; `@[primary; serial]`
-  makes it the auto-incrementing primary key.
-- `?string` becomes a column that can be `NULL`.
-- `@[table: 'customers']` above the struct renames the table (the default is
-  the struct name, case-sensitive).
+- इंटीजर टाइप की `id` नामक फ़ील्ड पहली होनी चाहिए; `@[primary; serial]`
+  उसे ऑटो-इंक्रीमेंटिंग प्राइमरी की बनाता है।
+- `?string` एक ऐसा कॉलम बनता है जो `NULL` हो सकता है।
+- struct के ऊपर `@[table: 'customers']` टेबल का नाम बदल देता है (डिफ़ॉल्ट
+  struct का नाम है, केस-संवेदी)।
 
-## A complete example
+## एक पूरा उदाहरण
 
 ```v
 import db.sqlite
@@ -124,55 +124,55 @@ uk customers: 1
 after delete: 0
 ```
 
-Every `sql db { ... }` block is an expression. Add `!` to propagate a database
-error (or handle it with `or { ... }`).
+हर `sql db { ... }` ब्लॉक एक एक्सप्रेशन है। डेटाबेस एरर फैलाने के लिए `!` जोड़ें (या उसे
+`or { ... }` से संभालें)।
 
-## Reading the results
+## नतीजे पढ़ना
 
-- `select from Customer` returns `[]Customer` - a typed array you can loop.
-- `select count from Customer` returns an `int`.
-- `select id, name from Customer` still returns `[]Customer`; the fields you did
-  not select keep their zero values.
-- An optional field prints wrapped in `Option(...)` - `Option('uk')` for a set value.
+- `select from Customer` `[]Customer` लौटाता है - एक टाइप्ड ऐरे जिस पर आप लूप कर सकते हैं।
+- `select count from Customer` एक `int` लौटाता है।
+- `select id, name from Customer` फिर भी `[]Customer` लौटाता है; जो फ़ील्ड्स चुनी नहीं
+  गईं वे अपनी ज़ीरो वैल्यू रखती हैं।
+- Optional फ़ील्ड `Option(...)` में लिपटकर प्रिंट होती है - सेट वैल्यू के लिए `Option('uk')`।
 
-## Query reference
+## क्वेरी रेफरेंस
 
-| Statement | Example |
+| स्टेटमेंट | उदाहरण |
 |---|---|
-| Create a table | `create table Customer` |
-| Insert a row | `insert customer into Customer` |
-| Update | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
-| Delete | `delete from Customer where name == 'Bob'` |
-| Select all | `select from Customer` |
-| Filter and sort | `select from Customer where nr_orders > 0 order by id desc limit 10` |
-| Count | `select count from Customer` |
-| Some columns | `select id, name from Customer` |
+| टेबल बनाना | `create table Customer` |
+| एक पंक्ति डालना | `insert customer into Customer` |
+| अपडेट | `update Customer set nr_orders = nr_orders + 1 where name == 'Bob'` |
+| हटाना | `delete from Customer where name == 'Bob'` |
+| सब चुनना | `select from Customer` |
+| फ़िल्टर और सॉर्ट | `select from Customer where nr_orders > 0 order by id desc limit 10` |
+| गिनना | `select count from Customer` |
+| कुछ कॉलम | `select id, name from Customer` |
 
-Conditions use V operators: `==`, `!=`, `<`, `>`, `&&`, `||`.
+शर्तें V ऑपरेटर्स इस्तेमाल करती हैं: `==`, `!=`, `<`, `>`, `&&`, `||`।
 
-## Going deeper
+## गहराई में जाना
 
-- The ORM translates your block to SQL at compile time: a field name that does
-  not exist on the struct is a compile error, not a runtime one.
-- The old function-call API (`orm.new_query`, `QueryBuilder`) is deprecated and
-  will be removed after 2027-08-17; use the `sql db { ... }` syntax for new code.
-- The reference and the driver list live in `vlib/orm/` and `vlib/db/`.
+- ORM आपके ब्लॉक को कंपाइल टाइम पर SQL में बदलता है: struct पर जो फ़ील्ड नहीं है
+  वह कंपाइल एरर है, रनटाइम वाला नहीं।
+- पुराना फ़ंक्शन-कॉल API (`orm.new_query`, `QueryBuilder`) डेप्रिकेटेड है और
+  2027-08-17 के बाद हटा दिया जाएगा; नए कोड के लिए `sql db { ... }` सिंटैक्स इस्तेमाल करें।
+- रेफरेंस और ड्राइवरों की सूची `vlib/orm/` और `vlib/db/` में है।
 
-## Common mistakes
+## आम गलतियाँ
 
-| Mistake | What happens | Fix |
+| गलती | क्या होता है | ठीक करें |
 |---|---|---|
-| `insert Customer{...} into Customer` | Compile error: ORM insert requires a variable | Assign the struct to a variable first |
-| No `id` field first | The table has no primary key the ORM can use | Start with `id int @[primary; serial]` |
-| Forgetting `!` or `or` | Compile error: the query returns a result | Add `!` or `or { ... }` |
-| Treating a `?string` as `string` | It is an option | Unwrap it with `or { '' }` or match |
+| `insert Customer{...} into Customer` | कंपाइल एरर: ORM insert को वेरिएबल चाहिए | पहले struct को वेरिएबल में असाइन करें |
+| पहले कोई `id` फ़ील्ड नहीं | टेबल में वह प्राइमरी की नहीं जो ORM इस्तेमाल कर सके | `id int @[primary; serial]` से शुरू करें |
+| `!` या `or` भूल जाना | कंपाइल एरर: क्वेरी result लौटाती है | `!` या `or { ... }` जोड़ें |
+| `?string` को `string` मानना | यह एक option है | उसे `or { '' }` से खोलें या match करें |
 
-## Exercises
+## एक्सरसाइज़
 
-1. Model a `Book` with title, author and year, insert two of them and select the ones after 2000.
-2. Add a `?string` field and print the rows where it is `none`.
-3. Update a row and show the change with a new select.
+1. title, author और year वाला `Book` मॉडल करें, उनमें से दो डालें और 2000 के बाद वाले चुनें।
+2. एक `?string` फ़ील्ड जोड़ें और वे पंक्तियाँ प्रिंट करें जहाँ वह `none` है।
+3. एक पंक्ति अपडेट करें और नए select से बदलाव दिखाएँ।
 
-## Next
+## अगला
 
-[Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+[अध्याय 24: फ़ॉर्मल वेरिफ़िकेशन और V](ch24-formal-verification.md)

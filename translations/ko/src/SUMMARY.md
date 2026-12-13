@@ -2,7 +2,7 @@
 
 [소개](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[V 로드맵](roadmap.md)
 
 # Part I: 시작하기
 
@@ -64,10 +64,10 @@
 - [Chapter 18: 메모리 관리 심화](ch18-memory-management.md)
 - [Chapter 19: 도구](ch19-tooling.md)
 - [Chapter 20: 최종 프로젝트: 웹 애플리케이션](ch20-final-project.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
+- [Chapter 22: 성능과 벤치마킹](ch22-performance-and-benchmarking.md)
+- [Chapter 23: ORM과 데이터베이스](ch23-orm.md)
+- [Chapter 24: 형식 검증과 V](ch24-formal-verification.md)
+- [Chapter 21: 크로스 컴파일과 배포](ch21-cross-compilation-and-deployment.md)
 
 # 부록
 
@@ -78,4 +78,4 @@
 - [부록 E: V와 C 인터롭 레퍼런스](appendix-e-c-interop-reference.md)
 - [부록 F: 번역](appendix-f-translations.md)
 - [부록 G: V는 어떻게 만들어지는가](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [부록 H: 연습 문제](appendix-h-exercises.md)

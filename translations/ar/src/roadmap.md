@@ -1,24 +1,16 @@
-# The V Roadmap
+# خارطة طريق V
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+مسار عبر هذا الكتاب، من أول `println` إلى برنامج تضعِه أمام شخص آخر. كل خطوة تذكر الفصل الذي يعلّمها، لذا يمكن قراءة خارطة الطريق والكتاب معاً.
 
-## What a V developer builds
+## ما يبنيه مطوّر V
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V لغة مصرَّفة ذات أنواع ساكنة لبناء برمجيات قابلة للصيانة، مع مكتبة قياسية تغطي معظم ما يحتاجه البرنامج. تُصرَّف إلى C، لذا فإن الملفات التنفيذية سريعة كـ C ولا تحتاج إلى بيئة تشغيل (runtime) تُثبَّت. يستخدمها المطوّرون لأدوات سطر الأوامر، وخدمات الويب، والأدوات متعددة المنصات، والبرمجيات التي يجب أن تتحدث إلى C — برامج التشغيل، والأنوية، والرسومات، والأنظمة المدمجة.
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+الدور في الغالب هو عمل أي لغة مصرَّفة: اكتب الكود، حافظ على بساطة البنية، اختبره، قِس أداءه (profile)، وانشر ملفاً تنفيذياً واحداً. ما يتغير في V هو قلة ما يقف بين النية وشيفرة الآلة.
 
-## The path
+## المسار
 
-Work through the stages in order. Each one ends with something you can run.
+اعمل عبر المراحل بالترتيب. كل مرحلة تنتهي بشيء يمكنك تشغيله.
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,33 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## اختر مساراً
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+المراحل أعلاه مشتركة في كل برنامج V. ما تبنيه بعدها يعتمد على ما تريد استخدام V لأجله، وكل مسار يعيد استخدام أجزاء مختلفة من الكتاب.
 
-| Track | What it needs | Where in this book |
+| المسار | ما يحتاجه | أين في هذا الكتاب |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| أدوات CLI | وحدة `os`، الوسائط، رموز الخروج، الاختبارات | [مشروع الإدخال/الإخراج](ch12-io-project.md)، [الاختبار](ch11-testing.md) |
+| خدمات الويب | veb، JSON، SQL | [Veb](ch15-veb-web-framework.md)، [ORM](ch23-orm.md) |
+| الأنظمة والمستوى المنخفض | الذاكرة، unsafe، التفاعل مع C | [التفاعل مع C](ch16-c-interop.md)، [إدارة الذاكرة](ch18-memory-management.md) |
+| الرسومات والألعاب | `gg`، `sokol`، وحدة UI | [الميزات المتقدمة](ch17-advanced-features.md) |
+| السكربتات والأتمتة | `.vsh`، `os.exec`، `os.system` | [الأدوات](ch19-tooling.md) |
+| المصرِّفات والبرمجة الوصفية | comptime `$for`، `$if`، reflection | [الميزات المتقدمة](ch17-advanced-features.md)، [التعميمات](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## مشاريع، بترتيب الصعوبة
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **عدّاد كلمات** — ملف يدخل، جدول يخرج. المرحلة 3.
+2. **واجهة JSON API بـ veb و SQLite** — المسارات، والحفظ الدائم، ومعالجة الأخطاء. المرحلة 3.
+3. **مولّد موقع ثابت** — Markdown يدخل، HTML يخرج، وأداة CLI حوله. هذا الكتاب واحد منها.
+4. **خادم دردشة** — goroutines، وقنوات، ومنفذ واحد.
+5. **منصة قياس أداء** — ساعات إيقاف، و`v -profile`، وتقرير تعرضه على أحدهم. المرحلة 4.
 
-## Frequently asked questions
+## الأسئلة الشائعة
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**هل تُستخدم V في الإنتاج؟** V قبل 1.0 واللغة مستقرة، لكن التغييرات الكاسرة ما زالت تحدث قبل تجميد 1.0، والمكتبة القياسية تنمو بعده دون أن تكسر شيئاً. ثبّت إصداراً معيناً إن كنت تعتمد عليه، وتوقّع أن تقرأ سجل التغييرات.
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**في ماذا تجيد V فعلاً؟** برامج سريعة بملفات تنفيذية صغيرة، وكود يبقى مقروءاً، واستدعاء C. إذا كان المشروع أداة سطر أوامر، أو خدمة، أو قطعة آلة يجب أن تتحدث إلى مكتبة C موجودة، فـ V في أفضل حالاتها هناك.
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**هل يمكنني استخدام V لـ <شيء>؟** توجد تطبيقات veb، وواجهات طرفية، وبرامج رسومات، ومكوّنات أنظمة تشغيل مكتوبة بـ V. ما لا يوجد بعد هو نظام بيئي عميق للحزم: المكتبة القياسية تغطي الكثير، وVPM صغير، لذا خصص وقتاً للكود الذي كنت ستثبّته.
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**كم يستغرق هذا الكتاب؟** وثائق V مصممة لتُقرأ في عطلة نهاية أسبوع؛ هذا الكتاب يذهب أبعد، بأمثلة أكثر والمنطق وراءها. قراءة كل فصل وتشغيله عمل عدة أمسيات، لا عدة ساعات.

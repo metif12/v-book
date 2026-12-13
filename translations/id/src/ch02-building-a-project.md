@@ -1,71 +1,48 @@
 # Bab 2: Membangun Proyek
 
-Dalam bab ini, Anda akan belajar cara mengstruktur proyek V, menggunakan `v.mod`, memformat kode dengan `v fmt`, dan menulis test dengan `v test`.
+Sebuah program lebih dari sekadar satu file. Proyek V memiliki tata letak folder, manifest, formatter dan test - dan `v` menyediakan keempatnya. Bab ini menyiapkan alur kerja yang akan Anda pakai untuk setiap proyek setelahnya.
 
-## Struktur proyek
+## Yang akan Anda pelajari
 
-Sebuah proyek V adalah direktori dengan file `v.mod` dan satu atau lebih file `.v`:
+- [Struktur Proyek](ch02-01-project-structure.md) - folder, modul dan titik masuk.
+- [v.mod](ch02-02-vmod.md) - manifest proyek dan dependensinya.
+- [Memformat dengan v fmt](ch02-03-formatting.md) - satu gaya kanonik, ditulis oleh alatnya.
+- [Menguji dengan v test](ch02-04-testing.md) - test yang berjalan dengan satu perintah.
 
-```
-my_project/
-├── v.mod
-├── main.v
-└── my_module.v
-```
+## Sedikit cicipan
 
-## v.mod
-
-Setiap proyek V memiliki file `v.mod` yang mendeskripsikan proyek:
-
-```v ignore
-Module {
-    name: 'my_project'
-    description: 'My first V project'
-    version: '0.1.0'
-    license: 'MIT'
-    dependencies: []
-}
-```
-
-Buat proyek baru dengan:
-
-```bash
-v init
-```
-
-Ini membuat `v.mod` dan `main.v` dengan template dasar.
-
-## Memformat dengan v fmt
-
-V memiliki formatter kode bawaan. Jalankan pada proyek Anda:
-
-```bash
-v fmt -w .
-```
-
-Flag `-w` menulis kode yang telah diformat kembali ke file.
-
-## Menguji dengan v test
-
-V memiliki framework testing bawaan. Buat file yang diakhiri dengan `_test.v`:
+`v init` membuat kerangka proyek di direktori saat ini. `main.v`-nya adalah program yang sudah Anda kenal:
 
 ```v
-fn add(a int, b int) int {
-    return a + b
-}
+module main
 
-fn test_add() {
-    assert add(2, 3) == 5
-    assert add(-1, 1) == 0
+fn main() {
+    println('Hello World!')
 }
 ```
+```output
+Hello World!
+```
 
-Jalankan test:
+Lalu empat perintah bab ini:
 
 ```bash
-v test .
+v run .        # run the project
+v fmt -w .     # format it
+v test .       # run its tests
+v mod graph    # inspect its dependencies
 ```
+
+## Cara membaca bab ini
+
+- **Baru dengan V:** ikuti keempat halaman secara berurutan - semuanya saling membangun.
+- **Datang dari bahasa lain:** perbedaan yang menarik adalah aturan V satu modul per direktori dan tidak adanya file package manager selain `v.mod`.
+- **Menyiapkan proyek baru:** tabel referensi di [Struktur Proyek](ch02-01-project-structure.md) dan [v.mod](ch02-02-vmod.md) sudah cukup.
 
 ## Ringkasan
 
-Dalam bab ini, Anda telah belajar cara mengstruktur proyek V, menggunakan `v.mod`, memformat kode, dan menulis test. Di bab berikutnya, kita akan membahas konsep pemrograman umum dalam V.
+Sekarang Anda punya proyek yang berjalan, memformat dan menguji dirinya sendiri. Bab berikutnya adalah bahasanya sendiri.
+
+## Berikutnya
+
+[Bab 3: Konsep Umum](ch03-common-concepts.md)

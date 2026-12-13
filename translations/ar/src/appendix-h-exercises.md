@@ -1,10 +1,10 @@
-# Exercises
+# التمارين
 
-Each exercise names the chapter it belongs to. Try the problem before reading the solution — the solution is written the way it would be written in that chapter, and comparing the two is the point.
+كل تمرين يسمّي الفصل الذي ينتمي إليه. جرّب المسألة قبل قراءة الحل — فالحل مكتوب كما كان سيُكتب في ذلك الفصل، والمقارنة بينهما هي المقصود.
 
-## Getting started
+## البداية
 
-**1. Hello with a twist.** Write a program that prints the first command-line argument, or `hello` when there is none. *(Chapter 1)*
+**1. مرحباً بلمسة مختلفة.** اكتب برنامجاً يطبع أول وسيط سطر أوامر، أو `hello` عندما لا يوجد. *(الفصل 1)*
 
 ```v
 import os
@@ -19,7 +19,7 @@ fn main() {
 hello
 ```
 
-**2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
+**2. مستطيل.** اكتب struct باسم `Rect` فيه `w` و `h`، ودالتي `area() int` و `is_square() bool`. *(الفصل 5)*
 
 ```v
 struct Rect {
@@ -50,9 +50,9 @@ fn main() {
 }
 ```
 
-## Common concepts
+## المفاهيم الشائعة
 
-**3. FizzBuzz, once.** Print the numbers 1 to 15, replacing multiples of 3 with `fizz`, multiples of 5 with `buzz`, and multiples of both with `fizzbuzz`. *(Chapter 3)*
+**3. FizzBuzz، مرة واحدة.** اطبع الأعداد من 1 إلى 15، مستبدلاً مضاعفات 3 بـ `fizz`، ومضاعفات 5 بـ `buzz`، ومضاعفات الاثنين معاً بـ `fizzbuzz`. *(الفصل 3)*
 
 ```v
 fn main() {
@@ -77,7 +77,7 @@ fn main() {
 1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
-**4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
+**4. عدّ الكلمات.** اكتب دالة تأخذ جملة وتعيد خريطة من الكلمة إلى عددها، متجاهلةً حالة الأحرف. *(الفصل 8)*
 
 ```v
 import strings
@@ -101,9 +101,39 @@ fn main() {
 }
 ```
 
-## Modules and types
+## الذاكرة
 
-**5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
+**9. نسخ أم مشاركة؟** توقّع كل سطر قبل تشغيله: هل تغيير النسخة يغيّر الأصل؟ *(الفصل 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+الـ struct قيمة: `q` نسخة. أما متغير المصفوفة فرأس يشير إلى بيانات مشتركة: `other[0] = 99` مرئي عبر `arr` أيضاً.
+
+## الوحدات والأنواع
+
+**5. إشارة مرور.** موذج إشارة مرور كـ enum بدالة تعيد الحالة التالية، ودالة تقول هل العبور آمن. *(الفصل 6)*
 
 ```v
 enum Light {
@@ -133,7 +163,7 @@ fn main() {
 }
 ```
 
-**6. A linked option.** Write a `?int` function that returns `none` for a non-numeric string, and call it with a default. *(Chapter 9)*
+**6. Option مرتبط.** اكتب دالة `?int` تعيد `none` لنص غير رقمي، واستدعها ببديل افتراضي. *(الفصل 9)*
 
 ```v
 fn parse(text string) ?int {
@@ -162,9 +192,78 @@ fn main() {
 42 -1 -1
 ```
 
-## Concurrency
+**10. مكدس معمم.** اكتب `Stack[T]` فيه `push(item T)` و `pop() ?T`، ثم استخدمه لـ `int` و `string`. *(الفصل 10)*
 
-**7. Parallel sum.** Use a `sync.WaitGroup` to sum the elements of an array on two threads, then combine the results. *(Chapter 14)*
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop` تعيد `?T`، فالمكدس الفارغ `none` - وبلوك `or` في موقع الاستدعاء يقرر ماذا يعني ذلك.
+
+**11. أسماء الحقول وقت التصريف.** اكتب دالة معممة تعيد أسماء حقول struct، باستخدام `$for`. *(الفصل 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` تعمل أثناء التصريف، مرة لكل حقل، وتختفي من البرنامج العامل.
+
+## التزامن
+
+**7. جمع متوازٍ.** اجمع نصفي مصفوفة على خيطين منفصلين، ثم ادمج النتيجتين بقناة. *(الفصل 14)*
 
 ```v
 fn sum(part []int, ch chan int) {
@@ -185,10 +284,13 @@ fn main() {
 	assert total == 21
 }
 ```
+```output
+total 21
+```
 
-## A whole program
+## برنامج كامل
 
-**8. The command-line word counter.** Write a tool that takes a file name, counts the lines, words and characters in it, and prints a table. It has to handle a missing file without panicking. *(Chapters 12 and 20)*
+**8. عدّاد كلمات سطر الأوامر.** اكتب أداة تأخذ اسم ملف، وتعدّ الأسطر والكلمات والحروف فيه، وتطبع جدولاً. يجب أن تتعامل مع ملف غائب دون توقف. *(الفصلان 12 و20)*
 
 ```v
 import os
@@ -225,6 +327,6 @@ fn main() {
 lines 2 words 3 chars 14
 ```
 
-## Where to go next
+## إلى أين بعد ذلك
 
-The exercises above are deliberately small; a chapter of the book ends with three more, sized to the topic. When they are easy, the next step is a project of your own: a tool you want to exist, a server that answers a question, or a port of a small program from another language.
+التمارين أعلاه صغيرة عمداً؛ كل فصل من الكتاب ينتهي بثلاثة أخرى بحجم الموضوع. عندما تصبح سهلة، الخطوة التالية مشروعك الخاص: أداة تريد أن توجد، أو خادم يجيب عن سؤال، أو نقل برنامج صغير من لغة أخرى.

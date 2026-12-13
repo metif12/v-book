@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# 第24章：形式検証とV
 
-## What formal verification is
+## 形式検証とは
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+テストは、試したケースで性質が成り立つことを示します。形式検証は、プログラムを数学的な対象として推論することで、**すべての**実行で成り立つことを示します。普通の材料は、仕様（事前条件、事後条件、不変条件）、プログラムの意味論のモデル、そして仕様が従うことを証明するツールです - 型チェッカ、モデル検査器、SMTソルバ、証明支援系など。
 
-## Where V stands
+## Vの立ち位置
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+Vには**形式検証器がありません**：`requires`/`ensures`の契約も、ループ不変条件も、SMT統合も、証明支援系もありません。あるのは、コンパイル時にバグのクラス全体を排除する一連のチェックです - 証明を書かずに得られる軽量な検証です：
 
-| Guarantee | Mechanism |
+| 保証 | 仕組み |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| すべての値に型がある | 静的型付け、暗黙の変換なし |
+| nullの参照外しがない | `?T`のoption |
+| 失敗が扱われる | `!T`のresult |
+| 閉じた集合が扱われる | sum型と網羅的な`match` |
+| move後の使用がない（任意） | `-ownership` |
+| 型固有のコードが妥当 | `$compile_error`付きの`$if` |
+| 境界での不変条件 | `assert`とテスト |
 
-## Exhaustiveness
+## 網羅性
 
-An enum plus `match` makes a missing case a compile error:
+enumと`match`を組み合わせると、欠けたケースがコンパイルエラーになります：
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+4つ目のバリアントを加えると、すべての`match`がそれを扱うまでこの関数はコンパイルできなくなります。これは構成による証明です：コンパイラが不完全なプログラムを拒否するのです。
 
-## Options instead of null
+## nullの代わりのOption
 
-The type system forces the missing case to be handled:
+型システムが欠けたケースを扱うことを強制します：
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+`none`が何を意味するか決めずにこの値を使う方法はありません。
 
-## Compile-time guards
+## コンパイル時のガード
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if`はコンパイル中に走り、`$compile_error`は破られた条件をビルドの失敗に変えます - ジェネリックコードへの単純な契約の形です：
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## assertによる不変条件
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert`は、書かれた場所で成り立たねばならない不変条件を述べます。実行時にチェックされ（`-prod`ビルドでは削除され）、境界でのバグを文書化して捕まえます - 不変条件を証明するものではありません。
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## 所有権チェック
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership`はオプトインの静的解析で、moveされた後の値の使用を拒否します - コンパイル時に捕まえるuse-after-freeです：
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+モードについては[ガベージコレクション](ch04-02-garbage-collection.md)を参照してください。
 
-## Designing for verification
+## 検証を意識して設計する
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **不正な状態を表現できなくする。** 互いに矛盾しうるフラグだらけのstructより、sum型を優先する。
+- **境界で検証し、その後は型を信頼する。** 入力を一度、間違えようのない型へパースする。
+- **信じていることをアサートする。** 決して発火しない`assert`はドキュメントで、発火するものは早く見つかったバグ。
+- **例だけでなく性質をテストする。** 「すべてのリストで、2回ソートするのは1回と同じ」は1つのサンプルより多くを捕まえる。
+- **持っているチェッカをオンにする**（`-ownership`、並行テストには`-race`）。
 
-## What V cannot prove today
+## 今のVが証明できないこと
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- 関数の契約とループ不変条件。
+- 整数オーバーフローがないこと - 演算は静かにラップする。
+- データレースの不存在 - `-race`は実行時にレースを検出するのであって、無いことを証明するのではない。
+- 停止性。
 
-## Reference
+## リファレンス
 
-| You want | V gives you |
+| 欲しいもの | Vが与えるもの |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| enumのすべての値についての性質 | 網羅的な`match` |
+| nullクラッシュなし | `?T` |
+| 扱われるエラー | `!T` |
+| コンパイル時の事前条件 | `$if` + `$compile_error` |
+| 実行時の不変条件 | `assert` |
+| 静的にチェックされるmove | `-ownership` |
+| テスト中に見つかるレース | `-race` |
 
-## Exercises
+## 演習
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. 3つの図形のenumへの`match`を書き、4つ目のバリアントを加えてください - コンパイラのエラーを読んでください。
+2. `$else`の分岐で`$compile_error`を呼ぶジェネリック関数を書き、`bool`でインスタンス化しようとしてください。
+3. 最大値を計算する関数に`assert`を加え、どの入力がそれを壊すか説明してください。
 
-## Next
+## 次へ
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[付録A：キーワード](appendix-a-keywords.md)

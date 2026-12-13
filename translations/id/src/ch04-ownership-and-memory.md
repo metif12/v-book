@@ -1,102 +1,101 @@
 # Bab 4: Kepemilikan dan Memori
 
-V mengambil pendekatan yang berbeda dalam manajemen memori dibanding banyak bahasa lain. Alih-alih manajemen memori manual atau garbage collection semata, V menawarkan beberapa strategi.
+Setiap program mengelola memori: ia membuat nilai, memakainya, dan akhirnya
+harus melepaskannya. Bahasa-bahasa berbeda dalam siapa yang bertanggung jawab
+atas langkah terakhir itu. Jawaban V adalah aman secara default - sebuah garbage
+collector - dengan cara eksplisit untuk mengambil kendali saat Anda butuh.
 
-## Stack dan Heap
+Bab ini membangun model mentalnya. Keempat bagiannya menyelam lebih dalam:
 
-V secara otomatis memutuskan apakah akan mengalokasikan di stack atau heap:
+- [Stack dan Heap](ch04-01-stack-and-heap.md) - di mana nilai berada.
+- [Garbage Collection](ch04-02-garbage-collection.md) - kebijakan default untuk membebaskan memori.
+- [Autofree](ch04-03-autofree.md) - membebaskan tanpa collector.
+- [Referensi](ch04-04-references.md) - bagaimana nilai dibagi dan diubah.
 
-```v
-fn main() {
-    // Stack-allocated (small, fixed size)
-    x := 42
-    arr := [1, 2, 3]
+## Modelnya dalam satu gambaran
 
-    // Heap-allocated (large, dynamic)
-    mut big := []int{}
-    for i in 0 .. 1000 {
-        big << i
-    }
+Tiga pertanyaan mencakup seluruh bab ini:
 
-    println('${x} ${arr} ${big.len}')
-}
-```
-```output
-42 [1, 2, 3] 1000
-```
+1. **Di mana sebuah nilai berada?** Di stack (cepat, kecil, dibebaskan saat return) atau di heap (dinamis, dibagi, dibebaskan oleh sebuah kebijakan).
+2. **Siapa yang membebaskan memori heap?** Secara default Boehm garbage collector. Anda bisa memilih `-gc none`, `-prealloc` atau `-autofree` sebagai gantinya.
+3. **Siapa yang boleh mengubah sebuah nilai?** Hanya variabel `mut` atau argumen `mut` - dan untuk field struct, hanya field yang dideklarasikan `mut`.
 
-## Garbage Collection
+## Menyalin versus berbagi
 
-V menggunakan garbage collector secara default. Anda tidak perlu membebaskan memori secara manual:
+Tipe nilai menyalin saat assignment:
 
 ```v
-fn main() {
-    mut names := []string{}
-    for i in 0 .. 100 {
-        names << 'name ${i}'
-    }
-    // Memory is automatically freed when no longer referenced
-    println(names.len)
-}
-```
-```output
-100
-```
-
-## Autofree
-
-V memiliki mode autofree yang secara otomatis membebaskan memori ketika variabel keluar dari scope:
-
-```bash
-v -autofree main.v
-```
-
-```v
-fn process() {
-    mut data := []int{}
-    for i in 0 .. 1000 {
-        data << i
-    }
-    // data is automatically freed here
+struct Point {
+mut:
+    x int
+    y int
 }
 
 fn main() {
-    process()
-    println('done')
+    a := Point{x: 1, y: 2}
+    mut b := a
+    b.x = 99
+    println(a)
+    println(b)
 }
 ```
 ```output
-done
+Point{
+    x: 1
+    y: 2
+}
+Point{
+    x: 99
+    y: 2
+}
 ```
 
-## Referensi
+`a` tidak berubah: `b` adalah salinan independen.
 
-Anda dapat menggunakan referensi untuk menghindari penyalinan data besar:
+Array berperilaku berbeda - variabelnya adalah header yang menunjuk buffer
+bersama:
 
 ```v
-fn modify(mut arr []int) {
-    arr << 42
-}
-
 fn main() {
-    mut data := [1, 2, 3]
-    modify(mut data)
-    println(data)
+    mut a := [1, 2, 3]
+    mut b := a
+    b[0] = 99
+    println(a)
 }
 ```
 ```output
-[1, 2, 3, 42]
+[99, 2, 3]
 ```
 
-## Mode manajemen memori
+Keduanya mencetak `[99, 2, 3]`. Gunakan `.clone()` ketika Anda ingin array yang
+independen. [Referensi](ch04-04-references.md) menjelaskan detailnya.
 
-| Mode | Flag | Deskripsi |
-|------|------|-------------|
-| GC (default) | `-gc boehm` | Boehm garbage collector |
-| Autofree | `-autofree` | Automatic memory freeing |
-| None | `-gc none` | Manual memory management |
-| Prealloc | `-prealloc` | Arena allocation |
+## Memilih kebijakan memori
+
+| Situasi Anda | Gunakan |
+|---|---|
+| Program biasa, server | GC default - tidak perlu apa-apa |
+| Alat berumur pendek atau batch job | `-gc none` |
+| Pekerjaan batch sekali jalan, single-threaded | `-prealloc` |
+| Anda tidak bisa mengirim collector | `-autofree` |
+| Menangkap use-after-move saat kompilasi | `-ownership` |
+| Anda ingin race-test | GC default ditambah `-race` |
+
+Mode-mode itu dibandingkan di [Garbage Collection](ch04-02-garbage-collection.md).
+
+## Baru di 0.5.x
+
+V 0.5.2 menambahkan VGC (collector mark-and-sweep konkuren) dan pemeriksa
+`-ownership` opsional yang menolak pemakaian nilai setelah dipindahkan. Keduanya
+dibahas di [Garbage Collection](ch04-02-garbage-collection.md).
 
 ## Ringkasan
 
-Dalam bab ini, Anda telah belajar tentang opsi manajemen memori V. Di bab berikutnya, kita akan menjelajahi struct.
+Sekarang Anda tahu bentuk cerita memori V: penempatan stack dan heap, GC secara
+default, mode manual opsional, dan `mut` yang mengendalikan apa yang boleh
+berubah. Di bab berikutnya kita melihat struct - cara utama mengelompokkan data
+di V.
+
+## Berikutnya
+
+[Bab 5: Struct](ch05-structs.md)

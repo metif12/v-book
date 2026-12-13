@@ -1,28 +1,70 @@
 # Autofree
 
-V memiliki mode autofree yang secara otomatis membebaskan memori:
+Autofree adalah mode di mana kompiler menyisipkan panggilan `free` untuk Anda,
+melacak masa hidup setiap nilai saat kompilasi alih-alih menjalankan garbage
+collector.
 
 ```bash
 v -autofree main.v
 ```
 
+## Cara berpikirnya
+
+Setiap nilai heap punya pemilik. Ketika pemiliknya keluar dari scope, kompiler
+menempatkan free di akhir scope itu. Mengembalikan nilai memindahkan kepemilikan
+ke pemanggil; menyimpannya dalam struct memindahkannya ke sana.
+
 ```v
-fn process() {
+fn build(n int) []int {
     mut data := []int{}
-    for i in 0 .. 1000 {
+    for i in 0 .. n {
         data << i
     }
-    // data is automatically freed here
+    return data // ownership moves to the caller
 }
 
 fn main() {
-    process()
-    println('done')
+    result := build(4)
+    println(result)
 }
 ```
 ```output
-done
+[0, 1, 2, 3]
 ```
+
+## Apa yang Anda bayar
+
+Kompiler hanya bisa membebaskan apa yang bisa diikutinya. Kode yang membagi nilai
+dengan cara yang tidak bisa dibuktikan aman oleh analisisnya ditolak alih-alih
+dibocorkan, dan aturannya lebih ketat daripada aturan tracing collector. Itulah
+sebabnya autofree adalah pilihan untuk lingkungan terbatas, bukan default.
+
+## Kapan memakainya
+
+- Anda tidak boleh mengirim collector (target embedded, WASM, kode mirip realtime).
+- Anda ingin memori dilepas secara deterministik di akhir scope.
+- Bukan untuk program biasa - collector lebih pemaaf
+  ([Garbage Collection](ch04-02-garbage-collection.md)).
+
+## Dibandingkan dengan collector
+
+| | GC (default) | Autofree |
+|---|---|---|
+| Siapa yang membebaskan | Collector saat runtime | Kompiler, secara statis |
+| Mengikuti data bersama | Ya | Hanya yang bisa dibuktikan |
+| Jeda | Jeda penelusuran | Tidak ada |
+| Batasan pada kode Anda | Tidak ada | Aturan lebih ketat |
+
+## Referensi
+
+| Flag | Efek |
+|---|---|
+| `-autofree` | Sisipkan free di akhir scope alih-alih mengumpulkan |
+
+## Latihan
+
+1. Bangun contohnya dengan dan tanpa `-autofree` dan amati bahwa keduanya mencetak hasil yang sama.
+2. Jelaskan mengapa autofree tidak bisa mengikuti array yang disimpan di dua tempat.
 
 ## Berikutnya
 

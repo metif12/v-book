@@ -1,21 +1,21 @@
-# Installation
+# इंस्टॉलेशन
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V को सोर्स से बनाकर इंस्टॉल किया जाता है। V रिपॉजिटरी वह बिल्ड स्क्रिप्ट भेजती है जो यह काम करती है, और नतीजा एक अकेली एक्ज़ीक्यूटेबल होती है जिसके लिए कोई रनटाइम इंस्टॉल नहीं करना पड़ता। यह अध्याय [V रिपॉजिटरी](https://github.com/vlang/v#installing-v-from-source) में दिए आधिकारिक निर्देशों का पालन करता है।
 
-## What you need
+## आपको क्या चाहिए
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- एक C टूलचेन: `make` आपके लिए Tiny C Compiler डाउनलोड कर देता है, इसलिए एक चलता हुआ `git` और एक शेल आम तौर पर काफ़ी होते हैं। Ubuntu और Debian पर शायद पहले बिल्ड टूल्स चाहिए:
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- Windows पर `make` के बजाय `makev.bat` चलाएँ — CMD में, या PowerShell में `./makev.bat`। `makev.bat -msvc` इसके बजाय Visual Studio के साथ बिल्ड करता है।
+- FreeBSD, OpenBSD, NetBSD, DragonFly और Solaris पर GNU `make` इंस्टॉल करें और उसे `gmake` के रूप में चलाएँ।
 
-## Installing V
+## V इंस्टॉल करना
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+पसंदीदा तरीका, Linux, macOS, Windows, BSDs और WSL पर एक जैसा:
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+इसमें कुछ सेकंड लगते हैं। जब यह पूरा हो, तो कंपाइलर उस डायरेक्टरी में `v` एक्ज़ीक्यूटेबल है, और `[path to V repo]` कहीं भी हो सकता है।
 
-Run the first example, and the compiler has proven itself:
+पहला उदाहरण चलाएँ, और कंपाइलर खुद को साबित कर देगा:
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+Windows पर CMD शेल में `v run examples/hello_world.v`, या PowerShell में `.\v run examples/hello_world.v`.
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **नोट**
+> सोर्स से बिल्ड करना वह तरीका है जिसकी V डॉक्युमेंटेशन सिफ़ारिश करती है, और जो हमेशा एक चलता हुआ कंपाइलर देता है। किसी डिस्ट्रिब्यूशन का पैकेज — `pkg`, `gmake` को छोड़कर — पीछे रह सकता है, और लोग जो दिक्कतें झेलते हैं वे लगभग हमेशा पुराने पैकेज की होती हैं, सोर्स बिल्ड की नहीं।
 
-## Putting V on your PATH
+## V को अपने PATH पर रखना
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+हर बार पूरा पाथ टाइप करना उबाऊ हो जाता है, इसलिए V को PATH पर रखें। V इसके लिए एक कमांड भेजता है: `v symlink`।
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+Unix पर यह `/usr/local/bin` में एक `v` सिमलिंक बनाता है:
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+कोई और डायरेक्टरी भी चल जाती है: `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+Windows पर एडमिनिस्ट्रेटर के रूप में एक शेल खोलें, V डायरेक्टरी में `cd` करें, और चलाएँ:
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+इसके बाद अपना शेल और एडिटर रीस्टार्ट करें, ताकि दोनों नई PATH उठा लें। `v symlink` दोबारा चलाने की ज़रूरत नहीं है — `v up` और रीबूट के बाद भी V PATH पर बना रहता है। इसे दोबारा सिर्फ़ तब चलाएँ जब आप V रिपॉजिटरी को हटा दें।
 
-## Checking that it worked
+## जाँचना कि यह काम कर गया
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` वर्ज़न प्रिंट करके बाहर निकल जाता है। अगर यह कोई वर्ज़न प्रिंट करता है, तो कंपाइलर और C टूलचेन दोनों काम कर रहे हैं।
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+ज़्यादा मज़बूत जाँच के लिए, `v self` कंपाइलर को उसी कंपाइलर से कंपाइल करता है जो अभी-अभी बना:
 
 ```bash
 v self
 ```
 
-## Updating V
+## V अपडेट करना
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V अक्सर अपडेट होता है। `v up` ताज़ा सोर्स खींचता है और वहीं पर रीबिल्ड करता है, और साथ में बंडल किए गए TCC बाइनरीज़ को भी ताज़ा करता है:
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+इसके बाद PATH में कोई बदलाव नहीं चाहिए — सिमलिंक अभी भी उसी एक्ज़ीक्यूटेबल की ओर इशारा करता है।
 
-## When something goes wrong
+## जब कुछ गड़बड़ हो जाए
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+V टीम एक [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) चर्चा बोर्ड रखती है। नया थ्रेड खोलने से पहले उसमें अपने ऑपरेटिंग सिस्टम के लिए खोजें, और `v doctor` का आउटपुट शामिल करें, जो कंपाइलर वर्ज़न, git की स्थिति और C टूलचेन का वह ब्यौरा प्रिंट करता है जो मेंटेनर को चाहिए।
 
-## Exercises
+## एक्सरसाइज़
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. V को सोर्स से इंस्टॉल करें, `v version` चलाएँ, फिर `v up` चलाएँ और दोबारा चलाएँ।
+2. `sudo ./v symlink` (या Windows पर `v symlink`) चलाएँ, अपना शेल रीस्टार्ट करें, और जाँचें कि `v` आपकी होम डायरेक्टरी से काम करता है।
+3. उदाहरणों में से एक को बिल्ड करें, `v examples/word_counter/word_counter.v`, और उसे उसकी सैंपल फ़ाइल पर चलाएँ।

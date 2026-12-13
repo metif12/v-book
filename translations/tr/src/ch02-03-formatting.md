@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# v fmt ile Biçimlendirme
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+Bir araç onu zorunlu kıldığında biçimlendirme artık stil değildir. `v fmt` bir V dosyasını kanonik biçime yeniden yazar ve V araç zinciri her dosyanın bu biçimde olmasını bekler: derleyici, `v vet` ve standart kütüphane bu konuda hemfikirdir.
 
-## Running it
+## Çalıştırma
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt` bir dosyayı ya da dizini okur ve biçimlendirilmiş kaynağı standart çıktıya yazar. Dosyaları değiştirmek için `-w` verin:
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+Hiçbir şeye dokunmadan kontrol etmek için — bir CI işinin istediği biçim — `-verify` ya da daha hızlı olan `-c` kullanın:
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+Dokümantasyon, editörünüzü her kaydetmede `v fmt -w` çalışacak şekilde ayarlamanızı önerir. Bir çalıştırma ucuzdur, genellikle 30 milisaniyenin altındadır, yani bekleyecek bir şey yoktur.
 
-## What it fixes
+## Neyi düzeltir
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+Girintileme için sekmeler, ikili operatörlerin etrafında boşluklar, virgülden sonra bir boşluk ve bildirimler arasında boş bir satır. Kontrolden geçemeyen bir dosya, başkasının okuyamadığı bir dosyadır:
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## V'nin zorunlu kıldığı stil
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
+- Girintileme bir sekmedir.
+- Alan hizalaması `v fmt`'ye bırakılır: aynı struct'ın ardışık satırları hizalanır.
+- Kısa bir fonksiyon, süslü parantezini aynı satırda tutabilir, yeter ki tüm gövde 100 sütuna sığan tek bir ifade olsun:
   `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- String sabitleri tek ya da çift tırnak kullanabilir; içinde tek tırnak olan bir string çift tırnak kullanır.
+- Import'lar gruplanır: önce standart kütüphane, sonra üçüncü taraf.
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+Asla dokunulmaması gereken bir blok — elle yerleştirilmiş bir tablo, kasıtlı boşlukları olan bir string — yorumlarla sarılır:
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet` ayrı bir komuttur: şüpheli yapıları — gölgelenmiş bir değişken, kullanılmayan bir sonuç — bildirir ve şekil değil doğrulukla ilgilidir.
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet` derleyicinin kendi statik kontrollerini bir dosya ya da dizin üzerinde çalıştırır:
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet`, `v test`'ten önce çalıştırılacak kontroldür, çünkü derleyicinin görmezden gelmesine izin verilen hata sınıfını yakalar.
 
-## Editor integration
+## Editör entegrasyonu
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+Çoğu editör kaydetmede tek bir ayarla biçimlendirir; aranacak ayar `v fmt -w`'dir. Önemli olan kural her yerde aynıdır: asla elle biçimlendirmeyin ve bir pull request açmadan önce `v fmt -verify .` çalıştırın.
 
-## Exercises
+## Alıştırmalar
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. Sekme ve boşlukların karışık olduğu bir dosya alın, üzerinde `v fmt -w` çalıştırın, sonra sonucu `git diff` ile inceleyin.
+2. Kendi projenizde `v fmt -verify .` çalıştırın ve çıktıyı not edin.
+3. Bir bloğu `// vfmt off` ve `// vfmt on` ile sarın, `v fmt -w` çalıştırın ve bloğun şeklini koruduğunu doğrulayın.
+4. Kullanılmayan bir değişkeni olan bir dosyada `v vet` çalıştırın ve ne söylediğini okuyun.

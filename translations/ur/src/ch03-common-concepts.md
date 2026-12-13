@@ -1,151 +1,53 @@
 # باب ۳: عام تصورات
 
-یہ باب V کی عام پروگرامنگ تصورات کو چھوتا ہے: متغیرات، ڈیٹا کی اقسام، فنکشنز، تبصرے، اور کنٹرول فلو۔
+یہ زبان کا مرکز ہے: وہ تصورات جو ہر V پروگرام استعمال کرتا ہے۔ ہر حصہ ایک مکمل صفحہ ہے، اس لیے آپ باب ترتیب سے پڑھ سکتے ہیں یا کسی ایک موضوع پر چھلانگ لگا سکتے ہیں۔
 
-## متغیرات اور تبدیلی پذیری
+## آپ کیا سیکھیں گے
 
-V میں، متغیرات ڈیفالٹ طور پر غیر تبدیل پذیر ہوتے ہیں۔ انہیں تبدیل پذیر بنانے کے لیے `mut` استعمال کریں:
+- [متغیرات اور تبدیلی پذیری](ch03-01-variables.md) — `:=`، `mut`، شیڈونگ کے قواعد، کانسٹنٹس۔
+- [ڈیٹا کی اقسام](ch03-02-data-types.md) — انٹیجرز، فلوٹس، بولینز، اسٹرنگز، رونز، کنورژنز۔
+- [فنکشنز](ch03-03-functions.md) — پیرامیٹرز، واپسی قدریں، ویریڈکس، فنکشنز بطور قدر۔
+- [تبصرے](ch03-04-comments.md) — لائن اور بلاک تبصرے۔
+- [کنٹرول فلو](ch03-05-control-flow.md) — `if`، `for`، `match`۔
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## ایک نمونہ
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## ڈیٹا کی اقسام
-
-V کے پاس ایک مکمل ٹائپ سسٹم ہے:
+اس باب کی ہر چیز ایک مختصر پروگرام میں آ جاتی ہے: ایک فنکشن، ایک لوپ،
+ایک شرط اور اسٹرنگ انٹرپولیشن۔
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## فنکشنز
-
-فنکشنز `fn` سے تعریف کیے جاتے ہیں:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## تبصرے
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## کنٹرول فلو
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### For لوپ
+## یہ باب کیسے پڑھیں
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **V میں نیا:** صفحے ترتیب سے پڑھیں۔ اگر *گہرا جائزہ* والا حصہ بھاری لگے تو وہیں رک جائیں اور بعد میں واپس آئیں۔
+- **کوئی چیز تلاش کر رہے ہیں:** ہر صفحہ حوالہ جاتی جدولوں اور غلطیوں کے جدول پر ختم ہوتا ہے — سیدھے انہی پر جائیں۔
+- **ماہر:** *گہرا جائزہ* والے حصے کمپائلر کا رویہ، کناروں کے کیسز اور کارکردگی کا احاطہ کرتے ہیں۔
 
 ## خلاصہ
 
-اس باب میں، آپ نے V میں متغیرات، ڈیٹا کی اقسام، فنکشنز، تبصرے، اور کنٹرول فلو کے بارے میں سیکھا۔ اگلے باب میں، ہم ملکیت اور میموری مینجمنٹ کو دریافت کریں گے۔
+اس باب کے بعد آپ چھوٹے V پروگرام پڑھ اور لکھ سکتے ہیں۔ اگلا باب بتاتا ہے کہ ان کی میموری کا کیا ہوتا ہے۔
+
+## اگلا
+
+[باب ۴: ملکیت اور میموری](ch04-ownership-and-memory.md)

@@ -2,4 +2,4 @@
 
 Halaman yang Anda cari tidak ada.
 
-[Kembali ke buku](index.html)
+[Kembali ke buku](./)

@@ -1,21 +1,21 @@
-# Installation
+# نصب
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V با ساختن از سورس نصب می‌شود. مخزن V اسکریپت ساخت را همراه دارد و نتیجه یک فایل اجرایی واحد است که زمان اجرایی برای نصب ندارد. این فصل دستورالعمل رسمی [مخزن V](https://github.com/vlang/v#installing-v-from-source) را دنبال می‌کند.
 
-## What you need
+## چه چیزی لازم دارید
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- یک زنجیره ابزار C: `make` کامپایلر Tiny C را برایتان دانلود می‌کند، بنابراین یک `git` کارا و یک شل معمولاً کافی است. روی Ubuntu و Debian ممکن است ابتدا به ابزارهای ساخت نیاز داشته باشید:
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- روی ویندوز، به جای `make` دستور `makev.bat` را اجرا کنید — در CMD، یا `./makev.bat` در PowerShell. `makev.bat -msvc` با Visual Studio می‌سازد.
+- روی FreeBSD، OpenBSD، NetBSD، DragonFly و Solaris، GNU `make` را نصب کنید و آن را با `gmake` اجرا کنید.
 
-## Installing V
+## نصب V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+روش ترجیحی، روی Linux، macOS، ویندوز، BSD ها و WSL یکسان:
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+این چند ثانیه طول می‌کشد. وقتی تمام شد، کامپایلر همان فایل اجرایی `v` در آن پوشه است، و `[path to V repo]` می‌تواند هر جایی باشد.
 
-Run the first example, and the compiler has proven itself:
+اولین مثال را اجرا کنید تا کامپایلر خودش را اثبات کند:
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+روی ویندوز، `v run examples/hello_world.v` در شل CMD، یا `.\v run examples/hello_world.v` در PowerShell.
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **نکته**
+> ساختن از سورس روشی است که مستندات V توصیه می‌کند و همان روشی است که همیشه یک کامپایلر کارا تولید می‌کند. بسته یک توزیع — `pkg`، جدا از `gmake` — ممکن است عقب‌تر باشد، و مشکلاتی که مردم به آن برمی‌خورند تقریباً همیشه با یک بسته قدیمی است نه با ساخت از سورس.
 
-## Putting V on your PATH
+## قرار دادن V در PATH
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+تایپ مسیر کامل هر بار خسته‌کننده می‌شود، پس V را در PATH قرار دهید. V دستوری برای این کار دارد: `v symlink`.
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+روی Unix یک symlink به نام `v` در `/usr/local/bin` می‌سازد:
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+پوشه دیگری هم کار می‌کند: `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+روی ویندوز، یک شل با دسترسی مدیر باز کنید، به پوشه V بروید (`cd`) و اجرا کنید:
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+بعد از آن شل و ویرایشگر خود را دوباره راه‌اندازی کنید تا هر دو PATH جدید را ببینند. نیازی به اجرای دوباره `v symlink` نیست — V در طول `v up` و راه‌اندازی‌های مجدد در PATH می‌ماند. فقط اگر مخزن V را جابه‌جا کردید دوباره اجرا کنید.
 
-## Checking that it worked
+## بررسی اینکه کار کرد
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` نسخه را چاپ می‌کند و خارج می‌شود. اگر نسخه‌ای چاپ شود، هم کامپایلر و هم زنجیره ابزار C کار می‌کنند.
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+برای بررسی قوی‌تر، `v self` کامپایلر را با کامپایلری که خودش تازه ساخته کامپایل می‌کند:
 
 ```bash
 v self
 ```
 
-## Updating V
+## به‌روزرسانی V
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V اغلب به‌روزرسانی می‌شود. `v up` آخرین سورس‌ها را می‌گیرد و در همان‌جا دوباره می‌سازد، و باینری‌های TCC همراه را هم تازه می‌کند:
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+بعد از آن تغییری در PATH لازم نیست — symlink هنوز به همان فایل اجرایی اشاره می‌کند.
 
-## When something goes wrong
+## وقتی چیزی اشتباه پیش می‌رود
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+تیم V یک تالار گفتگوی [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) نگه می‌دارد. پیش از باز کردن موضوع، آن را برای سیستم‌عامل خود جستجو کنید و خروجی `v doctor` را ضمیمه کنید، که نسخه کامپایلر، وضعیت git و جزئیات زنجیره ابزار C مورد نیاز یک نگه‌دارنده را چاپ می‌کند.
 
-## Exercises
+## تمرین‌ها
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. V را از سورس نصب کنید، `v version` را اجرا کنید، سپس `v up` را اجرا کنید و دوباره آن را اجرا کنید.
+2. `sudo ./v symlink` را اجرا کنید (یا `v symlink` روی ویندوز)، شل خود را دوباره راه‌اندازی کنید و بررسی کنید که `v` از پوشه خانه شما کار می‌کند.
+3. یکی از مثال‌ها را بسازید، `v examples/word_counter/word_counter.v`، و آن را روی فایل نمونه‌اش اجرا کنید.

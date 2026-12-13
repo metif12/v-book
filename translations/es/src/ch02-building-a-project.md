@@ -1,71 +1,48 @@
 # Capítulo 2: Construyendo un Proyecto
 
-En este capítulo, aprenderás a estructurar un proyecto V, usar `v.mod`, formatear código con `v fmt` y escribir pruebas con `v test`.
+Un programa es más que un archivo. Un proyecto V tiene una estructura de carpetas, un manifiesto, un formateador y pruebas - y `v` te da los cuatro. Este capítulo configura el flujo de trabajo que usarás en todos los proyectos posteriores.
 
-## Estructura del proyecto
+## Lo que aprenderás
 
-Un proyecto V es un directorio con un archivo `v.mod` y uno o más archivos `.v`:
+- [Estructura del Proyecto](ch02-01-project-structure.md) - carpetas, módulos y el punto de entrada.
+- [v.mod](ch02-02-vmod.md) - el manifiesto del proyecto y sus dependencias.
+- [Formateo con v fmt](ch02-03-formatting.md) - un estilo canónico, escrito por la herramienta.
+- [Pruebas con v test](ch02-04-testing.md) - pruebas que se ejecutan con un solo comando.
 
-```
-my_project/
-├── v.mod
-├── main.v
-└── my_module.v
-```
+## Una probada
 
-## v.mod
-
-Todo proyecto V tiene un archivo `v.mod` que describe el proyecto:
-
-```v ignore
-Module {
-    name: 'my_project'
-    description: 'My first V project'
-    version: '0.1.0'
-    license: 'MIT'
-    dependencies: []
-}
-```
-
-Crea un nuevo proyecto con:
-
-```bash
-v init
-```
-
-Esto crea un `v.mod` y un `main.v` con una plantilla básica.
-
-## Formateo con v fmt
-
-V tiene un formateador de código integrado. Ejecútalo en tu proyecto:
-
-```bash
-v fmt -w .
-```
-
-La opción `-w` escribe el código formateado de vuelta en los archivos.
-
-## Pruebas con v test
-
-V tiene un framework de pruebas integrado. Crea un archivo que termine en `_test.v`:
+`v init` genera el esqueleto de un proyecto en el directorio actual. Su `main.v` es el programa que ya conoces:
 
 ```v
-fn add(a int, b int) int {
-    return a + b
-}
+module main
 
-fn test_add() {
-    assert add(2, 3) == 5
-    assert add(-1, 1) == 0
+fn main() {
+    println('Hello World!')
 }
 ```
+```output
+Hello World!
+```
 
-Ejecuta las pruebas:
+Luego, los cuatro comandos del capítulo:
 
 ```bash
-v test .
+v run .        # run the project
+v fmt -w .     # format it
+v test .       # run its tests
+v mod graph    # inspect its dependencies
 ```
+
+## Cómo leer este capítulo
+
+- **Nuevo en V:** sigue las cuatro páginas en orden - se construyen unas sobre otras.
+- **Vienes de otro lenguaje:** las diferencias interesantes son la regla de V de un módulo por directorio y la ausencia de un archivo de gestor de paquetes más allá de `v.mod`.
+- **Configurando un proyecto nuevo:** las tablas de referencia de [Estructura del Proyecto](ch02-01-project-structure.md) y [v.mod](ch02-02-vmod.md) son todo lo que necesitas.
 
 ## Resumen
 
-En este capítulo, aprendiste a estructurar un proyecto V, usar `v.mod`, formatear código y escribir pruebas. En el siguiente capítulo, profundizaremos en los conceptos comunes de programación en V.
+Ahora tienes un proyecto que se ejecuta, se formatea y se prueba a sí mismo. El siguiente capítulo es el lenguaje en sí.
+
+## Siguiente
+
+[Capítulo 3: Conceptos Comunes](ch03-common-concepts.md)

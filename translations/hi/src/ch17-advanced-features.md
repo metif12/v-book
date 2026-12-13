@@ -1,12 +1,19 @@
 # अध्याय 17: एडवांस्ड फ़ीचर्स
 
-## एट्रिब्यूट्स
+V का ज़्यादातर हिस्सा साधारण कोड है: वैल्यूज़, फ़ंक्शन, कंट्रोल फ़्लो। यह अध्याय
+उसके ऊपर की परत के बारे में है - भाषा के वे हिस्से जो तब चलते हैं जब प्रोग्राम अभी कंपाइल हो रहा होता है। एट्रिब्यूट्स कंपाइलर को किसी
+डिक्लेरेशन के बारे में कुछ बताते हैं, `$if` और `$for` तय करते हैं कि प्रोग्राम में क्या होगा, और
+ऑपरेटर ओवरलोडिंग व कंपाइल-टाइम रिफ़्लेक्शन किसी टाइप को खुद को बताने देते हैं। ठीक से इस्तेमाल करें तो
+वे दोहराव हटा देते हैं और रन टाइम पर कुछ खर्च नहीं करते।
 
-एट्रिब्यूट्स घोषणाओं से पहले रखे गए मेटाडेटा एनोटेशन हैं। ये कंपाइलर व्यवहार, ऑप्टिमाइज़ेशन संकेत और API लाइफसाइकल को नियंत्रित करते हैं।
+## मूल बातें
 
-### [deprecated]
+### एट्रिब्यूट्स
 
-फ़ंक्शन या टाइप को डिप्रिकेटेड के रूप में चिह्नित करता है। आइटम के उपयोग पर कंपाइलर एक चेतावनी देता है।
+एट्रिब्यूट कंपाइलर के लिए निर्देश है, जो `@[...]` में किसी
+डिक्लेरेशन से ठीक पहले लिखा जाता है। यह सिर्फ़ उसी डिक्लेरेशन पर लागू होता है, और कई को `;` से जोड़ा जा सकता है।
+
+`@[deprecated]` किसी चीज़ को पुराना चिह्नित करता है। जहाँ भी वह अब भी इस्तेमाल हो, कंपाइलर चेतावनी देता है, और आर्ग्युमेंट कारण जोड़ देता है:
 
 ```v
 @[deprecated]
@@ -14,14 +21,25 @@ fn old_add(a int, b int) int {
     return a + b
 }
 
-@[deprecated: 'Use new_add instead']
+@[deprecated: 'Use old_multiply instead']
 fn old_multiply(a int, b int) int {
     return a * b
 }
-```
-### [inline]
 
-कंपाइलर को कॉल साइट पर फ़ंक्शन को इनलाइन करने का संकेत देता है, कॉल ओवरहेड को समाप्त करता है। छोटे, बार-बार कॉल किए जाने वाले फ़ंक्शन के लिए सबसे अच्छा।
+fn main() {
+    println(old_add(1, 2))
+    println(old_multiply(3, 4))
+}
+```
+```output
+3
+12
+```
+
+चेतावनियाँ stderr पर कंपाइल-टाइम संदेश हैं - प्रोग्राम फिर भी चलता है।
+
+`@[inline]` C कंपाइलर से कहता है कि छोटे फ़ंक्शन को उसकी कॉल साइटों पर चिपका दे,
+जिससे कॉल का ओवरहेड हटता है पर बाइनरी बड़ी होती है:
 
 ```v
 @[inline]
@@ -30,16 +48,15 @@ fn square(x int) int {
 }
 
 fn main() {
-    result := square(5)
-    println(result)
+    println(square(5))
 }
 ```
 ```output
 25
 ```
-### [unsafe]
 
-फ़ंक्शन को असुरक्षित के रूप में चिह्नित करता है, जिससे कॉलर को भी असुरक्षित चिह्नित किए बिना `unsafe` ब्लॉक का उपयोग करने की अनुमति मिलती है।
+`@[unsafe]` किसी फ़ंक्शन को खतरनाक काम करने वाला चिह्नित करता है। कॉलरों को
+चेतावनी मिलती है जब तक वे इसे `unsafe` ब्लॉक के अंदर न कॉल करें:
 
 ```v
 @[unsafe]
@@ -49,225 +66,188 @@ fn read_pointer(ptr voidptr) int {
 
 fn main() {
     x := 42
-    val := read_pointer(&x)
-    println(val)
+    println(unsafe { read_pointer(&x) })
 }
 ```
 ```output
 42
 ```
-### [if]
 
-कंपाइल टाइम पर सशर्त कंपाइलेशन। ब्लॉक केवल तब शामिल होता है जब शर्त सत्य हो।
+### कंपाइल-टाइम शर्तें: `$if`
 
-```v
-$if debug {
-    println('Debug mode enabled')
-} $else {
-    println('Release mode')
-}
-```
-```output
-Release mode
-```
-## कंपाइल-टाइम कोड
-
-V कई कंपाइल-टाइम कंस्ट्रक्ट प्रदान करता है जो कंपाइलेशन के दौरान निष्पादित होते हैं, मेटाप्रोग्रामिंग और शून्य-लागत एब्सट्रैक्शन को सक्षम करते हैं।
-
-### $if
-
-कंपाइल टाइम पर शर्तों का मूल्यांकन करता है। प्लेटफ़ॉर्म डिटेक्शन, आर्किटेक्चर जांच और कस्टम फ़्लैग को सपोर्ट करता है।
+`$if` वह `if` है जिसे कंपाइलर मूल्यांकित करके हटा देता है। जो ब्रांच झूठी है वह
+कंपाइल ही नहीं होती, इसलिए उसमें ऐसा कोड भी हो सकता है जो सिर्फ़
+दूसरे प्लेटफ़ॉर्म पर मौजूद है।
 
 ```v
-$if windows {
-    const os_name = 'Windows'
-} $else $if macos {
-    const os_name = 'macOS'
-} $else $if linux {
-    const os_name = 'Linux'
-} $else {
-    const os_name = 'Unknown'
-}
-
 fn main() {
-    println('Running on ${os_name}')
-}
-```
-```output
-Running on Windows
-```
-### $for
-
-कंपाइल टाइम पर ऐरे, struct फ़ील्ड्स या रेंज पर पुनरावृत्ति करता है। दोहराए जाने वाले कोड को जनरेट करने के लिए उपयोगी।
-
-```v
-const platforms = ['windows', 'linux', 'macos']
-
-fn is_platform(name string) bool {
-    return name in platforms
-}
-
-fn main() {
-    println(is_platform('windows'))
-    println(is_platform('linux'))
-    println(is_platform('macos'))
-    println(is_platform('freebsd'))
-}
-```
-```output
-true
-true
-true
-false
-```
-### $assert
-
-कंपाइल-टाइम असर्शन जो शर्त गलत होने पर कंपाइलेशन को रोक देते हैं।
-
-```v ignore
-$assert sizeof(int) > 0
-
-fn main() {
-    println('Assertions passed')
-}
-```
-## ऑपरेटर ओवरलोडिंग
-
-V यूज़र-डिफाइंड टाइप्स पर ऑपरेटर के लिए कस्टम व्यवहार परिभाषित करने की अनुमति देता है। प्रत्येक ऑपरेटर एक विशिष्ट सिग्नेचर वाले मेथड से मैप होता है।
-
-### अंकगणित ऑपरेटर
-
-```v
-struct Vec2 {
-    x f64
-    y f64
-}
-
-fn (a Vec2) + (b Vec2) Vec2 {
-    return Vec2{x: a.x + b.x, y: a.y + b.y}
-}
-
-fn (a Vec2) - (b Vec2) Vec2 {
-    return Vec2{x: a.x - b.x, y: a.y - b.y}
-}
-
-fn (a Vec2) * (b Vec2) Vec2 {
-    return Vec2{x: a.x * b.x, y: a.y * b.y}
-}
-
-fn (a Vec2) / (b Vec2) Vec2 {
-    return Vec2{x: a.x / b.x, y: a.y / b.y}
-}
-
-fn main() {
-    a := Vec2{x: 10, y: 20}
-    b := Vec2{x: 2, y: 4}
-    sum := a + b
-    diff := a - b
-    prod := a * b
-    quot := a / b
-    println('Sum: ${sum.x}, ${sum.y}')
-    println('Diff: ${diff.x}, ${diff.y}')
-    println('Prod: ${prod.x}, ${prod.y}')
-    println('Quot: ${quot.x}, ${quot.y}')
-}
-```
-```output
-Sum: 12.0, 24.0
-Diff: 8.0, 16.0
-Prod: 20.0, 80.0
-Quot: 5.0, 5.0
-```
-### तुलना ऑपरेटर
-
-```v
-struct Money {
-    amount   f64
-    currency string
-}
-
-fn (a Money) == (b Money) bool {
-    return a.amount == b.amount && a.currency == b.currency
-}
-
-fn main() {
-    a := Money{amount: 10.0, currency: 'USD'}
-    b := Money{amount: 10.0, currency: 'USD'}
-    c := Money{amount: 20.0, currency: 'USD'}
-    println(a == b)
-    println(a == c)
-}
-```
-```output
-true
-false
-```
-### इंडेक्स ऑपरेटर
-
-```v
-struct Grid {
-    data [][]int
-}
-
-fn (g Grid) row_count() int {
-    return g.data.len
-}
-
-fn (g Grid) get(row int, col int) int {
-    return g.data[row][col]
-}
-
-fn main() {
-    g := Grid{
-        data: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+    $if debug {
+        println('debug build')
+    } $else {
+        println('release build')
     }
-    println(g.row_count())
-    println(g.get(1, 2))
+    $if custom ? {
+        println('custom flag set')
+    } $else {
+        println('no custom flag')
+    }
 }
 ```
 ```output
-3
-6
+release build
+no custom flag
 ```
-## कंपाइल-टाइम रिफ्लेक्शन
 
-V का `$for` कंस्ट्रक्ट कंपाइल टाइम पर struct फ़ील्ड्स पर पुनरावृत्ति कर सकता है, ऑटोमैटिक सीरियलाइज़ेशन, वैलिडेशन आदि को सक्षम करता है।
+`debug` वह फ़्लैग है जो `v -g` सेट करता है। `custom ?` आपका अपना फ़्लैग है: `?` का मतलब
+"क्या `-d custom` दिया गया?", इसलिए `v -d custom run main.v` उस ब्रांच को पलट देता है। वही
+रूप बिल्ट-इन फ़्लैगों पर चलता है - `$if windows`, `$if x64`,
+`$if prealloc`, `$if ownership` - और पूरी सूची रेफरेंस सेक्शन में है।
 
-### struct फ़ील्ड्स पर पुनरावृत्ति
+### कंपाइल-टाइम लूप: `$for`
+
+`$for` अपने बॉडी को हर उस आइटम के लिए एक बार खोलता है जिसे कंपाइलर जानता है। दो
+रोज़मर्रा के स्रोत हैं कंपाइल-टाइम स्ट्रिंग के सेगमेंट और enum की वैल्यूज़:
+
+```v
+enum Color {
+    red
+    green
+    blue
+}
+
+fn main() {
+    $for segment in 'users/:id/posts'.split('/') {
+        $if !segment.starts_with(':') {
+            println(segment)
+        }
+    }
+    $for c in Color.values {
+        println(c.name)
+    }
+}
+```
+```output
+users
+posts
+red
+green
+blue
+```
+
+हर इटरेशन जनरेट किया कोड है: `segment` अपने स्कोप में एक स्ट्रिंग लिटरल है, और `$if`
+हर एक के लिए अलग से तय होता है।
+
+## गहराई में जाना
+
+### जेनरिक कोड में `$if`
+
+जेनरिक फ़ंक्शन के अंदर टाइप पैरामीटर `T` कंपाइल टाइम पर ज्ञात है, इसलिए
+`$if T is ...` एक फ़ंक्शन को हर टाइप के लिए अलग बॉडी रखने देता है - न इंटरफ़ेस,
+न रन-टाइम टाइप जाँच:
+
+```v
+fn describe[T](value T) string {
+    $if T is int {
+        return 'int: ${value}'
+    } $else $if T is string {
+        return 'string: ${value}'
+    } $else {
+        return 'other: ${value}'
+    }
+}
+
+fn main() {
+    println(describe(42))
+    println(describe('hi'))
+    println(describe(1.5))
+}
+```
+```output
+int: 42
+string: hi
+other: 1.5
+```
+
+### `$d` से `-d` वैल्यू पढ़ना
+
+`-d` फ़्लैग कोई वैल्यू ले जा सकता है, और `$d('name', default)` उसे कंपाइल
+टाइम पर पढ़ता है। टाइप डिफ़ॉल्ट का पालन करता है:
+
+```v
+fn main() {
+    level := $d('level', 1)
+    println('level = ${level}')
+}
+```
+```output
+level = 1
+```
+
+`v -d level=3 run main.v` `level = 3` प्रिंट करता है; बिना फ़्लैग डिफ़ॉल्ट
+इस्तेमाल होता है।
+
+### बिल्ड पर निर्भर एट्रिब्यूट्स
+
+`@[if condition]` किसी डिक्लेरेशन को तभी कंपाइल करता है जब शर्त पूरी हो, और इसी तरह
+डिबग-केवल हेल्पर डिबग बिल्ड्स में रहता है और रिलीज़ बिल्ड्स में गायब हो जाता है:
+
+```v
+@[if debug]
+fn log_debug(msg string) {
+    println('debug: ${msg}')
+}
+
+fn main() {
+    $if debug {
+        log_debug('starting')
+    }
+    println('done')
+}
+```
+```output
+done
+```
+
+सिर्फ़ वे फ़ंक्शन `@[if]` रख सकते हैं जो कुछ नहीं लौटाते, क्योंकि कॉलर ऐसी वैल्यू
+इस्तेमाल नहीं कर सकता जो शायद मौजूद न हो।
+
+### कंपाइल-टाइम रिफ़्लेक्शन
+
+हर struct में मेटाडेटा होता है जिसे कंपाइलर पढ़ सकता है: उसकी
+फ़ील्ड्स के नाम और टाइप्स, और उन पर लिखे एट्रिब्यूट्स। `$for field in T.fields` उस
+मेटाडेटा पर चलता है, और `$if field.typ is ...` उसे संकुचित करता है।
 
 ```v
 struct User {
-    id    int
+    id    int    @[json: 'userId'; required]
     name  string
     email string
-    age   int
 }
 
 fn main() {
-    u := User{
-        id: 1
-        name: 'Alice'
-        email: 'alice@example.com'
-        age: 30
-    }
+    u := User{id: 1, name: 'Alice', email: 'alice@example.com'}
     $for field in User.fields {
         $if field.typ is string {
-            println('${field.name} is a string field')
-        } $else $if field.typ is int {
-            println('${field.name} is an int field')
+            value := u.$(field.name)
+            println('${field.name} = ${value}')
+        }
+        for attr in field.attrs {
+            println('  ${field.name} attr: ${attr}')
         }
     }
-    println('${u.name} is ${u.age} years old')
 }
 ```
 ```output
-id is an int field
-name is a string field
-email is a string field
-age is an int field
-Alice is 30 years old
+id attr: json: 'userId'
+  id attr: required
+name = Alice
+email = alice@example.com
 ```
-### वैलिडेशन कोड जनरेट करना
+
+`u.$(field.name)` कंपाइल-टाइम नाम से फ़ील्ड एक्सेस है। यह सिर्फ़
+स्ट्रिंग इंटरपोलेशन के बाहर चलता है - पहले इसे किसी लोकल में असाइन करें।
+
+यही तंत्र हर फ़ील्ड के लिए एक बार वैलिडेशन कोड लिख देता है:
 
 ```v
 struct Config {
@@ -306,6 +286,248 @@ fn main() {
 ```output
 Config is valid
 ```
-## सारांश
 
-इस अध्याय में, आपने एट्रिब्यूट्स, कंपाइल-टाइम कोड, ऑपरेटर ओवरलोडिंग और कंपाइल-टाइम रिफ्लेक्शन के बारे में सीखा। ये फ़ीचर्स शक्तिशाली मेटाप्रोग्रामिंग पैटर्न और कंपाइलेशन पर सूक्ष्म नियंत्रण को सक्षम करते हैं। अगले अध्याय में, हम मेमोरी मैनेजमेंट को गहराई से जानेंगे।
+लूप कंपाइल टाइम पर गायब हो जाता है: तैयार प्रोग्राम में तीनों फ़ील्ड्स के लिए खोली गई जाँचें होती हैं, और रन टाइम पर मेटाडेटा देखने वाला कुछ नहीं।
+
+Sum types भी अपने वेरिएंट इसी तरह उजागर करते हैं:
+
+```v
+type Value = int | string
+
+fn main() {
+    $for v in Value.variants {
+        $if v.typ is int {
+            println('int variant')
+        } $else {
+            println('string variant')
+        }
+    }
+}
+```
+```output
+int variant
+string variant
+```
+
+मेथड्स पर भी रिफ़्लेक्शन हो सकता है। `$method()` उस मेथड को कॉल करता है जिसे लूप
+अभी देख रहा है:
+
+```v
+struct Calc {}
+
+fn (c Calc) double(n int) int {
+    return n * 2
+}
+
+fn (c Calc) triple(n int) int {
+    return n * 3
+}
+
+fn main() {
+    c := Calc{}
+    $for m in Calc.methods {
+        $if m.return_type is int {
+            result := c.$method(5)
+            println('${m.name}: ${result}')
+        }
+    }
+}
+```
+```output
+double: 10
+triple: 15
+```
+
+### ऑपरेटर ओवरलोडिंग
+
+V ऑपरेटर ओवरलोडिंग के बारे में जान-बूझकर रूढ़िवादी है, लेकिन यूज़र-परिभाषित टाइप्स पर कुछ चुनिंदा ऑपरेटर्स के लिए
+इसे अनुमति देता है। ऑपरेटर वह मेथड है जिसका नाम वही ऑपरेटर है:
+
+```v
+struct Vec2 {
+    x int
+    y int
+}
+
+fn (a Vec2) + (b Vec2) Vec2 {
+    return Vec2{x: a.x + b.x, y: a.y + b.y}
+}
+
+fn (a Vec2) - (b Vec2) Vec2 {
+    return Vec2{x: a.x - b.x, y: a.y - b.y}
+}
+
+fn (a Vec2) * (b Vec2) Vec2 {
+    return Vec2{x: a.x * b.x, y: a.y * b.y}
+}
+
+fn (a Vec2) str() string {
+    return '(${a.x}, ${a.y})'
+}
+
+fn main() {
+    a := Vec2{x: 10, y: 20}
+    b := Vec2{x: 2, y: 4}
+    println(a + b)
+    println(a - b)
+    println(a * b)
+    mut c := a
+    c += b
+    println(c)
+}
+```
+```output
+(12, 24)
+(8, 16)
+(20, 80)
+(12, 24)
+```
+
+`+` परिभाषित करना `+=` भी बना देता है, और `==` तथा `<` परिभाषित करना `!=`,
+`>`, `<=` और `>=` बना देता है - इसलिए वे चार खुद नहीं लिखे जा सकते:
+
+```v
+struct Version {
+    major int
+    minor int
+}
+
+fn (a Version) == (b Version) bool {
+    return a.major == b.major && a.minor == b.minor
+}
+
+fn (a Version) < (b Version) bool {
+    if a.major != b.major {
+        return a.major < b.major
+    }
+    return a.minor < b.minor
+}
+
+fn main() {
+    a := Version{major: 1, minor: 2}
+    b := Version{major: 2, minor: 0}
+    println(a == b)
+    println(a != b)
+    println(a < b)
+    println(a > b)
+    println(a <= b)
+    println(a >= b)
+}
+```
+```output
+false
+true
+true
+false
+true
+false
+```
+
+इंडेक्सिंग `[]` से ओवरलोड होती है, और इंडेक्स से असाइनमेंट `[]=` से:
+
+```v
+struct Grid {
+mut:
+    data [][]int
+}
+
+fn (g Grid) [] (row int) []int {
+    return g.data[row]
+}
+
+fn (mut g Grid) []= (row int, value []int) {
+    g.data[row] = value
+}
+
+fn main() {
+    mut g := Grid{
+        data: [[1, 2, 3], [4, 5, 6]]
+    }
+    println(g[1])
+    g[0] = [7, 8, 9]
+    println(g[0])
+}
+```
+```output
+[4, 5, 6]
+[7, 8, 9]
+```
+
+## आम गलतियाँ
+
+| गलती | क्या होता है | ठीक करें |
+|---|---|---|
+| वैल्यू लौटाने वाले फ़ंक्शन पर `@[if debug]` | कंपाइल एरर: सिर्फ़ वे फ़ंक्शन जो वैल्यू नहीं लौटाते, `@[if debug]` टैग रख सकते हैं | पैरामीटर से लौटाएँ, या `$if` बॉडी में ले जाएँ |
+| `$for x in some_array` | बॉडी चुपचाप कभी नहीं चलती - `$for` रन-टाइम लूप नहीं है | ऐरे के लिए सामान्य `for` इस्तेमाल करें |
+| `println('${u.$(field.name)}')` | पार्स एरर: unexpected token `${`, expecting name | इसे लोकल में पढ़ें: `value := u.$(field.name)` |
+| `>` या `!=` परिभाषित करना | कंपाइल एरर: वे `==` और `<` से अपने आप बनते हैं | इसके बजाय `==` और `<` परिभाषित करें |
+| `unsafe` के बाहर `@[unsafe]` फ़ंक्शन कॉल करना | चेतावनी: must be called from an `unsafe` block | कॉल को `unsafe { }` में लपेटें |
+| `$if sizeof(int) == 1` | कंपाइल एरर: cannot evaluate the condition at compile time | रन-टाइम `if` इस्तेमाल करें, या समर्थित `$if` के अंदर `$compile_error` |
+
+## रेफरेंस
+
+### एट्रिब्यूट्स
+
+| एट्रिब्यूट | असर |
+|---|---|
+| `@[deprecated]` | जहाँ डिक्लेरेशन इस्तेमाल हो वहाँ चेतावनी दें |
+| `@[deprecated: 'reason']` | वही, चेतावनी में कारण के साथ |
+| `@[inline]` / `@[noinline]` | C कंपाइलर से फ़ंक्शन इनलाइन करने (या न करने) को कहें |
+| `@[unsafe]` | फ़ंक्शन को असुरक्षित चिह्नित करें; `unsafe` के बाहर कॉलरों को चेतावनी |
+| `@[if flag]` | डिक्लेरेशन सिर्फ़ तब कंपाइल करें जब `flag` पूरी हो; फ़ंक्शन को कुछ नहीं लौटाना चाहिए |
+| `@[direct_array_access]` | फ़ंक्शन में प्रोग्रामर के ऐरे इंडेक्स पर भरोसा करें, बाउंड्स जाँच छोड़कर |
+| `@[heap]` | struct को हमेशा हीप पर एलोकेट करें (देखें [अध्याय 18](ch18-memory-management.md)) |
+| `@[packed]` | struct फ़ील्ड्स बिना पैडिंग के पैक करें (देखें [अध्याय 18](ch18-memory-management.md)) |
+
+### कंपाइल-टाइम रूप
+
+| रूप | अर्थ |
+|---|---|
+| `$if cond { } $else { }` | सिर्फ़ मिलती ब्रांच कंपाइल करें |
+| `$if flag ? { }` | `-d flag` पर ब्रांच |
+| `$if cond { a } $else { b }` | वही, एक्सप्रेशन के रूप में |
+| `$for field in T.fields` | struct फ़ील्ड्स पर खोलें |
+| `$for e in T.values` | enum वैल्यूज़ पर खोलें |
+| `$for v in T.variants` | sum type वेरिएंट्स पर खोलें |
+| `$for m in T.methods` | मेथड्स पर खोलें |
+| `$for a in T.attributes` | डिक्लेरेशन एट्रिब्यूट्स पर खोलें |
+| `$for part in 'a/b'.split('/')` | कंपाइल-टाइम स्ट्रिंग स्प्लिट पर खोलें |
+| `$d('name', default)` | `-d name=value` की वैल्यू पढ़ें |
+| `$(field.name)` | रिफ़्लेक्ट किए नाम से फ़ील्ड एक्सेस करें |
+| `$method(args)` | रिफ़्लेक्ट किए नाम से मेथड कॉल करें |
+| `$embed_file(path)` | कंपाइल टाइम पर फ़ाइल को एक्ज़ीक्यूटेबल में एम्बेड करें |
+| `$compile_error('msg')` / `$compile_warn('msg')` | कंपाइलेशन रोकें / चेतावनी दें |
+
+### `$if` शर्तें
+
+| शर्त | कब सच |
+|---|---|
+| `windows`, `linux`, `macos` | उस OS के लिए बिल्ड |
+| `x64` | 64-बिट टार्गेट के लिए बिल्ड |
+| `debug` | `-g` के साथ बिल्ड |
+| `test` | `v test` से बिल्ड |
+| `prealloc` | `-prealloc` के साथ बिल्ड |
+| `autofree` | `-autofree` के साथ बिल्ड |
+| `ownership` | `-ownership` के साथ बिल्ड |
+| `gcboehm` | Boehm कलेक्टर का उपयोग |
+| `vgc` | V के अपने कलेक्टर का उपयोग |
+| `myflag ?` | `-d myflag` के साथ बिल्ड |
+
+### जो ऑपरेटर्स ओवरलोड कर सकते हैं
+
+| ऑपरेटर | मेथड रूप | नोट्स |
+|---|---|---|
+| `+ - * / %` | `fn (a T) + (b T) T` | संयुक्त असाइनमेंट बन जाता है |
+| `< ==` | `fn (a T) < (b T) bool` | `> <= >=` और `!=` बनाते हैं |
+| `[]` | `fn (a T) [] (i int) E` | इंडेक्स पढ़ना |
+| `[]=` | `fn (mut a T) []= (i int, v E)` | इंडेक्स लिखना |
+
+## एक्सरसाइज़
+
+1. किसी फ़ंक्शन के चारों ओर `@[deprecated: 'use area2']` रैपर लिखें, उसे कॉल करें, और चेतावनी पढ़ें।
+2. `fn sum[T](values []T) T` लिखें जो `$if T is int { ... } $else $if T is f64 { ... }` से सिर्फ़ संख्यात्मक `T` के लिए कंपाइल हो।
+3. एक `validate` मेथड जोड़ें जो `$for field in Config.fields` से खाली स्ट्रिंग्स रद्द करे, और एक फ़ील्ड पर `@[json: 'name']` एट्रिब्यूट जिसे लूप प्रिंट करे।
+
+## अगला
+
+[अध्याय 18: मेमोरी मैनेजमेंट](ch18-memory-management.md)

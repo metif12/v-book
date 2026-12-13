@@ -1,12 +1,21 @@
-# Performance and Benchmarking
+# الأداء والقياس المرجعي
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+حسّن ما قِسته، وتوقف عندما يقول القياس إنه يمكنك التوقف. يوضح هذا الفصل
+كيف تقيس برنامج V، وإلام تشير الأرقام عادةً، وأي التغييرات
+تستحق فعلاً في كل الأحوال تقريباً.
 
-## Measure first
+قاعدتان تسريان طوال الفصل. أولاً، البرنامج الأسرع يجب أن يحسب الإجابة نفسها -
+فكل معيار هنا يحتفظ بتأكيده. ثانياً، رقم من تشغيل واحد ضجيج: التوقيتات تتغير
+بالجهاز والبناء والجو، لذا لا يعدك الكتاب أبداً بسرعة معينة،
+بل بطريقة تجد سرعتك أنت.
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## الأساسيات
 
-```v
+### معيار دقيق (micro-benchmark)
+
+ساعة إيقاف، وحلقة، وتكرارات كافية لتختفي ضوضاء المؤقت:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,39 +45,84 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` تبدأ ساعة، و`sw.elapsed()` تعيد
+`time.Duration` فيها `nanoseconds()` و `microseconds()` و `milliseconds()`.
+الكتلة `v no_run` لأن مخرجاتها بيانات توقيت - شغّلها
+بنفسك، عدة مرات.
 
-## The build matters more than the code
+شغّلها عدة مرات وخذ أفضل رقم بدلاً من المتوسط: الضجيج
+يزيد الوقت فقط، فالأدنى أقرب إلى الحقيقة.
 
-The single biggest win is usually the release build:
+### البناء يهم أكثر من الكود
+
+أكبر مكسب منفرد هو عادةً بناء الإصدار:
 
 ```bash
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+المقبض الثاني، الأصغر، هو جامع القمامة، المختار بـ `-gc`. الافتراضي هو Boehm بوضعه القياسي؛ `v help build-c` يسرد المتغيرات:
 
-Compare the numbers you get, in that order, before touching a line of code:
+| الوضع | ما تقوله المساعدة |
+|---|---|
+| (افتراضي) `-gc boehm` | جامع القمامة الافتراضي |
+| `-gc boehm_full` / `boehm_full_opt` | جمع كامل، محسّن اختيارياً |
+| `-gc boehm_incr` / `boehm_incr_opt` | تزايدي/أجيالي، محسّن اختيارياً |
+| `-gc boehm_leak` | وضع اكتشاف التسربات، للتصحيح |
+| `-gc none` | بلا جامع قمامة إطلاقاً |
+
+قارن الأرقام التي تحصل عليها، بهذا الترتيب، قبل لمس سطر كود:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### احتفظ بتأكيد
 
-Four things account for most slow paths in a V program:
-
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
-
-## Fixing an allocation in a loop
-
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+المعيار الذي يحسب الإجابة الخاطئة بسرعة عديم القيمة. كل
+مثال يقارن تنفيذين ينتهي بـ `assert`:
 
 ```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## التعمق أكثر
+
+### أين يذهب الوقت عادةً
+
+أربعة أشياء تفسر معظم المسارات البطيئة في برنامج V:
+
+1. **التخصيص في حلقة.** كل `s += 'x'`، وكل حرفي مصفوفة داخل
+   حلقة، واستيفاءات النصوص التي يعلّمها المصرِّف تخصص.
+2. **نسخة تُمرَّر بالخطأ.** struct كبير يُمرَّر بلا `&` يُنسخ
+   عند كل استدعاء.
+3. **بحث خطي كان يمكن أن يكون بحثاً في جدول.** مفتاح الخريطة بحث تجزئة؛
+   ومسح شريحة `O(n)`.
+4. **مجموعة تُعاد بناؤها عند كل استخدام.** ترتيب الشريحة نفسها مرتين،
+   وإعادة تحليل الملف نفسه.
+
+### النصوص: `+=` مقابل `strings.Builder`
+
+`slow += part` قد يخصص مخزناً جديداً وينسخ المحتوى القديم في كل
+تكرار. أما `strings.Builder` فينمّي مخزناً واحداً:
+
+```v no_run
 import strings
 import time
 
@@ -94,11 +148,41 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` تأخذ سعة ابتدائية، و`write_string` تلحق،
+و`str()` تعيد النص المنتهي. الشكل نفسه ينطبق على المصفوفات.
 
-## Passing without copying
+### الشرائح والسعة
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+المصفوفة تنمو بإعادة التخصيص والنسخ عندما تنفد سعتها.
+حجز السعة مسبقاً يحوّل إعادات تخصيص صغيرة كثيرة إلى واحدة:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` عدد العناصر المخزنة؛ و`cap` كم تتسع قبل أن يضطر المخزن
+للنمو. `[]T{cap: n}` تحجز دون تغيير `len`. استخدمها عندما يكون الحجم النهائي
+معروفاً - بناء قائمة من 10 000 سجل يجب أن يحجز 10 000.
+
+### المراجع بدلاً من النسخ
+
+struct من بضع عشرات البايتات رخيص النسخ؛ أما struct يحمل مصفوفة أو
+خريطة أو نصاً طويلاً فليس كذلك. تمرير مرجع يبقي الاستدعاء رخيصاً دون
+التخلي عن الثبات:
 
 ```v
 struct Report {
@@ -127,26 +211,148 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` للقراءة فقط: لا يستطيع المستدعى تغيير قيمة المستدعي، فتختفي
+النسخة دون خطر التغيير. والمستقبل `mut` هو النصف الآخر - يُمرَّر بالمرجع
+أيضاً، ولهذا لا تنسخ `add` الشريحة عند كل استدعاء.
 
-## Letting the compiler help
+### الخوارزمية أولاً
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+البحث في خريطة يحل محل المسح الخطي عندما تكون المجموعة كبيرة:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+نسخة الخريطة تدفع لبناء الخريطة مرة ثم تجيب في زمن ثابت؛
+والنسخة الخطية تدفع لكل استعلام. لبحث واحد يفوز المسح، وللبحوث الكثيرة
+تفوز الخريطة - وهذا بالضبط نوع القرار الذي يجب أن يحسمه القياس،
+لا الحدس.
+
+### دع المصرِّف يساعد
+
+`-warn-about-allocs` يحذّر عن التخصيصات التي لا يُظهرها المصدر:
+تهيئة المصفوفات، واستيفاء النصوص، ودمج النصوص، والتحويلات إلى
+الواجهات، والمتغيرات المحلية المنقولة إلى الكومة لأن عنوانها يهرب:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+اقرأ القائمة مرة قبل الإصدار؛ كل تحذير يسمّي سطراً ونوعاً
+(`allocation (array initialization)`، `allocation (string interpolation)`)،
+وكثير منها غير ضار. المقصود رؤية التي داخل الحلقات.
 
-## A rule of thumb
+`-profile file.txt` يكتب ملف تعريف لكل دالة بعد تشغيل البرنامج. كل
+سطر فيه عدد الاستدعاءات، والوقت الكلي، والمتوسط لكل استدعاء، واسم الدالة،
+مرتباً بالاسم:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
 
-## Exercises
+اقرأه بالوقت الكلي، لا بالمتوسط: الدالة التي استهلكت أكبر وقت
+إجمالاً هي التي تستحق العمل. أداة القياس ليست آمنة الخيوط، فتعامل
+مع ملفات تعريف البرامج المتزامنة بحذر. `-profile -` يكتب إلى المخرجات القياسية،
+و`-profile-fns a,b` يحصر التقرير في دوال مختارة والدوال التي تستدعيها.
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+### سمات تساعد - بحذر
+
+سمتان تستحقان المعرفة:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` تطلب من المصرِّف تضمين دالة صغيرة.
+`@[direct_array_access]` توقف فحص الحدود داخل تلك الدالة، ولهذا
+يجب أن تحتوي فقط كوداً يثبت بقاؤه في النطاق. علم المصرِّف
+`-no-bounds-checking` يفعل الشيء نفسه عالمياً، ونص المساعدة يذكر أن
+أثر فحص الحدود على الأداء عادةً أقل من 3% - فهذا آخر ملاذ بعد
+قياس الأداء، لا خطوة أولى.
+
+### القياس بأمانة
+
+- سخّن، ثم قس: التكرارات الأولى تدفع ثمن الذاكرات المؤقتة والإعداد الكسول.
+- ثبّت المدخل؛ فمعيار يغيّر بياناته بين التشغيلات يقيس البيانات.
+- قِس العمل، لا الإعداد: ابدأ ساعة الإيقاف بعد بناء المدخل.
+- قارن وضع البناء نفسه والجهاز نفسه.
+- احتفظ بالتأكيد في البرنامج الموقوت.
+- إذا لم يظهر التغيير خارج الضجيج، فهو لم يحدث.
+
+## أخطاء شائعة
+
+| الخطأ | ما يحدث | الإصلاح |
+|---|---|---|
+| توقيت بناء تصحيح | الأرقام تصف الملف التنفيذي الخطأ | قارن بناءات `-prod` |
+| تشغيل واحد، رقم واحد | الضجيج يقرر "الفائز" | شغّل عدة مرات، وخذ الأفضل |
+| تضمين الإعداد في المنطقة الموقوتة | التحليل يطغى على الكود المختبر | ابدأ الساعة بعد الإعداد |
+| معيار بلا تأكيد | إجابات سريعة وخاطئة | `assert` على النتيجة |
+| `arr.len` مستخدمة كسعة | إعادات تخصيص لم تتوقعها | احجز بـ `[]T{cap: n}` |
+| التحسين قبل القياس | وقت يُصرف على كود بارد | `-profile`، ثم اعمل على الأعلى |
+| `-prod` مع TinyCC | `tcc is not allowed with -prod` | استخدم gcc أو clang |
+| `@[direct_array_access]` على كود غير آمن | الوصول خارج النطاق لم يعد يُلتقط | تحقق من الفهارس بنفسك |
+
+## مرجع
+
+| العنصر | المعنى |
+|---|---|
+| `time.new_stopwatch()` | ابدأ مؤقتاً |
+| `sw.elapsed()` | `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | دوال قراءة المدة |
+| `strings.new_builder(cap)` | مخزن نصوص قابل للنمو |
+| `b.write_string(s)` / `b.str()` | ألحق / أنهِ |
+| `[]T{cap: n}` | مصفوفة بسعة محجوزة |
+| `-prod` | بناء الإصدار |
+| `-gc none` | بلا جامع قمامة |
+| `-profile file.txt` | ملف تعريف لكل دالة |
+| `-profile-fns a,b` | احصر القياس في دوال |
+| `-warn-about-allocs` | حذّر حيث يخصص الكود |
+| `-no-bounds-checking` | عطّل فحوص الحدود عالمياً |
+| `@[inline]` | اقترح التضمين |
+| `@[direct_array_access]` | لا فحوص حدود في تلك الدالة |
+
+## تمارين
+
+1. قِس أداء بحث خطي في شريحة، ثم المهمة نفسها بخريطة، و
+   قارن - عند أي حجم مدخل تفوز الخريطة؟
+2. أعد كتابة حلقة `s += part` بـ `strings.Builder` وتأكد أن النتيجة
+   مطابقة بـ `assert`.
+3. شغّل `v -profile out.txt` على برنامج لك وسمِّ ثلاث
+   دوال بأعلى وقت كلي.

@@ -1,108 +1,32 @@
-# Chapter 1: Getting Started
+# Bab 1: Memulai
 
-Let's start your V journey! There's a lot to learn, but every journey starts with a small step. In this chapter, you'll learn how to:
+Bab ini memasang V di mesin Anda dan menjalankan program pertama Anda. Tidak ada yang mengasumsikan Anda sudah mengenal V - atau bahkan pernah menulis kode sebelumnya.
 
-- Install V on your system
-- Write a "Hello, World!" program
-- Use the V compiler and its commands
-- Create a V project
+## Yang akan Anda pelajari
 
-## Installation
+- [Instalasi](ch01-01-installation.md) - membangun V dari sumber, menaruhnya di PATH, memperbaruinya.
+- [Hello, World!](ch01-02-hello-world.md) - program pertama, dan arti setiap kata di dalamnya.
+- [Hello, V!](ch01-03-hello-v.md) - variabel dan interpolasi string.
 
-V is built from source, which takes a few seconds and needs a working `git` and a C toolchain ([the full instructions are their own lesson](ch01-01-installation.md)):
-
-```bash
-git clone --depth=1 https://github.com/vlang/v
-cd v
-make
-```
-
-On Windows run `makev.bat` instead of `make`. Then put V on the PATH with `sudo ./v symlink` — or `v symlink` from an administrative shell on Windows — and restart your shell.
-
-## Verifying the installation
-
-After installation, verify V is working:
+## Perintah yang akan Anda butuhkan
 
 ```bash
-v version
+v version      # which compiler am I running?
+v run hello.v  # compile and run a file
+v up           # update V to the latest version
+v symlink      # put v on the PATH (once)
 ```
 
-You should see output like:
+## Cara membaca bab ini
 
-```
-V 0.5.2
-```
+- **Pertama kali dengan V:** pasang dulu, lalu ketik sendiri setiap contoh alih-alih menyalinnya - salah ketik mengajarkan Anda pesan error.
+- **Programmer berpengalaman:** tabel referensi di halaman Instalasi sudah cukup; lompat ke Hello, V! untuk detail khas V.
+- **Belum ada C toolchain:** halaman Instalasi membahas kebutuhan setiap platform.
 
-## Hello, World!
+## Ringkasan
 
-Now let's write our first V program. Create a file called `main.v`:
+Di akhir bab, Anda memiliki kompiler yang berfungsi dan dua program. Bab berikutnya mengubahnya menjadi proyek sungguhan.
 
-```v
-fn main() {
-    println('Hello, World!')
-}
-```
-```output
-Hello, World!
-```
+## Berikutnya
 
-Run it:
-
-```bash
-v run main.v
-```
-
-You should see:
-
-```
-Hello, World!
-```
-
-Congratulations! You've written and run your first V program.
-
-## Hello, V!
-
-Let's look at a slightly more interesting example:
-
-```v
-fn main() {
-    name := 'V'
-    println('Hello, ${name}!')
-    println('${name} is a great language.')
-}
-```
-```output
-Hello, V!
-V is a great language.
-```
-
-Run it:
-
-```bash
-v run main.v
-```
-
-Output:
-
-```
-Hello, V!
-V is a great language.
-```
-
-## The V compiler
-
-The V compiler is invoked with the `v` command. Common commands:
-
-| Command | Description |
-|---------|-------------|
-| `v run file.v` | Compile and run a V file |
-| `v file.v` | Compile a V file to an executable |
-| `v fmt -w file.v` | Format a V file in place |
-| `v test .` | Run the `_test.v` files of a directory |
-| `v doc strings` | Generate the documentation of a module |
-| `v doctor` | Print system details for a bug report |
-| `v up` | Update V to the latest version |
-
-## Summary
-
-In this chapter, you learned how to install V, write a "Hello, World!" program, and use the V compiler. In the next chapter, we'll look at how to structure a V project.
+[Bab 2: Membangun Proyek](ch02-building-a-project.md)

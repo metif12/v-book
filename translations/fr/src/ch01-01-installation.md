@@ -1,21 +1,21 @@
 # Installation
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V s'installe en le compilant depuis les sources. Le dépôt V fournit le script de compilation qui s'en charge, et le résultat est un exécutable unique sans runtime à installer. Ce chapitre suit les instructions officielles de [le dépôt V](https://github.com/vlang/v#installing-v-from-source).
 
-## What you need
+## Ce dont vous avez besoin
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- Une chaîne d'outils C : `make` télécharge le compilateur C Tiny pour vous, donc un `git` fonctionnel et un shell suffisent généralement. Sur Ubuntu et Debian, vous aurez peut-être besoin d'abord des outils de compilation :
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- Sous Windows, lancez `makev.bat` au lieu de `make` — dans CMD, ou `./makev.bat` dans PowerShell. `makev.bat -msvc` compile avec Visual Studio à la place.
+- Sur FreeBSD, OpenBSD, NetBSD, DragonFly et Solaris, installez le `make` de GNU et lancez-le sous le nom `gmake`.
 
-## Installing V
+## Installer V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+La méthode préférée, sur Linux, macOS, Windows, les BSD et WSL de la même manière :
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+Cela prend quelques secondes. Une fois terminé, le compilateur est l'exécutable `v` dans ce répertoire, et `[path to V repo]` peut se trouver n'importe où.
 
-Run the first example, and the compiler has proven itself:
+Lancez le premier exemple, et le compilateur aura fait ses preuves :
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+Sous Windows, `v run examples/hello_world.v` dans un shell CMD, ou `.\v run examples/hello_world.v` dans PowerShell.
 
 > **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> Compiler depuis les sources est la méthode recommandée par la documentation de V, et celle qui produit toujours un compilateur fonctionnel. Le paquet d'une distribution — `pkg`, `gmake` mis à part — peut être en retard, et les problèmes rencontrés viennent presque toujours d'un paquet obsolète plutôt que de la compilation depuis les sources.
 
-## Putting V on your PATH
+## Mettre V sur votre PATH
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+Taper le chemin complet à chaque fois devient lassant, alors mettez V sur le PATH. V fournit une commande pour cela : `v symlink`.
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+Sur Unix, elle crée un lien symbolique `v` dans `/usr/local/bin` :
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+Un autre répertoire fonctionne aussi : `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+Sous Windows, ouvrez un shell en administrateur, faites `cd` vers le répertoire de V, et lancez :
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+Redémarrez ensuite votre shell et votre éditeur, pour que tous deux prennent en compte le nouveau PATH. Inutile de relancer `v symlink` — V reste sur le PATH à travers `v up` et les redémarrages. Ne le relancez que si vous déplacez le dépôt V.
 
-## Checking that it worked
+## Vérifier que cela a fonctionné
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` affiche la version et se termine. S'il affiche une version, le compilateur et la chaîne d'outils C fonctionnent tous deux.
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+Pour une vérification plus poussée, `v self` compile le compilateur avec le compilateur qu'il vient de construire :
 
 ```bash
 v self
 ```
 
-## Updating V
+## Mettre V à jour
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V est mis à jour souvent. `v up` récupère les dernières sources et recompile sur place, et rafraîchit aussi les binaires TCC fournis :
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+Aucun changement de PATH n'est nécessaire ensuite — le lien symbolique pointe toujours vers le même exécutable.
 
-## When something goes wrong
+## Quand quelque chose ne va pas
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+L'équipe V tient un forum de discussion [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues). Cherchez-y votre système d'exploitation avant d'ouvrir un fil, et incluez la sortie de `v doctor`, qui affiche la version du compilateur, l'état de git et les détails de la chaîne d'outils C dont un mainteneur a besoin.
 
-## Exercises
+## Exercices
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. Installez V depuis les sources, lancez `v version`, puis `v up` et relancez-la.
+2. Lancez `sudo ./v symlink` (ou `v symlink` sous Windows), redémarrez votre shell, et vérifiez que `v` fonctionne depuis votre répertoire personnel.
+3. Compilez l'un des exemples, `v examples/word_counter/word_counter.v`, et exécutez-le sur son fichier d'exemple.

@@ -1,10 +1,10 @@
-# Formatting with v fmt
+# v fmt로 포맷팅하기
 
-Formatting is not style any more once a tool enforces it. `v fmt` rewrites a V file to the canonical shape, and the V toolchain expects every file to be in that shape: the compiler, `v vet`, and the standard library all agree on it.
+도구가 강제하는 순간 포맷팅은 더 이상 스타일이 아닙니다. `v fmt`는 V 파일을 표준 형태로 다시 쓰고, V 툴체인은 모든 파일이 그 형태이기를 기대합니다: 컴파일러, `v vet`, 표준 라이브러리가 모두 같은 형태에 동의합니다.
 
-## Running it
+## 실행하기
 
-`v fmt` reads a file or a directory and writes the formatted source to standard output. To change the files, pass `-w`:
+`v fmt`는 파일이나 디렉터리를 읽고 포맷된 소스를 표준 출력에 씁니다. 파일을 실제로 바꾸려면 `-w`를 넘기세요:
 
 ```bash
 cat main.v | v fmt          # from stdin, to stdout
@@ -14,17 +14,17 @@ v fmt -w .                  # every V file in this directory and below
 v fmt -diff main.v          # show what would change
 ```
 
-To check without touching anything — the form a CI job wants — use `-verify`, or the quicker `-c`:
+아무것도 건드리지 않고 확인만 하려면 — CI 작업이 원하는 형태입니다 — `-verify`, 또는 더 빠른 `-c`를 사용하세요:
 
 ```bash
 v fmt -verify .
 ```
 
-The documentation recommends setting your editor up so that `v fmt -w` runs on every save. A run is cheap, usually under 30 milliseconds, so there is nothing to wait for.
+문서는 저장할 때마다 `v fmt -w`가 실행되도록 에디터를 설정하라고 권장합니다. 실행은 보통 30밀리초 미만으로 저렴하므로 기다릴 것이 없습니다.
 
-## What it fixes
+## 고치는 것들
 
-Tabs for indentation, spaces around binary operators, one space after a comma, and a blank line between declarations. A file that fails the check is a file somebody else cannot read:
+들여쓰기에 탭, 이항 연산자 주위의 공백, 쉼표 뒤의 공백 하나, 선언 사이의 빈 줄. 검사에 실패하는 파일은 다른 사람이 읽을 수 없는 파일입니다:
 
 ```v
 struct Config {
@@ -50,14 +50,14 @@ fn main() {
 debug=true path=/tmp/app
 ```
 
-## The style V enforces
+## V가 강제하는 스타일
 
-- Indentation is a tab.
-- Field alignment is left to `v fmt`: consecutive lines of the same struct line up.
-- A short function can keep its brace on the same line, as long as the whole body is one statement that fits in 100 columns:
+- 들여쓰기는 탭입니다.
+- 필드 정렬은 `v fmt`에 맡깁니다: 같은 struct의 연속된 줄이 나란히 맞춰집니다.
+- 짧은 함수는 중괄호를 같은 줄에 둘 수 있습니다. 단, 본문 전체가 100열 안에 들어가는 문장 하나여야 합니다:
   `fn add(a int, b int) int { return a + b }`.
-- String literals may use single or double quotes; a string with a single quote inside uses double quotes.
-- Imports are grouped: standard library first, then third-party.
+- 문자열 리터럴은 작은따옴표나 큰따옴표를 써도 됩니다. 안에 작은따옴표가 있는 문자열은 큰따옴표를 씁니다.
+- 임포트는 그룹으로 묶입니다: 표준 라이브러리가 먼저, 그다음 서드파티.
 
 ```v
 fn shout(s string) string {
@@ -72,7 +72,7 @@ fn main() {
 HELLO FORMATS
 ```
 
-A block that should never be touched — a table laid out by hand, a string with deliberate whitespace — is wrapped in comments:
+절대 건드리면 안 되는 블록 — 손으로 배치한 표, 의도적인 공백이 있는 문자열 — 은 주석으로 감쌉니다:
 
 ```v ignore
 // vfmt off
@@ -82,25 +82,25 @@ some code   that keeps   its shape
 // vfmt on
 ```
 
-`v vet` is a separate command: it reports suspicious constructs — a shadowed variable, an unused result — and it is about correctness rather than shape.
+`v vet`은 별개의 명령입니다: 의심스러운 구성 — 가려진 변수, 쓰이지 않는 결과 — 을 보고하며, 형태가 아니라 정확성에 관한 것입니다.
 
 ## v vet
 
-`v vet` runs the compiler's own static checks over a file or directory:
+`v vet`은 컴파일러 자체의 정적 검사를 파일이나 디렉터리에 실행합니다:
 
 ```bash
 v vet .
 ```
 
-`v vet` is the check to run before `v test`, because it catches the class of mistake a compiler is allowed to ignore.
+`v vet`은 `v test` 전에 실행할 검사입니다. 컴파일러가 무시해도 되는 부류의 실수를 잡기 때문입니다.
 
-## Editor integration
+## 에디터 통합
 
-Most editors format on save with a single setting; the setting to look for is `v fmt -w`. The rule that matters is the same everywhere: never hand-format, and run `v fmt -verify .` before opening a pull request.
+대부분의 에디터는 설정 하나로 저장 시 포맷팅합니다; 찾아야 할 설정은 `v fmt -w`입니다. 중요한 규칙은 어디서나 같습니다: 손으로 포맷하지 말고, 풀 리퀘스트를 열기 전에 `v fmt -verify .`를 실행하세요.
 
-## Exercises
+## 연습 문제
 
-1. Take a file with mixed tabs and spaces and run `v fmt -w` on it, then `git diff` the result.
-2. Run `v fmt -verify .` in your own project and note the output.
-3. Wrap a block in `// vfmt off` and `// vfmt on`, run `v fmt -w`, and confirm the block kept its shape.
-4. Run `v vet` on a file with an unused variable and read what it says.
+1. 탭과 공백이 섞인 파일을 만들어 `v fmt -w`를 실행한 뒤 결과를 `git diff`해 보세요.
+2. 자신의 프로젝트에서 `v fmt -verify .`를 실행하고 출력을 확인해 보세요.
+3. 블록을 `// vfmt off`와 `// vfmt on`으로 감싸고 `v fmt -w`를 실행한 뒤, 블록이 형태를 유지했는지 확인해 보세요.
+4. 쓰이지 않는 변수가 있는 파일에 `v vet`을 실행하고 무슨 말을 하는지 읽어 보세요.

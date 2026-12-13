@@ -1,35 +1,95 @@
-# Cross-Compilation and Deployment
+# کراس کمپائلیشن اور تعیناتی
 
-A compiled language is worth its keep at the end of the pipeline: one command produces a binary with no runtime to install. This chapter covers targeting other operating systems, building a production binary, and packaging the result.
+کمپائل شدہ زبان پائپ لائن کے آخر میں اپنی قدر ثابت کرتی ہے: ایک کمانڈ
+ایسی بائنری بناتی ہے جس کے لیے کوئی رن ٹائم انسٹال کرنے کی ضرورت نہیں۔ یہ باب دوسرے
+آپریٹنگ سسٹمز کو ہدف بنانا، ریلیز بائنری بنانا، اور جو نکلے اسے پیکج کرنا ڈھانپتا ہے۔
 
-## Building for the host
+یہاں سب کے پیچھے ایک ہی خیال ہے: V *ہدف* کے لیے C پیدا کرتا ہے، اور C
+ٹول چین اسے لنک کرتی ہے۔ `-os` اور `-arch` ہدف چنتے ہیں؛ ایگزیکیوٹیبل ملتا ہے یا نہیں،
+اس پر منحصر ہے کہ مطابق لنکر دستیاب ہو۔
 
-Without flags, `v file.v` writes an executable next to the source, and `-o` says where:
+## بنیادی باتیں
+
+### میزبان کے لیے بنانا
+
+فلیگز کے بغیر `v file.v` سورس کے ساتھ ایک ایگزیکیوٹیبل لکھتا ہے، اور `-o`
+بتاتا ہے کہاں:
 
 ```bash
-v main.v              # ./main next to main.v
-v -o build/app main.v # the path is created if needed
-v run main.v          # build, run, and delete the binary afterwards
+v main.v               # ./main next to main.v
+v -o build/app main.v  # the parent directory is created if needed
+v run main.v           # build, run, and delete the binary afterwards
 ```
 
-## Targeting another OS
+`-o build/app` کا `build/` بنانا کوئی اندازہ نہیں: V آؤٹ پٹ راستہ بنا دیتا ہے۔
 
-The `-os` flag selects the target operating system, and `-arch` the CPU architecture. V cross-compiles pure V programs on its own:
+### ہدف چننا
+
+`-os` آپریٹنگ سسٹم چنتا ہے اور `-arch` CPU آرکیٹیکچر:
 
 ```bash
 v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch arm64 -o app-linux-arm64 main.v
-v -os macos   -arch arm64 -o app-macos-arm64 main.v
+v -os linux   -arch amd64 -o app-linux main.v
+v -os macos   -arch arm64 -o app-macos main.v
 ```
 
-The three targets tested continuously are `windows`, `linux` and `macos`. Others — `freebsd`, `android`, `ios`, `haiku` and more — are supported, but change over time, so check `v help build-c` for the current list.
+مسلسل جانچے جانے والے ہدف `windows`، `linux` اور `macos` ہیں۔ `v help
+build-c` باقی گنواتا ہے - `freebsd`، `openbsd`، `android`، `ios`، `haiku`،
+`wasm32` وغیرہ - لیکن ان کی معاونت وقت کے ساتھ بدلتی ہے، اس لیے آپ کے اپنے `v` کا
+ہیلپ آؤٹ پٹ ہی حتمی حوالہ ہے۔
 
-> **Note**
-> Programs that call C through FFI need a cross toolchain for the target, and the platform files of the standard library follow the target, so a program that reads the registry on Windows still compiles to Linux as long as the call is behind `$if windows`.
+اصل میں کیا ہوتا ہے، میزبان پر منحصر ہے۔ جو پروگرام صرف خالص V استعمال کرے
+اسے کوڈ *پیدا* کرنے کے لیے ہدف کی لائبریریوں کی ضرورت نہیں، لیکن آخری لنک پھر بھی ہدف کے لیے
+ایک C کمپائلر چلاتا ہے۔ ونڈوز میزبان پر ڈیفالٹ کمپائلر کے ساتھ، لینکس ہدف لنک پر رک جاتا ہے:
 
-Platform-specific code is written with the compile-time `$if` blocks, so a program that behaves differently per OS compiles on all of them:
+```text
+linking target linux/amd64 from host windows/amd64 is not supported by the
+default C compiler; use -o file.c and compile it with a target toolchain
+```
 
-```v
+یہ پیغام ہی ہدایت ہے۔ C پیدا کریں اور اسے ایسی ٹول چین کو دیں جو
+ہدف جانتی ہو:
+
+```bash
+v -os linux -o app.c main.v
+```
+
+جس میزبان پر مطابق کراس کمپائلر انسٹال ہو، وہاں وہی کمانڈ سیدھا
+لنک کر سکتی ہے؛ `-cc` C کمپائلر چنتا ہے، اور
+`VCROSS_COMPILER_NAME` ماحولیاتی متغیر سیشن کے لیے ڈیفالٹ کراس
+کمپائلر کو بدل دیتا ہے (ہیلپ ونڈوز ہدف کے لیے `x86_64-w64-mingw32-gcc` اور
+لینکس ہدف کے لیے `clang` نوٹ کرتا ہے)۔
+
+### `cross` نقلی ہدف
+
+`-os cross` بائنری کے بجائے پورٹیبل C مانگتا ہے:
+
+```bash
+v -os cross -o app.c main.v
+```
+
+ہیلپ متن اس بارے میں درست ہے: V پیدا کرتے وقت ہدف پر منحصر
+`$if` حل نہیں کرتا؛ ہر شاخ رکھتا ہے اور شرط کو C
+پری پروسیسر گارڈ کے طور پر لکھتا ہے۔ اثر پیدا شدہ فائلوں میں دیکھا جا سکتا ہے - `-os linux`
+بلڈ میں صرف لینکس شاخ کے لٹرلز ہوتے ہیں، جبکہ
+`-os cross` بلڈ میں وہ سب۔ گارڈز کی شکل یہ ہے:
+
+```c
+#if (defined(__linux__) && !defined(__ANDROID__))
+...
+#else
+...
+#endif
+```
+
+اسی طرح بوٹ اسٹرپ `vc/v.c` بنتا ہے: ایک C فائل جسے کسی بھی پلیٹ فارم کا
+کمپائلر مکمل کر سکتا ہے۔
+
+### پلیٹ فارم سے مخصوص کوڈ
+
+`$if` کمپائل ٹائم ہے: ہدف کے لیے صرف مطابق شاخ پیدا ہوتی ہے۔
+
+```v no_run
 fn data_dir() string {
 	$if windows {
 		return 'C:/ProgramData/app'
@@ -44,29 +104,36 @@ fn main() {
 	println(data_dir())
 }
 ```
-```output
-C:/ProgramData/app
-```
 
-The block above is the reason a cross build works at all: the branch for the wrong platform is never emitted, so it never has to compile for that target.
+یہ بلاک `v no_run` ہے کیونکہ اس کا آؤٹ پٹ ہر پلیٹ فارم پر مختلف ہوتا ہے، لیکن یہی اصل مقصد ہے:
+غلط پلیٹ فارم کی شاخ کبھی پیدا نہیں ہوتی، اس لیے کراس بلڈ کو کبھی لینکس پر رجسٹری کال یا
+ونڈوز پر `epoll` کال کمپائل نہیں کرنی پڑتی۔
 
-## Production builds
+## گہرا جائزہ
 
-`-prod` turns on the optimisations V has: dead code elimination, tighter generated C, and more aggressive inlining. Warnings become errors in `-prod`, so it doubles as a quality gate:
+### پروڈکشن بلڈز
+
+`-prod` V کی بہتریاں چالو کرتا ہے اور زیادہ تر وارننگز کو خرابیوں میں بدل دیتا ہے:
 
 ```bash
 v -prod -o app main.v
 ```
 
-Trade-offs worth knowing:
+عملی طور پر دوسرا حصہ ہی مفید ہے: غیر استعمال شدہ متغیر جو عام بلڈ میں وارننگ ہے،
+پروڈکشن بلڈ روک دیتا ہے، اس لیے `-prod` خود ایک کوالٹی گیٹ بھی ہے۔ وارننگ چھپانے کے بجائے درست کریں۔
 
-- Compile time goes up.
-- Warnings are errors — fix them rather than silencing them.
-- Production mode is not meant for `v -prod run`; build first, then run the binary.
+اس پر انحصار کرنے سے پہلے جاننے کے قابل:
 
-## Custom defines
+- کمپائل کا وقت بڑھ جاتا ہے۔
+- `-prod` بلڈ فلیگ ہے، رن موڈ نہیں: پہلے بنائیں، پھر بائنری چلائیں۔
+- TinyCC، `-prod` کمپائلر نہیں؛ V رک کر کہتا ہے `tcc is not allowed with
+  -prod`۔
+- بہتر C پھر بھی آپ کے C کمپائلر سے گزرتا ہے۔ اگر ٹول چین خود
+  غلط کنفیگر ہو، خرابی C کی ہوتی ہے، V کی نہیں۔
 
-`-d flag=value` sets a compile-time define, read in V with `$d('flag', default)`. This is how a build carries its version, or turns on a debug path:
+### بلڈ ٹائم کنفیگریشن
+
+`-d flag=value` کمپائل ٹائم فلیگ متعین کرتا ہے، جو `$d('flag', default)` سے پڑھا جاتا ہے:
 
 ```v
 fn version() string {
@@ -83,29 +150,95 @@ app dev
 
 ```bash
 v -d version=1.4.2 -o app main.v
-./app   # app 1.4.2
 ```
 
-`$if prod { }` and `$if debug { }` are the same mechanism with predefined flags, so expensive checks can live in one branch and disappear from the release build.
+یہی طریقہ `$if` کو چلاتا ہے، بشمول وہ فلیگز جو صرف بعض بلڈز میں ہوتے ہیں۔
+`?` لاحقہ یعنی "غیر متعین ہو سکتا ہے":
 
-## A release pipeline
+```v
+fn main() {
+	$if trace ? {
+		println('trace on')
+	} $else {
+		println('trace off')
+	}
+}
+```
+```output
+trace off
+```
 
-A typical release for a small command-line tool:
+سادہ چلائیں تو `trace off` پرنٹ ہوتا ہے؛ `v -d trace run trace.v`،
+`trace on` پرنٹ کرتا ہے۔ دو پہلے سے متعین فلیگز بلڈ موڈ سے آتے ہیں: `$if prod`، `-prod`
+بلڈ میں سچ ہے، اور `$if debug`، `-g` بلڈ میں سچ ہے۔
+
+### ڈیبگ بلڈز اور پروفائلز
+
+`-g` ڈیبگ معلومات رکھتا ہے اور `$if debug` سیٹ کرتا ہے، جو مہنگی جانچوں کی جگہ ہے:
+
+```v
+fn main() {
+	$if debug {
+		println('checks enabled')
+	} $else {
+		println('checks disabled')
+	}
+}
+```
+```output
+checks disabled
+```
+
+`v -g`، `checks enabled` پرنٹ کرتا ہے؛ سادہ بلڈ `checks disabled`۔
+اسی تقسیم کے ساتھ `-profile file.txt` فی فنکشن اوقات ریکارڈ کرتا ہے - دیکھیں
+[باب ۲۲](ch22-performance-and-benchmarking.md)۔
+
+### بیک اینڈز
+
+ڈیفالٹ بیک اینڈ `c` ہے۔ `v help build` باقی گنواتا ہے، اور ان کی
+پختگی مختلف ہے:
+
+- `-b native` بغیر C کے مشین کوڈ میں کمپائل کرتا ہے۔ amd64 میزبان پر یہ
+  Linux/amd64 تک محدود ہے: ونڈوز پر یہ رک کر کہتا ہے `the amd64 backend currently
+  supports only linux/amd64`۔
+- `-b js`، Node جیسے JS رن ٹائم کے لیے JavaScript خارج کرتا ہے۔ دیکھیں `v help
+  build-js` کہ آپ کا بلڈ کیا معاونت کرتا ہے - بیک اینڈ تجرباتی ہے اور
+  ہر V ساخت سفر برداشت نہیں کرتی۔
+
+تعیناتی کے لیے محفوظ ڈیفالٹ C بیک اینڈ ہی رہتا ہے: یہ ہر
+پلیٹ فارم تک پہنچتا ہے جسے V معاونت کرتا ہے، اور بائنری ایک عام نیٹو ایگزیکیوٹیبل ہے۔
+
+### بائنری بھیجنا
+
+چھوٹے CLI کے لیے ریلیز پائپ لائن:
 
 ```bash
 set -e
 v fmt -verify .
 v vet .
 v -prod -o dist/app-linux-amd64 -os linux -arch amd64 main.v
-v -prod -o dist/app-linux-arm64 -os linux -arch arm64 main.v
 v -prod -o dist/app-windows-amd64.exe -os windows -arch amd64 main.v
 ```
 
-Archive each binary with a checksum, and give the files names a user can install without a README. The V repository itself is built this way, which is why one `v` binary works on three operating systems.
+`v fmt -verify` ناکام ہوتا ہے جب کسی فائل کو فارمیٹنگ درکار ہو، اور `v vet` مشتبہ
+ساختیں رپورٹ کرتا ہے - دونوں اچھے گیٹس ہیں۔ ہر بائنری کو چیک سم کے ساتھ آرکائیو کریں اور
+فائلوں کے ایسے نام دیں جو صارف README کے بغیر انسٹال کر سکے۔
 
-## Container images
+پروڈکشن V بائنری اپنے اندر V رن ٹائم رکھتی ہے؛ جو چیز اب بھی لنک ہوتی ہے وہ آپریٹنگ سسٹم کی C لائبریری ہے۔
+اسٹیٹک لنکنگ وہ انحصار بھی ہٹا دیتی ہے اور یہ C ٹول چین کا کام ہے، جسے V آگے بھیجتا ہے:
 
-Since a production binary needs nothing else, the runtime stage is trivial. A multi-stage build keeps the compiler out of the final image:
+```bash
+v -cflags "-static" -o app main.v
+```
+
+`-cflags` اور `-ldflags` C کمپائلر کو بعینہ پاس ہوتے ہیں۔ musl پر مبنی
+لینکس پر `-musl` سے libc بھی پن کی جا سکتی ہے، جو لائبریری کوڈ میں `$if musl ?`
+شاخ جانچتی ہے۔
+
+### کنٹینر امیجز
+
+چونکہ ریلیز بائنری خود کفیل ہے، رن ٹائم مرحلہ آسان ہے۔ ملٹی اسٹیج بلڈ کمپائلر کو
+آخری امیج سے باہر رکھتا ہے:
 
 ```dockerfile ignore
 FROM vlang/v:latest AS build
@@ -118,10 +251,78 @@ COPY --from=build /out/server /usr/local/bin/server
 CMD ["server"]
 ```
 
-A one-file program plus a couple of static files is a common shape for a container, which is why embedding them in the binary is attractive: `v bin2v assets/public/` turns a directory into a V source file, and the resulting binary has no working-directory surprises.
+### اثاثے ایمبیڈ کرنا
 
-## Exercises
+جس سرور کو CSS فائل اور فیویکن درکار ہو، اسے بھیجنا آسان ہوتا ہے جب وہ بائنری کے اندر رہیں۔
+`v bin2v` فائلوں کو V سورس میں بدلتا ہے:
 
-1. Cross-compile a "hello, world" for Windows from your machine, and check the binary type with `file app.exe`.
-2. Add a `-d version=` define to a program and print it from `$d`.
-3. Write a program that prints the OS it was *compiled* for, and build it for two targets to compare.
+```bash
+v bin2v -m main -w assets.v static/style.css static/logo.png
+```
+
+بنی ہوئی فائل ہر فائل کو ایک کانسٹنٹ کے طور پر رکھتی ہے:
+
+```v ignore
+const style_css = [u8(104), 101, ...]!
+
+fn main() {
+	println(style_css.bytestr()) // the original bytes as a string
+}
+```
+
+`bytestr()` بائٹ ارے کو دوبارہ `string` میں بدلتا ہے۔ پیدا شدہ کانسٹنٹس
+اپنے ماڈیول کے لیے نجی ہیں، اس لیے انہیں اسی ماڈیول میں بنائیں جو انہیں استعمال کرے -
+عام طور پر `main`، جیسا کہ اوپر۔ پھر بائنری میں ورکنگ ڈائریکٹری کا کوئی سرپرائز نہیں:
+اثاثے ہمیشہ موجود ہوتے ہیں۔
+
+### ٹول چین اپ ڈیٹ کرنا
+
+`v up` کمپائلر کو V ریپوزٹری سے تازہ ترین ورژن پر اپ ڈیٹ کرتا ہے، اور ساتھ ساتھ
+شامل TinyCC بھی جانچ لیتا ہے:
+
+```bash
+v up
+```
+
+اسے ریلیزز کے درمیان چلائیں، کسی ریلیز کے بیچ میں نہیں - نیا کمپائلر ایسی
+وارننگز لگا سکتا ہے جنہیں `-prod` بلڈ خرابیوں میں بدل دیتا ہے۔
+
+## عام غلطیاں
+
+| غلطی | کیا ہوتا ہے | حل |
+|---|---|---|
+| ہدف ٹول چین کے بغیر دوسرے OS کو کراس لنک کرنا | `linking target linux/amd64 from host windows/amd64 is not supported by the default C compiler` | `-o app.c` اور ہدف ٹول چین سے بنائیں، یا ہدف پر بنائیں |
+| ونڈوز میزبان سے `-os linux -arch arm64` | شامل sysroot میں صرف x86_64 رن ٹائم فائلیں ہیں | arm64 کے لیے ہدف یا CI پر بنائیں |
+| یہ توقع کہ `-os` بائنری چلا دے گا | کراس بلڈ ایسی فائل بناتی ہے جو میزبان پر نہیں چل سکتی | اسے ہدف (یا ایمولیٹر) پر چلائیں |
+| ڈیفالٹ TinyCC کے ساتھ `-prod` | `tcc is not allowed with -prod` | gcc یا clang استعمال کریں |
+| ٹیسٹ میں پلیٹ فارم پر منحصر آؤٹ پٹ | متوقع آؤٹ پٹ ہر OS پر مختلف ہوتا ہے | `$if` سے فی پلیٹ فارم شاخیں جانچیں اور فی شاخ اثبات کریں |
+| فارمیٹ کرنے سے پہلے کمٹ کرنا | `v fmt -verify` پائپ لائن ناکام کرتا ہے | `v fmt -w .` چلائیں |
+
+## حوالہ
+
+| فلیگ / کمانڈ | مطلب |
+|---|---|
+| `-o path` | آؤٹ پٹ راستہ؛ والد ڈائریکٹریز بنتی ہیں |
+| `-os <os>` | ہدف آپریٹنگ سسٹم |
+| `-os cross` | پورٹیبل C، تمام `$if` شاخیں گارڈز کے طور پر محفوظ |
+| `-arch <arch>` | ہدف CPU آرکیٹیکچر |
+| `-cc <compiler>` | استعمال ہونے والا C کمپائلر |
+| `-prod` | بہتر بلڈ؛ زیادہ تر وارننگز خرابیاں بن جاتی ہیں |
+| `-g` | ڈیبگ بلڈ؛ `$if debug` سیٹ کرتا ہے |
+| `-d flag[=value]` | کمپائل ٹائم ڈیفائن، `$d` سے پڑھا جاتا ہے |
+| `-gc <mode>` | گاربیج کلکٹر کا انتخاب؛ `-gc none` اسے بند کرتا ہے |
+| `-cflags <flag>` | C کمپائلر کو فلیگ دیں |
+| `-ldflags <flag>` | لنکر کو فلیگ دیں |
+| `-musl` / `-glibc` | ہدف libc پن کریں |
+| `-b <backend>` | `c` (ڈیفالٹ)، `native`، `js`، ... |
+| `v bin2v` | فائلیں V سورس کے طور پر ایمبیڈ کریں |
+| `v up` | V کمپائلر اپ ڈیٹ کریں |
+| `v fmt -verify .` / `v vet .` | فارمیٹنگ اور لِنٹ گیٹس |
+
+## مشقیں
+
+1. اپنی مشین سے ونڈوز کے لیے "hello, world" کراس کمپائل کریں، اور
+   `file app.exe` سے بائنری کی قسم جانچیں۔
+2. کسی پروگرام میں `-d version=` ڈیفائن شامل کریں اور اسے `$d` سے پرنٹ کریں۔
+3. ایسا پروگرام لکھیں جو وہ OS پرنٹ کرے جس کے لیے یہ *کمپائل* ہوا، اسے دو
+   ہدف کے لیے `.c` آؤٹ پٹ میں بنائیں، اور ہر پیدا شدہ فائل میں منتخب شاخ ڈھونڈیں۔

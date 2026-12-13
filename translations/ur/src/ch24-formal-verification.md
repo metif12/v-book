@@ -1,34 +1,31 @@
-# Chapter 24: Formal Verification and V
+# باب ۲۴: رسمی تصدیق اور V
 
-## What formal verification is
+## رسمی تصدیق کیا ہے
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+ٹیسٹنگ دکھاتی ہے کہ کوئی خاصیت ان صورتوں میں پوری ہوتی ہے جو آپ نے آزمائیں۔ رسمی
+تصدیق دکھاتی ہے کہ یہ **ہر** اجرا کے لیے پوری ہوتی ہے، پروگرام کو ایک ریاضیاتی شے سمجھ کر استدلال کرتے ہوئے۔ عام اجزاء ہیں
+ایک تفصیل (پیش شرائط، بعد کی شرائط، انویریئنٹس)، پروگرام کے معنی کا ایک ماڈل،
+اور ایک ٹول جو ثابت کرے کہ تفصیل پوری ہوتی ہے - ایک ٹائپ
+چیکر، ایک ماڈل چیکر، ایک SMT سالور یا ایک پروف اسسٹنٹ۔
 
-## Where V stands
+## V کہاں کھڑا ہے
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V کے پاس **کوئی رسمی تصدیق کنندہ نہیں**: نہ `requires`/`ensures` معاہدے، نہ لوپ
+انویریئنٹس، نہ SMT انٹیگریشن، نہ پروف اسسٹنٹ۔ جو ہے وہ جانچوں کا ایک مجموعہ ہے جو کمپائل ٹائم پر بگز کی پوری اقسام ختم کرتا ہے - ہلکی تصدیق جو آپ کو ثبوت لکھے بغیر ملتی ہے:
 
-| Guarantee | Mechanism |
+| ضمانت | طریقہ |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| ہر قدر کی ایک ٹائپ ہے | جامد ٹائپنگ، کوئی خودکار کنورژن نہیں |
+| کوئی null ڈی ریفرنس نہیں | `?T` آپشنز |
+| ناکامیاں سنبھالی جاتی ہیں | `!T` رزلٹس |
+| بند مجموعے سنبھالے جاتے ہیں | سم ٹائپس اور جامع `match` |
+| موو کے بعد استعمال نہیں (اختیاری) | `-ownership` |
+| ٹائپ سے مخصوص کوڈ درست ہے | `$compile_error` کے ساتھ `$if` |
+| حدود پر انویریئنٹس | `assert` اور ٹیسٹس |
 
-## Exhaustiveness
+## جامعیت
 
-An enum plus `match` makes a missing case a compile error:
+enum اور `match` مل کر غائب کیس کو کمپائل خرابی بنا دیتے ہیں:
 
 ```v
 enum Color {
@@ -53,13 +50,12 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+چوتھا ویریئنٹ شامل کریں اور یہ فنکشن کمپائل ہونا بند کر دیتا ہے جب تک ہر `match`
+اسے نہ سنبھالے۔ یہ تعمیر سے ثبوت ہے: کمپائلر ادھورا پروگرام رد کر دیتا ہے۔
 
-## Options instead of null
+## null کے بجائے آپشنز
 
-The type system forces the missing case to be handled:
+ٹائپ سسٹم غائب کیس کو سنبھالنا لازم کر دیتا ہے:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +79,12 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+قدر استعمال کرنے کا کوئی طریقہ نہیں بغیر یہ طے کیے کہ `none` کا مطلب کیا ہے۔
 
-## Compile-time guards
+## کمپائل ٹائم محافظ
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` کمپائل ہوتے وقت چلتا ہے، اور `$compile_error` توڑی گئی شرط کو
+بلڈ ناکامی میں بدل دیتا ہے - جنرک کوڈ پر معاہدے کی سادہ شکل:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +108,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## assert سے انویریئنٹس
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` ایسا انویریئنٹ بیان کرتا ہے جو جہاں لکھا ہے وہاں پورا ہونا چاہیے۔ یہ رن ٹائم پر جانچا جاتا ہے (اور `-prod` بلڈز میں ہٹا دیا جاتا ہے)، اس لیے یہ حدود پر بگز کی دستاویز کرتا اور پکڑتا ہے - یہ انویریئنٹ ثابت نہیں کرتا۔
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +130,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## ملکیت کی جانچ
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` اختیاری جامد تجزیہ ہے جو کسی قدر کو منتقل ہونے کے بعد استعمال کرنے کو رد کرتا ہے - use-after-free جو کمپائل ٹائم پر پکڑا جائے:
 
 ```v ignore
 fn main() {
@@ -149,47 +142,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+موڈز کے لیے [گاربيج کلکشن](ch04-02-garbage-collection.md) دیکھیں۔
 
-## Designing for verification
+## تصدیق کے لیے ڈیزائن کرنا
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **غیر قانونی حالتوں کو ناقابلِ تمثیل بنائیں۔** ایسے struct کے بجائے جو متضاد فلیگز سے بھرا ہو، سم ٹائپ کو ترجیح دیں۔
+- **حدود پر توثیق کریں، پھر ٹائپ پر بھروسہ کریں۔** ان پٹ کو ایک بار ایسی ٹائپس میں پارس کریں جو غلط نہ ہو سکیں۔
+- **جس پر یقین ہو اس پر اثبات کریں۔** جو `assert` کبھی نہ چلے وہ دستاویز ہے؛ جو چلے وہ جلدی پکڑا گیا بگ ہے۔
+- **خصیصوں کی جانچ کریں، صرف مثالوں کی نہیں۔** "ہر فہرست کے لیے، دو بار ترتیب دینا ایک بار کے برابر ہے" ایک نمونے سے زیادہ پکڑتا ہے۔
+- **جو چیکرز آپ کے پاس ہیں وہ چالو کریں** (`-ownership`، ہم آہنگی ٹیسٹس کے لیے `-race`)۔
 
-## What V cannot prove today
+## جو V آج ثابت نہیں کر سکتا
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- فنکشن معاہدے اور لوپ انویریئنٹس۔
+- انٹیجر اوور فلو کی عدم موجودگی - حساب خاموشی سے لپیٹ جاتا ہے۔
+- ڈیٹا ریس سے آزادی - `-race` رن ٹائم پر ریسز پکڑتا ہے، ان کی عدم موجودگی ثابت نہیں کرتا۔
+- اختتام۔
 
-## Reference
+## حوالہ
 
-| You want | V gives you |
+| آپ کو چاہیے | V دیتا ہے |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| enum کی ہر قدر کے لیے کوئی خاصیت | جامع `match` |
+| کوئی null کریش نہیں | `?T` |
+| سنبھالی گئی خرابیاں | `!T` |
+| کمپائل ٹائم پیش شرط | `$if` + `$compile_error` |
+| رن ٹائم انویریئنٹ | `assert` |
+| جامد طور پر جانچا گیا موو | `-ownership` |
+| ٹیسٹنگ کے دوران پکڑی گئی ریس | `-race` |
 
-## Exercises
+## مشقیں
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. تین شکلوں کے enum پر `match` لکھیں اور چوتھا ویریئنٹ شامل کریں - کمپائلر کی خرابی پڑھیں۔
+2. ایسا جنرک فنکشن لکھیں جس کی `$else` شاخ `$compile_error` بلائے، اور اسے `bool` کے ساتھ instantiate کرنے کی کوشش کریں۔
+3. زیادہ سے زیادہ نکالنے والے فنکشن میں `assert` شامل کریں، اور سمجھائیں کون سا ان پٹ اسے توڑے گا۔
 
-## Next
+## اگلا
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[ضمیمہ A: کی ورڈز](appendix-a-keywords.md)

@@ -1,12 +1,20 @@
 # الفصل 17: الميزات المتقدمة
 
-## السمات (Attributes)
+معظم V كود عادي: قيم، ودوال، وتحكم في التدفق. هذا الفصل عن الطبقة
+فوق ذلك - أجزاء اللغة التي تعمل بينما البرنامج ما زال يُصرَّف. السمات تخبر المصرِّف
+بشيء عن تعريف، و`$if` و `$for` تقرران ما سيحتويه البرنامج، والتحميل الزائد
+للمعاملات والانعكاس وقت التصريف يتيحان لنوع أن يصف نفسه. عند استخدامها جيداً،
+تزيل التكرار ولا تكلف شيئاً وقت التشغيل.
 
-السمات هي تعليقات وصفية تُوضع قبل التعريفات. تتحكم في سلوك المُصرِّف، تلميحات التحسين، ودورة حياة API.
+## الأساسيات
 
-### [deprecated]
+### السمات
 
-يُعلّم دالة أو نوعاً بأنه مهمل. المُصرِّف يُصدر تحذيراً عند استخدام العنصر.
+السمة تعليمة للمصرِّف تُكتب `@[...]` مباشرة قبل
+تعريف. تنطبق على ذلك التعريف فقط، ويمكن دمج عدة سمات بـ `;`.
+
+`@[deprecated]` يعلّم عنصراً بأنه قديم. يحذّر المصرِّف في كل مكان يُستخدم فيه
+ما زال، والوسيط يضيف السبب:
 
 ```v
 @[deprecated]
@@ -14,14 +22,25 @@ fn old_add(a int, b int) int {
     return a + b
 }
 
-@[deprecated: 'Use new_add instead']
+@[deprecated: 'Use old_multiply instead']
 fn old_multiply(a int, b int) int {
     return a * b
 }
-```
-### [inline]
 
-يلمح للمُصرِّف لتضمين الدالة عند موقع الاستدعاء، مما يلغي تكلفة الاستدعاء. الأفضل للدوال الصغيرة كثيرة الاستدعاء.
+fn main() {
+    println(old_add(1, 2))
+    println(old_multiply(3, 4))
+}
+```
+```output
+3
+12
+```
+
+التحذيرات رسائل وقت تصريف على stderr - والبرنامج ما زال يعمل.
+
+`@[inline]` يطلب من مصرِّف C لصق دالة صغيرة في مواقع استدعائها،
+مما يزيل تكلفة الاستدعاء على حساب ملف تنفيذي أكبر:
 
 ```v
 @[inline]
@@ -30,16 +49,15 @@ fn square(x int) int {
 }
 
 fn main() {
-    result := square(5)
-    println(result)
+    println(square(5))
 }
 ```
 ```output
 25
 ```
-### [unsafe]
 
-يُعلّم دالة بأنها غير آمنة، مما يسمح لها باستخدام كتل `unsafe` دون أن يُعلَّم المُستدعي أيضاً كغير آمن.
+`@[unsafe]` يعلّم دالة بأنها تفعل أشياء خطرة. يُحذَّر المستدعون
+ما لم يستدعوها داخل بلوك `unsafe`:
 
 ```v
 @[unsafe]
@@ -49,225 +67,187 @@ fn read_pointer(ptr voidptr) int {
 
 fn main() {
     x := 42
-    val := read_pointer(&x)
-    println(val)
+    println(unsafe { read_pointer(&x) })
 }
 ```
 ```output
 42
 ```
-### [if]
 
-تجميع شرطي عند وقت التصريف. الكتلة تُضمَّن فقط عندما يكون الشرط صحيحاً.
+### الشروط وقت التصريف: `$if`
 
-```v
-$if debug {
-    println('Debug mode enabled')
-} $else {
-    println('Release mode')
-}
-```
-```output
-Release mode
-```
-## كود وقت التصريف
-
-V يوفر عدة تراكيب وقت التصريف تُنفذ أثناء التصريف، مما يتيح البرمجة الوصفية والتجريدات بدون تكلفة.
-
-### $if
-
-يُقيّم الشروط عند وقت التصريف. يدعم كشف المنصة، فحص المعمارية، والعلامات المخصصة.
+`$if` هو `if` يقيّمها المصرِّف ويزيلها. الفرع الذي
+يكون خاطئاً لا يُصرَّف أبداً، فيمكن أن يحتوي حتى على كود موجود فقط على
+منصة أخرى.
 
 ```v
-$if windows {
-    const os_name = 'Windows'
-} $else $if macos {
-    const os_name = 'macOS'
-} $else $if linux {
-    const os_name = 'Linux'
-} $else {
-    const os_name = 'Unknown'
-}
-
 fn main() {
-    println('Running on ${os_name}')
-}
-```
-```output
-Running on Windows
-```
-### $for
-
-يكرر عند وقت التصريف على المصفوفات، حقول struct، أو النطاقات. مفيد لتوليد كود متكرر.
-
-```v
-const platforms = ['windows', 'linux', 'macos']
-
-fn is_platform(name string) bool {
-    return name in platforms
-}
-
-fn main() {
-    println(is_platform('windows'))
-    println(is_platform('linux'))
-    println(is_platform('macos'))
-    println(is_platform('freebsd'))
-}
-```
-```output
-true
-true
-true
-false
-```
-### $assert
-
-تأكيدات وقت التصريف تُوقف التصريف إذا كان الشرط خاطئاً.
-
-```v ignore
-$assert sizeof(int) > 0
-
-fn main() {
-    println('Assertions passed')
-}
-```
-## تحميل زائد للمعاملات (Operator Overloading)
-
-V يسمح بتعريف سلوك مخصص للمعاملات على الأنواع المُعرَّفة من المستخدم. كل معامل يرتبط بدالة بتوقيع محدد.
-
-### المعاملات الحسابية
-
-```v
-struct Vec2 {
-    x f64
-    y f64
-}
-
-fn (a Vec2) + (b Vec2) Vec2 {
-    return Vec2{x: a.x + b.x, y: a.y + b.y}
-}
-
-fn (a Vec2) - (b Vec2) Vec2 {
-    return Vec2{x: a.x - b.x, y: a.y - b.y}
-}
-
-fn (a Vec2) * (b Vec2) Vec2 {
-    return Vec2{x: a.x * b.x, y: a.y * b.y}
-}
-
-fn (a Vec2) / (b Vec2) Vec2 {
-    return Vec2{x: a.x / b.x, y: a.y / b.y}
-}
-
-fn main() {
-    a := Vec2{x: 10, y: 20}
-    b := Vec2{x: 2, y: 4}
-    sum := a + b
-    diff := a - b
-    prod := a * b
-    quot := a / b
-    println('Sum: ${sum.x}, ${sum.y}')
-    println('Diff: ${diff.x}, ${diff.y}')
-    println('Prod: ${prod.x}, ${prod.y}')
-    println('Quot: ${quot.x}, ${quot.y}')
-}
-```
-```output
-Sum: 12.0, 24.0
-Diff: 8.0, 16.0
-Prod: 20.0, 80.0
-Quot: 5.0, 5.0
-```
-### معاملات المقارنة
-
-```v
-struct Money {
-    amount   f64
-    currency string
-}
-
-fn (a Money) == (b Money) bool {
-    return a.amount == b.amount && a.currency == b.currency
-}
-
-fn main() {
-    a := Money{amount: 10.0, currency: 'USD'}
-    b := Money{amount: 10.0, currency: 'USD'}
-    c := Money{amount: 20.0, currency: 'USD'}
-    println(a == b)
-    println(a == c)
-}
-```
-```output
-true
-false
-```
-### معامل الفهرسة
-
-```v
-struct Grid {
-    data [][]int
-}
-
-fn (g Grid) row_count() int {
-    return g.data.len
-}
-
-fn (g Grid) get(row int, col int) int {
-    return g.data[row][col]
-}
-
-fn main() {
-    g := Grid{
-        data: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+    $if debug {
+        println('debug build')
+    } $else {
+        println('release build')
     }
-    println(g.row_count())
-    println(g.get(1, 2))
+    $if custom ? {
+        println('custom flag set')
+    } $else {
+        println('no custom flag')
+    }
 }
 ```
 ```output
-3
-6
+release build
+no custom flag
 ```
-## انعكاس وقت التصريف
 
-`$for` في V يمكنه التكرار على حقول struct عند وقت التصريف، مما يتيح التسلسل التلقائي، التحقق، وأكثر.
+`debug` هو العلم الذي يضبطه `v -g`. و`custom ?` علم خاص بك: `?` تعني
+"هل مُرِّر `-d custom`؟"، فـ `v -d custom run main.v` يقلب ذلك الفرع. الشكل
+نفسه يعمل للأعلام المدمجة - `$if windows`، `$if x64`،
+`$if prealloc`، `$if ownership` - والقائمة الكاملة في قسم المرجع.
 
-### التكرار على حقول struct
+### حلقات وقت التصريف: `$for`
+
+`$for` يفرد جسمه مرة لكل عنصر من مصدر يعرفه المصرِّف. مصدران
+يوميان هما مقاطع نص وقت التصريف وقيم enum:
+
+```v
+enum Color {
+    red
+    green
+    blue
+}
+
+fn main() {
+    $for segment in 'users/:id/posts'.split('/') {
+        $if !segment.starts_with(':') {
+            println(segment)
+        }
+    }
+    $for c in Color.values {
+        println(c.name)
+    }
+}
+```
+```output
+users
+posts
+red
+green
+blue
+```
+
+كل تكرار كود مولَّد: `segment` نص حرفي في نطاقه الخاص،
+و`$if` يُقرَّر لكل واحد على حدة.
+
+## التعمق أكثر
+
+### `$if` في الكود المعمم
+
+داخل دالة معممة يكون معامل النوع `T` معروفاً وقت التصريف، فـ
+`$if T is ...` يتيح لدالة واحدة أن يكون لها جسم مختلف لكل نوع - بلا واجهة،
+وبلا فحص نوع وقت التشغيل:
+
+```v
+fn describe[T](value T) string {
+    $if T is int {
+        return 'int: ${value}'
+    } $else $if T is string {
+        return 'string: ${value}'
+    } $else {
+        return 'other: ${value}'
+    }
+}
+
+fn main() {
+    println(describe(42))
+    println(describe('hi'))
+    println(describe(1.5))
+}
+```
+```output
+int: 42
+string: hi
+other: 1.5
+```
+
+### قراءة قيم `-d` بـ `$d`
+
+يمكن لعلم `-d` أن يحمل قيمة، و`$d('name', default)` يقرؤها وقت التصريف.
+النوع يتبع الافتراضي:
+
+```v
+fn main() {
+    level := $d('level', 1)
+    println('level = ${level}')
+}
+```
+```output
+level = 1
+```
+
+`v -d level=3 run main.v` يطبع `level = 3`؛ وبدون العلم يُستخدم الافتراضي.
+
+### سمات تعتمد على البناء
+
+`@[if condition]` يصرّف تعريفاً فقط عندما يتحقق الشرط، وهكذا يوجد مساعد
+خاص بالتصحيح في بناءات التصحيح ويختفي في بناءات الإصدار:
+
+```v
+@[if debug]
+fn log_debug(msg string) {
+    println('debug: ${msg}')
+}
+
+fn main() {
+    $if debug {
+        log_debug('starting')
+    }
+    println('done')
+}
+```
+```output
+done
+```
+
+الدوال التي لا تعيد شيئاً فقط يمكن أن تحمل `@[if]`، لأن المستدعي لا يستطيع
+استخدام قيمة قد لا تكون موجودة.
+
+### الانعكاس وقت التصريف
+
+كل struct يحمل بيانات وصفية يستطيع المصرِّف قراءتها: أسماء حقوله وأنواعها،
+والسمات المكتوبة عليها. `$for field in T.fields` يمشي على تلك
+البيانات، و`$if field.typ is ...` يضيّقها.
 
 ```v
 struct User {
-    id    int
+    id    int    @[json: 'userId'; required]
     name  string
     email string
-    age   int
 }
 
 fn main() {
-    u := User{
-        id: 1
-        name: 'Alice'
-        email: 'alice@example.com'
-        age: 30
-    }
+    u := User{id: 1, name: 'Alice', email: 'alice@example.com'}
     $for field in User.fields {
         $if field.typ is string {
-            println('${field.name} is a string field')
-        } $else $if field.typ is int {
-            println('${field.name} is an int field')
+            value := u.$(field.name)
+            println('${field.name} = ${value}')
+        }
+        for attr in field.attrs {
+            println('  ${field.name} attr: ${attr}')
         }
     }
-    println('${u.name} is ${u.age} years old')
 }
 ```
 ```output
-id is an int field
-name is a string field
-email is a string field
-age is an int field
-Alice is 30 years old
+id attr: json: 'userId'
+  id attr: required
+name = Alice
+email = alice@example.com
 ```
-### توليد كود التحقق
+
+`u.$(field.name)` وصول إلى حقل باسم وقت التصريف. يعمل فقط خارج
+استيفاء النصوص - أسنده إلى متغير محلي أولاً.
+
+الآلية نفسها تكتب كود تحقق مرة واحدة لكل حقل:
 
 ```v
 struct Config {
@@ -306,6 +286,250 @@ fn main() {
 ```output
 Config is valid
 ```
-## الملخص
 
-في هذا الفصل، تعلمت عن السمات، كود وقت التصريف، تحميل زائد للمعاملات، وانعكاس وقت التصريف. هذه الميزات تتيح أنماط برمجة وصفية قوية وتحكمًا دقيقًا في التصريف. في الفصل التالي، سنستكشف إدارة الذاكرة بالتفصيل.
+الحلقة تختفي وقت التصريف: البرنامج النهائي يحتوي الفحوص مفروضة
+على الحقول الثلاثة، ولا شيء ينظر إلى البيانات الوصفية وقت التشغيل.
+
+أنواع الجمع تعرض متغيراتها بالطريقة نفسها:
+
+```v
+type Value = int | string
+
+fn main() {
+    $for v in Value.variants {
+        $if v.typ is int {
+            println('int variant')
+        } $else {
+            println('string variant')
+        }
+    }
+}
+```
+```output
+int variant
+string variant
+```
+
+الدوال المرتبطة يمكن أن تُعكس أيضاً. `$method()` يستدعي الدالة التي تنظر إليها
+الحلقة حالياً:
+
+```v
+struct Calc {}
+
+fn (c Calc) double(n int) int {
+    return n * 2
+}
+
+fn (c Calc) triple(n int) int {
+    return n * 3
+}
+
+fn main() {
+    c := Calc{}
+    $for m in Calc.methods {
+        $if m.return_type is int {
+            result := c.$method(5)
+            println('${m.name}: ${result}')
+        }
+    }
+}
+```
+```output
+double: 10
+triple: 15
+```
+
+### تحميل زائد للمعاملات (Operator Overloading)
+
+V محافظة عمداً بشأن التحميل الزائد للمعاملات، لكنها تسمح به لقائمة قصيرة
+من المعاملات على الأنواع المعرّفة من المستخدم. المعامل دالة اسمها
+هو المعامل:
+
+```v
+struct Vec2 {
+    x int
+    y int
+}
+
+fn (a Vec2) + (b Vec2) Vec2 {
+    return Vec2{x: a.x + b.x, y: a.y + b.y}
+}
+
+fn (a Vec2) - (b Vec2) Vec2 {
+    return Vec2{x: a.x - b.x, y: a.y - b.y}
+}
+
+fn (a Vec2) * (b Vec2) Vec2 {
+    return Vec2{x: a.x * b.x, y: a.y * b.y}
+}
+
+fn (a Vec2) str() string {
+    return '(${a.x}, ${a.y})'
+}
+
+fn main() {
+    a := Vec2{x: 10, y: 20}
+    b := Vec2{x: 2, y: 4}
+    println(a + b)
+    println(a - b)
+    println(a * b)
+    mut c := a
+    c += b
+    println(c)
+}
+```
+```output
+(12, 24)
+(8, 16)
+(20, 80)
+(12, 24)
+```
+
+تعريف `+` يولّد `+=` أيضاً، وتعريف `==` و `<` يولّد `!=`
+و `>` و `<=` و `>=` - ولهذا لا يمكن كتابة الأربعة الأخيرة بنفسك:
+
+```v
+struct Version {
+    major int
+    minor int
+}
+
+fn (a Version) == (b Version) bool {
+    return a.major == b.major && a.minor == b.minor
+}
+
+fn (a Version) < (b Version) bool {
+    if a.major != b.major {
+        return a.major < b.major
+    }
+    return a.minor < b.minor
+}
+
+fn main() {
+    a := Version{major: 1, minor: 2}
+    b := Version{major: 2, minor: 0}
+    println(a == b)
+    println(a != b)
+    println(a < b)
+    println(a > b)
+    println(a <= b)
+    println(a >= b)
+}
+```
+```output
+false
+true
+true
+false
+true
+false
+```
+
+الفهرسة تُحمَّل زائداً بـ `[]`، والإسناد عبر فهرس بـ `[]=`:
+
+```v
+struct Grid {
+mut:
+    data [][]int
+}
+
+fn (g Grid) [] (row int) []int {
+    return g.data[row]
+}
+
+fn (mut g Grid) []= (row int, value []int) {
+    g.data[row] = value
+}
+
+fn main() {
+    mut g := Grid{
+        data: [[1, 2, 3], [4, 5, 6]]
+    }
+    println(g[1])
+    g[0] = [7, 8, 9]
+    println(g[0])
+}
+```
+```output
+[4, 5, 6]
+[7, 8, 9]
+```
+
+## أخطاء شائعة
+
+| الخطأ | ما يحدث | الإصلاح |
+|---|---|---|
+| `@[if debug]` على دالة تعيد قيمة | خطأ تصريف: only functions that do NOT return values can have `@[if debug]` tags | أعِد عبر معامل، أو انقل `$if` إلى الجسم |
+| `$for x in some_array` | الجسم لا يعمل أبداً بصمت - `$for` ليست حلقة وقت تشغيل | استخدم `for` عادية للمصفوفات |
+| `println('${u.$(field.name)}')` | خطأ تحليل: unexpected token `${`, expecting name | اقرأها في متغير محلي: `value := u.$(field.name)` |
+| تعريف `>` أو `!=` | خطأ تصريف: they are auto generated from `==` and `<` | عرّف `==` و `<` بدلاً من ذلك |
+| استدعاء دالة `@[unsafe]` خارج `unsafe` | تحذير: must be called from an `unsafe` block | غلّف الاستدعاء في `unsafe { }` |
+| `$if sizeof(int) == 1` | خطأ تصريف: cannot evaluate the condition at compile time | استخدم `if` وقت التشغيل، أو `$compile_error` داخل `$if` مدعوم |
+
+## مرجع
+
+### السمات
+
+| السمة | التأثير |
+|---|---|
+| `@[deprecated]` | حذّر حيث يُستخدم التعريف |
+| `@[deprecated: 'reason']` | الشيء نفسه، مع السبب في التحذير |
+| `@[inline]` / `@[noinline]` | اطلب من مصرِّف C تضمين دالة (أو عدم تضمينها) |
+| `@[unsafe]` | علّم دالة غير آمنة؛ يُحذَّر المستدعون خارج `unsafe` |
+| `@[if flag]` | صرّف التعريف فقط عندما يتحقق `flag`؛ يجب ألا تعيد الدوال شيئاً |
+| `@[direct_array_access]` | ثق بفهارس المصفوفة في الدالة، متجاوزاً فحوص الحدود |
+| `@[heap]` | خصص الـ struct على الكومة دائماً (راجع [الفصل 18](ch18-memory-management.md)) |
+| `@[packed]` | احزم حقول الـ struct بلا حشو (راجع [الفصل 18](ch18-memory-management.md)) |
+
+### أشكال وقت التصريف
+
+| الشكل | المعنى |
+|---|---|
+| `$if cond { } $else { }` | صرّف الفرع المطابق فقط |
+| `$if flag ? { }` | فرّع على `-d flag` |
+| `$if cond { a } $else { b }` | الشيء نفسه، كتعبير |
+| `$for field in T.fields` | افرد على حقول struct |
+| `$for e in T.values` | افرد على قيم enum |
+| `$for v in T.variants` | افرد على متغيرات نوع جمع |
+| `$for m in T.methods` | افرد على الدوال المرتبطة |
+| `$for a in T.attributes` | افرد على سمات التعريف |
+| `$for part in 'a/b'.split('/')` | افرد على تقسيم نص وقت التصريف |
+| `$d('name', default)` | اقرأ قيمة `-d name=value` |
+| `$(field.name)` | وصل إلى حقل باسمه المعكوس |
+| `$method(args)` | استدعِ دالة باسمها المعكوس |
+| `$embed_file(path)` | ضمّن ملفاً في الملف التنفيذي وقت التصريف |
+| `$compile_error('msg')` / `$compile_warn('msg')` | أوقف / حذّر التصريف |
+
+### شروط `$if`
+
+| الشرط | يتحقق عندما |
+|---|---|
+| `windows`, `linux`, `macos` | البناء لذلك النظام |
+| `x64` | البناء لهدف 64-بت |
+| `debug` | بُني بـ `-g` |
+| `test` | بُني بـ `v test` |
+| `prealloc` | بُني بـ `-prealloc` |
+| `autofree` | بُني بـ `-autofree` |
+| `ownership` | بُني بـ `-ownership` |
+| `gcboehm` | باستخدام جامع Boehm |
+| `vgc` | باستخدام جامع V الخاص |
+| `myflag ?` | بُني بـ `-d myflag` |
+
+### معاملات يمكنك تحميلها زائداً
+
+| المعامل | صيغة الدالة | ملاحظات |
+|---|---|---|
+| `+ - * / %` | `fn (a T) + (b T) T` | الإسناد المركّب يُولَّد |
+| `< ==` | `fn (a T) < (b T) bool` | يولّد `> <= >=` و `!=` |
+| `[]` | `fn (a T) [] (i int) E` | قراءة فهرس |
+| `[]=` | `fn (mut a T) []= (i int, v E)` | كتابة فهرس |
+
+## تمارين
+
+1. اكتب غلافاً `@[deprecated: 'use area2']` حول دالة، استدعِه، واقرأ التحذير.
+2. اكتب `fn sum[T](values []T) T` لا تُصرَّف إلا لأنواع `T` الرقمية باستخدام `$if T is int { ... } $else $if T is f64 { ... }`.
+3. أضف دالة `validate` تستخدم `$for field in Config.fields` لرفض النصوص الفارغة، وسمة `@[json: 'name']` على حقل واحد تطبعها الحلقة.
+
+## التالي
+
+[الفصل 18: إدارة الذاكرة](ch18-memory-management.md)

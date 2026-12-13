@@ -1,60 +1,193 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM V की पैकेज रजिस्ट्री है, और उससे बात करने वाले टूल्स कंपाइलर के साथ आते हैं।
+और कुछ इंस्टॉल करने को नहीं है: `v install`, `v search`, `v update`
+और बाकी `v` के सबकमांड हैं। एक पैकेज बस एक मॉड्यूल है, इसलिए उसे इस्तेमाल करना
+ठीक स्टैंडर्ड लाइब्रेरी मॉड्यूल इम्पोर्ट करने जैसा दिखता है।
 
-## Installing a module
+## मूल बातें
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### इंस्टॉल करना
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+पैकेज VMODULES में डाउनलोड होता है - ग्लोबल मॉड्यूल फ़ोल्डर। वह ठीक-ठीक कहाँ है यह
+`v env` से देखें; Windows पर वह आपके यूज़र प्रोफ़ाइल के नीचे है
+(`...\.vmodules`), और `VMODULES` एनवायरनमेंट वेरिएबल उसे ओवरराइड करता है।
+
+इंस्टॉल करने के बाद मॉड्यूल को नाम से इम्पोर्ट करें:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+सोर्स में कोई पाथ नहीं दिखता। V नाम को मॉड्यूल सर्च
+पाथ से हल करता है: पहले प्रोजेक्ट फ़ोल्डर, फिर `vlib`, फिर VMODULES।
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### खोजना
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` रजिस्ट्री से पूछता है और मेल खाते पैकेज प्रिंट करता है। कैटलॉग
+लगातार बदलता रहता है, इसलिए याद के नाम पर भरोसा करने के बजाय इंस्टॉल करने से पहले खोजें।
+
+### जो इंस्टॉल है उसे संभालना
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` और `v remove` प्रोजेक्ट के `v.mod.lock` को भी फिर से लिखते हैं जब वे
+किसी प्रोजेक्ट के अंदर चलाए जाएँ, इसलिए लॉक फ़ाइल इंस्टॉल के अनुरूप बनी रहती है।
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### v.mod में डिपेंडेंसीज़
+
+प्रोजेक्ट अपनी ज़रूरतें `v.mod` में दर्ज करता है:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+वहाँ पैकेज सूचीबद्ध हों तो बिना आर्ग्युमेंट वाला `v install` उन सबको इंस्टॉल करता है:
+
+```bash
+v install
+```
+
+हल किए गए कमिट्स `v.mod` के बगल में `v.mod.lock` में दर्ज होते हैं। जब आप चाहते हैं कि
+प्रोजेक्ट का हर चेकआउट उन्हीं डिपेंडेंसी वर्ज़नों के साथ बने तो लॉक
+फ़ाइल कमिट करें।
+
+## गहराई में जाना
+
+### लोकल इंस्टॉल्स
+
+`v install --local` पैकेज को VMODULES के बजाय प्रोजेक्ट के अपने मॉड्यूल फ़ोल्डर में
+रखता है - वही जिसमें `v.mod` है:
+
+```bash
+v install --local PACKAGE
+```
+
+इससे प्रोजेक्ट आत्म-निर्भर रहता है और डिपेंडेंसी चेकआउट का हिस्सा बन जाती है।
+`--locked` किसी डिपेंडेंसी को
+`v.mod.lock` से अलग तरह हल करने से इनकार करता है, जो CI को आम तौर पर चाहिए।
+
+### जिस मॉड्यूल पर आप काम कर रहे हैं उसे लिंक करना
+
+जिस मॉड्यूल को आप संपादित कर रहे हैं वह इंस्टॉल नहीं होता - वह लिंक होता है। `v link`
+मौजूदा प्रोजेक्ट को VMODULES में सिमलिंक करता है, उसके `v.mod` के `name` फ़ील्ड का
+इस्तेमाल करते हुए:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+यह एक साथ लाइब्रेरी और उसे इस्तेमाल करने वाला प्रोजेक्ट विकसित करने का तरीका है:
+लाइब्रेरी बदलें, कंज़्यूमर चलाएँ, बदलाव तुरंत दिखेगा।
 
-## Next
+### यह मॉड्यूल यहाँ क्यों है?
 
-[Chapter 8: Collections](ch08-collections.md)
+दो कमांड अलग स्रोतों से मिलते-जुलते सवालों का जवाब देते हैं:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` असली `import` स्टेटमेंट्स पढ़ता है, इसलिए यह बिल्ड समझाता है।
+`v why` `v.mod` मैनिफ़ेस्ट पढ़ता है, नेटवर्क को कभी नहीं छूता, और
+घोषित डिपेंडेंसीज़ समझाता है - उन सहित जिन्हें अब कोई इम्पोर्ट नहीं करता।
+
+### वर्ज़न रेंज और दूसरे स्रोत
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+रेंज वे टैग चुनती हैं जो हर ज़रूरत पूरी करें, ज़रूरत पड़ने पर रिलीज़ों के आर-पार
+बैकट्रैक करते हुए। फ़ेल हुआ रिज़ॉल्यूशन कुछ भी इंस्टॉल बदलने से पहले
+ज़रूरतों की श्रृंखलाएँ प्रिंट करता है।
+
+### टूल्स चलाना
+
+कोई पैकेज लाइब्रेरी के बजाय प्रोग्राम भी हो सकता है:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` नाम को उसी तरह हल करता है जैसे कोई इम्पोर्ट करता, इसलिए वही खोज
+नियम लागू होते हैं। यह मॉड्यूल सर्च पाथ से कोड बिल्ड और रन करता है - वही भरोसा जो
+आप किसी पैकेज को इंस्टॉल करते समय पहले से रखते हैं।
+
+## आम गलतियाँ
+
+| गलती | क्या होता है | ठीक करें |
+|---|---|---|
+| बिना इंस्टॉल मॉड्यूल इम्पोर्ट करना | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| VMODULES में सीधे फ़ाइलें बदलना | आपके बदलाव अगले अपडेट पर गायब हो जाते हैं और वर्ज़न कंट्रोल में नहीं हैं | किसी फ़ोल्डर में विकसित करें और उसे `v link` करें |
+| `v.mod` में डिपेंडेंसी सूचीबद्ध करना भूल जाना | दूसरी मशीन बिल्ड दोबारा नहीं बना सकती | उसे `dependencies` में जोड़ें और `v.mod.lock` कमिट करें |
+| `v why` से इम्पोर्ट पढ़ने की उम्मीद | यह सिर्फ़ `v.mod` मैनिफ़ेस्ट पढ़ता है | `v mod why` इस्तेमाल करें |
+| प्रोजेक्ट के अंदर `v update` चलाकर लॉक अंतर अनदेखा करना | अपडेट के साथ `v.mod.lock` बदल जाता है | लॉक बदलाव देखें और कमिट करें |
+| यह मानना कि पैकेज नाम खाली है | रजिस्ट्री बदलती है; नाम किसी का हो सकता है | पहले `v search` करें |
+
+## रेफरेंस
+
+| कमांड | उद्देश्य |
+|---|---|
+| `v install PACKAGE` | एक पैकेज VMODULES में इंस्टॉल करें |
+| `v install` | `v.mod` का सब कुछ इंस्टॉल करें |
+| `v install --local PACKAGE` | प्रोजेक्ट फ़ोल्डर में इंस्टॉल करें |
+| `v search TERM` | VPM में खोजें |
+| `v list` | इंस्टॉल पैकेज सूचीबद्ध करें |
+| `v outdated` | अपडेट वाले पैकेज सूचीबद्ध करें |
+| `v show PACKAGE` | पैकेज का ब्यौरा दिखाएँ |
+| `v update [PACKAGE]` | एक या सब अपडेट करें |
+| `v upgrade` | सब पुराने मॉड्यूल अपग्रेड करें |
+| `v remove [PACKAGE]` | एक या सब हटाएँ |
+| `v link` / `v unlink` | मौजूदा प्रोजेक्ट VMODULES में जोड़ें / हटाएँ |
+| `v mod why MODULE` | मॉड्यूल की इम्पोर्ट श्रृंखला दिखाएँ |
+| `v why` | `v.mod` डिपेंडेंसी ग्राफ़ दिखाएँ |
+| `v tool [NAME]` | टूल मॉड्यूल सूचीबद्ध या चलाएँ |
+| `v env` | VMODULES, VROOT और जुड़े पाथ प्रिंट करें |
+
+## एक्सरसाइज़
+
+1. जिस टॉपिक में आपकी दिलचस्पी हो उसके लिए `v search` चलाएँ, कोई पैकेज इंस्टॉल करें, और इसे
+   किसी अस्थायी प्रोजेक्ट में इम्पोर्ट करें।
+2. `v.mod` में एक डिपेंडेंसी जोड़ें, फिर सादा `v install` चलाएँ और जाँचें कि
+   `v.mod.lock` बनता है।
+3. एक छोटा मॉड्यूल बनाएँ, उसे VMODULES में `v link` करें, दूसरे
+   प्रोजेक्ट से इस्तेमाल करें, फिर `v unlink` करें और इम्पोर्ट को फ़ेल होते देखें।
+
+## अगला
+
+[अध्याय 8: कलेक्शन](ch08-collections.md)

@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# অধ্যায় 24: ফরমাল ভেরিফিকেশন এবং V
 
-## What formal verification is
+## ফরমাল ভেরিফিকেশন কী
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+টেস্টিং দেখায় কোনো বৈশিষ্ট্য যেসব ক্ষেত্রে চেষ্টা করেছেন সেখানে সত্য। ফরমাল ভেরিফিকেশন দেখায় তা **প্রতিটি** এক্সিকিউশনে সত্য, প্রোগ্রামকে গাণিতিক বস্তু হিসেবে যুক্তি করে। স্বাভাবিক উপকরণ হল একটি স্পেসিফিকেশন (precondition, postcondition, invariant), প্রোগ্রামের সেমান্টিক্সের একটি মডেল, আর এমন টুল যা প্রমাণ করে স্পেসিফিকেশন মানা হয় - টাইপ চেকার, মডেল চেকার, SMT solver বা প্রুফ অ্যাসিস্ট্যান্ট।
 
-## Where V stands
+## V কোথায় দাঁড়িয়ে
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V-তে **কোনো ফরমাল ভেরিফায়ার নেই**: `requires`/`ensures` চুক্তি নেই, লুপ invariant নেই, SMT ইন্টিগ্রেশন নেই, প্রুফ অ্যাসিস্ট্যান্ট নেই। যা আছে তা হল এমন কিছু চেক যা কম্পাইল টাইমে পুরো শ্রেণির বাগ দূর করে - হালকা ভেরিফিকেশন যা প্রুফ না লিখেই পান:
 
-| Guarantee | Mechanism |
+| নিশ্চয়তা | ব্যবস্থা |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| প্রতিটি মানের একটি টাইপ আছে | স্ট্যাটিক টাইপিং, কোনো অন্তর্নিহিত রূপান্তর নেই |
+| Null ডিরেফারেন্স নেই | `?T` option |
+| ব্যর্থতা সামলানো হয় | `!T` result |
+| বদ্ধ সেট সামলানো হয় | Sum type আর সম্পূর্ণ `match` |
+| সরানোর পরে ব্যবহার নেই (ঐচ্ছিক) | `-ownership` |
+| টাইপ-নির্দিষ্ট কোড বৈধ | `$compile_error` সহ `$if` |
+| সীমানায় invariant | `assert` আর টেস্ট |
 
 ## Exhaustiveness
 
-An enum plus `match` makes a missing case a compile error:
+একটি enum আর `match` মিসিং কেসকে কম্পাইল এরর বানায়:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+চতুর্থ ভ্যারিয়েন্ট যোগ করুন, ফাংশনটি কম্পাইল হওয়া বন্ধ করবে যতক্ষণ প্রতিটি `match` তা না সামলায়। এটি গঠন দিয়ে প্রমাণ: কম্পাইলার অসম্পূর্ণ প্রোগ্রাম প্রত্যাখ্যান করে।
 
-## Options instead of null
+## Null-এর বদলে option
 
-The type system forces the missing case to be handled:
+টাইপ সিস্টেম মিসিং কেস সামলাতে বাধ্য করে:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+`none` মানে কী তা ঠিক না করে মানটি ব্যবহারের কোনো উপায় নেই।
 
-## Compile-time guards
+## কম্পাইল-টাইম guard
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` কম্পাইলের সময় চলে, আর `$compile_error` লঙ্ঘিত শর্তকে বিল্ড ব্যর্থতায় বদলায় - জেনেরিক কোডে চুক্তির সরল রূপ:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## assert দিয়ে invariant
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` এমন invariant বলে যা যেখানে লেখা সেখানে সত্য হতে হবে। এটি রান টাইমে যাচাই হয় (এবং `-prod` বিল্ডে সরানো হয়), তাই এটি সীমানায় বাগ ডকুমেন্ট করে ও ধরে - invariant প্রমাণ করে না।
 
 ```v
 fn average(xs []int) int {
@@ -138,8 +125,7 @@ fn main() {
 
 ## Ownership checking
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` ঐচ্ছিক স্ট্যাটিক বিশ্লেষণ যা মান সরানোর পরে ব্যবহার প্রত্যাখ্যান করে - কম্পাইল টাইমে ধরা use-after-free:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+মোডগুলোর জন্য [গার্বেজ কালেকশন](ch04-02-garbage-collection.md) দেখুন।
 
-## Designing for verification
+## ভেরিফিকেশনের জন্য ডিজাইন
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **অবৈধ অবস্থা অপ্রতিনিধিত্বযোগ্য করুন।** পরস্পরবিরোধী flags-এ ভরা struct-এর বদলে sum type পছন্দ করুন।
+- **সীমানায় যাচাই করুন, তারপর টাইপে ভরসা করুন।** ইনপুট একবার এমন টাইপে parse করুন যা ভুল হতে পারে না।
+- **যা বিশ্বাস করেন তা assert করুন।** যে `assert` কখনো ফায় না তা ডকুমেন্টেশন; যা ফায় তা আগেভাগে ধরা বাগ।
+- **শুধু উদাহরণ নয়, বৈশিষ্ট্য টেস্ট করুন।** "প্রতিটি তালিকার জন্য, দুবার সাজানো একবার সাজানোর সমান" একটি নমুনার চেয়ে বেশি ধরে।
+- **যে চেকার আছে চালু করুন** (`-ownership`, কনকারেন্সি টেস্টে `-race`)।
 
-## What V cannot prove today
+## V আজ যা প্রমাণ করতে পারে না
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- ফাংশন চুক্তি আর লুপ invariant।
+- ইন্টিজার ওভারফ্লোর অনুপস্থিতি - পাটিগণিত নিঃশব্দে র্যাপ করে।
+- Data-race মুক্তি - `-race` রান টাইমে রেস ধরে, তাদের অনুপস্থিতি প্রমাণ করে না।
+- Termination।
 
-## Reference
+## রেফারেন্স
 
-| You want | V gives you |
+| আপনি চান | V যা দেয় |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| enum-এর সব মানের জন্য একটি বৈশিষ্ট্য | সম্পূর্ণ `match` |
+| Null ক্র্যাশ নেই | `?T` |
+| সামলানো এরর | `!T` |
+| কম্পাইল-টাইম precondition | `$if` + `$compile_error` |
+| রান-টাইম invariant | `assert` |
+| স্ট্যাটিকভাবে যাচাই করা move | `-ownership` |
+| টেস্টিংয়ের সময় পাওয়া রেস | `-race` |
 
-## Exercises
+## অনুশীলনী
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. তিনটি আকৃতির enum-এর উপর `match` লিখুন আর চতুর্থ ভ্যারিয়েন্ট যোগ করুন - কম্পাইলারের এরর পড়ুন।
+2. এমন জেনেরিক ফাংশন লিখুন যার `$else` শাখা `$compile_error` কল করে, আর `bool` দিয়ে ইনস্ট্যান্টিয়েট করার চেষ্টা করুন।
+3. সর্বোচ্চ মান হিসাব করা ফাংশনে `assert` যোগ করুন, আর ব্যাখ্যা করুন কোন ইনপুট তা ভাঙবে।
 
-## Next
+## পরবর্তী
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[অতিরিক্ত A: কীওয়ার্ড](appendix-a-keywords.md)

@@ -1,21 +1,21 @@
-# Installation
+# Установка
 
-V is installed by building it from source. The V repository ships the build script that does it, and the result is a single executable with no runtime to install. This chapter follows the official instructions in [the V repository](https://github.com/vlang/v#installing-v-from-source).
+V устанавливается сборкой из исходников. Репозиторий V содержит скрипт сборки, который это делает, а результатом является один исполняемый файл без рантайма, который нужно устанавливать. Эта глава следует официальным инструкциям из [репозитория V](https://github.com/vlang/v#installing-v-from-source).
 
-## What you need
+## Что вам понадобится
 
-- A C toolchain: `make` downloads the Tiny C Compiler for you, so a working `git` and a shell are usually enough. On Ubuntu and Debian you may need the build tools first:
+- Инструментальная цепочка C: `make` сам скачивает Tiny C Compiler, поэтому обычно достаточно работающих `git` и оболочки. В Ubuntu и Debian сначала могут понадобиться инструменты сборки:
 
 ```bash
 sudo apt install git build-essential make
 ```
 
-- On Windows, run `makev.bat` instead of `make` — in CMD, or `./makev.bat` in PowerShell. `makev.bat -msvc` builds with Visual Studio instead.
-- On FreeBSD, OpenBSD, NetBSD, DragonFly and Solaris, install GNU `make` and run it as `gmake`.
+- В Windows запускайте `makev.bat` вместо `make` - в CMD или `./makev.bat` в PowerShell. `makev.bat -msvc` собирает с помощью Visual Studio.
+- В FreeBSD, OpenBSD, NetBSD, DragonFly и Solaris установите GNU `make` и запускайте его как `gmake`.
 
-## Installing V
+## Установка V
 
-The preferred method, on Linux, macOS, Windows, the BSDs and WSL alike:
+Предпочтительный способ, одинаково подходящий для Linux, macOS, Windows, BSD-систем и WSL:
 
 ```bash
 git clone --depth=1 https://github.com/vlang/v
@@ -23,73 +23,73 @@ cd v
 make
 ```
 
-That takes a few seconds. When it finishes, the compiler is the `v` executable in that directory, and `[path to V repo]` can be anywhere.
+Это занимает несколько секунд. Когда сборка закончится, компилятором будет исполняемый файл `v` в этом каталоге, а `[path to V repo]` может находиться где угодно.
 
-Run the first example, and the compiler has proven itself:
+Запустите первый пример - и компилятор докажет, что работает:
 
 ```bash
 ./v run examples/hello_world.v
 ```
 
-On Windows, `v run examples/hello_world.v` in a CMD shell, or `.\v run examples/hello_world.v` in PowerShell.
+В Windows: `v run examples/hello_world.v` в оболочке CMD или `.\v run examples/hello_world.v` в PowerShell.
 
-> **Note**
-> Building from source is the method the V documentation recommends, and the one that always produces a working compiler. A distribution's package — `pkg`, `gmake` aside — may lag behind, and the issues people hit are almost always with a stale package rather than with the source build.
+> **Примечание**
+> Сборка из исходников - метод, который рекомендует документация V, и тот, что всегда даёт работающий компилятор. Пакет из дистрибутива - `pkg`, не говоря уже о `gmake` - может отставать, и проблемы, с которыми сталкиваются люди, почти всегда связаны с устаревшим пакетом, а не со сборкой из исходников.
 
-## Putting V on your PATH
+## Добавление V в PATH
 
-Typing the full path every time gets old, so put V on the PATH. V ships a command for it: `v symlink`.
+Вводить полный путь каждый раз надоедает, поэтому добавьте V в PATH. В V для этого есть команда: `v symlink`.
 
-On Unix it creates a `v` symlink in `/usr/local/bin`:
+В Unix она создаёт символическую ссылку `v` в `/usr/local/bin`:
 
 ```bash
 sudo ./v symlink
 ```
 
-Another directory works too: `./v symlink ~/.local/bin`.
+Другой каталог тоже подойдёт: `./v symlink ~/.local/bin`.
 
-On Windows, open a shell as administrator, `cd` to the V directory, and run:
+В Windows откройте оболочку от имени администратора, перейдите (`cd`) в каталог V и выполните:
 
 ```bat
 v symlink
 ```
 
-Restart your shell and your editor afterwards, so both pick up the new PATH. There is no need to run `v symlink` again — V stays on the PATH through `v up` and reboots. Only run it again if you move the V repository.
+После этого перезапустите оболочку и редактор, чтобы оба подхватили новый PATH. Повторно запускать `v symlink` не нужно - V остаётся в PATH после `v up` и перезагрузок. Запускайте её снова, только если переместите репозиторий V.
 
-## Checking that it worked
+## Проверка, что всё получилось
 
 ```bash
 v version
 ```
 
 ```console
-V 0.5.2
+V 0.5.3
 ```
 
-`v version` prints the version and exits. If it prints a version, the compiler and the C toolchain are both working.
+`v version` печатает версию и завершается. Если версия напечатана, работают и компилятор, и инструментальная цепочка C.
 
-For a stronger check, `v self` compiles the compiler with the compiler it just built:
+Для более серьёзной проверки `v self` компилирует компилятор только что собранным компилятором:
 
 ```bash
 v self
 ```
 
-## Updating V
+## Обновление V
 
-V is updated often. `v up` pulls the latest sources and rebuilds in place, and it also refreshes the bundled TCC binaries:
+V обновляется часто. `v up` забирает последние исходники и пересобирает на месте, а также обновляет встроенные бинарники TCC:
 
 ```bash
 v up
 ```
 
-No PATH change is needed afterwards — the symlink still points at the same executable.
+После этого менять PATH не нужно - символическая ссылка по-прежнему указывает на тот же исполняемый файл.
 
-## When something goes wrong
+## Когда что-то идёт не так
 
-The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.
+Команда V ведёт обсуждение [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues). Поищите там свою операционную систему, прежде чем открывать тему, и приложите вывод `v doctor` - он печатает версию компилятора, состояние git и сведения об инструментальной цепочке C, которые нужны мейнтейнеру.
 
-## Exercises
+## Упражнения
 
-1. Install V from source, run `v version`, then run `v up` and run it again.
-2. Run `sudo ./v symlink` (or `v symlink` on Windows), restart your shell, and check that `v` works from your home directory.
-3. Build one of the examples, `v examples/word_counter/word_counter.v`, and run it against its sample file.
+1. Установите V из исходников, запустите `v version`, затем `v up` и снова `v version`.
+2. Запустите `sudo ./v symlink` (или `v symlink` в Windows), перезапустите оболочку и проверьте, что `v` работает из вашего домашнего каталога.
+3. Соберите один из примеров, `v examples/word_counter/word_counter.v`, и запустите его на прилагаемом примере файла.

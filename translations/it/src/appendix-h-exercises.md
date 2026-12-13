@@ -1,10 +1,10 @@
-# Exercises
+# Esercizi
 
-Each exercise names the chapter it belongs to. Try the problem before reading the solution — the solution is written the way it would be written in that chapter, and comparing the two is the point.
+Ogni esercizio nomina il capitolo a cui appartiene. Prova il problema prima di leggere la soluzione — la soluzione è scritta come la si scriverebbe in quel capitolo, e confrontare le due è il punto.
 
-## Getting started
+## Per iniziare
 
-**1. Hello with a twist.** Write a program that prints the first command-line argument, or `hello` when there is none. *(Chapter 1)*
+**1. Hello con un tocco in più.** Scrivi un programma che stampa il primo argomento della riga di comando, o `hello` quando non ce n'è. *(Capitolo 1)*
 
 ```v
 import os
@@ -19,7 +19,7 @@ fn main() {
 hello
 ```
 
-**2. A rectangle.** Write a `Rect` struct with `w` and `h`, and methods `area() int` and `is_square() bool`. *(Chapter 5)*
+**2. Un rettangolo.** Scrivi una struct `Rect` con `w` e `h`, e i metodi `area() int` e `is_square() bool`. *(Capitolo 5)*
 
 ```v
 struct Rect {
@@ -50,9 +50,9 @@ fn main() {
 }
 ```
 
-## Common concepts
+## Concetti comuni
 
-**3. FizzBuzz, once.** Print the numbers 1 to 15, replacing multiples of 3 with `fizz`, multiples of 5 with `buzz`, and multiples of both with `fizzbuzz`. *(Chapter 3)*
+**3. FizzBuzz, una volta.** Stampa i numeri da 1 a 15, sostituendo i multipli di 3 con `fizz`, i multipli di 5 con `buzz`, e i multipli di entrambi con `fizzbuzz`. *(Capitolo 3)*
 
 ```v
 fn main() {
@@ -77,7 +77,7 @@ fn main() {
 1 2 fizz 4 buzz fizz 7 8 fizz buzz 11 fizz 13 14 fizzbuzz
 ```
 
-**4. Count words.** Write a function that takes a sentence and returns a map of word to count, ignoring case. *(Chapter 8)*
+**4. Conta le parole.** Scrivi una funzione che prende una frase e restituisce una mappa da parola a conteggio, ignorando maiuscole e minuscole. *(Capitolo 8)*
 
 ```v
 import strings
@@ -101,9 +101,39 @@ fn main() {
 }
 ```
 
-## Modules and types
+## Memoria
 
-**5. A traffic light.** Model a traffic light as an enum with a method that returns the next state, and a method that says whether it is safe to cross. *(Chapter 6)*
+**9. Copia o condivisione?** Prevedi ogni riga prima di eseguirla: cambiare la copia cambia l'originale? *(Capitolo 4)*
+
+```v
+struct Point {
+mut:
+	x int
+}
+
+fn main() {
+	p := Point{x: 1}
+	mut q := p
+	q.x = 2
+	println('${p.x} ${q.x}')
+	mut arr := [1, 2]
+	mut other := arr
+	other[0] = 99
+	println(arr)
+	println(other)
+}
+```
+```output
+1 2
+[99, 2]
+[99, 2]
+```
+
+Una struct è un valore: `q` è una copia. Una variabile array è un header che punta a dati condivisi: `other[0] = 99` è visibile anche attraverso `arr`.
+
+## Moduli e tipi
+
+**5. Un semaforo.** Modella un semaforo come enum con un metodo che restituisce lo stato successivo, e un metodo che dice se è sicuro attraversare. *(Capitolo 6)*
 
 ```v
 enum Light {
@@ -133,7 +163,7 @@ fn main() {
 }
 ```
 
-**6. A linked option.** Write a `?int` function that returns `none` for a non-numeric string, and call it with a default. *(Chapter 9)*
+**6. Un option concatenato.** Scrivi una funzione `?int` che restituisce `none` per una stringa non numerica, e chiamala con un default. *(Capitolo 9)*
 
 ```v
 fn parse(text string) ?int {
@@ -162,9 +192,78 @@ fn main() {
 42 -1 -1
 ```
 
-## Concurrency
+**10. Uno stack generico.** Scrivi `Stack[T]` con `push(item T)` e `pop() ?T`, poi usalo per `int` e `string`. *(Capitolo 10)*
 
-**7. Parallel sum.** Use a `sync.WaitGroup` to sum the elements of an array on two threads, then combine the results. *(Chapter 14)*
+```v
+struct Stack[T] {
+mut:
+	items []T
+}
+
+fn (mut s Stack[T]) push(item T) {
+	s.items << item
+}
+
+fn (mut s Stack[T]) pop() ?T {
+	if s.items.len == 0 {
+		return none
+	}
+	last := s.items[s.items.len - 1]
+	s.items = s.items[..s.items.len - 1]
+	return last
+}
+
+fn main() {
+	mut ints := Stack[int]{}
+	ints.push(1)
+	ints.push(2)
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	println(ints.pop() or { -1 })
+	mut words := Stack[string]{}
+	words.push('V')
+	println(words.pop() or { '' })
+}
+```
+```output
+2
+1
+-1
+V
+```
+
+`pop` restituisce `?T`, quindi uno stack vuoto è `none` - e il blocco `or` al punto di chiamata decide cosa significa.
+
+**11. Nomi dei campi a tempo di compilazione.** Scrivi una funzione generica che restituisce i nomi dei campi di una struct, usando `$for`. *(Capitolo 17)*
+
+```v
+struct User {
+	name string
+	age  int
+	seen bool
+}
+
+fn field_names[T]() []string {
+	mut names := []string{}
+	$for field in T.fields {
+		names << field.name
+	}
+	return names
+}
+
+fn main() {
+	println(field_names[User]())
+}
+```
+```output
+['name', 'age', 'seen']
+```
+
+`$for` gira durante la compilazione, una volta per campo, e sparisce dal programma in esecuzione.
+
+## Concorrenza
+
+**7. Somma parallela.** Somma le due metà di un array su thread separati, poi combina i risultati con un canale. *(Capitolo 14)*
 
 ```v
 fn sum(part []int, ch chan int) {
@@ -185,10 +284,13 @@ fn main() {
 	assert total == 21
 }
 ```
+```output
+total 21
+```
 
-## A whole program
+## Un programma intero
 
-**8. The command-line word counter.** Write a tool that takes a file name, counts the lines, words and characters in it, and prints a table. It has to handle a missing file without panicking. *(Chapters 12 and 20)*
+**8. Il contatore di parole da riga di comando.** Scrivi uno strumento che prende un nome di file, conta le righe, le parole e i caratteri al suo interno, e stampa una tabella. Deve gestire un file mancante senza andare in panic. *(Capitoli 12 e 20)*
 
 ```v
 import os
@@ -225,6 +327,6 @@ fn main() {
 lines 2 words 3 chars 14
 ```
 
-## Where to go next
+## Dove andare dopo
 
-The exercises above are deliberately small; a chapter of the book ends with three more, sized to the topic. When they are easy, the next step is a project of your own: a tool you want to exist, a server that answers a question, or a port of a small program from another language.
+Gli esercizi sopra sono deliberatamente piccoli; un capitolo del libro termina con altri tre, dimensionati sull'argomento. Quando sono facili, il prossimo passo è un progetto tuo: uno strumento che vorresti esistesse, un server che risponde a una domanda, o un port di un piccolo programma da un altro linguaggio.

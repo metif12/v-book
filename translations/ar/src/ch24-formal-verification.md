@@ -1,34 +1,34 @@
-# Chapter 24: Formal Verification and V
+# الفصل 24: التحقق الشكلي و V
 
-## What formal verification is
+## ما هو التحقق الشكلي
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+الاختبار يُظهر أن خاصية ما تتحقق في الحالات التي جرّبتها. أما التحقق
+الشكلي فيُظهر أنها تتحقق في **كل** تنفيذ، بالاستدلال على
+البرنامج ككائن رياضي. المكونات المعتادة مواصفة (شروط مسبقة،
+وشروط لاحقة، وثوابت)، ونموذج لدلالات البرنامج، وأداة
+تُبرهن أن المواصفة تلزم - مدقق أنواع، أو مدقق نماذج، أو حلّال SMT
+أو مساعد إثبات.
 
-## Where V stands
+## أين تقف V
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+لا تملك V **مدققاً شكلياً**: لا عقود `requires`/`ensures`، ولا ثوابت
+حلقات، ولا تكامل SMT، ولا مساعد إثبات. ما تملكه مجموعة
+فحوص تزيل فئات كاملة من الأخطاء وقت التصريف - تحقق خفيف
+تحصل عليه دون كتابة إثبات:
 
-| Guarantee | Mechanism |
+| الضمانة | الآلية |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| لكل قيمة نوع | أنواع ساكنة، بلا تحويلات ضمنية |
+| لا فك إشارة لـ null | options من نوع `?T` |
+| الفشل مُعالج | results من نوع `!T` |
+| المجموعات المغلقة مُعالجة | أنواع الجمع و`match` المكتمل |
+| لا استخدام بعد النقل (اختياري) | `-ownership` |
+| الكود الخاص بالنوع صالح | `$if` مع `$compile_error` |
+| الثوابت عند الحدود | `assert` والاختبارات |
 
-## Exhaustiveness
+## الاكتمال
 
-An enum plus `match` makes a missing case a compile error:
+enum مع `match` يجعل الحالة الناقصة خطأ تصريف:
 
 ```v
 enum Color {
@@ -53,13 +53,12 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+أضف متغيراً رابعاً فتتوقف هذه الدالة عن التصريف حتى تعالجه كل `match`.
+هذا إثبات بالإنشاء: المصرِّف يرفض البرنامج الناقص.
 
-## Options instead of null
+## Options بدلاً من null
 
-The type system forces the missing case to be handled:
+نظام الأنواع يجبر على معالجة الحالة الغائبة:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +82,12 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+لا توجد طريقة لاستخدام القيمة دون تقرير ماذا تعني `none`.
 
-## Compile-time guards
+## حُرّاس وقت التصريف
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if` تعمل أثناء التصريف، و`$compile_error` تحوّل شرطاً مخالفاً
+إلى فشل بناء - شكل بسيط من عقد على الكود المعمم:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +111,11 @@ integer
 string
 ```
 
-## Invariants with assert
+## الثوابت مع assert
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert` يعلن ثابتاً يجب أن يتحقق حيث كُتب. يُفحص
+وقت التشغيل (ويُزال في بناءات `-prod`)، فهو يوثّق ويلتقط الأخطاء
+عند الحدود - لكنه لا يُبرهن الثابت.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +135,10 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## فحص الملكية
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership` تحليل ساكن اختياري يرفض استخدام قيمة بعد
+نقلها - استخدام بعد تحرير يُلتقط وقت التصريف:
 
 ```v ignore
 fn main() {
@@ -149,47 +148,46 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+راجع [جمع القمامة](ch04-02-garbage-collection.md) للأوضاع.
 
-## Designing for verification
+## التصميم من أجل التحقق
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **اجعل الحالات غير القانونية غير قابلة للتمثيل.** فضّل نوع جمع على struct مليء
+  بأعلام يمكن أن تتناقض.
+- **تحقق عند الحدود، ثم اثق بالنوع.** حلّل المدخل مرة واحدة إلى
+  أنواع لا يمكن أن تكون خاطئة.
+- **أكّد ما تعتقده.** `assert` لا يشتعل أبداً توثيق؛
+  والذي يشتعل خطأ اكتُشف مبكراً.
+- **اختبر الخصائص، لا الأمثلة فقط.** "لكل قائمة، الترتيب مرتين يساوي
+  الترتيب مرة" يلتقط أكثر من عينة واحدة.
+- **فعّل المدققات التي لديك** (`-ownership`، و`-race` لاختبارات التزامن).
 
-## What V cannot prove today
+## ما لا تستطيع V إثباته اليوم
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- عقود الدوال وثوابت الحلقات.
+- غياب الفيضان الصحيح - فالحساب يلتف بصمت.
+- خلوّ البيانات من السباقات - `-race` يكشف السباقات وقت التشغيل، ولا يُبرهن
+  غيابها.
+- التوقف (Termination).
 
-## Reference
+## مرجع
 
-| You want | V gives you |
+| تريد | تمنحك V |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| خاصية لكل قيم enum | `match` مكتمل |
+| لا انهيارات null | `?T` |
+| أخطاء مُعالجة | `!T` |
+| شرط مسبق وقت التصريف | `$if` + `$compile_error` |
+| ثابت وقت التشغيل | `assert` |
+| نقل مفحوص ساكناً | `-ownership` |
+| سباق يُكشف أثناء الاختبار | `-race` |
 
-## Exercises
+## تمارين
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. اكتب `match` على enum بثلاثة أشكال وأضف متغيراً رابعاً - اقرأ خطأ المصرِّف.
+2. اكتب دالة معممة يستدعي فرعها `$else` الدالة `$compile_error`، وحاول إنشاءها بـ `bool`.
+3. أضف `assert` إلى دالة تحسب الحد الأقصى، واشرح أي مدخل سيكسره.
 
-## Next
+## التالي
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[الملحق A: الكلمات المفتاحية](appendix-a-keywords.md)

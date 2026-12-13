@@ -1,24 +1,16 @@
-# The V Roadmap
+# V রোডম্যাপ
 
-A path through this book, from a first `println` to a program you would put in
-front of someone else. Every step names the chapter that teaches it, so the
-roadmap and the book can be read together.
+এই বইয়ের মধ্য দিয়ে একটি পথ, প্রথম `println` থেকে শুরু করে এমন প্রোগ্রাম পর্যন্ত যা আপনি অন্য কারো সামনে রাখতে পারবেন। প্রতিটি ধাপে যে অধ্যায়ে সেটি শেখানো হয় তার নাম দেওয়া আছে, তাই রোডম্যাপ ও বই একসাথে পড়া যায়।
 
-## What a V developer builds
+## একজন V ডেভেলপার কী তৈরি করে
 
-V is a statically typed compiled language for maintainable software, with a
-standard library that covers most of what a program needs. It compiles to C, so
-the binaries are as fast as C and have no runtime to install. Developers use it
-for command-line tools, web services, cross-platform utilities, and software
-that has to talk to C — drivers, kernels, graphics, embedded.
+V হল রক্ষণাবেক্ষণযোগ্য সফটওয়্যারের জন্য একটি স্ট্যাটিকালি টাইপড কম্পাইলড ভাষা, যার স্ট্যান্ডার্ড লাইব্রেরি একটি প্রোগ্রামের বেশিরভাগ প্রয়োজন মেটায়। এটি C-তে কম্পাইল হয়, তাই বাইনারিগুলো C-এর মতো দ্রুত এবং ইনস্টল করার মতো কোনো রানটাইম নেই। ডেভেলপাররা এটি ব্যবহার করে কমান্ড-লাইন টুল, ওয়েব সার্ভিস, ক্রস-প্ল্যাটফর্ম ইউটিলিটি এবং এমন সফটওয়্যারের জন্য যা C-এর সাথে কথা বলতে হয় — ড্রাইভার, কার্নেল, গ্রাফিক্স, এমবেডেড।
 
-The role is mostly the work of any compiled language: write the code, keep the
-structure simple, test it, profile it, ship one binary. What changes in V is how
-little sits between the intent and the machine code.
+এই ভূমিকার বেশিরভাগ কাজ যেকোনো কম্পাইলড ভাষার মতোই: কোড লিখুন, স্ট্রাকচার সরল রাখুন, টেস্ট করুন, প্রোফাইল করুন, একটি বাইনারি শিপ করুন। V-তে যা বদলায় তা হল ইচ্ছা আর মেশিন কোডের মধ্যে কত কম জিনিস বসে আছে।
 
-## The path
+## পথটি
 
-Work through the stages in order. Each one ends with something you can run.
+ধাপগুলো ক্রমে শেষ করুন। প্রতিটি ধাপ এমন কিছুতে শেষ হয় যা আপনি চালাতে পারবেন।
 
 
 ```roadmap
@@ -40,8 +32,10 @@ Stage 3 — Build something a stranger can use
   Goroutines, channels and shared state | ch14-concurrency
   Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
   Call C, and let C call you | ch16-c-interop
+  Store data in SQL with the ORM | ch23-orm
 Stage 4 — Go deeper
   Generics and comptime | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
   GC modes, autofree and what a profile says | ch18-memory-management
   Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
   The toolchain: v -check, v clean, v doctor | ch19-tooling
@@ -50,49 +44,36 @@ Stage 4 — Go deeper
 ```
 
 
-## Choose a track
+## একটি ট্র্যাক বেছে নিন
 
-The stages above are common to every V program. What you build next depends on
-what you want to use V for, and each track reuses different parts of the book.
+উপরের ধাপগুলো প্রতিটি V প্রোগ্রামের জন্যই সাধারণ। এরপর কী তৈরি করবেন তা নির্ভর করে V দিয়ে আপনি কী করতে চান তার উপর, আর প্রতিটি ট্র্যাক বইয়ের আলাদা আলাদা অংশ ব্যবহার করে।
 
-| Track | What it needs | Where in this book |
+| ট্র্যাক | যা দরকার | এই বইয়ের কোথায় |
 |-------|---------------|--------------------|
-| CLI tools | `os` module, arguments, exit codes, tests | [I/O Project](ch12-io-project.md), [Testing](ch11-testing.md) |
-| Web services | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md) |
-| Systems and low level | memory, unsafe, C interop | [C Interop](ch16-c-interop.md), [Memory Management](ch18-memory-management.md) |
-| Graphics and games | `gg`, `sokol`, the UI module | [Advanced Features](ch17-advanced-features.md) |
-| Scripts and automation | `.vsh`, `os.exec`, `os.system` | [Tooling](ch19-tooling.md) |
-| Compilers and metaprogramming | comptime `$for`, `$if`, reflection | [Advanced Features](ch17-advanced-features.md), [Generics](ch10-generics.md) |
+| CLI টুল | `os` module, আর্গুমেন্ট, এক্সিট কোড, টেস্ট | [I/O প্রজেক্ট](ch12-io-project.md), [টেস্টিং](ch11-testing.md) |
+| ওয়েব সার্ভিস | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
+| সিস্টেম ও লো লেভেল | মেমোরি, unsafe, C ইন্টরপ | [C ইন্টরপ](ch16-c-interop.md), [মেমোরি ম্যানেজমেন্ট](ch18-memory-management.md) |
+| গ্রাফিক্স ও গেম | `gg`, `sokol`, UI module | [অ্যাডভান্সড ফিচার](ch17-advanced-features.md) |
+| স্ক্রিপ্ট ও অটোমেশন | `.vsh`, `os.exec`, `os.system` | [টুলিং](ch19-tooling.md) |
+| কম্পাইলার ও মেটাপ্রোগ্রামিং | comptime `$for`, `$if`, reflection | [অ্যাডভান্সড ফিচার](ch17-advanced-features.md), [জেনেরিক্স](ch10-generics.md) |
 
-## Projects, in order of difficulty
+## প্রজেক্ট, কঠিনতার ক্রমে
 
-1. **A word counter** — a file in, a table out. Stage 3.
-2. **A JSON API with veb and SQLite** — routes, persistence, error handling.
-   Stage 3.
-3. **A static site generator** — Markdown in, HTML out, a CLI around it. This
-   book is one.
-4. **A chat server** — goroutines, channels, one port.
-5. **A benchmark harness** — stopwatches, `v -profile`, and a report you would
-   show someone. Stage 4.
+1. **একটি ওয়ার্ড কাউন্টার** — ফাইল ঢোকে, টেবিল বেরোয়। ধাপ ৩।
+2. **veb আর SQLite দিয়ে একটি JSON API** — রাউট, পারসিসটেন্স, এরর হ্যান্ডলিং।
+   ধাপ ৩।
+3. **একটি স্ট্যাটিক সাইট জেনারেটর** — Markdown ঢোকে, HTML বেরোয়, চারপাশে একটি CLI। এই
+   বইটিই তার একটি।
+4. **একটি চ্যাট সার্ভার** — goroutine, channel, একটি পোর্ট।
+5. **একটি বেঞ্চমার্ক হারনেস** — স্টপওয়াচ, `v -profile`, এবং এমন রিপোর্ট যা আপনি
+   কাউকে দেখাতে চাইবেন। ধাপ ৪।
 
-## Frequently asked questions
+## সচরাচর জিজ্ঞাসা
 
-**Is V used in production?** V is pre-1.0 and the language is stable, but
-breaking changes still happen before the 1.0 freeze, and the standard library
-grows after it without breaking. Pin a version if you depend on one, and expect
-to read a changelog.
+**V কি প্রোডাকশনে ব্যবহৃত হয়?** V pre-1.0 এবং ভাষাটি স্থিতিশীল, তবে 1.0 ফ্রিজের আগে এখনো ব্রেকিং পরিবর্তন ঘটে, আর স্ট্যান্ডার্ড লাইব্রেরি ফ্রিজের পরেও ব্রেক না করে বাড়তে থাকে। কোনো সংস্করণের উপর নির্ভর করলে সেটি পিন করুন, এবং চেঞ্জলগ পড়ার জন্য প্রস্তুত থাকুন।
 
-**What is V actually good at?** Fast programs with small binaries, code that
-stays readable, and calling C. If a project is a command-line tool, a service,
-or a piece of machinery that has to talk to an existing C library, V is at its
-best there.
+**V আসলে কীসে ভালো?** ছোট বাইনারিসহ দ্রুত প্রোগ্রাম, পাঠযোগ্য থাকা কোড, আর C কল করা। প্রজেক্টটি যদি কমান্ড-লাইন টুল, সার্ভিস, বা এমন যন্ত্রাংশ হয় যা একটি বিদ্যমান C লাইব্রেরির সাথে কথা বলতে হবে, সেখানেই V সবচেয়ে ভালো।
 
-**Can I use V for <thing>?** There are veb apps, terminal UIs, graphics
-programs, and operating system components written in V. What there is not yet
-is a deep package ecosystem: the standard library covers a lot, and VPM is
-small, so budget time for the code you would otherwise install.
+**আমি কি <জিনিস> এর জন্য V ব্যবহার করতে পারি?** V-তে লেখা veb অ্যাপ, টার্মিনাল UI, গ্রাফিক্স প্রোগ্রাম এবং অপারেটিং সিস্টেম কম্পোনেন্ট আছে। যা এখনো নেই তা হল একটি গভীর প্যাকেজ ইকোসিস্টেম: স্ট্যান্ডার্ড লাইব্রেরি অনেকটা কভার করে, আর VPM ছোট, তাই যা সাধারণত ইনস্টল করতেন সেই কোডের জন্য সময় বরাদ্দ রাখুন।
 
-**How long does this book take?** The documentation for V is designed to be
-read in a weekend; this book goes further, with more examples and the reasoning
-behind them. Reading and running every chapter is a few evenings of work, not a
-few hours.
+**এই বইটি পড়তে কত সময় লাগে?** V-এর ডকুমেন্টেশন এক সপ্তাহান্তে পড়ার জন্য ডিজাইন করা; এই বই আরও দূরে যায়, বেশি উদাহরণ আর তাদের পেছনের যুক্তিসহ। প্রতিটি অধ্যায় পড়ে চালাতে কয়েকটি সন্ধ্যা লাগবে, কয়েক ঘণ্টা নয়।

@@ -1,151 +1,52 @@
 # فصل ۳: مفاهیم رایج
 
-این فصل مفاهیم رایج برنامه‌نویسی در V را پوشش می‌دهد: متغیرها، انواع داده، توابع، کامنت‌ها و کنترل جریان.
+این هسته زبان است: مفاهیمی که هر برنامه V از آن‌ها استفاده می‌کند. هر بخش یک صفحه کامل است، بنابراین می‌توانید فصل را به ترتیب بخوانید یا به یک موضوع بپرید.
 
-## متغیرها و تغییرپذیری
+## چه چیزی یاد می‌گیرید
 
-در V، متغیرها به صورت پیش‌فرض غیرقابل تغییر هستند. از `mut` برای قابل تغییر کردن آن‌ها استفاده کنید:
+- [متغیرها و تغییرپذیری](ch03-01-variables.md) - `:=`، `mut`، قواعد سایه‌اندازی، ثابت‌ها.
+- [انواع داده](ch03-02-data-types.md) - اعداد صحیح، اعشاری، بولی، رشته‌ها، rune ها، تبدیل‌ها.
+- [توابع](ch03-03-functions.md) - پارامترها، مقادیر بازگشتی، variadic ها، توابع به عنوان مقدار.
+- [کامنت‌ها](ch03-04-comments.md) - کامنت‌های خطی و بلوکی.
+- [کنترل جریان](ch03-05-control-flow.md) - `if`، `for`، `match`.
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## یک پیش‌نمایش
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## انواع داده
-
-V یک سیستم نوع غنی دارد:
+همه چیز این فصل در یک برنامه کوتاه ظاهر می‌شود: یک تابع، یک حلقه، یک شرط و درون‌یابی رشته.
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## توابع
-
-توابع با `fn` تعریف می‌شوند:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## کامنت‌ها
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## کنترل جریان
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### حلقه For
+## چگونه این فصل را بخوانیم
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **تازه‌کار در V:** صفحه‌ها را به ترتیب بخوانید. اگر بخش *عمیق‌تر* سنگین به نظر رسید، قبل از آن بایستید و بعداً برگردید.
+- **دنبال چیزی می‌گردید:** هر صفحه با جدول‌های مرجع و یک جدول اشتباهات تمام می‌شود - مستقیم به آن‌ها بپرید.
+- **پیشرفته:** بخش‌های *عمیق‌تر* رفتار کامپایلر، موارد خاص و کارایی را پوشش می‌دهند.
 
 ## خلاصه
 
-در این فصل، درباره متغیرها، انواع داده، توابع، کامنت‌ها و کنترل جریان در V یاد گرفتید. در فصل بعد، به مالکیت و مدیریت حافظه می‌پردازیم.
+پس از این فصل می‌توانید برنامه‌های کوچک V را بخوانید و بنویسید. فصل بعد توضیح می‌دهد که با حافظه آن‌ها چه می‌شود.
+
+## بعدی
+
+[فصل ۴: مالکیت و حافظه](ch04-ownership-and-memory.md)

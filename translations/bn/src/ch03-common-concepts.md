@@ -1,151 +1,53 @@
 # অধ্যায় 3: সাধারণ ধারণা
 
-এই অধ্যায়ে V-এর সাধারণ প্রোগ্রামিং ধারণা আলোচনা করা হয়েছে: ভেরিয়েবল, ডেটা টাইপ, ফাংশন, কমেন্ট এবং কন্ট্রোল ফ্লো।
+এটি ভাষার মূল অংশ: প্রতিটি V প্রোগ্রাম যে ধারণাগুলো ব্যবহার করে। প্রতিটি অংশ একটি পূর্ণ পৃষ্ঠা, তাই অধ্যায়টি ক্রমে পড়তে পারেন বা সরাসরি কোনো বিষয়ে ঝাঁপ দিতে পারেন।
 
-## ভেরিয়েবল এবং মিউটেবিলিটি
+## যা শিখবেন
 
-V-এ ভেরিয়েবল ডিফল্টভাবে অপরিবর্তনীয়। মিউটেবল করতে `mut` ব্যবহার করুন:
+- [ভেরিয়েবল এবং মিউটেবিলিটি](ch03-01-variables.md) - `:=`, `mut`, শ্যাডোয়িং নিয়ম, কনস্ট্যান্ট।
+- [ডেটা টাইপ](ch03-02-data-types.md) - ইন্টিজার, ফ্লোট, বুলিয়ান, স্ট্রিং, rune, রূপান্তর।
+- [ফাংশন](ch03-03-functions.md) - প্যারামিটার, রিটার্ন ভ্যালু, ভ্যারিয়াডিক, মান হিসেবে ফাংশন।
+- [কমেন্ট](ch03-04-comments.md) - লাইন ও ব্লক কমেন্ট।
+- [কন্ট্রোল ফ্লো](ch03-05-control-flow.md) - `if`, `for`, `match`।
 
-```v
-fn main() {
-    name := 'V'
-    // name = 'Go'  // Error: name is immutable
+## একটু আভাস
 
-    mut count := 0
-    count = 1  // OK: count is mutable
-    count++
-    println(count)
-}
-```
-```output
-2
-```
-
-## ডেটা টাইপ
-
-V-তে একটি সমৃদ্ধ টাইপ সিস্টেম আছে:
+এই অধ্যায়ের সবকিছুই একটি ছোট প্রোগ্রামে আসে: একটি ফাংশন, একটি লুপ, একটি
+শর্ত আর স্ট্রিং ইন্টারপোলেশন।
 
 ```v
-fn main() {
-    // Integers
-    a := 42        // int
-    b := i64(100)  // 64-bit integer
-    c := u8(255)   // unsigned 8-bit
-
-    // Floats
-    pi := 3.14     // f64
-    e := f32(2.71) // 32-bit float
-
-    // Other types
-    name := 'V'    // string
-    is_ok := true  // bool
-    letter := `A`  // rune (single character)
-
-    println('${a} ${b} ${c}')
-    println('${pi} ${e}')
-    println('${name} ${is_ok} ${letter}')
-}
-```
-```output
-42 100 255
-3.14 2.71
-V true A
-```
-
-## ফাংশন
-
-ফাংশন `fn` দিয়ে ঘোষণা করা হয়:
-
-```v
-fn add(a int, b int) int {
-    return a + b
-}
-
-fn greet(name string) {
-    println('Hello, ${name}!')
+fn classify(n int) string {
+    if n < 0 {
+        return 'negative'
+    }
+    if n == 0 {
+        return 'zero'
+    }
+    return 'positive'
 }
 
 fn main() {
-    result := add(2, 3)
-    println(result)
-    greet('World')
-}
-```
-```output
-5
-Hello, World!
-```
-
-## কমেন্ট
-
-```v
-// This is a line comment
-
-/* This is a
-   block comment */
-```
-
-## কন্ট্রোল ফ্লো
-
-### If
-
-```v
-fn main() {
-    age := 25
-    if age >= 18 {
-        println('Adult')
-    } else {
-        println('Minor')
+    for n in [-1, 0, 1] {
+        println('${n}: ${classify(n)}')
     }
 }
 ```
 ```output
-Adult
+-1: negative
+0: zero
+1: positive
 ```
 
-### For লুপ
+## এই অধ্যায় কীভাবে পড়বেন
 
-```v
-fn main() {
-    // Loop over an array
-    fruits := ['apple', 'banana', 'cherry']
-    for fruit in fruits {
-        println(fruit)
-    }
-
-    // Range loop
-    for i in 0 .. 5 {
-        println(i)
-    }
-}
-```
-```output
-apple
-banana
-cherry
-0
-1
-2
-3
-4
-```
-
-### Match
-
-```v
-fn main() {
-    color := 'blue'
-    match color {
-        'red' { println('Red!') }
-        'blue' { println('Blue!') }
-        else { println('Other color') }
-    }
-}
-```
-```output
-Blue!
-```
+- **V-তে নতুন:** পৃষ্ঠাগুলো ক্রমে পড়ুন। *আরও গভীরে* অংশ কঠিন লাগলে তার আগে থামুন আর পরে ফিরে আসুন।
+- **কিছু খুঁজছেন:** প্রতিটি পৃষ্ঠা রেফারেন্স টেবিল আর একটি ভুলের টেবিল দিয়ে শেষ হয় - সোজা সেগুলোতে ঝাঁপ দিন।
+- **অ্যাডভান্সড:** *আরও গভীরে* অংশগুলো কম্পাইলারের আচরণ, এজ কেস আর পারফরম্যান্স কভার করে।
 
 ## সারসংক্ষেপ
 
-এই অধ্যায়ে আপনি V-এর ভেরিয়েবল, ডেটা টাইপ, ফাংশন, কমেন্ট এবং কন্ট্রোল ফ্লো সম্পর্কে শিখেছেন। পরবর্তী অধ্যায়ে আমরা ওনারশিপ এবং মেমোরি ম্যানেজমেন্ট শিখব।
+এই অধ্যায়ের পরে আপনি ছোট V প্রোগ্রাম পড়তে ও লিখতে পারবেন। পরের অধ্যায় ব্যাখ্যা করে তাদের মেমোরির কী হয়।
+
+## পরবর্তী
+
+[অধ্যায় 4: ওনারশিপ এবং মেমোরি](ch04-ownership-and-memory.md)

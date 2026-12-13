@@ -1,60 +1,168 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM ثبت بسته V است و ابزارهایی که با آن صحبت می‌کنند همراه کامپایلر می‌آیند. چیز دیگری برای نصب نیست: `v install`، `v search`، `v update` و بقیه زیردستورهای `v` هستند. یک بسته فقط یک ماژول است، بنابراین استفاده از آن دقیقاً شبیه ایمپورت یک ماژول کتابخانه استاندارد به نظر می‌رسد.
 
-## Installing a module
+## مبانی
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### نصب
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+بسته در VMODULES دانلود می‌شود - پوشه ماژول سراسری. `v env` را اجرا کنید تا ببینید دقیقاً کجاست؛ روی ویندوز زیر پروفایل کاربری شماست (`...\.vmodules`) و متغیر محیطی `VMODULES` آن را بازنویسی می‌کند.
+
+پس از نصب، ماژول را با نام ایمپورت کنید:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+هیچ مسیری در سورس ظاهر نمی‌شود. V نام را از طریق مسیر جستجوی ماژول حل می‌کند: اول پوشه پروژه، سپس `vlib`، سپس VMODULES.
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### جستجو
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` از ثبت پرس‌وجو می‌کند و بسته‌های منطبق را چاپ می‌کند. فهرست مدام تغییر می‌کند، پس پیش از نصب جستجو کنید به جای اعتماد به نامی که به یاد دارید.
+
+### مدیریت آنچه نصب شده است
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` و `v remove` وقتی داخل یک پروژه اجرا شوند `v.mod.lock` پروژه را هم بازنویسی می‌کنند، تا فایل قفل با آنچه نصب شده سازگار بماند.
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### وابستگی‌ها در v.mod
+
+یک پروژه آنچه لازم دارد را در `v.mod` ثبت می‌کند:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+با بسته‌های فهرست‌شده در آنجا، `v install` بدون آرگومان همه را نصب می‌کند:
+
+```bash
+v install
+```
+
+کامیت‌های حل‌شده در `v.mod.lock`، کنار `v.mod` ثبت می‌شوند. وقتی می‌خواهید هر checkout پروژه با همان نسخه‌های وابستگی ساخته شود، فایل قفل را کامیت کنید.
+
+## عمیق‌تر
+
+### نصب‌های محلی
+
+`v install --local` بسته را به جای VMODULES در پوشه ماژول خود پروژه - همان‌جا که `v.mod` هست - می‌گذارد:
+
+```bash
+v install --local PACKAGE
+```
+
+این پروژه را خودکفا نگه می‌دارد و وابستگی را بخشی از checkout می‌کند. `--locked` از حل وابستگی به شکلی متفاوت از `v.mod.lock` امتناع می‌کند، که معمولاً چیزی است که CI می‌خواهد.
+
+### لینک کردن ماژولی که رویش کار می‌کنید
+
+ماژولی که ویرایش می‌کنید نصب نمی‌شود - لینک می‌شود. `v link` پروژه جاری را با استفاده از فیلد `name` در `v.mod` آن به VMODULES سیم‌لینک می‌کند:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+این گردش کار توسعه همزمان یک کتابخانه و یک مصرف‌کننده است: کتابخانه را ویرایش کن، مصرف‌کننده را اجرا کن، تغییر را فوراً ببین.
 
-## Next
+### چرا این ماژول اینجاست؟
 
-[Chapter 8: Collections](ch08-collections.md)
+دو دستور به پرسش‌های مشابه از منابع متفاوت پاسخ می‌دهند:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` دستورهای واقعی `import` را می‌خواند، پس ساخت را توضیح می‌دهد. `v why` مانیفست‌های `v.mod` را می‌خواند، هرگز به شبکه دست نمی‌زند، و وابستگی‌های اعلان‌شده را توضیح می‌دهد - از جمله آنهایی که دیگر هیچ‌چیز ایمپورتشان نمی‌کند.
+
+### بازه‌های نسخه و منابع دیگر
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+بازه‌ها تگ‌هایی را انتخاب می‌کنند که هر نیازمندی را برآورده کنند و در صورت لزوم بین انتشارها عقب‌گرد می‌کنند. یک حل ناموفق زنجیره‌های نیازمندی را پیش از تغییر چیزی در نصب‌شده‌ها چاپ می‌کند.
+
+### اجرای ابزارها
+
+یک بسته می‌تواند برنامه باشد نه کتابخانه:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` نام را همان‌طور که یک ایمپورت حل می‌کند حل می‌کند، پس همان قواعد جستجو اعمال می‌شوند. کد را از مسیر جستجوی ماژول می‌سازد و اجرا می‌کند - همان اعتمادی که هنگام نصب یک بسته از قبل به آن دارید.
+
+## اشتباهات رایج
+
+| اشتباه | چه اتفاقی می‌افتد | اصلاح |
+|---|---|---|
+| ایمپورت ماژولی که نصب نشده | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| ویرایش مستقیم فایل‌ها در VMODULES | تغییراتتان در به‌روزرسانی بعدی ناپدید می‌شوند و در کنترل نسخه نیستند | در یک پوشه توسعه دهید و آن را `v link` کنید |
+| فراموش کردن فهرست یک وابستگی در `v.mod` | ماشین دیگر نمی‌تواند ساخت را بازتولید کند | آن را به `dependencies` اضافه و `v.mod.lock` را کامیت کنید |
+| انتظار اینکه `v why` ایمپورت‌ها را بخواند | فقط مانیفست‌های `v.mod` را می‌خواند | از `v mod why` استفاده کنید |
+| اجرای `v update` داخل پروژه و نادیده گرفتن تفاوت قفل | `v.mod.lock` با به‌روزرسانی تغییر می‌کند | تغییر قفل را مرور و کامیت کنید |
+| فرض اینکه نام یک بسته آزاد است | ثبت تغییر می‌کند؛ ممکن است نامی گرفته شده باشد | اول `v search` |
+
+## مرجع
+
+| دستور | هدف |
+|---|---|
+| `v install PACKAGE` | نصب یک بسته در VMODULES |
+| `v install` | نصب همه چیز در `v.mod` |
+| `v install --local PACKAGE` | نصب در پوشه پروژه |
+| `v search TERM` | جستجو در VPM |
+| `v list` | فهرست بسته‌های نصب‌شده |
+| `v outdated` | فهرست بسته‌های دارای به‌روزرسانی |
+| `v show PACKAGE` | نمایش جزئیات یک بسته |
+| `v update [PACKAGE]` | به‌روزرسانی یکی یا همه |
+| `v upgrade` | ارتقای همه ماژول‌های قدیمی |
+| `v remove [PACKAGE]` | حذف یکی یا همه |
+| `v link` / `v unlink` | افزودن / حذف پروژه جاری در VMODULES |
+| `v mod why MODULE` | نمایش زنجیره ایمپورت یک ماژول |
+| `v why` | نمایش گراف وابستگی `v.mod` |
+| `v tool [NAME]` | فهرست یا اجرای ماژول‌های ابزار |
+| `v env` | چاپ VMODULES، VROOT و مسیرهای مرتبط |
+
+## تمرین‌ها
+
+1. `v search` را برای موضوعی که برایتان مهم است اجرا کنید، بسته‌ای نصب و در پروژه‌ای موقت ایمپورتش کنید.
+2. یک وابستگی به `v.mod` اضافه کنید، سپس `v install` بدون آرگومان را اجرا و بررسی کنید `v.mod.lock` ظاهر می‌شود.
+3. یک ماژول کوچک بسازید، با `v link` آن را در VMODULES لینک کنید، از پروژه دومی استفاده‌اش کنید، سپس `v unlink` کنید و شکست ایمپورت را ببینید.
+
+## بعدی
+
+[فصل ۸: مجموعه‌ها](ch08-collections.md)

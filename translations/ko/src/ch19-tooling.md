@@ -1,84 +1,218 @@
-# Chapter 19: Tooling
+# Chapter 19: 도구
 
-The `v` command is a toolchain, not just a compiler. This chapter covers the commands you will actually reach for, and what each one prints.
+`v` 명령은 컴파일러만이 아니라 툴체인입니다. 이 장은 실제로 손이 가는 명령들, 각각이 하는 일, 그리고 무엇을 출력하는지를 다룹니다.
 
-## v fmt
+## 기초
 
-Formats V source code. `v fmt` writes the formatted source to standard output, so `-w` is what changes the file:
+### v fmt
+
+V 소스를 포맷합니다. `v fmt`는 포맷된 소스를 표준 출력에 쓰므로, 파일을 바꾸는 것은 `-w`입니다:
 
 ```bash
 v fmt -w .                  # every V file here and below
 v fmt -w main.v             # one file
 cat main.v | v fmt          # from stdin, to stdout
 v fmt -diff main.v          # show what would change
+v fmt -l .                  # list the files that need formatting
 v fmt -verify .             # check without writing: the CI form
 ```
 
-`-verify` and `-c` both check, `-c` being the quicker of the two. `-w` is what you want on save. To leave a block of code exactly as written, wrap it in `// vfmt off` and `// vfmt on`.
+`-verify`와 `-c` 모두 검사하며, `-c`가 더 빠르고 `-verify`가 더 정확합니다. 저장할 때 원하는 것은 `-w`입니다. 코드 블록을 쓴 그대로 두려면 `// vfmt off`와 `// vfmt on`으로 감싸세요.
 
-## v vet
+기본적으로 `v fmt`는 제거된 `json` 모듈을 `json2`로 마이그레이션하기도 합니다; 임포트를 그대로 두려면 `-no-migrate-json2`를 넘기세요.
 
-Reports suspicious code constructs: a shadowed variable, an unused result, unreachable code.
+### v vet
 
-```bash
-v vet .
-```
-
-`v vet` is about correctness, not shape — run it before `v test`.
-
-## v doc
-
-Generates the documentation of a module from its doc comments. A module is named rather than pointed at:
+의심스러운 코드 구성을 보고합니다. 컴파일이 아니라 정확성과 모양에 관한 것이므로, `v test` 전에 실행하세요:
 
 ```bash
-v doc strings
-v doc -o docs/ strings
+v vet .                     # report on the whole project
+v vet -W .                  # exit 1 even for warnings: use it in CI
+v vet -F .                  # also flag empty and very long functions
+v vet -I .                  # suggest functions that could be inlined
+v vet -r .                  # find repeated pieces of code
 ```
 
-`v vlib-docs` renders the documentation of every standard library module at once.
+공백 들여쓰기 같은 스타일 실수도 표시하므로, 아직 `v fmt`를 거치지 않은 파일에 대한 값싼 두 번째 눈이 됩니다.
 
-## v test
+### v test
 
-Runs the `_test.v` files of a directory or a file:
+디렉터리나 파일의 `_test.v` 파일들을 실행합니다:
 
 ```bash
 v test .
 v test mymodule/mymodule_test.v
 ```
 
-### Running a specific test
+`test_` 함수들은 자동으로 호출되고, 그 안의 `assert`는 실패를 위치와 함께 기록합니다.
 
-`-run-only` takes a glob pattern, and only the `test_` functions that match run. A file with no matching function is skipped:
+#### 특정 테스트 실행
+
+`-run-only`는 글롭 패턴을 받고, 맞는 `test_` 함수만 실행합니다. 맞는 함수가 없는 파일은 건너뜁니다:
 
 ```bash
 v test . -run-only test_parse*
 v test . -run-only test_foo,test_bar
 ```
 
-### More test options
+글롭은 `*`와 `?`를 지원합니다 - 정규식이 아닙니다. 패턴의 오타는 아무것도 맞지 않고, V는 여전히 성공을 보고하므로, 총계를 확인하세요.
+
+#### 더 많은 테스트 옵션
 
 ```bash
 v -stats test .             # per-test timing and assertion counts
-v test . -test-runner tap   # machine readable output
 VTEST_ONLY=strings v test . # only test files whose path contains "strings"
 ```
 
-## Profiling
+### v doc
 
-Profiling is a build flag rather than a command. `v -profile` instruments the program, writes a profile when it exits, and `-prof` is the shorter spelling:
+문서 주석에서 모듈의 문서를 생성합니다. 모듈은 가리키는 것이 아니라 이름으로 지정합니다:
+
+```bash
+v doc strings
+v doc os File
+v doc -o docs/ strings
+v doc -f markdown -o stdout strings
+```
+
+`v vlib-docs`는 모든 표준 라이브러리 모듈의 문서를 한 번에 렌더링합니다. `-all`은 비공개 선언도 포함하고, `-os cross`는 모든 플랫폼의 심볼을 문서화하며, `-check-examples`는 문서 주석의 예제를 실행하지 않고 컴파일합니다.
+
+## 더 깊이 들어가기
+
+### 컴파일러를 통해 코드 읽기
+
+세 명령이 모든 파일을 읽지 않고도 코드베이스에 대한 질문에 답합니다:
+
+```bash
+v ast -p site/main.v        # the AST of one file as JSON
+v where fn main -mod main   # where a symbol is declared
+v mod why veb               # which import chain pulls in a module
+```
+
+`-p` 없는 `v ast`는 출력 대신 `site/main.json`을 씁니다. `v where`는 종류(`fn`, `struct`, `method`, `enum`, `const`, ...)와 이름을 받고, `-mod main`이 프로젝트로 제한하지 않는 한 vlib도 검색합니다. `v mod why`는 프로젝트에서 질문한 모듈까지 한 줄에 하나의 모듈을 출력합니다; 아무것도 임포트하지 않는 모듈이면 그렇다고 말해 주며, 그 경우가 조치할 가치가 있는 경우입니다.
+
+### 커버리지
+
+커버리지는 두 단계입니다: `-coverage`로 컴파일하고, 실행한 뒤, 카운터를 읽습니다.
+
+```bash
+v -coverage vcov/ test .    # record what the run entered
+v cover vcov/               # a report per file
+v cover vcov/ -H            # the hottest lines
+v cover vcov/ --uncovered   # functions no run entered
+v cover vcov/ --lcov out.info   # the format CI tools read
+```
+
+실행 사이에 커버리지 디렉터리를 지우세요: 카운터가 덧붙여지므로, 낡은 디렉터리는 더 이상 존재하지 않는 커버리지를 보고합니다. 리플렉션으로만 도달하는 함수가 컴파일되고 계수되도록 `-no-skip-unused`가 때때로 필요합니다.
+
+### 컴파일러 에러 줄이기
+
+`v reduce`는 실패하는 프로그램을 에러를 여전히 재현하는 가장 작은 소스로 최소화합니다:
+
+```bash
+v reduce -m 'unknown function' bad.v
+```
+
+`-m`이 없으면 C 컴파일 에러만 찾으므로, 검사기 에러는 그 텍스트를 넘겨야 합니다. 결과는 현재 폴더의 `rpdc_<file>.v`에 떨어집니다. GitHub에 미리 채워진 이슈를 여는 `v bug`와 함께 쓰세요, 그러면 보고서가 편집하던 파일 대신 최소 재현자를 담습니다.
+
+### 프로젝트 위생
+
+```bash
+v missdoc src/             # public functions with no documentation comment
+v missdoc -p src/          # include private functions
+v check-md README.md       # are the ```v blocks in this markdown correct?
+v bump --patch             # bump the version in v.mod (--minor, --major)
+v git-fmt-hook status      # is the pre-commit format hook installed?
+v git-fmt-hook install     # install it
+```
+
+`v missdoc --verify`는 문서가 빠졌을 때 0이 아닌 코드로 종료하며, CI 형태가 그것입니다. `v check-md`는 마크다운 파일의 V 예제를 컴파일하고 - 이 책의 `tools/code_check.vsh`와 같은 아이디어입니다 - 깨졌거나 포맷되지 않은 블록을 보고합니다. `v bump`는 `v.mod`(또는 지정한 파일들)에서 버전처럼 보이는 첫 줄을 찾아 증가시킵니다.
+
+### 파일 임베드
+
+`v bin2v`는 임의의 파일을 V 상수로 바꾸므로, 프로그램이 이미지와 폰트를 디스크에서 읽는 대신 품을 수 있습니다:
+
+```bash
+v bin2v -m main -w assets.v logo.png font.ttf
+```
+
+생성된 파일은 `logo_png`와 `logo_png_len`을 담습니다(비공개 상수이므로, 그것들을 쓰는 모듈로 생성하세요). `-w`가 없으면 소스가 stdout으로 갑니다. 파일 하나라면 `$embed_file('logo.png')`가 컴파일 시점에 같은 일을 합니다.
+
+### 시간 재기와 반복
+
+```bash
+v time CMD              # how long CMD took, and its exit code
+v repeat -r 5 "v version"   # repeat and collect statistics
+v retry CMD             # rerun until it succeeds (10 retries, 15 minutes)
+```
+
+두 명령 중 어느 것이 실제로 더 싼지 궁금할 때 `v time`이 답입니다. `v repeat`는 명령을 여러 번 실행하고 평균과 분산을 보고하며, CI를 위해 `-w` 워밍업 실행, `-s` 시리즈, `-m`/`-f` 회귀 한계가 있습니다. `v retry`는 불안정한 네트워크 호출이나 사용 중인 포트를 위한 것입니다; `-r`과 `-t`가 한계를 바꾸고, 명령 앞의 `--`가 명령 자체의 플래그를 V의 파서에서 떼어 냅니다.
+
+### 코딩 에이전트와 대화하기: v mcp
+
+V는 컴파일러 자체를 도구로 노출하는 Model Context Protocol 서버를 함께 배포합니다:
+
+```bash
+v mcp tools                     # what it offers, and exit
+v mcp serve                     # serve over stdio
+v mcp install opencode          # write the client configuration
+```
+
+이 도구들은 컴파일러만이 답할 수 있는 질문에 답합니다: 파일이 무엇을 선언하는지(`v_symbols`), 심볼이 어디서 쓰이는지(`v_references`), 코드가 타입 검사를 통과하는지(`v_check`), 표준 라이브러리 함수의 시그니처가 무엇인지(`v_stdlib_doc`), 그리고 포매터, 이름 바꾸기, 가드된 편집 도구들. `v mcp serve --read-only`는 쓰기 도구를 하나도 등록하지 않고, `v mcp install --print`는 항목을 쓰지 않고 보여 줍니다. 아는 클라이언트: opencode, claude-code, cursor, vscode, zed, gemini.
+
+### 컴파일러에 포함된 스킬
+
+컴파일러에는 에이전트 스킬 - 흔한 작업을 위한 짧은 지침 집합 - 도 들어 있습니다:
+
+```bash
+v skills list              # what is bundled and what is installed
+v skills add v-tools       # install one for this project
+v skills update            # refresh installed skills
+v skills remove v-tools    # uninstall one
+```
+
+### 빌드 검사하기
+
+`-check`는 빌드 플래그입니다: 바이너리를 만들지 않고 모든 함수를 스캔, 파싱, 검사합니다.
+
+```bash
+v -check .          # the whole project
+v -check main.v     # one file
+```
+
+"이게 아직 컴파일되나"에 대한 빠른 답이고, 에디터가 저장할 때 실행하는 것입니다. C 컴파일이나 링크 단계에서만 나타나는 에러는 잡지 못합니다 - 그건 실제 빌드가 필요합니다.
+
+### 크로스 컴파일
+
+V는 한 기계에서 다른 운영체제와 아키텍처를 위한 코드를 컴파일할 수 있습니다:
+
+```bash
+v -os windows main.v
+v -os linux main.v
+v -os macos main.v
+v -os linux -arch amd64 main.v
+v -os linux -arch arm64 main.v
+```
+
+프로덕션 빌드와 릴리스 파이프라인은
+[크로스 컴파일과 배포](ch21-cross-compilation-and-deployment.md)에서 다룹니다.
+
+### 프로파일링
+
+프로파일링은 명령이 아니라 빌드 플래그입니다. `-profile`은 프로그램에 계측을 넣고, 종료할 때 프로파일을 쓰며, `-prof`는 더 짧은 표기입니다:
 
 ```bash
 v -profile profile.txt run main.v   # write the report to profile.txt
 v -prof run main.v                  # print the report to standard output
 ```
 
-The report has five columns: call count, total time, exclusive time, average time, and the function name. The exclusive time column is what shows where the program actually spends its time, and it is the one to sort on:
+보고서는 다섯 열입니다: 호출 횟수, 총 시간, 독점 시간, 평균 시간, 함수 이름. 프로그램이 실제로 어디에 시간을 쓰는지 보여 주는 것은 독점 시간 열이고, 정렬 기준은 그것입니다:
 
 ```bash
 sort -n -k3 profile.txt | tail
 ```
 
-Useful companions:
+유용한 동반자들:
 
 ```bash
 v -profile-fns println,main -profile run main.v   # only these functions and what they call
@@ -86,99 +220,116 @@ v -profile-no-inline -profile profile.txt run main.v   # leave @[inline] out of 
 v -d no_profile_startup -profile - run main.v     # leave module init out of the report
 ```
 
-For a quick measurement, a stopwatch inside the program is often enough — [Performance and Benchmarking](ch22-performance-and-benchmarking.md) has the pattern.
+빠른 측정에는 프로그램 안의 스톱워치로 충분할 때가 많습니다 -
+[성능과 벤치마킹](ch22-performance-and-benchmarking.md)에 그 패턴이 있습니다.
 
-## Checking a build
+### 진단: v doctor와 v env
 
-`-check` is a build flag too: it scans, parses and checks every function without producing a binary.
-
-```bash
-v -check .          # the whole project
-v -check main.v     # one file
-```
-
-It is the fast answer to "does this still compile", and it is what an editor runs on save.
-
-## Cross-compilation
-
-V can compile code for other operating systems and architectures from one machine:
-
-```bash
-v -os windows main.v
-v -os linux main.v
-v -os macos main.v
-```
-
-### Specifying architecture
-
-```bash
-v -os linux -arch amd64 main.v
-v -os linux -arch arm64 main.v
-```
-
-[Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md) covers production builds and the release pipeline.
-
-## v doctor
-
-Prints the details a bug report needs: the compiler version, the git state, the environment, and the C toolchain it found.
+`v doctor`는 버그 보고서에 필요한 세부 정보를 출력합니다: 컴파일러 버전, git 상태, 환경, 그리고 찾은 C 툴체인. `v` 실행 파일에 속하지 않는 `vlib`나, V가 빌드된 커밋에 있지 않은 체크아웃도 표시합니다.
 
 ```bash
 v doctor
 ```
 
-`v env` prints the settings the compiler uses, one per line, with the value V would fall back to when a variable is not set — `VEXE`, `VROOT`, `VOS`, `VARCH`, `VMODULES`, `VTMP`. One name gives just its value, which is what a shell substitution wants:
+`v env`는 컴파일러가 쓰는 설정을 한 줄에 하나씩, 변수가 설정되지 않았을 때 V가 대신 쓸 값과 함께 출력합니다 - `VEXE`, `VROOT`, `VOS`, `VARCH`, `VMODULES`, `VTMP`. 이름 하나를 주면 그 값만 나오고, 셸 치환이 원하는 것이 그것입니다. `-json`은 전부를 하나의 객체로 줍니다:
 
 ```bash
 v env
 v env VMODULES
+v env -json
 ```
 
-## v up
+### 최신 유지: v up과 v clean
 
-Updates the V compiler to the latest version, and refreshes the bundled TCC binaries. It reuses the existing PATH, so nothing has to be set up again afterwards:
+`v up`은 GitHub에서 V 컴파일러를 업데이트하고, 포함된 TinyCC의 업데이트를 확인하며, 무언가 바뀌면 낡은 캐시를 지웁니다:
 
 ```bash
 v up
 v up -prod      # build the updated compiler with optimizations
 ```
 
-## v clean
-
-A build leaves its executable next to the sources, named after them. `v clean` removes exactly that name, and nothing else:
+빌드는 실행 파일을 소스 옆에, 소스 이름을 따라 남깁니다. `v clean`은 정확히 그 이름만 지우고 다른 것은 건드리지 않습니다:
 
 ```bash
 v clean .                # remove the binary a `v .` build would write
 v clean -n .             # show what it would do
 ```
 
-## v install and friends
+## 패키지와 도구
 
-Modules are installed from [VPM](https://vpm.url4e.com) into `~/.vmodules`:
+모듈은 [VPM](https://vpm.url4e.com)에서 `~/.vmodules`로 설치됩니다:
 
 ```bash
 v install mymodule
-v install --path ~/.vmodules mymodule   # a different location
-v list                                    # what is installed
-v outdated                                # what has an update
-v update mymodule                         # update one
-v upgrade                                 # update everything
-v remove mymodule                         # uninstall
-v search mymodule                         # search the registry
-v show mymodule                           # details of a published module
-v mod why mymodule                        # why a module is in the build graph
+v install --local mymodule              # into the project instead
+v list                                  # what is installed
+v outdated                              # what has an update
+v update mymodule                       # update one
+v upgrade                               # update everything
+v remove mymodule                       # uninstall
+v search mymodule                       # search the registry
+v show mymodule                         # details of a published module
+v mod why mymodule                      # why a module is in the build graph
 ```
 
-`v link` symlinks the current project into `~/.vmodules`, which is how you develop a module and use it at the same time. `v unlink` undoes it.
+프로젝트를 위해 해석된 의존성은 `v.mod.lock`에 기록되고, `v install --locked`는 그것들을 다르게 해석하는 것을 거부합니다.
 
-## v tool
+`v link`는 현재 프로젝트를 `~/.vmodules`에 심볼릭 링크하며, 모듈을 개발하면서 동시에 사용하는 방법입니다. `v unlink`가 그것을 되돌립니다.
 
-`v tool NAME` builds and runs a tool module by name, the way an import would resolve it — no path to remember:
+`v tool NAME`은 임포트가 해석하듯 이름으로 도구 모듈을 빌드하고 실행합니다 - 기억할 경로가 없습니다:
 
 ```bash
 v tool greet        # run ~/.vmodules/greet, or a checkout beside the project
 v tool              # list the tool modules V can see
 ```
 
-## Summary
+## 흔한 실수
 
-In this chapter, you learned the toolchain around the compiler: `v fmt` and `v vet` for a clean tree, `v doc` for documentation, `v test` with `-run-only` for a subset, `v -profile` for a profile and `sort -n -k3` to read it, `v -check` for a fast compile, `-os`/`-arch` for cross-compilation, `v doctor` and `v env` for diagnosis, `v up` for updates, and `v clean` for the binaries a build leaves behind. In the next chapter, we'll build a final project.
+| 실수 | 무슨 일이 일어나는가 | 해결 |
+|---|---|---|
+| `v fmt`를 실행하고 파일이 바뀌길 기대 | 포맷된 소스가 출력됨 | `v fmt -w` 사용 |
+| `v fmt -c`를 유일한 CI 게이트로 사용 | `-verify`보다 빠르지만 덜 정확 | CI에서는 `-verify` 사용 |
+| `-run-only`의 오타 | 아무것도 맞지 않고, V는 테스트 0개로 성공을 보고 | 패턴과 총계를 확인 |
+| `v -check`가 C 에러를 잡는다 기대 | V 코드만 파싱되고 검사됨 | 실제 빌드도 실행 |
+| CI 파이프라인 안에서 `v up` | 빌드 아래에서 컴파일러를 바꿈 | 버전을 고정 |
+| 버그 보고서에서 `v doctor`를 선택 사항으로 여김 | vlib/컴파일러 불일치 경고를 담고 있음 | 통째로 붙여 넣기 |
+| 스크립트에서 `v watch` 실행 | 계속 실행되며 바뀔 때마다 다시 실행 | 터미널에서 실행 |
+| 커버리지 디렉터리 재사용 | 카운터가 덧붙여져 보고서가 낡음 | 실행 사이에 삭제 |
+
+## 레퍼런스
+
+| 명령 | 답하는 것 |
+|---|---|
+| `v fmt` | 소스가 포맷되었나? (`-w`, `-diff`, `-l`, `-verify`, `-c`) |
+| `v vet` | 의심스러운 것이 있나? (`-W`, `-F`, `-I`, `-r`, `-p`) |
+| `v test` | 테스트가 통과하나? (`-run-only`, `-stats`, `VTEST_ONLY`) |
+| `v doc` | 이 모듈은 무엇을 문서화하나? (`-all`, `-f`, `-o`, `-os cross`) |
+| `v ast` | 이 파일의 모양은? (`-p`로 stdout에 JSON) |
+| `v where` | 이 심볼은 어디에 선언되나? (`-mod`, `-dir`, `-vis`) |
+| `v mod why` | 이 모듈을 임포트하는 것은? |
+| `v reduce` | 여전히 실패하는 가장 작은 소스는? |
+| `v cover` | 테스트 실행이 무엇을 실행했나? (`-H`, `--uncovered`, `--lcov`) |
+| `v missdoc` | 어떤 공개 함수에 문서 주석이 없나? (`-p`, `--verify`) |
+| `v check-md` | 이 Markdown의 V 블록이 컴파일되나? |
+| `v bump` | `v.mod`의 버전을 앞으로 옮기기 (`--patch`, `--minor`, `--major`) |
+| `v bin2v` | 이 파일들을 V 상수로 임베드 |
+| `v time`, `v repeat`, `v retry` | 얼마나 걸리나, 불안정한가? |
+| `v mcp` | 코딩 에이전트가 이 컴파일러와 어떻게 대화하나? (`serve`, `tools`, `install`) |
+| `v skills` | 이 컴파일러는 어떤 에이전트 스킬을 배포하나? (`list`, `add`, `update`) |
+| `v -check` | V 코드가 아직 컴파일되나? |
+| `v -profile` | 프로그램은 어디에 시간을 쓰나? |
+| `v doctor`, `v env` | 이 설치는 무엇을 하고 있나? |
+| `v up`, `v clean` | 컴파일러 업데이트, 빌드 잔여물 제거 |
+| `v install`, `v list`, `v outdated`, `v update`, `v upgrade`, `v remove` | 패키지 관리 |
+| `v link`, `v unlink` | 로컬 체크아웃을 설치된 모듈처럼 사용 |
+| `v tool` | 이름으로 도구 모듈 실행 |
+
+## 연습 문제
+
+1. 프로젝트에서 `v fmt -l .`을 실행하고, 목록에 있는 파일 하나를 `-w`로 포맷한 뒤, 목록에서 사라지는지 확인해 보세요.
+2. `test_` 함수 두 개를 추가하고, 하나를 실패하게 만든 뒤, `-run-only`로 다른 하나만 실행해 보세요.
+3. 작은 프로그램을 `-profile profile.txt`로 컴파일한 뒤, 보고서를 독점 시간으로 정렬하고 가장 느린 함수의 이름을 말해 보세요.
+
+## 다음
+
+[Chapter 20: 최종 프로젝트: 웹 애플리케이션](ch20-final-project.md)

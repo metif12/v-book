@@ -1,102 +1,100 @@
 # Capitolo 4: Ownership e Memoria
 
-V adotta un approccio diverso alla gestione della memoria rispetto a molti linguaggi. Invece della gestione manuale della memoria o della sola garbage collection, V offre più strategie.
+Ogni programma gestisce la memoria: crea valori, li usa, e alla fine
+deve lasciarli andare. I linguaggi differiscono su chi è responsabile di quest'ultimo passo.
+La risposta di V è sicura per impostazione predefinita - un garbage collector - con modi espliciti
+di prendere il controllo quando ti serve.
 
-## Stack e Heap
+Questo capitolo costruisce il modello mentale. Le quattro sezioni vanno più a fondo:
 
-V decide automaticamente se allocare sullo stack o sull'heap:
+- [Stack e Heap](ch04-01-stack-and-heap.md) - dove vivono i valori.
+- [Garbage Collection](ch04-02-garbage-collection.md) - la politica predefinita per liberare memoria.
+- [Autofree](ch04-03-autofree.md) - liberare senza un collector.
+- [Riferimenti](ch04-04-references.md) - come i valori vengono condivisi e cambiati.
 
-```v
-fn main() {
-    // Stack-allocated (small, fixed size)
-    x := 42
-    arr := [1, 2, 3]
+## Il modello in un'immagine
 
-    // Heap-allocated (large, dynamic)
-    mut big := []int{}
-    for i in 0 .. 1000 {
-        big << i
-    }
+Tre domande coprono tutto il capitolo:
 
-    println('${x} ${arr} ${big.len}')
-}
-```
-```output
-42 [1, 2, 3] 1000
-```
+1. **Dove vive un valore?** Sullo stack (veloce, piccolo, liberato al ritorno) o sull'heap (dinamico, condiviso, liberato da una politica).
+2. **Chi libera la memoria dell'heap?** Per impostazione predefinita il garbage collector Boehm. Puoi scegliere invece `-gc none`, `-prealloc` o `-autofree`.
+3. **Chi può cambiare un valore?** Solo una variabile `mut` o un argomento `mut` - e per un campo di struct, solo un campo dichiarato `mut`.
 
-## Garbage Collection
+## Copiare versus condividere
 
-V usa un garbage collector per impostazione predefinita. Non è necessario liberare la memoria manualmente:
+I tipi valore si copiano sull'assegnazione:
 
 ```v
-fn main() {
-    mut names := []string{}
-    for i in 0 .. 100 {
-        names << 'name ${i}'
-    }
-    // Memory is automatically freed when no longer referenced
-    println(names.len)
-}
-```
-```output
-100
-```
-
-## Autofree
-
-V ha una modalità autofree che libera automaticamente la memoria quando le variabili escono dallo scope:
-
-```bash
-v -autofree main.v
-```
-
-```v
-fn process() {
-    mut data := []int{}
-    for i in 0 .. 1000 {
-        data << i
-    }
-    // data is automatically freed here
+struct Point {
+mut:
+    x int
+    y int
 }
 
 fn main() {
-    process()
-    println('done')
+    a := Point{x: 1, y: 2}
+    mut b := a
+    b.x = 99
+    println(a)
+    println(b)
 }
 ```
 ```output
-done
+Point{
+    x: 1
+    y: 2
+}
+Point{
+    x: 99
+    y: 2
+}
 ```
 
-## Riferimenti
+`a` è invariato: `b` è una copia indipendente.
 
-Puoi usare i riferimenti per evitare di copiare grandi quantità di dati:
+Gli array si comportano diversamente - la variabile è un header che punta a un buffer
+condiviso:
 
 ```v
-fn modify(mut arr []int) {
-    arr << 42
-}
-
 fn main() {
-    mut data := [1, 2, 3]
-    modify(mut data)
-    println(data)
+    mut a := [1, 2, 3]
+    mut b := a
+    b[0] = 99
+    println(a)
 }
 ```
 ```output
-[1, 2, 3, 42]
+[99, 2, 3]
 ```
 
-## Modalità di gestione della memoria
+Entrambi stampano `[99, 2, 3]`. Usa `.clone()` quando vuoi un array indipendente.
+[Riferimenti](ch04-04-references.md) spiega i dettagli.
 
-| Modalità | Flag | Descrizione |
-|----------|------|-------------|
-| GC (predefinita) | `-gc boehm` | Garbage collector Boehm |
-| Autofree | `-autofree` | Liberazione automatica della memoria |
-| Nessuna | `-gc none` | Gestione manuale della memoria |
-| Prealloc | `-prealloc` | Allocazione arena |
+## Scegliere una politica di memoria
 
-## Riassunto
+| La tua situazione | Usa |
+|---|---|
+| Un programma ordinario, un server | Il GC predefinito - non fare nulla |
+| Uno strumento o batch job di breve durata | `-gc none` |
+| Lavoro batch monouso, single-threaded | `-prealloc` |
+| Non puoi distribuire un collector | `-autofree` |
+| Intercettare use-after-move a tempo di compilazione | `-ownership` |
+| Vuoi testare le race | Il GC predefinito più `-race` |
 
-In questo capitolo, hai imparato le opzioni di gestione della memoria di V. Nel prossimo capitolo, esploreremo gli struct.
+Le modalità sono confrontate in [Garbage Collection](ch04-02-garbage-collection.md).
+
+## Novità nella 0.5.x
+
+V 0.5.2 ha aggiunto VGC (un collector mark-and-sweep concorrente) e il checker opzionale
+`-ownership` che rifiuta l'uso di un valore dopo che è stato spostato. Entrambi
+sono coperti in [Garbage Collection](ch04-02-garbage-collection.md).
+
+## Riepilogo
+
+Ora conosci la forma della storia della memoria di V: collocazione su stack e heap, un GC per
+impostazione predefinita, modalità manuali opzionali, e `mut` che controlla cosa può cambiare. Nel
+prossimo capitolo guardiamo le struct - il modo principale di raggruppare dati in V.
+
+## Avanti
+
+[Capitolo 5: Struct](ch05-structs.md)

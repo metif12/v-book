@@ -1,34 +1,26 @@
-# Chapter 24: Formal Verification and V
+# Chapter 24: 형식 검증과 V
 
-## What formal verification is
+## 형식 검증이란
 
-Testing shows that a property holds for the cases you tried. Formal
-verification shows that it holds for **every** execution, by reasoning about
-the program as a mathematical object. The usual ingredients are a
-specification (preconditions, postconditions, invariants), a model of the
-program's semantics, and a tool that proves the specification follows - a type
-checker, a model checker, an SMT solver or a proof assistant.
+테스팅은 시도해 본 경우들에서 성질이 성립함을 보여 줍니다. 형식 검증은 프로그램을 수학적 대상으로 다루며 **모든** 실행에서 성립함을 보여 줍니다. 보통의 재료는 명세(사전 조건, 사후 조건, 불변식), 프로그램 의미론의 모델, 그리고 명세가 따라온다는 것을 증명하는 도구 - 타입 검사기, 모델 검사기, SMT 솔버, 증명 보조기 - 입니다.
 
-## Where V stands
+## V의 현재 위치
 
-V has **no formal verifier**: no `requires`/`ensures` contracts, no loop
-invariants, no SMT integration, no proof assistant. What it has is a set of
-checks that eliminate whole classes of bugs at compile time - lightweight
-verification you get without writing a proof:
+V에는 **형식 검증기가 없습니다**: `requires`/`ensures` 계약도, 루프 불변식도, SMT 통합도, 증명 보조기도 없습니다. 있는 것은 컴파일 시점에 통째로 부류를 없애는 검사들의 집합입니다 - 증명을 쓰지 않고 얻는 가벼운 검증:
 
-| Guarantee | Mechanism |
+| 보장 | 메커니즘 |
 |---|---|
-| Every value has a type | Static typing, no implicit conversions |
-| No null dereference | `?T` options |
-| Failures are handled | `!T` results |
-| Closed sets are handled | Sum types and exhaustive `match` |
-| No use after move (opt-in) | `-ownership` |
-| Type-specific code is valid | `$if` with `$compile_error` |
-| Invariants at boundaries | `assert` and tests |
+| 모든 값에 타입이 있음 | 정적 타이핑, 암묵 변환 없음 |
+| null 역참조 없음 | `?T` 옵션 |
+| 실패가 처리됨 | `!T` 결과 |
+| 닫힌 집합이 처리됨 | Sum type과 빠짐없는 `match` |
+| 이동 후 사용 없음 (선택) | `-ownership` |
+| 타입별 코드가 유효함 | `$compile_error`와 `$if` |
+| 경계에서의 불변식 | `assert`와 테스트 |
 
-## Exhaustiveness
+## 빠짐없음
 
-An enum plus `match` makes a missing case a compile error:
+enum과 `match`를 함께 쓰면 빠진 경우가 컴파일 에러가 됩니다:
 
 ```v
 enum Color {
@@ -53,13 +45,11 @@ fn main() {
 red
 ```
 
-Add a fourth variant and this function stops compiling until every `match`
-handles it. That is a proof by construction: the compiler refuses the
-incomplete program.
+네 번째 변형을 추가하면 모든 `match`가 그것을 처리할 때까지 이 함수는 컴파일을 멈춥니다. 그것이 구성에 의한 증명입니다: 컴파일러가 불완전한 프로그램을 거부합니다.
 
-## Options instead of null
+## null 대신 옵션
 
-The type system forces the missing case to be handled:
+타입 시스템이 빠진 경우를 반드시 처리하게 합니다:
 
 ```v
 fn find(items []int, target int) ?int {
@@ -83,12 +73,11 @@ fn main() {
 -1
 ```
 
-There is no way to use the value without deciding what `none` means.
+`none`이 무엇을 뜻하는지 결정하지 않고 그 값을 쓰는 방법은 없습니다.
 
-## Compile-time guards
+## 컴파일 시점 가드
 
-`$if` runs while compiling, and `$compile_error` turns a violated condition
-into a build failure - a simple form of contract on generic code:
+`$if`는 컴파일 중에 실행되고, `$compile_error`는 위반된 조건을 빌드 실패로 바꿉니다 - 제네릭 코드에 대한 간단한 형태의 계약입니다:
 
 ```v
 fn describe[T]() string {
@@ -112,11 +101,9 @@ integer
 string
 ```
 
-## Invariants with assert
+## assert로 만드는 불변식
 
-`assert` states an invariant that must hold where it is written. It is checked
-at run time (and removed in `-prod` builds), so it documents and catches bugs
-at boundaries - it does not prove the invariant.
+`assert`는 작성된 지점에서 반드시 성립해야 하는 불변식을 진술합니다. 런타임에 검사되고(`-prod` 빌드에서는 제거됨), 경계에서 버그를 문서화하고 잡아내지만 - 불변식을 증명하지는 않습니다.
 
 ```v
 fn average(xs []int) int {
@@ -136,10 +123,9 @@ fn main() {
 4
 ```
 
-## Ownership checking
+## 소유권 검사
 
-`v -ownership` is an opt-in static analysis that rejects using a value after it
-has been moved - a use-after-free caught at compile time:
+`v -ownership`은 이동된 뒤의 값 사용을 거부하는 선택적 정적 분석입니다 - 컴파일 시점에 잡히는 use-after-free:
 
 ```v ignore
 fn main() {
@@ -149,47 +135,41 @@ fn main() {
 }
 ```
 
-See [Garbage Collection](ch04-02-garbage-collection.md) for the modes.
+모드에 대해서는 [가비지 컬렉션](ch04-02-garbage-collection.md)을 참조하세요.
 
-## Designing for verification
+## 검증을 염두에 둔 설계
 
-- **Make illegal states unrepresentable.** Prefer a sum type to a struct full
-  of flags that can contradict each other.
-- **Validate at the boundary, then trust the type.** Parse input once into
-  types that cannot be wrong.
-- **Assert what you believe.** An `assert` that never fires is documentation;
-  one that fires is a bug found early.
-- **Test properties, not just examples.** "For every list, sorting twice equals
-  sorting once" catches more than one sample.
-- **Turn on the checkers you have** (`-ownership`, `-race` for concurrency
-  tests).
+- **불법 상태를 표현 불가능하게 만드세요.** 서로 모순될 수 있는 플래그가 가득한 struct보다 sum type을 선호하세요.
+- **경계에서 검증하고, 그다음 타입을 믿으세요.** 입력을 한 번 파싱해 틀릴 수 없는 타입으로 만드세요.
+- **믿는 것을 어서션하세요.** 절대 발화하지 않는 `assert`는 문서이고, 발화하는 것은 일찍 발견한 버그입니다.
+- **예제가 아니라 성질을 테스트하세요.** "모든 목록에 대해, 두 번 정렬하는 것은 한 번 정렬하는 것과 같다"는 표본 하나보다 많이 잡습니다.
+- **가진 검사기를 켜세요** (`-ownership`, 동시성 테스트에는 `-race`).
 
-## What V cannot prove today
+## V가 오늘 증명할 수 없는 것
 
-- Function contracts and loop invariants.
-- The absence of integer overflow - arithmetic wraps silently.
-- Data-race freedom - `-race` detects races at run time, it does not prove
-  their absence.
-- Termination.
+- 함수 계약과 루프 불변식.
+- 정수 오버플로의 부재 - 산술은 조용히 감싸 돕니다.
+- 데이터 레이스로부터의 자유 - `-race`는 런타임에 레이스를 탐지할 뿐, 부재를 증명하지 않습니다.
+- 종료.
 
-## Reference
+## 레퍼런스
 
-| You want | V gives you |
+| 원하는 것 | V가 주는 것 |
 |---|---|
-| A property for all values of an enum | Exhaustive `match` |
-| No null crashes | `?T` |
-| Handled errors | `!T` |
-| A compile-time precondition | `$if` + `$compile_error` |
-| A run-time invariant | `assert` |
-| A move checked statically | `-ownership` |
-| A race found while testing | `-race` |
+| enum의 모든 값에 대한 성질 | 빠짐없는 `match` |
+| null 크래시 없음 | `?T` |
+| 처리된 에러 | `!T` |
+| 컴파일 시점 사전 조건 | `$if` + `$compile_error` |
+| 런타임 불변식 | `assert` |
+| 정적으로 검사된 이동 | `-ownership` |
+| 테스트 중 발견된 레이스 | `-race` |
 
-## Exercises
+## 연습 문제
 
-1. Write a `match` over an enum of three shapes and add a fourth variant - read the compiler error.
-2. Write a generic function whose `$else` branch calls `$compile_error`, and try to instantiate it with `bool`.
-3. Add an `assert` to a function that computes a maximum, and explain what input would break it.
+1. 세 가지 도형의 enum에 대한 `match`를 작성하고 네 번째 변형을 추가해 보세요 - 컴파일러 에러를 읽어 보세요.
+2. `$else` 분기에서 `$compile_error`를 호출하는 제네릭 함수를 작성하고 `bool`로 구체화해 보세요.
+3. 최댓값을 계산하는 함수에 `assert`를 추가하고, 어떤 입력이 그것을 깨뜨릴지 설명해 보세요.
 
-## Next
+## 다음
 
-[Appendix A: Keywords](appendix-a-keywords.md)
+[부록 A: 키워드](appendix-a-keywords.md)

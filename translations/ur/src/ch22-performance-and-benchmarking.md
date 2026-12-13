@@ -1,12 +1,16 @@
-# Performance and Benchmarking
+# کارکردگی اور بینچ مارکنگ
 
-Optimise what you have measured, and stop when the measurement says you can stop. This chapter shows how to measure a V program, what the numbers usually point at, and which changes are almost always worth making.
+اسی کو بہتر کریں جو آپ نے ناپا ہو، اور جب پیمائش کہے کہ رک سکتے ہیں تو رک جائیں۔ یہ باب دکھاتا ہے کہ V پروگرام کیسے ناپا جائے، اعداد عام طور پر کس طرف اشارہ کرتے ہیں، اور کون سی تبدیلیاں تقریباً ہمیشہ کرنے کے قابل ہیں۔
 
-## Measure first
+اس میں دو قاعدے شامل ہیں۔ پہلا، تیز پروگرام کو پھر بھی وہی جواب نکالنا ہوتا ہے - یہاں ہر بینچ مارک اپنا اثبات رکھتا ہے۔ دوسرا، ایک رن کا عدد شور ہے: وقت مشین، بلڈ اور موسم کے ساتھ بدلتا ہے، اس لیے یہ کتاب آپ کو کبھی مخصوص تیزی کا وعدہ نہیں کرتی، صرف اپنی تیزی ڈھونڈنے کا طریقہ۔
 
-A micro-benchmark is a few lines: run the work enough times to swamp the timer's noise, and report the average.
+## بنیادی باتیں
 
-```v
+### ایک مائیکرو بینچ مارک
+
+ایک اسٹاپ واچ، ایک لوپ، اور اتنی تکرار کہ ٹائمر کا شور غائب ہو جائے:
+
+```v no_run
 import time
 
 fn sum_slice(s []int) int {
@@ -36,39 +40,75 @@ fn main() {
 }
 ```
 
-Run it several times and take the best number rather than the average: the best is the closest to the truth, because the noise only ever adds time.
+`time.new_stopwatch()` گھڑی شروع کرتا ہے، اور `sw.elapsed()` ایک
+`time.Duration` واپس کرتا ہے جس میں `nanoseconds()`، `microseconds()` اور `milliseconds()` ایکسسز ہیں۔ یہ بلاک `v no_run` ہے کیونکہ اس کا آؤٹ پٹ وقت کا ڈیٹا ہے - اسے خود چلائیں، کئی بار۔
 
-## The build matters more than the code
+اسے کئی بار چلائیں اور اوسط کے بجائے بہترین عدد لیں: شور صرف وقت جوڑتا ہے، اس لیے کم سے کم عدد سچ کے سب سے قریب ہے۔
 
-The single biggest win is usually the release build:
+### بلڈ کوڈ سے زیادہ اہم ہے
+
+سب سے بڑا فائدہ عام طور پر ریلیز بلڈ ہوتا ہے:
 
 ```bash
 v -prod -o bench bench.v
 ```
 
-A second, smaller win is the garbage collector mode, chosen with `-gc`. The default mode is fine for most programs; `-gc none` removes the collector entirely and is right for a batch job that allocates nothing, while a long-running service may prefer the opposite setting.
+دوسرا، چھوٹا نوب گاربیج کلکٹر ہے، جو `-gc` سے چنا جاتا ہے۔ ڈیفالٹ Boehm اپنے معیاری موڈ میں ہے؛ `v help build-c` مختلف شکلیں گنواتا ہے:
 
-Compare the numbers you get, in that order, before touching a line of code:
+| موڈ | ہیلپ کیا کہتا ہے |
+|---|---|
+| (ڈیفالٹ) `-gc boehm` | ڈیفالٹ گاربیج کلکٹر |
+| `-gc boehm_full` / `boehm_full_opt` | مکمل جمع، اختیاری طور پر بہتر |
+| `-gc boehm_incr` / `boehm_incr_opt` | بڑھتا نسل وار، اختیاری طور پر بہتر |
+| `-gc boehm_leak` | لیک پکڑنے کا موڈ، ڈیبگنگ کے لیے |
+| `-gc none` | کوئی گاربیج کلکٹر نہیں |
+
+کوڈ کی ایک لائن چھونے سے پہلے، جو اعداد ملیں ان کا اسی ترتیب سے موازنہ کریں:
 
 ```bash
 v run bench.v
-v -prod -o bench bench.v && ./bench
+v -prod -o bench bench.v
+./bench
 ```
 
-## Where the time usually goes
+### اثبات رکھیں
 
-Four things account for most slow paths in a V program:
-
-1. **Allocation in a loop.** Every `s += 'x'`, every array literal inside a loop, and every string interpolation reallocates.
-2. **A copy passed by mistake.** A large struct passed without `&` is copied on every call.
-3. **A search that is linear but could be a lookup.** A map key is a hash lookup; a slice scan is `O(n)`.
-4. **A collection rebuilt on every use.** Sorting the same slice twice, re-parsing the same file.
-
-## Fixing an allocation in a loop
-
-Building a string with `+=` allocates a new buffer each time. `strings.Builder` grows one buffer instead:
+جو بینچ مارک غلط جواب جلدی نکالے وہ بیکار ہے۔ ہر مثال جو دو implementations کا موازنہ کرتی ہے `assert` پر ختم ہوتی ہے:
 
 ```v
+import strings
+
+fn main() {
+	mut slow := ''
+	mut fast := strings.new_builder(64)
+	for i in 0 .. 100 {
+		slow += '${i},'
+		fast.write_string('${i},')
+	}
+	assert slow == fast.str()
+	println('both produce ${slow.len} chars')
+}
+```
+```output
+both produce 290 chars
+```
+
+## گہرا جائزہ
+
+### وقت عام طور پر کہاں جاتا ہے
+
+V پروگرام کے زیادہ تر سست راستوں کی وجہ چار چیزیں ہوتی ہیں:
+
+1. **لوپ میں الاکیشن۔** ہر `s += 'x'`، لوپ کے اندر ہر ارے لٹرل، اور ہر اسٹرنگ انٹرپولیشن جو کمپائلر نشان زد کرے، الاکیٹ کرتی ہے۔
+2. **غلطی سے دی گئی کاپی۔** بڑا struct `&` کے بغیر دینے سے ہر کال پر کاپی ہوتا ہے۔
+3. **ایسی تلاش جو لکیری ہے مگر لک اپ ہو سکتی ہے۔** میپ کی کلید ہیش تلاش ہے؛ سلائس اسکین `O(n)` ہے۔
+4. **ہر استعمال پر دوبارہ بنایا کلکشن۔** ایک ہی سلائس دو بار ترتیب دینا، ایک ہی فائل دوبارہ پارس کرنا۔
+
+### اسٹرنگز: `+=` بمقابلہ `strings.Builder`
+
+`slow += part` ہر تکرار پر نیا بفر الاکیٹ کر کے پرانا مواد کاپی کر سکتا ہے۔ `strings.Builder` اس کے بجائے ایک ہی بفر بڑھاتا ہے:
+
+```v no_run
 import strings
 import time
 
@@ -94,11 +134,36 @@ fn main() {
 }
 ```
 
-The same shape applies to arrays: reserving with `arr := []T{cap: n}` and reusing a buffer both avoid repeated growth.
+`strings.new_builder(cap)` ابتدائی صلاحیت لیتا ہے، `write_string` جوڑتا ہے،
+اور `str()` مکمل اسٹرنگ واپس کرتا ہے۔ یہی شکل ارےز پر بھی لاگو ہوتی ہے۔
 
-## Passing without copying
+### سلائسز اور صلاحیت
 
-A struct of a few dozen bytes is cheap to copy; a struct holding an array, a map, or a long string is not. Passing a reference keeps the call list flat:
+ارے صلاحیت ختم ہونے پر دوبارہ الاکیٹ اور کاپی کر کے بڑھتا ہے۔ پہلے سے جگہ محفوظ کرنا کئی چھوٹی ری الاکیشنز کو ایک میں بدل دیتا ہے:
+
+```v
+fn main() {
+	mut arr := []int{cap: 4}
+	println('${arr.len} ${arr.cap}')
+	for i in 0 .. 4 {
+		arr << i
+	}
+	println('${arr.len} ${arr.cap}')
+	arr << 4
+	println('${arr.len} ${arr.cap}')
+}
+```
+```output
+0 4
+4 4
+5 8
+```
+
+`len` بتاتا ہے کتنے عناصر رکھے ہیں؛ `cap` بتاتا ہے کتنے بفر بڑھنے سے پہلے سما سکتے ہیں۔ `[]T{cap: n}` `len` بدلے بغیر جگہ محفوظ کرتا ہے۔ جب آخری سائز معلوم ہو تو یہ استعمال کریں - 10 000 ریکارڈ کی فہرست بناتے وقت 10 000 محفوظ کرنے چاہییں۔
+
+### کاپی کے بجائے حوالہ جات
+
+چند درجن بائٹ کا struct کاپی کرنا سستا ہے؛ ارے، میپ یا لمبی اسٹرنگ رکھنے والا struct نہیں۔ حوالہ دینا کال کو سستا رکھتا ہے بغیر غیر تبدیل پذیری چھوڑے:
 
 ```v
 struct Report {
@@ -127,26 +192,140 @@ fn main() {
 3 lines
 ```
 
-`&Report` is a read-only reference: the callee cannot change the caller's value, so the copy disappears without the mutability risk.
+`&Report` صرف پڑھنے کے لیے ہے: کالی فنکشن کالر کی قدر نہیں بدل سکتا، اس لیے کاپی غائب ہو جاتی ہے بغیر تبدیلی پذیری کے خطرے کے۔ `mut` ریسیور دوسرا حصہ ہے - وہ بھی حوالے سے منتقل ہوتا ہے، اسی لیے `add` ہر کال پر سلائس کاپی نہیں کرتا۔
 
-## Letting the compiler help
+### پہلے الگورتھم
 
-`v -warn-about-allocs` prints a warning wherever a value has to be heap-allocated. Run it before a release and read the list; it names the exact lines that allocate:
+بڑے کلکشن پر میپ کی تلاش لکیری اسکین کی جگہ لے لیتی ہے:
+
+```v
+fn find_linear(haystack []int, needle int) bool {
+	for v in haystack {
+		if v == needle {
+			return true
+		}
+	}
+	return false
+}
+
+fn find_map(haystack []int, needle int) bool {
+	mut set := map[int]bool{}
+	for v in haystack {
+		set[v] = true
+	}
+	return needle in set
+}
+
+fn main() {
+	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+	println(find_linear(data, 8))
+	println(find_map(data, 8))
+	println(find_linear(data, 99))
+	println(find_map(data, 99))
+}
+```
+```output
+true
+true
+false
+false
+```
+
+میپ والا ورژن ایک بار میپ بنانے کی قیمت دیتا ہے اور پھر مستقل وقت میں جواب دیتا ہے؛
+لکیری ورژن ہر استفسار پر قیمت دیتا ہے۔ ایک تلاش کے لیے اسکین جیتتا ہے، کئی
+تلاشوں کے لیے میپ - اور یہی وہ فیصلہ ہے جو پیمائش، نہ کہ اندازہ، طے کرے۔
+
+### کمپائلر کو مدد کرنے دیں
+
+`-warn-about-allocs` ان الاکیشنز پر وارننگ دیتا ہے جو سورس نہیں دکھاتا:
+ارے کی ابتدا، اسٹرنگ انٹرپولیشن، اسٹرنگ جوڑنا، انٹرفیسز میں کاسٹس، اور وہ مقامی متغیرات جو ہیپ پر منتقل ہوتے ہیں کیونکہ ان کا پتہ بچ نکلتا ہے:
 
 ```bash
 v -warn-about-allocs main.v
 ```
 
-`v -profile profile.txt main.v` writes a per-function profile with call counts and total nanoseconds. Read it from the top: the functions with the largest *total* time are the ones worth work, not the ones with the slowest average.
+ریلیز سے پہلے فہرست ایک بار پڑھیں؛ ہر وارننگ لائن اور قسم بتاتی ہے
+(`allocation (array initialization)`، `allocation (string interpolation)`)،
+اور ان میں سے بہت سی بے ضرر ہیں۔ اصل مقصد وہ دیکھنا ہے جو لوپس کے اندر ہیں۔
 
-## A rule of thumb
+`-profile file.txt` پروگرام چلنے کے بعد فی فنکشن پروفائل لکھتا ہے۔ ہر
+لائن میں کال گنتی، کل وقت، فی کال اوسط اور فنکشن کا نام ہوتا ہے، نام سے ترتیب شدہ:
 
-- Measure once, change one thing, measure again.
-- Prefer the algorithm change to the micro-optimisation: a map beats a sorted array scan, and a cleaner loop beats a hint.
-- Keep the assertion. A fast program that computes the wrong answer is not fast.
+```bash
+v -profile profile.txt main.v
+```
 
-## Exercises
+اسے اوسط سے نہیں، کل وقت سے پڑھیں: جس فنکشن نے مجموعی طور پر سب سے زیادہ
+وقت لیا وہی کام کا حقدار ہے۔ پروفائلر تھریڈ سیف نہیں، اس لیے ہم آہنگ پروگراموں کے
+پروفائلز کو شک سے دیکھیں۔ `-profile -` stdout پر لکھتا ہے،
+اور `-profile-fns a,b` رپورٹ کو منتخب فنکشنز اور ان کے کالی فنکشنز تک محدود کرتا ہے۔
 
-1. Benchmark a function that searches a slice linearly, then the same job with a map, and compare.
-2. Rewrite a `s += part` loop with `strings.Builder` and confirm the result is identical with an `assert`.
-3. Run `v -profile out.txt` over a program of yours and name the three functions with the highest total time.
+### مدد کرنے والے ایٹریبیوٹس - احتیاط سے
+
+دو ایٹریبیوٹس جاننے کے قابل ہیں:
+
+```v
+@[inline]
+fn add(a int, b int) int {
+	return a + b
+}
+
+@[direct_array_access]
+fn third(arr []int) int {
+	return arr[2]
+}
+```
+
+`@[inline]` کمپائلر سے چھوٹا فنکشن اِن لائن کرنے کو کہتا ہے۔
+`@[direct_array_access]` اس فنکشن کے اندر حدود کی جانچ بند کر دیتا ہے، اسی لیے اس میں صرف ایسا کوڈ ہونا چاہیے جو ثابت شدہ طور پر حد میں رہے۔ کمپائلر کا
+`-no-bounds-checking` فلیگ یہی کام عالمی طور پر کرتا ہے، اور ہیلپ متن کہتا ہے کہ حدود کی جانچ کا
+کارکردگی اثر عام طور پر 3% سے کم ہوتا ہے - اس لیے یہ پروفائلنگ کے بعد آخری حربہ ہے، پہلا قدم نہیں۔
+
+### ایمانداری سے بینچ مارکنگ
+
+- پہلے گرم کریں، پھر ناپیں: پہلی تکرار کیشز اور سست سیٹ اپ کی قیمت دیتی ہے۔
+- ان پٹ مقرر رکھیں؛ جو بینچ مارک رنز کے درمیان اپنا ڈیٹا بدلے وہ ڈیٹا ہی ناپتا ہے۔
+- کام کا وقت ناپیں، سیٹ اپ کا نہیں: ان پٹ بنانے کے بعد اسٹاپ واچ شروع کریں۔
+- ایک ہی بلڈ موڈ اور ایک ہی مشین کا موازنہ کریں۔
+- اثبات وقت والے پروگرام میں رکھیں۔
+- اگر تبدیلی شور سے باہر نظر نہ آئے، تو وہ ہوئی ہی نہیں۔
+
+## عام غلطیاں
+
+| غلطی | کیا ہوتا ہے | حل |
+|---|---|---|
+| ڈیبگ بلڈ کا وقت ناپنا | اعداد غلط بائنری بیان کرتے ہیں | `-prod` بلڈز کا موازنہ کریں |
+| ایک رن، ایک عدد | شور "فاتح" طے کرتا ہے | کئی بار چلائیں، بہترین لیں |
+| سیٹ اپ کو ناپے گئے حصے میں شامل کرنا | پارسنگ زیرِ جانچ کوڈ کو دبا دیتی ہے | اسٹاپ واچ سیٹ اپ کے بعد شروع کریں |
+| اثبات کے بغیر بینچ مارک | تیز، غلط جوابات | نتیجے پر `assert` کریں |
+| `arr.len` کو صلاحیت کے طور پر استعمال کرنا | غیر متوقع ری الاکیشنز | `[]T{cap: n}` سے جگہ محفوظ کریں |
+| پروفائلنگ سے پہلے بہتری | وقت ٹھنڈے کوڈ پر ضائع | `-profile`، پھر اوپر والے پر کام |
+| TinyCC کے ساتھ `-prod` | `tcc is not allowed with -prod` | gcc یا clang استعمال کریں |
+| غیر محفوظ کوڈ پر `@[direct_array_access]` | حد سے باہر رسائی اب نہیں پکڑی جاتی | انڈیکسز خود جانچیں |
+
+## حوالہ
+
+| آئٹم | مطلب |
+|---|---|
+| `time.new_stopwatch()` | ٹائمر شروع کریں |
+| `sw.elapsed()` | ایک `time.Duration` |
+| `d.nanoseconds()` / `milliseconds()` | دورانیے کے ایکسسز |
+| `strings.new_builder(cap)` | بڑھنے والا اسٹرنگ بفر |
+| `b.write_string(s)` / `b.str()` | جوڑیں / مکمل کریں |
+| `[]T{cap: n}` | محفوظ صلاحیت والا ارے |
+| `-prod` | ریلیز بلڈ |
+| `-gc none` | کوئی گاربیج کلکٹر نہیں |
+| `-profile file.txt` | فی فنکشن پروفائل |
+| `-profile-fns a,b` | پروفائلنگ کو فنکشنز تک محدود کریں |
+| `-warn-about-allocs` | جہاں کوڈ الاکیٹ کرے وارننگ دیں |
+| `-no-bounds-checking` | حدود کی جانچ عالمی طور پر بند کریں |
+| `@[inline]` | اِن لائننگ تجویز کریں |
+| `@[direct_array_access]` | اس فنکشن میں حدود کی جانچ نہیں |
+
+## مشقیں
+
+1. لکیری سلائس تلاش کا بینچ مارک کریں، پھر وہی کام میپ سے، اور
+   موازنہ کریں - کس ان پٹ سائز پر میپ جیتتا ہے؟
+2. `s += part` والا لوپ `strings.Builder` سے دوبارہ لکھیں اور `assert` سے تصدیق کریں کہ نتیجہ یکساں ہے۔
+3. اپنے کسی پروگرام پر `v -profile out.txt` چلائیں اور سب سے زیادہ کل وقت والے تین
+   فنکشنز کے نام بتائیں۔

@@ -2,7 +2,7 @@
 
 [المقدمة](ch00-introduction.md)
 
-[The V Roadmap](roadmap.md)
+[خارطة طريق V](roadmap.md)
 
 # الجزء الأول: البداية
 
@@ -64,10 +64,10 @@
 - [الفصل 18: إدارة الذاكرة بالتفصيل](ch18-memory-management.md)
 - [الفصل 19: الأدوات](ch19-tooling.md)
 - [الفصل 20: المشروع النهائي: تطبيق ويب](ch20-final-project.md)
-- [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
-- [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
-- [Chapter 23: ORM and Databases](ch23-orm.md)
-- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [الفصل 21: التصريف المتقاطع والنشر](ch21-cross-compilation-and-deployment.md)
+- [الفصل 22: الأداء والقياس المرجعي](ch22-performance-and-benchmarking.md)
+- [الفصل 23: ORM وقواعد البيانات](ch23-orm.md)
+- [الفصل 24: التحقق الشكلي و V](ch24-formal-verification.md)
 
 # الملاحق
 
@@ -78,4 +78,4 @@
 - [الملحق E: مرجع التفاعل بين V و C](appendix-e-c-interop-reference.md)
 - [الملحق F: الترجمات](appendix-f-translations.md)
 - [الملحق G: كيف يُصنع V](appendix-g-how-v-is-made.md)
-- [Appendix H: Exercises](appendix-h-exercises.md)
+- [الملحق H: التمارين](appendix-h-exercises.md)

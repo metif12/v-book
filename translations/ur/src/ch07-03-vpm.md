@@ -1,60 +1,190 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM V کی پیکج رجسٹری ہے، اور اس سے بات کرنے والے ٹولز کمپائلر کے ساتھ آتے ہیں۔
+اور کچھ انسٹال کرنے کی ضرورت نہیں: `v install`، `v search`، `v update`
+وغیرہ `v` کی ذیلی کمانڈز ہیں۔ پیکج بس ایک ماڈیول ہے، اس لیے اسے استعمال کرنا
+بالکل ویسا ہی دکھتا ہے جیسے معیاری لائبریری کا کوئی ماڈیول امپورٹ کرنا۔
 
-## Installing a module
+## بنیادی باتیں
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### انسٹال کرنا
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+پیکج VMODULES میں ڈاؤن لوڈ ہوتا ہے — یعنی عالمی ماڈیول فولڈر۔ یہ بالکل کہاں ہے دیکھنے کے لیے
+`v env` چلائیں؛ ونڈوز پر یہ آپ کے یوزر پروفائل کے نیچے ہوتا ہے
+(`...\.vmodules`)، اور `VMODULES` ماحولیاتی متغیر اسے بدل دیتا ہے۔
+
+انسٹال کرنے کے بعد ماڈیول کو اس کے نام سے امپورٹ کریں:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+سورس میں کوئی راستہ نہیں آتا۔ V نام کو ماڈیول کی تلاش کے
+راستے سے حل کرتا ہے: پہلے پروجیکٹ فولڈر، پھر `vlib`، پھر VMODULES۔
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### تلاش کرنا
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` رجسٹری سے پوچھتا ہے اور ملتے جلتے پیکجز پرنٹ کرتا ہے۔ کیٹلاگ
+مسلسل بدلتا رہتا ہے، اس لیے انسٹال کرنے سے پہلے تلاش کریں، یاد رکھے گئے نام پر بھروسہ نہ کریں۔
+
+### جو انسٹال ہے اسے سنبھالنا
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` اور `v remove` پروجیکٹ کے اندر چلائے جانے پر اس کا `v.mod.lock` بھی دوبارہ لکھتے ہیں،
+تاکہ لاک فائل انسٹال شدہ چیزوں سے ہم آہنگ رہے۔
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### v.mod میں ڈیپنڈنسیز
+
+پروجیکٹ اپنی ضروریات `v.mod` میں ریکارڈ کرتا ہے:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+وہاں پیکجز درج ہوں تو بغیر دلیلوں والا `v install` وہ سب انسٹال کرتا ہے:
+
+```bash
+v install
+```
+
+حل شدہ کمٹس `v.mod` کے ساتھ ہی `v.mod.lock` میں ریکارڈ ہوتے ہیں۔ لاک فائل
+تب کمٹ کریں جب آپ چاہتے ہیں کہ پروجیکٹ کا ہر چیک آؤٹ انہی
+ڈیپنڈنسی ورژنز کے ساتھ بنے۔
+
+## گہرا جائزہ
+
+### مقامی انسٹالز
+
+`v install --local` پیکج کو VMODULES کے بجائے پروجیکٹ کے اپنے ماڈیول فولڈر میں
+رکھتا ہے — یعنی اسی میں جہاں `v.mod` ہے:
+
+```bash
+v install --local PACKAGE
+```
+
+یہ پروجیکٹ کو خود کفیل رکھتا ہے اور ڈیپنڈنسی کو چیک آؤٹ کا حصہ بنا دیتا ہے۔ `--locked`
+`v.mod.lock` سے مختلف طریقے سے ڈیپنڈنسی حل کرنے سے انکار کرتا ہے، جو عام طور پر CI کی خواہش ہوتی ہے۔
+
+### وہ ماڈیول لنک کرنا جس پر آپ کام کر رہے ہیں
+
+جس ماڈیول پر آپ کام کر رہے ہیں وہ انسٹال نہیں ہوتا — وہ لنک ہوتا ہے۔ `v link` موجودہ پروجیکٹ کو
+VMODULES میں سم لنک کرتا ہے، اس کے `v.mod` کی `name` فیلڈ استعمال کرتے ہوئے:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+یہ ایک ساتھ لائبریری اور صارف ڈویلپ کرنے کا ورک فلو ہے:
+لائبریری میں ترمیم کریں، صارف چلائیں، تبدیلی فوراً دیکھیں۔
 
-## Next
+### یہ ماڈیول یہاں کیوں ہے؟
 
-[Chapter 8: Collections](ch08-collections.md)
+دو کمانڈز مختلف ذرائع سے ملتے جلتے سوالات کا جواب دیتی ہیں:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` اصل `import` اسٹیٹمنٹس پڑھتا ہے، اس لیے یہ بلڈ کی وضاحت کرتا ہے۔
+`v why` `v.mod` مینی فیسٹس پڑھتا ہے، نیٹ ورک کو کبھی نہیں چھوتا، اور
+اعلان شدہ ڈیپنڈنسیز کی وضاحت کرتا ہے — بشمول وہ جنہیں اب کوئی امپورٹ نہیں کرتا۔
+
+### ورژن رینجز اور دیگر ذرائع
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+رینجز وہ ٹیگز چنتی ہیں جو ہر شرط پوری کریں، ضرورت پڑنے پر ریلیزز کے درمیان
+واپس جاتی ہوئی۔ ناکام تحلیل کچھ بھی انسٹال شدہ بدلنے سے پہلے شرطوں کی زنجیریں پرنٹ کرتی ہے۔
+
+### ٹولز چلانا
+
+پیکج لائبریری کے بجائے پروگرام بھی ہو سکتا ہے:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` نام کو اسی طرح حل کرتا ہے جیسے امپورٹ کرتا، اس لیے تلاش کے وہی
+قواعد لاگو ہوتے ہیں۔ یہ ماڈیول کی تلاش کے راستے سے کوڈ بناتا اور چلاتا ہے — وہی
+اعتماد جو آپ پیکج انسٹال کرتے وقت پہلے ہی اس پر رکھتے ہیں۔
+
+## عام غلطیاں
+
+| غلطی | کیا ہوتا ہے | حل |
+|---|---|---|
+| ایسا ماڈیول امپورٹ کرنا جو انسٹال نہ ہو | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| VMODULES میں براہ راست فائلیں ایڈٹ کرنا | آپ کی تبدیلیاں اگلی اپ ڈیٹ پر غائب ہو جاتی ہیں اور ورژن کنٹرول میں نہیں ہوتیں | کسی فولڈر میں ڈویلپ کریں اور اسے `v link` کریں |
+| `v.mod` میں ڈیپنڈنسی درج کرنا بھول جانا | دوسری مشین بلڈ دوبارہ نہیں بنا سکتی | اسے `dependencies` میں شامل کریں اور `v.mod.lock` کمٹ کریں |
+| یہ توقع کہ `v why` امپورٹس پڑھے گا | یہ صرف `v.mod` مینی فیسٹس پڑھتا ہے | `v mod why` استعمال کریں |
+| پروجیکٹ کے اندر `v update` چلا کر لاک ڈف نظر انداز کرنا | `v.mod.lock` اپ ڈیٹ کے ساتھ بدل جاتا ہے | لاک تبدیلی کا جائزہ لیں اور کمٹ کریں |
+| یہ سمجھنا کہ پیکج کا نام آزاد ہے | رجسٹری بدلتی رہتی ہے؛ نام لیا جا سکتا ہے | پہلے `v search` کریں |
+
+## حوالہ
+
+| کمانڈ | مقصد |
+|---|---|
+| `v install PACKAGE` | ایک پیکج VMODULES میں انسٹال کریں |
+| `v install` | `v.mod` کا سب کچھ انسٹال کریں |
+| `v install --local PACKAGE` | پروجیکٹ فولڈر میں انسٹال کریں |
+| `v search TERM` | VPM میں تلاش کریں |
+| `v list` | انسٹال شدہ پیکجز کی فہرست |
+| `v outdated` | اپ ڈیٹس والے پیکجز کی فہرست |
+| `v show PACKAGE` | پیکج کی تفصیلات دکھائیں |
+| `v update [PACKAGE]` | ایک یا سب اپ ڈیٹ کریں |
+| `v upgrade` | تمام پرانے ماڈیولز اپ گریڈ کریں |
+| `v remove [PACKAGE]` | ایک یا سب ہٹائیں |
+| `v link` / `v unlink` | موجودہ پروجیکٹ VMODULES میں شامل / ہٹائیں |
+| `v mod why MODULE` | ماڈیول کی امپورٹ چین دکھائیں |
+| `v why` | `v.mod` ڈیپنڈنسی گراف دکھائیں |
+| `v tool [NAME]` | ٹول ماڈیولز کی فہرست یا ایک چلائیں |
+| `v env` | VMODULES، VROOT اور متعلقہ راستے پرنٹ کریں |
+
+## مشقیں
+
+1. کسی ایسے موضوع کے لیے `v search` چلائیں جو آپ کو دلچسپ ہو، ایک پیکج انسٹال کریں، اور اسے
+   کسی آزمائشی پروجیکٹ میں امپورٹ کریں۔
+2. `v.mod` میں ایک ڈیپنڈنسی شامل کریں، پھر بغیر دلیل `v install` چلائیں اور جانچیں کہ
+   `v.mod.lock` ظاہر ہوتا ہے۔
+3. ایک چھوٹا ماڈیول بنائیں، اسے `v link` سے VMODULES میں لائیں، دوسرے
+   پروجیکٹ سے استعمال کریں، پھر `v unlink` کریں اور دیکھیں کہ امپورٹ ناکام ہوتا ہے۔
+
+## اگلا
+
+[باب ۸: کلکشنز](ch08-collections.md)

@@ -1,60 +1,192 @@
 # VPM
 
-V's package registry is VPM, and the commands that talk to it are part of `v` itself: there is nothing else to install.
+VPM - это реестр пакетов V, а инструменты, которые с ним работают, поставляются вместе
+с компилятором. Устанавливать больше нечего: `v install`, `v search`, `v update`
+и остальные - это подкоманды `v`. Пакет - это просто модуль, поэтому использование его
+выглядит точно как импорт модуля стандартной библиотеки.
 
-## Installing a module
+## Основы
 
-`v install` puts a module into `~/.vmodules`, which is where V looks for imports after the standard library:
+### Установка
 
 ```bash
-v install markdown
+v install PACKAGE
 ```
 
-The installed module is imported by name, with no path in the source:
+Пакет скачивается в VMODULES - глобальный каталог модулей. Запустите
+`v env`, чтобы увидеть точное расположение; в Windows это каталог в профиле пользователя
+(`...\.vmodules`), а переменная окружения `VMODULES` его переопределяет.
+
+После установки импортируйте модуль по имени:
 
 ```v ignore
-import markdown
+import mypackage
 
 fn main() {
-	html := markdown.to_html('# Hello from VPM')
-	println(html)
+    println(mypackage.hello())
 }
 ```
 
-What is in the registry changes from month to month, so search before you install. `vpm.url4e.com` is the registry's home.
+В исходнике не появляется никакого пути. V разрешает имя через путь поиска
+модулей: сначала каталог проекта, затем `vlib`, затем VMODULES.
 
-> **Note**
-> An example that imports a module from VPM is marked `v ignore` here, because the module has to be installed before the code compiles. Only the standard library is guaranteed to be present, which is why the chapters you have read so far import nothing but that.
-
-## Searching
+### Поиск
 
 ```bash
 v search json
 ```
 
-## Listing what you installed
+`v search` запрашивает реестр и печатает подходящие пакеты. Каталог
+постоянно меняется, поэтому ищите перед установкой, а не доверяйте имени, которое
+помните.
+
+### Управление установленным
 
 ```bash
 v list                 # everything installed
-v outdated             # which of them has an update
-v show markdown        # the details of a published module
-v update markdown      # update one
-v upgrade              # update everything
-v remove markdown      # uninstall one
+v outdated             # installed modules that have newer versions
+v show PACKAGE         # details of a package on VPM
+v update PACKAGE       # update one
+v update               # update all
+v upgrade              # upgrade all outdated modules
+v remove PACKAGE       # uninstall one
 ```
 
-## Modules you are working on
+`v update` и `v remove` также переписывают `v.mod.lock` проекта, когда их
+запускают внутри проекта, поэтому файл блокировки остаётся согласованным с установленным.
 
-A module you are developing is not installed — it is linked. `v link` symlinks the current project into `~/.vmodules`, so a program can import it while you are still editing it, and `v unlink` takes it back out:
+### Зависимости в v.mod
+
+Проект записывает нужное ему в `v.mod`:
+
+```v ignore
+Module {
+    name: 'my_project'
+    description: 'My first V project'
+    version: '0.1.0'
+    license: 'MIT'
+    dependencies: []
+}
+```
+
+Когда пакеты там перечислены, `v install` без аргументов устанавливает их все:
+
+```bash
+v install
+```
+
+Разрешённые коммиты записываются в `v.mod.lock`, рядом с `v.mod`. Коммитьте файл
+блокировки, если хотите, чтобы каждая копия проекта собиралась с одними и теми же
+версиями зависимостей.
+
+## Глубже
+
+### Локальные установки
+
+`v install --local` кладёт пакет в собственный каталог модулей проекта -
+тот, в котором лежит `v.mod`, - вместо VMODULES:
+
+```bash
+v install --local PACKAGE
+```
+
+Это делает проект самодостаточным и превращает зависимость в часть
+копии репозитория. `--locked` отказывается разрешать зависимость иначе, чем
+указано в `v.mod.lock`, - обычно именно это нужно CI.
+
+### Линковка модуля, который вы разрабатываете
+
+Модуль, который вы редактируете, не устанавливается - он линкуется. `v link` создаёт символическую ссылку из текущего проекта в VMODULES, используя поле `name` его `v.mod`:
 
 ```bash
 cd mymodule
 v link
+# now other projects can `import mymodule`
 v unlink
 ```
 
-`v tool greet` runs an installed tool module by name, the same way an import resolves it. And `v mod why mymodule` prints the chain of imports that brings a module into your build, which is the command to reach for when you cannot remember why a dependency is there.
+Это рабочий процесс для одновременной разработки библиотеки и потребителя:
+правьте библиотеку, запускайте потребителя, сразу видьте изменение.
 
-## Next
+### Почему этот модуль здесь?
 
-[Chapter 8: Collections](ch08-collections.md)
+Две команды отвечают на похожие вопросы из разных источников:
+
+```bash
+v mod why mymodule    # the import chain that brings it into the build
+v mod graph           # dependency edges declared in v.mod
+v why                 # the v.mod dependency graph
+```
+
+`v mod why` читает фактические операторы `import`, поэтому объясняет сборку.
+`v why` читает манифесты `v.mod`, никогда не обращается к сети и объясняет
+объявленные зависимости - включая те, которые больше никто не импортирует.
+
+### Диапазоны версий и другие источники
+
+```bash
+v install vsl@^0.1.47            # a version range
+v install --git https://example.com/foo.git
+v install --once PACKAGE        # only if not already installed
+```
+
+Диапазоны выбирают теги, удовлетворяющие каждому требованию, при необходимости
+возвращаясь назад по выпускам. Неудачное разрешение печатает цепочки требований, ничего не меняя в
+установленном.
+
+### Запуск инструментов
+
+Пакет может быть программой, а не библиотекой:
+
+```bash
+v tool            # list the tool modules that can be seen
+v tool greet      # build and run the module named greet
+```
+
+`v tool NAME` разрешает имя так же, как это сделал бы импорт, поэтому действуют те же правила
+поиска. Он собирает и запускает код из пути поиска модулей - то же
+доверие, которое вы уже оказываете пакету, когда его устанавливаете.
+
+## Частые ошибки
+
+| Ошибка | Что происходит | Исправление |
+|---|---|---|
+| Импорт неустановленного модуля | `cannot import module "nosuchmodule" (not found)` | `v install PACKAGE` |
+| Прямое редактирование файлов в VMODULES | Изменения исчезнут при следующем обновлении и их нет в системе контроля версий | Разрабатывайте в папке и линкуйте её через `v link` |
+| Забыта зависимость в `v.mod` | Другая машина не воспроизведёт сборку | Добавьте её в `dependencies` и закоммитьте `v.mod.lock` |
+| Ожидание, что `v why` читает импорты | Он читает только манифесты `v.mod` | Используйте `v mod why` |
+| Запуск `v update` в проекте без просмотра изменений блокировки | `v.mod.lock` меняется вместе с обновлением | Просмотрите и закоммитьте изменение блокировки |
+| Предположение, что имя пакета свободно | Реестр меняется; имя может быть занято | Сначала `v search` |
+
+## Справочник
+
+| Команда | Назначение |
+|---|---|
+| `v install PACKAGE` | Установить один пакет в VMODULES |
+| `v install` | Установить всё из `v.mod` |
+| `v install --local PACKAGE` | Установить в каталог проекта |
+| `v search TERM` | Искать в VPM |
+| `v list` | Показать установленные пакеты |
+| `v outdated` | Показать пакеты с обновлениями |
+| `v show PACKAGE` | Показать сведения о пакете |
+| `v update [PACKAGE]` | Обновить один или все |
+| `v upgrade` | Обновить все устаревшие модули |
+| `v remove [PACKAGE]` | Удалить один или все |
+| `v link` / `v unlink` | Добавить / убрать текущий проект в VMODULES |
+| `v mod why MODULE` | Показать цепочку импортов модуля |
+| `v why` | Показать граф зависимостей `v.mod` |
+| `v tool [NAME]` | Показать или запустить модули-инструменты |
+| `v env` | Напечатать VMODULES, VROOT и связанные пути |
+
+## Упражнения
+
+1. Запустите `v search` по интересной вам теме, установите пакет и импортируйте его
+   в одноразовом проекте.
+2. Добавьте зависимость в `v.mod`, затем запустите голый `v install` и проверьте, что
+   появился `v.mod.lock`.
+3. Создайте небольшой модуль, слинкуйте его в VMODULES через `v link`, используйте из второго
+   проекта, затем `v unlink` и посмотрите, как импорт падает.
+
+## Далее
+
+[Глава 8: Коллекции](ch08-collections.md)

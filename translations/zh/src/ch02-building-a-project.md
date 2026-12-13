@@ -1,71 +1,48 @@
 # 第 2 章：构建项目
 
-在本章中，你将学习如何组织 V 项目、使用 `v.mod`、用 `v fmt` 格式化代码以及用 `v test` 编写测试。
+程序不只是一个文件。一个 V 项目有目录布局、清单文件、格式化工具和测试——而 `v` 把这四样都给了你。本章会搭建你之后每个项目都会用到的工作流。
 
-## 项目结构
+## 你将学到什么
 
-V 项目是一个包含 `v.mod` 文件和一个或多个 `.v` 文件的目录：
+- [项目结构](ch02-01-project-structure.md) - 文件夹、模块和入口点。
+- [v.mod](ch02-02-vmod.md) - 项目清单及其依赖。
+- [使用 v fmt 格式化](ch02-03-formatting.md) - 由工具写出的唯一规范风格。
+- [使用 v test 测试](ch02-04-testing.md) - 一条命令即可运行的测试。
 
-```
-my_project/
-├── v.mod
-├── main.v
-└── my_module.v
-```
+## 先尝一口
 
-## v.mod
-
-每个 V 项目都有一个 `v.mod` 文件来描述项目：
-
-```v ignore
-Module {
-    name: 'my_project'
-    description: 'My first V project'
-    version: '0.1.0'
-    license: 'MIT'
-    dependencies: []
-}
-```
-
-使用以下命令创建新项目：
-
-```bash
-v init
-```
-
-这会创建一个 `v.mod` 和一个包含基本模板的 `main.v`。
-
-## 使用 v fmt 格式化
-
-V 有内置的代码格式化工具。在项目上运行：
-
-```bash
-v fmt -w .
-```
-
-`-w` 参数将格式化后的代码写回文件。
-
-## 使用 v test 测试
-
-V 有内置的测试框架。创建一个以 `_test.v` 结尾的文件：
+`v init` 在当前目录中搭建一个项目。它的 `main.v` 就是你已熟悉的程序：
 
 ```v
-fn add(a int, b int) int {
-    return a + b
-}
+module main
 
-fn test_add() {
-    assert add(2, 3) == 5
-    assert add(-1, 1) == 0
+fn main() {
+    println('Hello World!')
 }
 ```
+```output
+Hello World!
+```
 
-运行测试：
+然后是本章的四条命令：
 
 ```bash
-v test .
+v run .        # run the project
+v fmt -w .     # format it
+v test .       # run its tests
+v mod graph    # inspect its dependencies
 ```
+
+## 如何阅读本章
+
+- **初次接触 V：** 按顺序阅读这四页——它们层层递进。
+- **来自其他语言：** 有意思的差异在于 V 的“一个目录一个模块”规则，以及除了 `v.mod` 之外没有包管理器文件。
+- **正在新建项目：** [项目结构](ch02-01-project-structure.md)和 [v.mod](ch02-02-vmod.md)中的参考表格就够了。
 
 ## 小结
 
-在本章中，你学习了如何组织 V 项目、使用 `v.mod`、格式化代码和编写测试。在下一章中，我们将深入探讨 V 中的通用编程概念。
+现在你有了一个能运行、能格式化、能自测的项目。下一章是语言本身。
+
+## 下一步
+
+[第 3 章：基本概念](ch03-common-concepts.md)
