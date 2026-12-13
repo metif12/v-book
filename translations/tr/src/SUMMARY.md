@@ -68,6 +68,7 @@
 - [Bölüm 22: Performans ve Benchmarking](ch22-performance-and-benchmarking.md)
 - [Bölüm 23: ORM ve Veritabanları](ch23-orm.md)
 - [Bölüm 24: Formal Doğrulama ve V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # Ekler
 

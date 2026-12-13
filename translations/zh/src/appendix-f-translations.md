@@ -69,4 +69,4 @@ v run site                          # builds every language into dist/
 
 ## 贡献
 
-工作流程以及如何添加新语言，请参见 [translations/README.md](../translations/README.md)。
+工作流程以及如何添加新语言，请参见 [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md)。

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="@page.lang" dir="@page.dir" data-base="@page.base/" data-theme="light">
+<html lang="@page.lang" dir="@page.dir" data-base="@page.base/" data-offline="@page.base/@page.offline_manifest_path" data-roadmap="@page.base/@page.roadmap_path" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,6 +24,7 @@
 <meta name="twitter:image" content="@page.og_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
 @page.hreflang
+<script src="@page.base/theme.js"></script>
 <link rel="stylesheet" href="@page.base/app.css">
 <link rel="stylesheet" href="@page.base/book.css">
 <link rel="stylesheet" href="@page.base/codemirror/lib/codemirror.css">
@@ -31,70 +32,110 @@
 @page.json_ld
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="top-bar">
 <button class="bar-button toc-button" id="toc-toggle" aria-label="@page.ui_contents" aria-expanded="false" aria-controls="toc">
 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
 </button>
-<a class="brand" href="@page.base/">
+<a class="brand" href="@page.base/" aria-label="@page.site_name">
 <img class="brand-logo" src="@page.base/logo.svg" alt="" width="26" height="26">
 <span class="brand-text">
 <span class="brand-name">@page.site_name</span>
 <span class="brand-sub">@page.site_tagline</span>
 </span>
 </a>
-<div class="search-scrim" id="search-scrim" hidden></div>
-<form class="search" id="search-form" role="search" autocomplete="off">
-<div class="search-row">
-<span class="search-icon" aria-hidden="true">
+<button class="search-toggle" id="search-toggle" type="button" aria-label="@page.search_placeholder" aria-expanded="false" aria-controls="search-form">
+<span class="search-toggle-icon" aria-hidden="true">
 <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 </span>
-<input class="search-input" id="search-input" type="search" placeholder="@page.search_placeholder" aria-label="@page.search_placeholder" autocomplete="off" spellcheck="false">
+<span class="search-toggle-label">@page.search_placeholder</span>
 <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
-<button class="search-close" id="search-close" type="button" aria-label="@page.search_close" title="@page.search_close">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-</button>
-<div class="search-panel" id="search-panel" role="listbox" aria-label="@page.search_placeholder" hidden></div>
-</div>
-</form>
-<button class="bar-button search-toggle" id="search-toggle" aria-label="@page.search_placeholder" aria-expanded="false">
-<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
 <div class="top-bar-actions">
-<a class="bar-button" href="@page.repo_url" target="_blank" rel="noopener" title="@page.ui_source" aria-label="@page.ui_source">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.32-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.3 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.48 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z" fill="currentColor"/></svg>
+<a class="continue-link" id="continue-link" href="#" hidden>
+<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+<span class="continue-label" id="continue-label"></span>
 </a>
-<a class="bar-button" href="@page.edit_url" title="@page.ui_edit" aria-label="@page.ui_edit">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
-</a>
+<button class="bar-button" id="roadmap-toggle" type="button" aria-label="@page.ui_roadmap" aria-expanded="false" aria-controls="roadmap-drawer">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg>
+</button>
 <div class="menu-wrap">
-<button class="bar-button" id="lang-toggle" aria-label="@page.ui_language" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu">
+<button class="bar-button lang-button" id="lang-toggle" aria-label="@page.ui_language" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu">
 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+<span class="lang-current">@page.lang_name</span>
 </button>
 @page.lang_menu
 </div>
-<button class="bar-button" id="theme-toggle" aria-label="@page.ui_theme" aria-pressed="false">
+<div class="menu-wrap">
+<button class="bar-button" id="theme-toggle" aria-label="@page.ui_theme" aria-expanded="false" aria-haspopup="true" aria-controls="theme-menu">
 <svg class="icon-theme-light" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
 <svg class="icon-theme-dark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
 </button>
+<div class="lang-menu theme-menu" id="theme-menu" role="menu" aria-label="@page.ui_theme" hidden>
+<p class="lang-menu-title">Theme</p>
+<button class="lang-item theme-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="auto"><span class="theme-swatch theme-swatch-auto" aria-hidden="true"></span><span>System</span></button>
+<button class="lang-item theme-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light"><span class="theme-swatch theme-swatch-light" aria-hidden="true"></span><span>Light</span></button>
+<button class="lang-item theme-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="sepia"><span class="theme-swatch theme-swatch-sepia" aria-hidden="true"></span><span>Sepia</span></button>
+<button class="lang-item theme-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dim"><span class="theme-swatch theme-swatch-dim" aria-hidden="true"></span><span>Dim</span></button>
+<button class="lang-item theme-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark"><span class="theme-swatch theme-swatch-dark" aria-hidden="true"></span><span>Dark</span></button>
+</div>
+</div>
 </div>
 </header>
+<div class="search-scrim" id="search-scrim" hidden></div>
+<form class="search" id="search-form" role="dialog" aria-modal="true" aria-label="@page.search_placeholder" autocomplete="off">
+<div class="search-row">
+<div class="search-field">
+<span class="search-icon" aria-hidden="true">
+<svg width="17" height="17" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</span>
+<input class="search-input" id="search-input" type="search" role="combobox" placeholder="@page.search_placeholder" aria-label="@page.search_placeholder" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+<button class="search-close" id="search-close" type="button" aria-label="@page.search_close" title="@page.search_close">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+</div>
+<div class="search-panel" id="search-panel" role="listbox" aria-label="@page.search_placeholder" hidden></div>
+</div>
+</form>
 <div class="layout">
 @page.toc
 <div class="click-catcher" id="toc-catcher" hidden></div>
-<main class="content" id="content">
+<main class="content" id="content" tabindex="-1">
 <div class="container" id="container">
 <article class="prose" id="prose">
 @page.body
 </article>
+<div class="edit-row">
+<a class="edit-link" href="@page.edit_url" title="@page.ui_edit">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
+<span>@page.ui_edit</span>
+</a>
+</div>
 <nav class="pager" aria-label="Page navigation">
 @page.pager
 </nav>
 <footer class="page-footer">
-<span>@page.site_name · <a href="@page.repo_url" target="_blank" rel="noopener">@page.repo_label</a></span>
+<span>@page.site_name</span>
+<a class="footer-github" href="@page.repo_url" target="_blank" rel="noopener" title="@page.ui_source" aria-label="@page.ui_source">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.32-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.3 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.48 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z" fill="currentColor"/></svg>
+</a>
 <span>@page.license</span>
 </footer>
 </div>
 </main>
+</div>
+<div class="roadmap-scrim" id="roadmap-scrim" hidden></div>
+<aside class="roadmap-drawer" id="roadmap-drawer" role="dialog" aria-modal="true" aria-label="@page.ui_roadmap" hidden>
+<div class="roadmap-drawer-head">
+<strong>@page.ui_roadmap</strong>
+<button class="roadmap-close" id="roadmap-close" type="button" aria-label="@page.search_close">×</button>
+</div>
+<div class="roadmap-drawer-body" id="roadmap-drawer-body"></div>
+</aside>
+<div class="update-toast" id="update-toast" role="status" aria-live="polite" hidden>
+<span class="update-text">@page.ui_update</span>
+<button class="update-button" id="update-reload" type="button">@page.ui_update_action</button>
+<button class="update-dismiss" id="update-dismiss" type="button" aria-label="@page.search_close">×</button>
 </div>
 <script src="@page.base/codemirror/lib/codemirror.js"></script>
 <script src="@page.base/codemirror/mode/vlang/vlang.js"></script>

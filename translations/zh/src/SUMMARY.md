@@ -68,6 +68,7 @@
 - [第 22 章：性能与基准测试](ch22-performance-and-benchmarking.md)
 - [第 23 章：ORM 与数据库](ch23-orm.md)
 - [第 24 章：形式化验证与 V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # 附录
 

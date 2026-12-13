@@ -29,18 +29,6 @@ Stage 3 — Build something a stranger can use
   Tests first: _test.v and assert | ch11-testing
   Ship a command-line tool | ch12-io-project
   Closures, map, filter and sort with a comparator | ch13-functional-features
-  Goroutines, channels and shared state | ch14-concurrency
-  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
-  Call C, and let C call you | ch16-c-interop
-  Store data in SQL with the ORM | ch23-orm
-Stage 4 — Go deeper
-  Generics and comptime | ch17-advanced-features
-  What the compiler checks, and what it cannot prove | ch24-formal-verification
-  GC modes, autofree and what a profile says | ch18-memory-management
-  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
-  The toolchain: v -check, v clean, v doctor | ch19-tooling
-  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
-  A whole application | ch20-final-project
 ```
 
 
@@ -48,14 +36,32 @@ Stage 4 — Go deeper
 
 مراحل بالا بین همه برنامه‌های V مشترک است. آنچه بعد می‌سازید به این بستگی دارد که می‌خواهید V را برای چه چیزی استفاده کنید، و هر مسیر بخش‌های متفاوتی از کتاب را دوباره به کار می‌گیرد.
 
-| مسیر | چه چیزی لازم دارد | کجای این کتاب |
-|-------|---------------|--------------------|
-| ابزارهای CLI | ماژول `os`، آرگومان‌ها، کدهای خروج، تست‌ها | [پروژه I/O](ch12-io-project.md)، [تست‌نویسی](ch11-testing.md) |
-| سرویس‌های وب | veb، JSON، SQL | [Veb](ch15-veb-web-framework.md)، [ORM](ch23-orm.md) |
-| سیستم‌ها و سطح پایین | حافظه، unsafe، همکاری با C | [همکاری با C](ch16-c-interop.md)، [مدیریت حافظه](ch18-memory-management.md) |
-| گرافیک و بازی | `gg`، `sokol`، ماژول UI | [ویژگی‌های پیشرفته](ch17-advanced-features.md) |
-| اسکریپت‌ها و خودکارسازی | `.vsh`، `os.exec`، `os.system` | [ابزارها](ch19-tooling.md) |
-| کامپایلرها و فرابرنامه‌نویسی | comptime `$for`، `$if`، بازتاب | [ویژگی‌های پیشرفته](ch17-advanced-features.md)، [ژنریک‌ها](ch10-generics.md) |
+```tracks
+Web and APIs | Services, APIs and data-backed apps
+  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
+  Store data in SQL with the ORM | ch23-orm
+  A whole web application | ch20-final-project
+  Deploy it | ch21-cross-compilation-and-deployment
+CLI tools and automation | Small programs that do one job well
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
+  Generics and comptime | ch17-advanced-features
+Systems and performance | Memory, C and speed
+  Call C, and let C call you | ch16-c-interop
+  GC modes, autofree and what a profile says | ch18-memory-management
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+Games and graphics | The real-time loop, from first window to 60 fps
+  Build the loop, draw, collide and keep entities | ch25-game-development
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+  Call C, and let C call you | ch16-c-interop
+Compilers and metaprogramming | Generics, comptime and correctness
+  Generics | ch10-generics
+  Comptime, reflection and the AST | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+```
 
 ## پروژه‌ها، به ترتیب سختی
 

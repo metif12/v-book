@@ -68,6 +68,7 @@
 - [الفصل 22: الأداء والقياس المرجعي](ch22-performance-and-benchmarking.md)
 - [الفصل 23: ORM وقواعد البيانات](ch23-orm.md)
 - [الفصل 24: التحقق الشكلي و V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # الملاحق
 

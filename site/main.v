@@ -54,6 +54,10 @@ fn build(target string) {
 	}
 	os.mkdir_all(target) or { panic(err) }
 	copy_dir('static', target) or { panic('copying static assets: ${err}') }
+	// The service worker is version stamped after the copy: its bytes must
+	// change on every deploy, or a browser that already installed it has no
+	// way to notice that the book moved.
+	stamp_service_worker(target) or { panic('stamping the service worker: ${err}') }
 	mut total_pages := 0
 	mut sitemap := []string{}
 	for locale in locales {
@@ -115,6 +119,7 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 	sub := if locale.code == 'en' { target } else { os.join_path(target, locale.code) }
 	os.mkdir_all(sub)!
 	mut docs := [][]SearchDoc{}
+	mut offline_urls := []string{}
 	mut part := ''
 	for i, page in pages {
 		if page.part != '' {
@@ -125,16 +130,16 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 			eprintln('site: ${locale.code}: missing ${page.href}')
 			continue
 		}
-		body := render_markdown(raw)
+		body := render_markdown(raw, page_url(locale, ''))
 		title := extract_title(raw, page.title)
 		prev := if i > 0 { pages[i - 1] } else { NavEntry{} }
 		next := if i < pages.len - 1 { pages[i + 1] } else { NavEntry{} }
 		opts := PageOpts{
 			locale:      locale
 			title:       '${title} · ${site_name}'
-			description: 'The V Programming Language Book: a practical, example first guide to V.'
+			description: page_description(raw, 'The V Programming Language Book: a practical, example first guide to V.')
 			body:        body
-			toc:         build_toc(entries, locale, page.href)
+			toc:         build_toc(entries, locale, page.href, page_headings(raw))
 			prev_url:    if prev.href != '' { page_url(locale, prev.href) } else { '' }
 			prev_text:   prev.title
 			next_url:    if next.href != '' { page_url(locale, next.href) } else { '' }
@@ -146,12 +151,18 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 		out := render_page(opts)
 		file := os.join_path(sub, page.href.replace('.md', '.html'))
 		os.write_file(file, out)!
+		offline_urls << page_url(locale, page.href.replace('.md', '.html'))
 		docs << build_search_docs(title, page_url(locale, page.href), part, raw)
 	}
 	write_not_found(locale, src_dir, sub) or { eprintln('site: ${locale.code}: ${err.msg()}') }
 	// The search index is language specific and sits beside the pages, so the
 	// client fetches it with one relative request.
 	os.write_file(os.join_path(sub, 'search-index.js'), build_search_index(flatten(docs)))!
+	// The offline manifest lists what an installed reader needs for this
+	// language: every page and the search index. The service worker caches it
+	// in the background, so the book stays readable without a connection.
+	offline_urls << page_url(locale, 'search-index.js')
+	os.write_file(os.join_path(sub, 'offline-manifest.json'), offline_manifest(offline_urls))!
 	return pages.len
 }
 
@@ -172,7 +183,7 @@ fn write_not_found(locale Locale, src_dir string, sub string) ! {
 	}
 	raw := os.read_file(path)!
 	title := strip_inline_marks(extract_title(raw, 'Page not found'))
-	body := render_markdown(raw)
+	body := render_markdown(raw, base_path)
 	opts := PageOpts{
 		locale:      locale
 		title:       '${title} · ${site_name}'
@@ -181,7 +192,9 @@ fn write_not_found(locale Locale, src_dir string, sub string) ! {
 		toc:         '<nav class="toc" id="toc" aria-label="Contents"></nav>'
 		counter:     ''
 		edit_url:    edit_target(locale, 'not_found.md')
-		page_href:   'not_found.md'
+		// The 404 page is named 404.html in every locale, so the language
+		// menu and the hreflang links point at a page that exists.
+		page_href:   '404.html'
 	}
 	os.write_file(os.join_path(sub, '404.html'), render_page(opts))!
 }
@@ -199,7 +212,7 @@ fn write_root_index(target string) ! {
 		first:     escape_attr(root)
 		base:      base_path.trim_right('/')
 		site_name: escape_text(site_name)
-		langs:     veb.RawHtml(language_links())
+		langs:     veb.RawHtml(language_links(entries))
 	}
 	os.write_file(os.join_path(target, 'index.html'), $tmpl('templates/landing.html', landing))!
 }
@@ -213,10 +226,13 @@ struct LandingData {
 }
 
 // language_links renders the landing page language list.
-fn language_links() string {
+//
+// Each link goes to the first page of that language, not to the bare
+// directory: there is no index file under a locale, so /v-book/fa/ would 404.
+fn language_links(entries []NavEntry) string {
 	mut sb := '<ul>'
 	for l in locales {
-		root := base_path + if l.code == 'en' { '' } else { l.code + '/' }
+		root := locale_root(l, entries)
 		sb += '<li><a href="${root}" lang="${l.code}" dir="${l.dir}">${escape_text(l.name)}</a></li>'
 	}
 	sb += '</ul>'
@@ -302,4 +318,27 @@ fn copy_dir(src string, dst string) ! {
 		os.mkdir_all(os.dir(to))!
 		os.cp(from, to)!
 	}
+}
+
+// stamp_service_worker writes a unique version into the copied sw.js.
+//
+// A browser only installs a new service worker when the script's bytes change.
+// Content can be redeployed without touching static/sw.js, so the build puts
+// its own timestamp in the file: every deploy is a new worker, and the page can
+// offer the reader an update button.
+fn stamp_service_worker(target string) ! {
+	path := os.join_path(target, 'sw.js')
+	body := os.read_file(path)!
+	stamp := time.now().unix().str()
+	os.write_file(path, body.replace('__VBOOK_VERSION__', stamp))!
+}
+
+// offline_manifest renders the list of URLs one language caches for offline
+// reading as JSON.
+fn offline_manifest(urls []string) string {
+	mut quoted := []string{cap: urls.len}
+	for url in urls {
+		quoted << json_string(url)
+	}
+	return '{"urls":[' + quoted.join(',') + ']}\n'
 }

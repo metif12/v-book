@@ -68,6 +68,7 @@
 - [Chapitre 22 : Performance et benchmarking](ch22-performance-and-benchmarking.md)
 - [Chapitre 23 : ORM et bases de données](ch23-orm.md)
 - [Chapitre 24 : Vérification formelle et V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # Annexes
 

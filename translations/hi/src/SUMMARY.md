@@ -68,6 +68,7 @@
 - [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
 - [Chapter 23: ORM and Databases](ch23-orm.md)
 - [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # अपेंडिक्स
 

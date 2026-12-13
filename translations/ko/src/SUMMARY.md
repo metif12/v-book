@@ -67,6 +67,7 @@
 - [Chapter 22: 성능과 벤치마킹](ch22-performance-and-benchmarking.md)
 - [Chapter 23: ORM과 데이터베이스](ch23-orm.md)
 - [Chapter 24: 형식 검증과 V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 - [Chapter 21: 크로스 컴파일과 배포](ch21-cross-compilation-and-deployment.md)
 
 # 부록

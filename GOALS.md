@@ -24,7 +24,7 @@ Create a comprehensive, Rust Book-quality resource for the V programming languag
 
 ### Technical
 - Maintain high code quality standards
-- Ensure all examples work with V 0.5.2+
+- Ensure all examples work with V 0.5.3+
 - Support RTL languages properly
 - Enable easy local development
 

@@ -73,5 +73,5 @@ v run site                          # builds every language into dist/
 
 ## Contribuindo
 
-Veja [translations/README.md](../translations/README.md) para o fluxo de trabalho e
+Veja [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md) para o fluxo de trabalho e
 como adicionar uma nova locale.

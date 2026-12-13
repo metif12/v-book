@@ -29,18 +29,6 @@ Stage 3 — Build something a stranger can use
   Tests first: _test.v and assert | ch11-testing
   Ship a command-line tool | ch12-io-project
   Closures, map, filter and sort with a comparator | ch13-functional-features
-  Goroutines, channels and shared state | ch14-concurrency
-  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
-  Call C, and let C call you | ch16-c-interop
-  Store data in SQL with the ORM | ch23-orm
-Stage 4 — Go deeper
-  Generics and comptime | ch17-advanced-features
-  What the compiler checks, and what it cannot prove | ch24-formal-verification
-  GC modes, autofree and what a profile says | ch18-memory-management
-  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
-  The toolchain: v -check, v clean, v doctor | ch19-tooling
-  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
-  A whole application | ch20-final-project
 ```
 
 
@@ -48,14 +36,32 @@ Stage 4 — Go deeper
 
 上面的阶段对每个 V 程序都是共通的。接下来构建什么，取决于你想用 V 做什么，每条路线会用到本书的不同部分。
 
-| 路线 | 所需知识 | 本书中的位置 |
-|-------|---------------|--------------------|
-| CLI 工具 | `os` 模块、参数、退出码、测试 | [I/O 项目](ch12-io-project.md)、[测试](ch11-testing.md) |
-| Web 服务 | veb、JSON、SQL | [Veb](ch15-veb-web-framework.md)、[ORM](ch23-orm.md) |
-| 系统与底层 | 内存、unsafe、C 互操作 | [C 互操作](ch16-c-interop.md)、[内存管理](ch18-memory-management.md) |
-| 图形与游戏 | `gg`、`sokol`、UI 模块 | [高级特性](ch17-advanced-features.md) |
-| 脚本与自动化 | `.vsh`、`os.exec`、`os.system` | [工具链](ch19-tooling.md) |
-| 编译器与元编程 | 编译期 `$for`、`$if`、反射 | [高级特性](ch17-advanced-features.md)、[泛型](ch10-generics.md) |
+```tracks
+Web and APIs | Services, APIs and data-backed apps
+  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
+  Store data in SQL with the ORM | ch23-orm
+  A whole web application | ch20-final-project
+  Deploy it | ch21-cross-compilation-and-deployment
+CLI tools and automation | Small programs that do one job well
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
+  Generics and comptime | ch17-advanced-features
+Systems and performance | Memory, C and speed
+  Call C, and let C call you | ch16-c-interop
+  GC modes, autofree and what a profile says | ch18-memory-management
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+Games and graphics | The real-time loop, from first window to 60 fps
+  Build the loop, draw, collide and keep entities | ch25-game-development
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+  Call C, and let C call you | ch16-c-interop
+Compilers and metaprogramming | Generics, comptime and correctness
+  Generics | ch10-generics
+  Comptime, reflection and the AST | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+```
 
 ## 项目，按难度排序
 

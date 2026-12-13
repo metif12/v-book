@@ -73,4 +73,4 @@ v run site                          # builds every language into dist/
 
 ## Участие в проекте
 
-О рабочем процессе и о том, как добавить новую локаль, см. [translations/README.md](../translations/README.md).
+О рабочем процессе и о том, как добавить новую локаль, см. [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md).

@@ -17,6 +17,7 @@ enum BlockKind {
 	quote
 	hr
 	roadmap
+	tracks
 }
 
 struct Block {
@@ -34,17 +35,19 @@ struct Block {
 // covers exactly that subset: ATX headings, paragraphs, fenced code blocks,
 // unordered and ordered lists, pipe tables, horizontal rules, and the inline
 // forms (code spans, bold, italic, links).
-pub fn render_markdown(src string) string {
+pub fn render_markdown(src string, link_prefix string) string {
 	blocks := parse_blocks(src)
 	mut b := strings.new_builder(1024)
 	for block in blocks {
-		b.write_string(render_block(block))
+		b.write_string(render_block(block, link_prefix))
 	}
 	return b.str()
 }
 
 fn parse_blocks(src string) []Block {
-	lines := src.replace('\r\n', '\n').split('\n')
+	// A translation saved with a UTF-8 BOM would otherwise hide its first
+	// heading (and every line after it would still render).
+	lines := src.replace('\xEF\xBB\xBF', '').replace('\r\n', '\n').split('\n')
 	mut blocks := []Block{}
 	mut i := 0
 	for i < lines.len {
@@ -66,6 +69,13 @@ fn parse_blocks(src string) []Block {
 			if lang == roadmap_fence {
 				blocks << Block{
 					kind:  .roadmap
+					lines: body
+				}
+				continue
+			}
+			if lang == tracks_fence {
+				blocks << Block{
+					kind:  .tracks
 					lines: body
 				}
 				continue
@@ -182,7 +192,7 @@ fn parse_blocks(src string) []Block {
 	return blocks
 }
 
-fn render_block(block Block) string {
+fn render_block(block Block, link_prefix string) string {
 	match block.kind {
 		.heading {
 			id := slugify(block.lines[0])
@@ -200,9 +210,9 @@ fn render_block(block Block) string {
 			mut sb := strings.new_builder(4096)
 			sb.write_string('<figure class="roadmap-figure">\n')
 			sb.write_string('<div class="roadmap" role="group" aria-label="The V roadmap">\n')
-			sb.write_string(render_roadmap(block.lines))
+			sb.write_string(render_roadmap(block.lines, link_prefix))
 			sb.write_string('</div>\n')
-			sb.write_string('<figcaption class="roadmap-caption">A node fills in once the chapter it links to has been opened. <span class="roadmap-progress" id="roadmap-progress" hidden></span><button class="roadmap-reset" type="button" id="roadmap-reset" hidden>Start over</button></figcaption>\n')
+			sb.write_string('<figcaption class="roadmap-caption">A node fills in once the chapter it links to has been opened. <span class="roadmap-progress" id="roadmap-progress" hidden></span><a class="roadmap-continue" id="roadmap-continue" hidden></a><button class="roadmap-reset" type="button" id="roadmap-reset" hidden>Start over</button></figcaption>\n')
 			sb.write_string('<details class="roadmap-source">\n<summary>The path as text</summary>\n')
 			for line in block.lines {
 				t := line.trim_space()
@@ -219,6 +229,9 @@ fn render_block(block Block) string {
 			sb.write_string('</details>\n')
 			sb.write_string('</figure>\n')
 			return sb.str()
+		}
+		.tracks {
+			return render_tracks(block.lines, link_prefix)
 		}
 		.quote {
 			return render_quote(block.lines)
@@ -364,34 +377,35 @@ fn split_row(row string) []string {
 // stays safe, and the markers are then matched against the escaped text.
 fn render_inline(text string) string {
 	mut s := escape_html(text)
-	s = replace_code_spans(s)
-	s = replace_bold(s)
-	s = replace_italic(s)
-	s = replace_links(s)
-	return s
-}
-
-fn replace_code_spans(s string) string {
-	mut sb := strings.new_builder(s.len + 32)
+	// Code spans are lifted out first: the emphasis and link passes must not
+	// read the code inside them as markup. `fn f[T](x T)` in a code span is a
+	// link only to a naive parser, and `*mut T` is not italic.
+	mut codes := []string{}
+	mut out := strings.new_builder(s.len + 32)
 	mut i := 0
 	for i < s.len {
 		if s[i] == backtick {
 			end := s.index_after('`', i + 1) or {
-				sb.write_u8(s[i])
+				out.write_u8(s[i])
 				i++
 				continue
 			}
-			code := s[i + 1..end]
-			sb.write_string('<code>')
-			sb.write_string(code)
-			sb.write_string('</code>')
+			codes << s[i + 1..end]
+			out.write_string('\x01${codes.len - 1}\x01')
 			i = end + 1
 			continue
 		}
-		sb.write_u8(s[i])
+		out.write_u8(s[i])
 		i++
 	}
-	return sb.str()
+	s = out.str()
+	s = replace_bold(s)
+	s = replace_italic(s)
+	s = replace_links(s)
+	for idx, code in codes {
+		s = s.replace('\x01${idx}\x01', '<code>${code}</code>')
+	}
+	return s
 }
 
 fn replace_bold(s string) string {
@@ -495,26 +509,123 @@ fn escape_html(s string) string {
 }
 
 // slugify makes a heading anchor id.
+//
+// ASCII is lowercased and everything that is not a letter, a digit or a dash
+// is dropped; letters of other scripts are kept as they are, because an id may
+// be any non-space text and a translated heading should still have one.
 fn slugify(text string) string {
-	mut out := []u8{}
+	mut out := ''
 	mut prev_dash := false
 	for c in text.runes() {
 		if (c >= `a` && c <= `z`) || (c >= `0` && c <= `9`) {
-			out << u8(c)
+			out += c.str()
 			prev_dash = false
 			continue
 		}
 		if c >= `A` && c <= `Z` {
-			out << u8(c - `A` + `a`)
+			out += u8(c - `A` + `a`).ascii_str()
+			prev_dash = false
+			continue
+		}
+		if c > 127 {
+			out += c.str()
 			prev_dash = false
 			continue
 		}
 		if c == ` ` || c == `-` || c == `_` {
 			if !prev_dash {
-				out << `-`
+				out += '-'
 				prev_dash = true
 			}
 		}
 	}
-	return out.bytestr().trim_left('-').trim_right('-')
+	return out.trim('-')
+}
+
+// PageHeading is one in-page heading, with the anchor id the renderer gives it.
+pub struct PageHeading {
+	level int
+	text  string
+	id    string
+}
+
+// page_headings lists the headings a rendered page will have, in order, so
+// the sidebar can offer a table of contents for the page itself. It mirrors
+// parse_blocks and slugify, so every id here is an id in the output.
+pub fn page_headings(src string) []PageHeading {
+	mut out := []PageHeading{}
+	mut in_code := false
+	for line in src.replace('\r\n', '\n').split('\n') {
+		t := line.trim_space()
+		if t.starts_with('```') {
+			in_code = !in_code
+			continue
+		}
+		if in_code || !t.starts_with('#') {
+			continue
+		}
+		mut level := 0
+		for level < t.len && t[level] == `#` {
+			level++
+		}
+		text := t[level..].trim_space()
+		// The h1 is the page title, already at the top of the page.
+		if level < 2 || text == '' {
+			continue
+		}
+		out << PageHeading{
+			level: level
+			text:  strip_inline_marks(text)
+			id:    slugify(text)
+		}
+	}
+	return out
+}
+
+// page_description is the first real paragraph of a page, shortened to the
+// length a search engine shows. A page with no prose keeps the fallback.
+pub fn page_description(src string, fallback string) string {
+	mut in_code := false
+	mut paragraph := []string{}
+	for line in src.replace('\xEF\xBB\xBF', '').replace('\r\n', '\n').split('\n') {
+		t := line.trim_space()
+		if t.starts_with('```') {
+			in_code = !in_code
+			paragraph = []string{}
+			continue
+		}
+		if in_code {
+			continue
+		}
+		if t == '' {
+			// The first paragraph is over; the rest of the page is not a
+			// description.
+			if paragraph.len > 0 {
+				break
+			}
+			continue
+		}
+		if paragraph.len == 0
+			&& (t.starts_with('#') || t.starts_with('|') || t.starts_with('- ') || t.starts_with('* ') || t.starts_with('>') || t.starts_with('---')) {
+			continue
+		}
+		paragraph << t
+	}
+	text := strip_inline_marks(paragraph.join(' ')).replace('*', '')
+	clean := text.split(' ').filter(it != '').join(' ')
+	if clean.len < 24 {
+		return fallback
+	}
+	runes := clean.runes()
+	if runes.len <= 158 {
+		return clean
+	}
+	// Cut on runes, not bytes: a description in Persian or Chinese would
+	// otherwise end in the middle of a character.
+	mut cut := runes[..158].string()
+	space := cut.last_index(' ') or { -1 }
+	if space > 80 {
+		cut = cut[..space]
+	}
+	return cut + '…'
 }

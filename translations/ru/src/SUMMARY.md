@@ -68,6 +68,7 @@
 - [Глава 22: Производительность и бенчмаркинг](ch22-performance-and-benchmarking.md)
 - [Глава 23: ORM и базы данных](ch23-orm.md)
 - [Глава 24: Формальная верификация и V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # Приложения
 

@@ -65,4 +65,4 @@ v run site                          # builds every language into dist/
 
 ## شراکت
 
-ورک فلو اور نیا لوکل شامل کرنے کے طریقے کے لیے [translations/README.md](../translations/README.md) دیکھیں۔
+ورک فلو اور نیا لوکل شامل کرنے کے طریقے کے لیے [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md) دیکھیں۔

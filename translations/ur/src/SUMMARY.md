@@ -68,6 +68,7 @@
 - [باب ۲۲: کارکردگی اور بینچ مارکنگ](ch22-performance-and-benchmarking.md)
 - [باب ۲۳: ORM اور ڈیٹا بیسز](ch23-orm.md)
 - [باب ۲۴: رسمی تصدیق اور V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # ضمائم
 

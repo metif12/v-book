@@ -30,18 +30,6 @@ Stage 3 — Build something a stranger can use
   Tests first: _test.v and assert | ch11-testing
   Ship a command-line tool | ch12-io-project
   Closures, map, filter and sort with a comparator | ch13-functional-features
-  Goroutines, channels and shared state | ch14-concurrency
-  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
-  Call C, and let C call you | ch16-c-interop
-  Store data in SQL with the ORM | ch23-orm
-Stage 4 — Go deeper
-  Generics and comptime | ch17-advanced-features
-  What the compiler checks, and what it cannot prove | ch24-formal-verification
-  GC modes, autofree and what a profile says | ch18-memory-management
-  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
-  The toolchain: v -check, v clean, v doctor | ch19-tooling
-  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
-  A whole application | ch20-final-project
 ```
 
 
@@ -49,14 +37,32 @@ Stage 4 — Go deeper
 
 위 단계는 모든 V 프로그램에 공통입니다. 그다음에 무엇을 만들지는 V를 어디에 쓰고 싶은지에 달려 있고, 각 트랙은 책의 서로 다른 부분을 재사용합니다.
 
-| 트랙 | 필요한 것 | 이 책의 어디 |
-|-------|---------------|--------------------|
-| CLI 도구 | `os` 모듈, 인자, 종료 코드, 테스트 | [I/O 프로젝트](ch12-io-project.md), [테스팅](ch11-testing.md) |
-| 웹 서비스 | veb, JSON, SQL | [Veb](ch15-veb-web-framework.md), [ORM](ch23-orm.md) |
-| 시스템과 저수준 | 메모리, unsafe, C 인터롭 | [C 인터롭](ch16-c-interop.md), [메모리 관리](ch18-memory-management.md) |
-| 그래픽스와 게임 | `gg`, `sokol`, UI 모듈 | [고급 기능](ch17-advanced-features.md) |
-| 스크립트와 자동화 | `.vsh`, `os.exec`, `os.system` | [도구](ch19-tooling.md) |
-| 컴파일러와 메타프로그래밍 | comptime `$for`, `$if`, 리플렉션 | [고급 기능](ch17-advanced-features.md), [제네릭](ch10-generics.md) |
+```tracks
+Web and APIs | Services, APIs and data-backed apps
+  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
+  Store data in SQL with the ORM | ch23-orm
+  A whole web application | ch20-final-project
+  Deploy it | ch21-cross-compilation-and-deployment
+CLI tools and automation | Small programs that do one job well
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
+  Generics and comptime | ch17-advanced-features
+Systems and performance | Memory, C and speed
+  Call C, and let C call you | ch16-c-interop
+  GC modes, autofree and what a profile says | ch18-memory-management
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+Games and graphics | The real-time loop, from first window to 60 fps
+  Build the loop, draw, collide and keep entities | ch25-game-development
+  Goroutines, channels and shared state | ch14-concurrency
+  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+  Call C, and let C call you | ch16-c-interop
+Compilers and metaprogramming | Generics, comptime and correctness
+  Generics | ch10-generics
+  Comptime, reflection and the AST | ch17-advanced-features
+  What the compiler checks, and what it cannot prove | ch24-formal-verification
+  The toolchain: v -check, v clean, v doctor | ch19-tooling
+```
 
 ## 난이도 순 프로젝트
 

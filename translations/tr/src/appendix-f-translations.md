@@ -63,4 +63,4 @@ v run site                          # builds every language into dist/
 
 ## Katkıda bulunma
 
-İş akışı ve yeni bir yerelin nasıl ekleneceği için [translations/README.md](../translations/README.md) dosyasına bakın.
+İş akışı ve yeni bir yerelin nasıl ekleneceği için [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md) dosyasına bakın.

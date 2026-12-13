@@ -14,10 +14,13 @@
 
 	/* Theme ------------------------------------------------------------- */
 
+	// The reading themes, in the menu's order. "auto" follows the system.
+	var THEMES = ['auto', 'light', 'sepia', 'dim', 'dark'];
+
 	function storedTheme() {
 		try {
 			var t = window.localStorage.getItem(THEME_KEY);
-			if (t === 'light' || t === 'dark' || t === 'auto') return t;
+			if (t && THEMES.indexOf(t) !== -1) return t;
 		} catch (e) { /* storage blocked, fall through to the system setting */ }
 		return null;
 	}
@@ -27,19 +30,19 @@
 	}
 
 	// The stylesheet is keyed on the resolved value, so "auto" is resolved here
-	// once and written to the document element.
-	function applyTheme(pref) {
-		var resolved = pref === 'dark' || (pref !== 'light' && systemDark()) ? 'dark' : 'light';
+	// and written to the document element. The choice itself is what is stored,
+	// so a reader keeps sepia or dim across pages and visits.
+	function applyTheme(choice) {
+		if (THEMES.indexOf(choice) === -1) choice = 'auto';
+		var resolved = choice === 'auto' ? (systemDark() ? 'dark' : 'light') : choice;
 		root.setAttribute('data-theme', resolved);
 		try {
-			window.localStorage.setItem(THEME_KEY, pref || 'auto');
+			window.localStorage.setItem(THEME_KEY, choice);
 		} catch (e) { /* ignore */ }
-		var toggle = doc.getElementById('theme-toggle');
-		if (toggle) toggle.setAttribute('aria-pressed', String(resolved === 'dark'));
-	}
-
-	function toggleTheme() {
-		applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+		var items = doc.querySelectorAll('.theme-item[data-theme-choice]');
+		for (var i = 0; i < items.length; i++) {
+			items[i].setAttribute('aria-checked', String(items[i].getAttribute('data-theme-choice') === choice));
+		}
 	}
 
 	/* Panels ------------------------------------------------------------ */
@@ -62,6 +65,7 @@
 	function closeMenus() {
 		show(langMenu, false);
 		setExpanded(langToggle, false);
+		closeThemeMenu();
 		closeSearch();
 	}
 
@@ -98,7 +102,46 @@
 	});
 
 	var themeToggle = doc.getElementById('theme-toggle');
-	if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+	var themeMenu = doc.getElementById('theme-menu');
+
+	function closeThemeMenu() {
+		show(themeMenu, false);
+		setExpanded(themeToggle, false);
+	}
+
+	if (themeToggle) {
+		themeToggle.addEventListener('click', function (e) {
+			e.stopPropagation();
+			var open = themeMenu.hidden;
+			show(themeMenu, open);
+			setExpanded(themeToggle, open);
+		});
+	}
+
+	if (themeMenu) {
+		themeMenu.addEventListener('click', function (e) {
+			var target = e.target;
+			while (target && target !== themeMenu && !target.getAttribute('data-theme-choice')) {
+				target = target.parentNode;
+			}
+			if (!target || target === themeMenu) return;
+			applyTheme(target.getAttribute('data-theme-choice'));
+			closeThemeMenu();
+		});
+	}
+
+	doc.addEventListener('click', function (e) {
+		if (!themeMenu || themeMenu.hidden) return;
+		if (themeMenu.contains(e.target) || e.target === themeToggle) return;
+		closeThemeMenu();
+	});
+
+	doc.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') return;
+		closeThemeMenu();
+		show(langMenu, false);
+		setExpanded(langToggle, false);
+	});
 
 	if (window.matchMedia) {
 		var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -133,44 +176,52 @@
 	var active = -1;
 	var timer = 0;
 
-	// On a narrow screen the form is a full screen overlay. openSearchSheet
-	// shows the scrim with it, and closeSearchSheet takes both away.
-	function openSearchSheet() {
-		if (form) form.classList.add('open');
+	// The palette is one overlay: the trigger opens it, the scrim covers the
+	// page, and the card holds the field and the results.
+	function openPalette() {
+		if (!form) return;
+		form.classList.add('open');
 		if (scrim) scrim.hidden = false;
 		if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+		if (input) {
+			input.focus();
+			input.select();
+			if (input.value.trim() !== '') render();
+		}
 	}
 
-	function closeSearchSheet() {
+	function closePalette(focusBack) {
 		if (form) form.classList.remove('open');
 		if (scrim) scrim.hidden = true;
 		if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+		closeSearch();
+		if (focusBack && searchToggle) searchToggle.focus();
 	}
 
-	if (searchToggle) {
-		searchToggle.addEventListener('click', function () {
-			openSearchSheet();
-			if (input) {
-				input.focus();
-				input.select();
-			}
-		});
-	}
+	if (searchToggle) searchToggle.addEventListener('click', openPalette);
 
-	// The close button and the scrim both take the overlay away, and the focus
-	// goes back to the button that opened it.
+	// The close button takes the palette away, and the focus goes back to the
+	// button that opened it.
 	if (searchClose) {
-		searchClose.addEventListener('click', function () {
-			closeSearch();
-			closeSearchSheet();
-			if (searchToggle) searchToggle.focus();
-		});
+		searchClose.addEventListener('click', function () { closePalette(true); });
 	}
 
-	if (scrim) {
-		scrim.addEventListener('click', function () {
-			closeSearch();
-			closeSearchSheet();
+	if (form) {
+		// The form has no action: a stray Enter should never reload the page.
+		form.addEventListener('submit', function (e) { e.preventDefault(); });
+		// Focus stays inside the palette while it is open.
+		form.addEventListener('keydown', function (e) {
+			if (e.key !== 'Tab') return;
+			var nodes = form.querySelectorAll('input, button, a[href]');
+			var list = [];
+			for (var n = 0; n < nodes.length; n++) {
+				if (nodes[n].getClientRects().length > 0) list.push(nodes[n]);
+			}
+			if (list.length === 0) return;
+			var first = list[0];
+			var last = list[list.length - 1];
+			if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+			else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
 		});
 	}
 
@@ -179,24 +230,90 @@
 			.replace(/"/g, '&quot;');
 	}
 
-	function escapeRegExp(s) {
-		return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	// fuzzyPositions finds every character of the needle in the haystack, in
+	// order, and scores how tight and how word-aligned the match is. It tries
+	// every place the first letter occurs and keeps the best window, so a tight
+	// "option" late in a section beats a scattered o…p…t…i…n at the start. A
+	// term with too many skipped letters is not a match at all.
+	function fuzzyPositions(hay, needle) {
+		var best = null;
+		var from = 0;
+		var at;
+		var tries = 0;
+		while ((at = hay.indexOf(needle.charAt(0), from)) !== -1 && tries < 16) {
+			var candidate = fuzzyAt(hay, needle, at);
+			if (candidate && (!best || candidate.score > best.score)) best = candidate;
+			from = at + 1;
+			tries++;
+		}
+		return best;
 	}
 
-	// highlight escapes first and then wraps each term, so a term is never
-	// treated as markup.
-	function highlight(text, terms) {
-		var out = escapeHtml(text);
-		for (var i = 0; i < terms.length; i++) {
-			if (!terms[i]) continue;
-			out = out.replace(new RegExp('(' + escapeRegExp(terms[i]) + ')', 'gi'), '<mark>$1</mark>');
+	function fuzzyAt(hay, needle, start) {
+		var hi = start;
+		var prev = -1;
+		var gaps = 0;
+		var positions = [];
+		for (var i = 0; i < needle.length; i++) {
+			var at = hay.indexOf(needle.charAt(i), hi);
+			if (at === -1) return null;
+			if (prev !== -1) {
+				var gap = at - prev - 1;
+				gaps += gap;
+				if (gap > 8) return null;
+			}
+			positions.push(at);
+			prev = at;
+			if (at - positions[0] + 1 > needle.length * 2 + 6) return null;
+			hi = at + 1;
 		}
-		return out;
+		if (gaps > Math.max(1, Math.floor(needle.length / 3))) return null;
+		if (prev - positions[0] + 1 > needle.length * 2 + 6) return null;
+		var s = 0;
+		for (var j = 0; j < positions.length; j++) {
+			var p = positions[j];
+			s += (p === 0 || /[^a-z0-9]/.test(hay.charAt(p - 1))) ? 2 : 1;
+		}
+		return { score: s - gaps * 0.5, start: positions[0], positions: positions };
+	}
+
+	// markRanges escapes the text and wraps every matched letter in one mark,
+	// so exact and fuzzy hits are highlighted the same way and a term is never
+	// treated as markup.
+	function markRanges(text, terms) {
+		var mask = [];
+		var lower = text.toLowerCase();
+		for (var i = 0; i < text.length; i++) mask[i] = false;
+		for (var t = 0; t < terms.length; t++) {
+			var term = terms[t];
+			if (!term) continue;
+			var from = 0;
+			var at;
+			var any = false;
+			while ((at = lower.indexOf(term, from)) !== -1) {
+				for (var k = at; k < at + term.length; k++) mask[k] = true;
+				any = true;
+				from = at + term.length;
+			}
+			if (any || term.length < 4) continue;
+			var f = fuzzyPositions(lower, term);
+			if (!f) continue;
+			for (var m = 0; m < f.positions.length; m++) mask[f.positions[m]] = true;
+		}
+		var out = '';
+		var open = false;
+		for (var p = 0; p < text.length; p++) {
+			if (mask[p] && !open) { out += '<mark>'; open = true; }
+			else if (!mask[p] && open) { out += '</mark>'; open = false; }
+			out += escapeHtml(text.charAt(p));
+		}
+		return open ? out + '</mark>' : out;
 	}
 
 	// score ranks a document: a hit in the title outweighs any number of hits in
 	// the body, a phrase hit outweighs the sum of its words, and an early word
-	// boundary hit outweighs a hit inside a longer word.
+	// boundary hit outweighs a hit inside a longer word. A term with no exact
+	// hit falls back to a fuzzy one, which scores lower than any exact hit.
 	function score(doc, terms, phrase) {
 		var title = doc.title.toLowerCase();
 		var text = doc.text.toLowerCase();
@@ -210,9 +327,18 @@
 			if (at !== -1) {
 				s += 14;
 				if (at === 0 || /[^a-z0-9]/.test(title.charAt(at - 1))) s += 6;
+			} else if (t.length >= 4) {
+				var titleMatch = fuzzyPositions(title, t);
+				if (titleMatch) s += Math.max(2, Math.min(8, titleMatch.score));
 			}
 			var first = text.indexOf(t);
-			if (first === -1) return -1;
+			if (first === -1) {
+				var fz = t.length >= 4 ? fuzzyPositions(text, t) : null;
+				if (!fz) return -1;
+				s += Math.max(1, Math.min(10, fz.score));
+				if (fz.start === 0 || /[^a-z0-9]/.test(text.charAt(fz.start - 1))) s += 2;
+				continue;
+			}
 			var count = 0;
 			var from = 0;
 			for (;;) {
@@ -239,10 +365,17 @@
 			at = lower.indexOf(terms[i]);
 			if (at !== -1) break;
 		}
+		if (at === -1) {
+			for (var j = 0; j < terms.length && at === -1; j++) {
+				if (terms[j].length < 4) continue;
+				var f = fuzzyPositions(lower, terms[j]);
+				if (f) at = f.start;
+			}
+		}
 		var from = at === -1 ? 0 : Math.max(0, at - 60);
 		var raw = text.substr(from, 260);
 		if (raw.length === 260) raw = raw.replace(/\s+\S*$/, '') + '…';
-		return (from > 0 ? '…' : '') + highlight(raw, terms);
+		return (from > 0 ? '…' : '') + markRanges(raw, terms);
 	}
 
 	function render() {
@@ -257,10 +390,12 @@
 		results.sort(function (a, b) { return b.score - a.score; });
 		results = results.slice(0, 25);
 		active = -1;
+		if (input) input.removeAttribute('aria-activedescendant');
 
 		if (results.length === 0) {
 			panel.innerHTML = '<div class="search-empty">No pages match</div>';
 			show(panel, true);
+			if (input) input.setAttribute('aria-expanded', 'true');
 			return;
 		}
 		var html = '<div class="search-head"><span class="search-count">' +
@@ -268,35 +403,35 @@
 			'</span><span class="search-hint">↑↓ move · Enter open · Esc close</span></div>';
 		for (var k = 0; k < results.length; k++) {
 			var d = results[k].doc;
-			html += '<a class="search-result" role="option" href="' + d.url + '">';
+			html += '<a class="search-result" id="search-opt-' + k + '" role="option" href="' + d.url + '">';
 			html += '<span class="search-result-part">' + escapeHtml(d.part || 'Book') + '</span>';
-			html += '<span class="search-result-title">' + highlight(d.title, terms) + '</span>';
+			html += '<span class="search-result-title">' + markRanges(d.title, terms) + '</span>';
 			html += '<span class="search-result-snippet">' + snippet(d.text, terms) + '</span>';
 			html += '</a>';
 		}
 		panel.innerHTML = html;
 		show(panel, true);
+		if (input) input.setAttribute('aria-expanded', 'true');
 	}
 
 	function closeSearch() {
 		show(panel, false);
+		if (input) input.setAttribute('aria-expanded', 'false');
 		active = -1;
 		results = [];
 	}
 
 	function focusSearch() {
-		if (!input) return;
-		openSearchSheet();
-		input.focus();
-		input.select();
-		if (input.value.trim() !== '') show(panel, true);
+		openPalette();
 	}
 
 	if (input) {
 		input.addEventListener('input', function () {
 			window.clearTimeout(timer);
 			var self = this;
-			timer = window.setTimeout(function () { render.call(self); }, 60);
+			timer = window.setTimeout(function () {
+				if (form && form.classList.contains('open')) render.call(self);
+			}, 60);
 		});
 		input.addEventListener('keydown', function (e) {
 			var items = panel.querySelectorAll('.search-result');
@@ -308,46 +443,68 @@
 					: Math.max(active - 1, 0);
 				for (var i = 0; i < items.length; i++) items[i].classList.toggle('active', i === active);
 				items[active].scrollIntoView({ block: 'nearest' });
+				this.setAttribute('aria-activedescendant', 'search-opt-' + active);
 			} else if (e.key === 'Enter') {
-				if (active >= 0 && results[active]) {
-					e.preventDefault();
-					window.location.href = results[active].doc.url;
-				}
-			} else if (e.key === 'Escape') {
-				if (panel.hidden) { closeSearchSheet(); this.blur(); return; }
-				closeSearch();
-				closeSearchSheet();
-				this.blur();
+				e.preventDefault();
+				if (active >= 0 && results[active]) window.location.href = results[active].doc.url;
 			}
 		});
 	}
 
-	// Anything outside the overlay (including the scrim, which has its own
-	// handler) takes it away, so a stray result never keeps the screen.
+	// A click outside the card lands on the scrim, and takes the palette away.
 	doc.addEventListener('click', function (e) {
 		if (!form || !form.classList.contains('open')) return;
-		if (form.contains(e.target) || e.target === searchToggle) return;
-		closeSearch();
-		closeSearchSheet();
-	});
-
-	doc.addEventListener('click', function (e) {
-		if (panel.hidden) return;
-		if (panel.contains(e.target) || e.target === input) return;
-		closeSearch();
+		if (form.contains(e.target) || (searchToggle && searchToggle.contains(e.target))) return;
+		closePalette(false);
 	});
 
 	// Ctrl+K (or Cmd+K) is the shortcut the header advertises; "/" is the one
-	// people reach for anyway.
+	// people reach for anyway. Escape closes the palette from anywhere in it.
 	doc.addEventListener('keydown', function (e) {
 		if (!input) return;
 		var isFind = (e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K');
 		if (isFind) { e.preventDefault(); focusSearch(); return; }
-		if (e.key === '/' && doc.activeElement !== input) {
+		if (e.key === 'Escape' && form && form.classList.contains('open')) {
+			e.preventDefault();
+			closePalette(true);
+			return;
+		}
+		var tag = doc.activeElement ? doc.activeElement.tagName : '';
+		if (e.key === '/' && doc.activeElement !== input && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
 			e.preventDefault();
 			focusSearch();
 		}
 	});
+
+	/* The page's own table of contents ---------------------------------- */
+
+	// The sidebar lists the headings of this page; this marks the one the
+	// reader is at, so the list doubles as a position indicator.
+	var pageTocLinks = doc.querySelectorAll('.page-toc-link[href^="#"]');
+	if (pageTocLinks.length > 0) {
+		var tocTick = false;
+		var markHeading = function () {
+			tocTick = false;
+			var current = null;
+			for (var i = 0; i < pageTocLinks.length; i++) {
+				var id = pageTocLinks[i].getAttribute('href').slice(1);
+				var heading = doc.getElementById(id);
+				if (heading && heading.getBoundingClientRect().top <= 96) current = pageTocLinks[i];
+			}
+			for (var j = 0; j < pageTocLinks.length; j++) {
+				var on = pageTocLinks[j] === current;
+				pageTocLinks[j].classList.toggle('current', on);
+				if (on) pageTocLinks[j].setAttribute('aria-current', 'location');
+				else pageTocLinks[j].removeAttribute('aria-current');
+			}
+		};
+		window.addEventListener('scroll', function () {
+			if (tocTick) return;
+			tocTick = true;
+			window.requestAnimationFrame(markHeading);
+		}, { passive: true });
+		markHeading();
+	}
 
 	/* Code blocks ------------------------------------------------------- */
 
@@ -395,6 +552,111 @@
 		});
 	}
 
+	/* Reading progress -------------------------------------------------- */
+
+	// Where the reader is in each page, in percent, and the page they were on
+	// last. It lives in the browser only, so it survives a reload and works
+	// offline, and never leaves the device.
+	var PROGRESS_KEY = 'vbook-progress';
+	var RESUME_KEY = 'vbook-resume';
+
+	function loadProgress() {
+		try {
+			var saved = JSON.parse(window.localStorage.getItem(PROGRESS_KEY));
+			if (saved && typeof saved === 'object' && saved.pages) return saved;
+		} catch (e) { /* storage blocked, or bad JSON */ }
+		return { last: null, pages: {} };
+	}
+
+	function saveProgress(progress) {
+		// Keep the map bounded: a book has a few hundred pages, but a reader
+		// who wanders through every language should not grow it without end.
+		var keys = Object.keys(progress.pages);
+		if (keys.length > 400) {
+			keys.sort(function (a, b) { return (progress.pages[a].at || 0) - (progress.pages[b].at || 0); });
+			for (var i = 0; i < keys.length - 400; i++) delete progress.pages[keys[i]];
+		}
+		try { window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) { /* ignore */ }
+	}
+
+	function pagePercent() {
+		var max = doc.documentElement.scrollHeight - window.innerHeight;
+		if (max <= 0) return 100;
+		return Math.max(0, Math.min(100, Math.round((window.scrollY / max) * 100)));
+	}
+
+	function shortTitle(title) {
+		if (!title) return '';
+		var at = title.indexOf(' · ');
+		return at === -1 ? title : title.slice(0, at);
+	}
+
+	var progressTimer = 0;
+
+	function recordProgress() {
+		if (!doc.getElementById('prose')) return;
+		var progress = loadProgress();
+		var url = window.location.pathname;
+		var title = shortTitle(doc.title);
+		var entry = { percent: pagePercent(), title: title, at: Date.now() };
+		progress.pages[url] = entry;
+		progress.last = { url: url, title: title, percent: entry.percent, at: entry.at };
+		saveProgress(progress);
+		updateContinueLink(progress);
+	}
+
+	function updateContinueLink(progress) {
+		var link = doc.getElementById('continue-link');
+		if (!link) return;
+		var last = progress && progress.last;
+		if (!last || !last.url || last.url === window.location.pathname) {
+			link.hidden = true;
+			return;
+		}
+		var label = doc.getElementById('continue-label');
+		if (label) {
+			label.textContent = shortTitle(last.title) + (last.percent > 0 ? ' · ' + last.percent + '%' : '');
+		}
+		link.href = last.url;
+		link.hidden = false;
+	}
+
+	// Clicking either continue control arms a one-shot resume: the target page
+	// reads the flag and scrolls back to the saved spot.
+	function armResume() {
+		var last = loadProgress().last;
+		if (!last) return;
+		try { window.sessionStorage.setItem(RESUME_KEY, last.url); } catch (e) { /* ignore */ }
+	}
+
+	var continueLink = doc.getElementById('continue-link');
+	if (continueLink) continueLink.addEventListener('click', armResume);
+
+	if (doc.getElementById('prose')) {
+		window.addEventListener('scroll', function () {
+			window.clearTimeout(progressTimer);
+			progressTimer = window.setTimeout(recordProgress, 400);
+		}, { passive: true });
+		window.addEventListener('pagehide', recordProgress);
+		doc.addEventListener('visibilitychange', function () {
+			if (doc.visibilityState === 'hidden') recordProgress();
+		});
+
+		var resume = null;
+		try { resume = window.sessionStorage.getItem(RESUME_KEY); } catch (e) { /* ignore */ }
+		if (resume && resume === window.location.pathname) {
+			try { window.sessionStorage.removeItem(RESUME_KEY); } catch (e) { /* ignore */ }
+			var saved = loadProgress().pages[window.location.pathname];
+			if (saved && saved.percent > 2 && saved.percent < 98) {
+				window.requestAnimationFrame(function () {
+					var max = doc.documentElement.scrollHeight - window.innerHeight;
+					window.scrollTo(0, Math.round((saved.percent / 100) * max));
+				});
+			}
+		}
+		updateContinueLink(loadProgress());
+	}
+
 	/* The roadmap ------------------------------------------------------- */
 
 	// Each node links to a chapter, so the diagram doubles as a progress map:
@@ -414,8 +676,6 @@
 
 	function markRead(href) {
 		var pages = readPages();
-		var same = window.location.pathname;
-		if (href === same) return; // the page the reader is on
 		var base = root.getAttribute('data-base') || '/';
 		if (href.indexOf(base) !== 0) return; // another language, or a link off-site
 		if (pages.indexOf(href) !== -1) return;
@@ -425,68 +685,429 @@
 		} catch (e) { /* storage blocked, the map just stays empty */ }
 	}
 
+	// The tracks the reader added to their own roadmap.
+	var TRACK_KEY = 'vbook-track';
+
+	function loadTracks() {
+		try {
+			var list = JSON.parse(window.localStorage.getItem(TRACK_KEY));
+			return Array.isArray(list) ? list : [];
+		} catch (e) {
+			return [];
+		}
+	}
+
+	function toggleTrack(key) {
+		if (!key) return;
+		var list = loadTracks();
+		var at = list.indexOf(key);
+		if (at === -1) {
+			list.push(key);
+		} else {
+			list.splice(at, 1);
+		}
+		try {
+			window.localStorage.setItem(TRACK_KEY, JSON.stringify(list));
+		} catch (e) { /* ignore */ }
+	}
+
 	function relFromAbs(href) {
 		var a = document.createElement('a');
 		a.href = href;
 		return a.pathname;
 	}
 
-	var roadmap = document.querySelector('.roadmap');
-	if (roadmap) {
-		var progress = document.getElementById('roadmap-progress');
-		var reset = document.getElementById('roadmap-reset');
+	// initRoadmap marks one rendered roadmap against the reader's history. It
+	// runs on the roadmap page and again inside the drawer every time it opens,
+	// so the map always reflects the latest progress. The injected copy has its
+	// ids stripped, so everything is looked up by class within scope.
+	function initRoadmap(scope) {
+		var roadmap = scope.querySelector('.roadmap');
+		if (!roadmap) return;
+		var progress = scope.querySelector('.roadmap-progress');
+		var reset = scope.querySelector('.roadmap-reset');
+		var roadmapContinue = scope.querySelector('.roadmap-continue');
 		var pages = readPages();
+		var savedProgress = loadProgress();
 		var total = 0;
 		var done = 0;
+		var percentSum = 0;
 		var nodes = roadmap.querySelectorAll('.roadmap-link[href]');
 		for (var i = 0; i < nodes.length; i++) {
 			var rel = relFromAbs(nodes[i].getAttribute('href'));
 			var node = nodes[i].parentNode;
 			total++;
-			if (pages.indexOf(rel) !== -1) {
-				node.classList.add('is-read');
-				done++;
-			}
-			if (window.location.pathname === rel) {
-				node.classList.add('is-current');
-				done++;
-			}
+			var savedPage = savedProgress.pages[rel];
+			var current = window.location.pathname === rel;
+			var opened = pages.indexOf(rel) !== -1 || current;
+			node.classList.toggle('is-read', opened);
+			node.classList.toggle('is-current', current);
+			node.classList.toggle('is-progress', !!(savedPage && savedPage.percent > 2 && savedPage.percent < 95));
+			if (opened) done++;
+			percentSum += current ? 100 : (savedPage ? savedPage.percent : 0);
 		}
+		var overall = total > 0 ? Math.round(percentSum / total) : 0;
 		if (progress) {
 			progress.hidden = false;
-			progress.textContent = done + ' of ' + total + ' opened';
+			progress.textContent = done + ' of ' + total + ' opened' + (overall > 0 ? ' · ' + overall + '% read' : '');
+		}
+		// The branch cards use the same history: a dot per chapter, a percent
+		// per track, and a Continue that points at the first unfinished step.
+		var cards = scope.querySelectorAll('.roadmap-track');
+		var selectedTracks = loadTracks();
+		var chosen = [];
+		for (var c = 0; c < cards.length; c++) {
+			var card = cards[c];
+			var links = card.querySelectorAll('.roadmap-track-link[href]');
+			var cardSum = 0;
+			var next = null;
+			for (var l = 0; l < links.length; l++) {
+				var lrel = relFromAbs(links[l].getAttribute('href'));
+				var step = links[l].parentNode;
+				var lentry = savedProgress.pages[lrel];
+				var lcurrent = window.location.pathname === lrel;
+				var lpct = lcurrent ? 100 : (lentry ? lentry.percent : 0);
+				step.classList.toggle('is-read', lcurrent || pages.indexOf(lrel) !== -1 || lpct >= 95);
+				step.classList.toggle('is-progress', !!(lentry && lentry.percent > 2 && lentry.percent < 95));
+				cardSum += lpct;
+				if (lpct < 95 && !next) next = links[l];
+			}
+			var average = links.length > 0 ? Math.round(cardSum / links.length) : 0;
+			var bar = card.querySelector('.roadmap-track-progress');
+			if (bar) {
+				bar.hidden = average === 0;
+				bar.textContent = average + '%';
+			}
+			var go = card.querySelector('.roadmap-track-continue');
+			if (go) {
+				if (next) {
+					go.href = next.getAttribute('href');
+					go.hidden = false;
+				} else {
+					go.hidden = true;
+				}
+			}
+			// A track the reader adds to their roadmap is kept in the
+			// browser and shown again above the cards.
+			var key = card.getAttribute('data-track') || '';
+			var mine = selectedTracks.indexOf(key) !== -1;
+			card.classList.toggle('selected', mine);
+			var pick = card.querySelector('.roadmap-track-pick');
+			if (pick) {
+				pick.setAttribute('aria-pressed', String(mine));
+				pick.textContent = mine ? 'Remove from my roadmap' : 'Add to my roadmap';
+				if (!pick.getAttribute('data-bound')) {
+					pick.setAttribute('data-bound', '1');
+					pick.addEventListener('click', function () {
+						toggleTrack(this.getAttribute('data-track') || '');
+						initRoadmap(scope);
+					});
+				}
+			}
+			if (mine) {
+				chosen.push({
+					title:   card.querySelector('.roadmap-track-name').textContent,
+					percent: average,
+					href:    next ? next.getAttribute('href') : ''
+				});
+			}
+		}
+		var mineBox = scope.querySelector('.roadmap-mine');
+		var mineList = scope.querySelector('.roadmap-mine-list');
+		if (mineBox && mineList) {
+			mineList.innerHTML = '';
+			for (var m = 0; m < chosen.length; m++) {
+				var item = doc.createElement('div');
+				item.className = 'roadmap-mine-item';
+				var name = doc.createElement('span');
+				name.className = 'roadmap-mine-name';
+				name.textContent = chosen[m].title;
+				var pct = doc.createElement('span');
+				pct.className = 'roadmap-mine-percent';
+				pct.textContent = chosen[m].percent + '%';
+				item.appendChild(name);
+				item.appendChild(pct);
+				if (chosen[m].href) {
+					var mineGo = doc.createElement('a');
+					mineGo.className = 'roadmap-mine-go';
+					mineGo.href = chosen[m].href;
+					mineGo.textContent = 'Continue';
+					item.appendChild(mineGo);
+				}
+				mineList.appendChild(item);
+			}
+			mineBox.hidden = chosen.length === 0;
+		}
+		if (roadmapContinue && savedProgress.last) {
+			roadmapContinue.href = savedProgress.last.url;
+			roadmapContinue.textContent = 'Continue · ' + savedProgress.last.percent + '%';
+			roadmapContinue.hidden = false;
+			if (!roadmapContinue.getAttribute('data-bound')) {
+				roadmapContinue.setAttribute('data-bound', '1');
+				roadmapContinue.addEventListener('click', armResume);
+			}
+		} else if (roadmapContinue) {
+			roadmapContinue.hidden = true;
 		}
 		if (reset) {
 			reset.hidden = false;
-			reset.addEventListener('click', function () {
-				try {
-					window.localStorage.removeItem(READ_KEY);
-				} catch (e) { /* ignore */ }
-				var all = roadmap.querySelectorAll('.roadmap-node');
-				for (var j = 0; j < all.length; j++) {
-					all[j].classList.remove('is-read');
-				}
-				if (progress) progress.textContent = '0 of ' + total + ' opened';
-			});
+			if (!reset.getAttribute('data-bound')) {
+				reset.setAttribute('data-bound', '1');
+				reset.addEventListener('click', function () {
+					try {
+						window.localStorage.removeItem(READ_KEY);
+						window.localStorage.removeItem(PROGRESS_KEY);
+						window.localStorage.removeItem(TRACK_KEY);
+					} catch (e) { /* ignore */ }
+					initRoadmap(scope);
+					updateContinueLink({ last: null, pages: {} });
+				});
+			}
 		}
-		markRead(window.location.pathname);
+	}
+
+	initRoadmap(doc);
+
+	// Every page the reader opens is remembered, so the roadmap knows where
+	// they have been even when they never visit the map itself.
+	markRead(window.location.pathname);
+
+	/* The roadmap drawer ----------------------------------------------- */
+
+	var roadmapToggle = doc.getElementById('roadmap-toggle');
+	var roadmapDrawer = doc.getElementById('roadmap-drawer');
+	var roadmapBody = doc.getElementById('roadmap-drawer-body');
+	var roadmapScrim = doc.getElementById('roadmap-scrim');
+	var roadmapClose = doc.getElementById('roadmap-close');
+	var roadmapLoaded = false;
+
+	// On the roadmap page the diagram is already there; the drawer would only
+	// repeat it.
+	if (doc.querySelector('.roadmap') && roadmapToggle) roadmapToggle.hidden = true;
+
+	function closeRoadmap(focusBack) {
+		if (!roadmapDrawer) return;
+		roadmapDrawer.hidden = true;
+		if (roadmapScrim) roadmapScrim.hidden = true;
+		if (roadmapToggle) {
+			roadmapToggle.setAttribute('aria-expanded', 'false');
+			if (focusBack) roadmapToggle.focus();
+		}
+	}
+
+	function roadmapFallback(url) {
+		var label = roadmapDrawer ? roadmapDrawer.getAttribute('aria-label') || 'Roadmap' : 'Roadmap';
+		roadmapBody.innerHTML = '<p class="roadmap-drawer-note"><a href="' + url + '">' + escapeHtml(label) + '</a></p>';
+	}
+
+	// The drawer is a reading column, not a poster: the stages are stacked one
+	// under another at the same edge, and the arrows between columns go away.
+	// The SVG keeps its own coordinates; each stage group is translated.
+	function stackRoadmap(svg) {
+		if (!svg) return;
+		var i;
+		var arrows = svg.querySelectorAll('.roadmap-arrow');
+		for (i = 0; i < arrows.length; i++) arrows[i].parentNode.removeChild(arrows[i]);
+		// A stage name can be wider than its header; squeeze it to fit rather
+		// than let it hang over the edge of the stacked column.
+		var names = svg.querySelectorAll('.roadmap-stage-name');
+		for (i = 0; i < names.length; i++) {
+			var header = names[i].parentNode.querySelector('.roadmap-stage-box');
+			if (!header) continue;
+			var room = header.getBBox().width - 20;
+			if (names[i].getBBox().width > room) {
+				names[i].setAttribute('textLength', room);
+				names[i].setAttribute('lengthAdjust', 'spacingAndGlyphs');
+			}
+		}
+		var stages = svg.querySelectorAll('.roadmap-stage');
+		if (stages.length === 0) return;
+		var boxes = [];
+		for (i = 0; i < stages.length; i++) boxes.push(stages[i].getBBox());
+		var pad = 12;
+		var gap = 18;
+		var y = pad;
+		var width = 0;
+		for (i = 0; i < stages.length; i++) {
+			var box = boxes[i];
+			stages[i].setAttribute('transform', 'translate(' + (pad - box.x) + ',' + (y - box.y) + ')');
+			y += box.height + gap;
+			if (box.width > width) width = box.width;
+		}
+		width += pad * 2;
+		svg.setAttribute('viewBox', '0 0 ' + width + ' ' + (y - gap + pad));
+		svg.style.maxWidth = Math.round(width) + 'px';
+	}
+
+	// The drawer shows the same roadmap page the book has, fetched once and
+	// marked against the saved progress on every open.
+	function openRoadmap() {
+		if (!roadmapDrawer) return;
+		roadmapDrawer.hidden = false;
+		if (roadmapScrim) roadmapScrim.hidden = false;
+		if (roadmapToggle) roadmapToggle.setAttribute('aria-expanded', 'true');
+		if (roadmapClose) roadmapClose.focus();
+		if (roadmapLoaded) {
+			initRoadmap(roadmapBody);
+			return;
+		}
+		var url = root.getAttribute('data-roadmap') || '';
+		if (!url) {
+			roadmapFallback('#');
+			return;
+		}
+		fetch(url, { credentials: 'same-origin' })
+			.then(function (response) {
+				if (!response.ok) throw new Error('roadmap: ' + response.status);
+				return response.text();
+			})
+			.then(function (html) {
+				var parsed = new DOMParser().parseFromString(html, 'text/html');
+				var figure = parsed.querySelector('.roadmap-figure');
+				if (!figure) throw new Error('roadmap: no figure');
+				var copy = doc.importNode(figure, true);
+				// The map in the drawer is a second copy on the roadmap page:
+				// ids would collide, and every lookup is scoped by class.
+				var ids = copy.querySelectorAll('[id]');
+				for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+				roadmapBody.appendChild(copy);
+				stackRoadmap(copy.querySelector('.roadmap-svg'));
+				var tracks = parsed.querySelector('.roadmap-tracks');
+				if (tracks) {
+					var tcopy = doc.importNode(tracks, true);
+					var tids = tcopy.querySelectorAll('[id]');
+					for (var j = 0; j < tids.length; j++) tids[j].removeAttribute('id');
+					roadmapBody.appendChild(tcopy);
+				}
+				roadmapLoaded = true;
+				initRoadmap(roadmapBody);
+			})
+			.catch(function () {
+				roadmapFallback(url);
+			});
+	}
+
+	if (roadmapToggle) roadmapToggle.addEventListener('click', openRoadmap);
+	if (roadmapClose) roadmapClose.addEventListener('click', function () { closeRoadmap(true); });
+	if (roadmapScrim) roadmapScrim.addEventListener('click', function () { closeRoadmap(false); });
+
+	doc.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && roadmapDrawer && !roadmapDrawer.hidden) closeRoadmap(true);
+	});
+
+	// Focus stays in the drawer while it is open, like the search palette.
+	if (roadmapDrawer) {
+		roadmapDrawer.addEventListener('keydown', function (e) {
+			if (e.key !== 'Tab') return;
+			var nodes = roadmapDrawer.querySelectorAll('button, a[href], summary');
+			var list = [];
+			for (var n = 0; n < nodes.length; n++) {
+				if (nodes[n].getClientRects().length > 0) list.push(nodes[n]);
+			}
+			if (list.length === 0) return;
+			var first = list[0];
+			var last = list[list.length - 1];
+			if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+			else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+		});
 	}
 
 	/* Start ------------------------------------------------------------- */
 
 	applyTheme(storedTheme() || 'auto');
 
-	/* Offline ----------------------------------------------------------- */
+	/* Offline and updates ----------------------------------------------- */
 
 	// A book is read on a train, so the shell is cached and the pages the
 	// reader opened stay readable without a connection. The worker is
 	// registered from the page's base path, which the shell writes on <html>.
+
+	var updateToast = doc.getElementById('update-toast');
+	var updateButton = doc.getElementById('update-reload');
+	var updateDismiss = doc.getElementById('update-dismiss');
+	var pendingWorker = null;
+	var wantReload = false;
+	var reloading = false;
+
+	if (updateButton) {
+		updateButton.addEventListener('click', function () {
+			if (!pendingWorker) return;
+			wantReload = true;
+			pendingWorker.postMessage('skipWaiting');
+			show(updateToast, false);
+		});
+	}
+	if (updateDismiss) {
+		updateDismiss.addEventListener('click', function () { show(updateToast, false); });
+	}
+
+	// A new worker is installed but waits: offer it instead of taking the page
+	// out from under the reader.
+	function offerUpdate(worker) {
+		if (!worker || !navigator.serviceWorker.controller) return;
+		pendingWorker = worker;
+		show(updateToast, true);
+	}
+
+	function watchUpdates(registration) {
+		if (registration.waiting) offerUpdate(registration.waiting);
+		registration.addEventListener('updatefound', function () {
+			var installing = registration.installing;
+			if (!installing) return;
+			installing.addEventListener('statechange', function () {
+				if (installing.state === 'installed') offerUpdate(registration.waiting || installing);
+			});
+		});
+		var lastCheck = 0;
+		function check() {
+			if (doc.visibilityState !== 'visible') return;
+			var now = Date.now();
+			if (now - lastCheck < 60 * 1000) return;
+			lastCheck = now;
+			registration.update().catch(function () { /* offline, or no network */ });
+		}
+		doc.addEventListener('visibilitychange', check);
+		window.setInterval(check, 15 * 60 * 1000);
+	}
+
+	// The reader asked for the update: reload once the new worker controls the
+	// page, and not after the first install, which also claims the page.
+	if ('serviceWorker' in navigator) {
+		navigator.serviceWorker.addEventListener('controllerchange', function () {
+			if (!wantReload || reloading) return;
+			reloading = true;
+			window.location.reload();
+		});
+	}
+
+	// The language's pages are cached in the background once the worker is
+	// active, so the installed book opens without a connection.
+	function warmOffline(manifest) {
+		if (!manifest) return;
+		var key = 'vbook-offline:' + manifest;
+		try {
+			if (window.sessionStorage.getItem(key)) return;
+		} catch (e) { /* ignore */ }
+		navigator.serviceWorker.ready.then(function (ready) {
+			var worker = ready.active || ready.waiting;
+			if (!worker) return;
+			worker.postMessage({ type: 'cache-offline', manifest: manifest });
+			// Marked only once the request is out: a page that navigates
+			// before the worker is ready leaves the next page to try again.
+			try {
+				window.sessionStorage.setItem(key, '1');
+			} catch (e) { /* ignore */ }
+		});
+	}
+
 	if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 		var pwaBase = root.getAttribute('data-base') || '/';
+		var offlineManifest = root.getAttribute('data-offline') || '';
 		window.addEventListener('load', function () {
-			var sw = navigator.serviceWorker;
-			if (!sw) return;
-			sw.register(pwaBase + 'sw.js').catch(function () {
+			navigator.serviceWorker.register(pwaBase + 'sw.js', { updateViaCache: 'none' }).then(function (registration) {
+				watchUpdates(registration);
+				warmOffline(offlineManifest);
+			}).catch(function () {
 				// No worker, no offline mode, nothing else changes.
 			});
 		});

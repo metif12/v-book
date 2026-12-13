@@ -10,6 +10,7 @@
  */
 
 :root {
+  color-scheme: light;
   --bar-bg: #0b1230;
   --bar-bg-2: #131f47;
   --bar-fg: #e8edf9;
@@ -88,6 +89,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --page-bg: #060a16;
   --surface: #0e1526;
   --surface-2: #131c31;
@@ -106,6 +108,82 @@
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, .6);
 }
 
+/* Sepia: warm paper for long reading, with the bar and the code shell pulled
+   into the same brown family. */
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bar-bg: #2c2116;
+  --bar-bg-2: #4a3420;
+  --bar-fg: #f6ecd9;
+  --bar-muted: #cdb99b;
+  --bar-border: rgba(255, 240, 215, .16);
+  --bar-hover: rgba(255, 240, 215, .1);
+
+  --page-bg: #efe5d3;
+  --surface: #fbf4e6;
+  --surface-2: #f3e9d6;
+  --text: #3a2e22;
+  --text-muted: #6f5e47;
+  --border: #e3d6bf;
+  --border-strong: #cdbb9c;
+
+  --accent: #9a5b2c;
+  --accent-strong: #7b4520;
+  --accent-soft: rgba(154, 91, 44, .12);
+  --v-blue: #8a6a45;
+  --mark: #f0c66a;
+
+  --code-bg: #241d15;
+  --code-fg: #f0e6d6;
+  --code-border: rgba(255, 236, 205, .1);
+  --code-chip: rgba(255, 236, 205, .09);
+  --code-comment: #a8997f;
+
+  --shadow-sm: 0 1px 2px rgba(80, 55, 25, .1);
+  --shadow-md: 0 12px 32px rgba(80, 55, 25, .16);
+  --shadow-lg: 0 24px 70px rgba(60, 40, 15, .28);
+}
+
+/* Dim: a dark theme with less contrast than the default one, for a dim room. */
+:root[data-theme="dim"] {
+  color-scheme: dark;
+  --bar-bg: #14161b;
+  --bar-bg-2: #1d2027;
+  --bar-fg: #d9dee8;
+  --bar-muted: #98a1b3;
+  --bar-border: rgba(255, 255, 255, .1);
+  --bar-hover: rgba(255, 255, 255, .08);
+
+  --page-bg: #191c22;
+  --surface: #22262e;
+  --surface-2: #282d36;
+  --text: #d9dee8;
+  --text-muted: #99a2b2;
+  --border: #333945;
+  --border-strong: #444c5b;
+
+  --accent: #8fa8ff;
+  --accent-strong: #b3c4ff;
+  --accent-soft: rgba(143, 168, 255, .14);
+  --mark: #e8c56a;
+
+  --code-bg: #101318;
+  --code-fg: #e2e7f0;
+  --code-border: rgba(255, 255, 255, .08);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+/* White text on a light accent is not readable in the two dark themes, so
+   accent surfaces switch to the bar's ink instead. */
+:root[data-theme="dark"] .search-toggle,
+:root[data-theme="dim"] .search-toggle { color: #0b1230; }
+
+:root[data-theme="dark"] .roadmap-stage-name,
+:root[data-theme="dim"] .roadmap-stage-name { fill: #0b1230; }
+
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -122,6 +200,24 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The first Tab stop: a reader on a keyboard can jump over the bar. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 0 0 10px 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+}
+.skip-link:focus { top: 0; }
+:root[data-theme="dark"] .skip-link,
+:root[data-theme="dim"] .skip-link { color: #0b1230; }
+
 img { max-width: 100%; }
 
 ::selection { background: rgba(255, 204, 51, .45); }
@@ -133,12 +229,7 @@ img { max-width: 100%; }
   top: 0;
   z-index: 40;
   min-height: var(--bar-h);
-  display: grid;
-  /* Three columns: the wordmark, the search field, the buttons. A grid keeps
-     the field centred in the bar whatever the other two measure, which a flex
-     row with a margin cannot do. */
-  grid-auto-flow: column;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   gap: 14px;
   padding: 0 16px;
@@ -183,68 +274,108 @@ img { max-width: 100%; }
 .bar-button:hover { background: var(--bar-hover); border-color: var(--bar-border); text-decoration: none; }
 .bar-button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 
+/* The language button carries the language's own name beside the globe. */
+.lang-button {
+  width: auto;
+  max-width: 170px;
+  gap: 6px;
+  padding: 0 10px;
+}
+.lang-current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .top-bar-actions { display: flex; align-items: center; gap: 4px; }
 
 .menu-wrap { position: relative; }
 
 .toc-button { display: none; }
 
-/* The search button is a floating action button on a phone, and nothing at all
-   on a wider screen, where the field sits in the bar. */
+/* The search trigger: a compact pill in the bar, and a floating action button
+   on a phone, where the palette below it owns the whole screen. */
 .search-toggle {
-  display: none;
-  position: fixed;
-  right: 18px;
-  bottom: 20px;
-  z-index: 50;
-  width: 56px;
-  height: 56px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  box-shadow: var(--shadow-md);
-}
-.search-toggle:hover { background: var(--accent-strong); }
-
-/* The row the field, the icon and the close button share. On a wide screen it
-   is the bar itself; on a phone it is the first line of the overlay. */
-.search-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex: 0 1 auto;
-  width: min(430px, 100%);
+  height: 34px;
   min-width: 0;
-  position: relative;
-}
-
-.icon-theme-dark { display: none; }
-:root[data-theme="dark"] .icon-theme-light { display: none; }
-:root[data-theme="dark"] .icon-theme-dark { display: inline-block; }
-
-/* Search -------------------------------------------------------------- */
-
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 0;
-  height: 38px;
+  max-width: 280px;
   padding: 0 10px;
+  margin-inline: auto;
   border: 1px solid var(--bar-border);
   border-radius: 999px;
   background: rgba(255, 255, 255, .08);
-  transition: background .15s ease, box-shadow .15s ease;
+  color: var(--bar-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.search:focus-within {
-  background: rgba(255, 255, 255, .14);
-  box-shadow: 0 0 0 3px rgba(255, 204, 51, .28);
+.search-toggle:hover { background: rgba(255, 255, 255, .14); color: var(--bar-fg); }
+.search-toggle:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.search-toggle-icon { display: flex; flex: 0 0 auto; }
+.search-toggle-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
 }
-.search-icon { display: flex; color: var(--bar-muted); }
+.search-toggle .search-kbd { flex: 0 0 auto; }
+
+/* The card the palette draws: the field on top, the results under it. */
+.search-row {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(72vh, 640px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.icon-theme-dark { display: none; }
+:root[data-theme="dark"] .icon-theme-light,
+:root[data-theme="dim"] .icon-theme-light { display: none; }
+:root[data-theme="dark"] .icon-theme-dark,
+:root[data-theme="dim"] .icon-theme-dark { display: inline-block; }
+
+/* Search -------------------------------------------------------------- */
+
+/* The palette is the whole overlay; only the card takes input, so a click in
+   the empty space reaches the scrim underneath and closes it. */
+.search {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 120px) 16px 16px;
+  pointer-events: none;
+}
+.search.open { display: flex; }
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  height: 52px;
+  padding: 0 14px;
+}
+
+.search-icon { display: flex; flex: 0 0 auto; color: var(--text-muted); }
 
 .search-input {
   flex: 1 1 auto;
@@ -252,12 +383,12 @@ img { max-width: 100%; }
   height: 100%;
   border: 0;
   background: transparent;
-  color: var(--bar-fg);
+  color: var(--text);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   outline: none;
 }
-.search-input::placeholder { color: var(--bar-muted); }
+.search-input::placeholder { color: var(--text-muted); }
 .search-input::-webkit-search-cancel-button { display: none; }
 
 .search-kbd {
@@ -272,22 +403,31 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 
+.search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.search-close:hover { color: var(--text); border-color: var(--border-strong); }
+
 .search-panel {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  right: 0;
-  width: max(100%, 520px);
-  max-height: min(70vh, 620px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-  color: var(--text);
+  padding: 6px 8px 10px;
+  border-top: 1px solid var(--border);
 }
+.search-panel[hidden] { display: none; }
 
 .search-head {
   display: flex;
@@ -332,6 +472,75 @@ img { max-width: 100%; }
 }
 .search-empty { padding: 18px 12px; text-align: center; color: var(--text-muted); font-size: 13px; }
 
+/* The continue chip in the bar: the page the reader stopped on. */
+.continue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--bar-border);
+  border-radius: 999px;
+  color: var(--bar-fg);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.continue-link:hover { background: var(--bar-hover); text-decoration: none; }
+.continue-link[hidden] { display: none; }
+.continue-link svg { flex: 0 0 auto; }
+.continue-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* The update offer: shown while a new service worker waits to take over. */
+.update-toast {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 18px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+.update-toast[hidden] { display: none; }
+.update-text { flex: 1 1 auto; min-width: 0; }
+.update-button {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.update-button:hover { background: var(--accent-strong); }
+.update-dismiss {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.update-dismiss:hover { background: var(--surface-2); color: var(--text); }
+:root[data-theme="dark"] .update-button,
+:root[data-theme="dim"] .update-button { color: #0b1230; }
+
 mark {
   padding: 0 1px;
   border-radius: 3px;
@@ -375,6 +584,47 @@ mark {
 .lang-item:hover { background: var(--surface-2); text-decoration: none; }
 .lang-item.current { background: var(--accent-soft); font-weight: 620; }
 .lang-english { font-size: 11.5px; color: var(--text-muted); }
+
+/* Theme menu ---------------------------------------------------------- */
+
+/* It reuses the language menu's card; only the width and the side it opens
+   from differ. inset-inline-end keeps it on screen in a right-to-left bar. */
+.theme-menu {
+  right: auto;
+  inset-inline-end: 0;
+  width: 190px;
+}
+
+.theme-item {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.theme-item[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 620;
+}
+
+.theme-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+}
+.theme-swatch-auto { background: linear-gradient(90deg, #fff 50%, #0e1526 50%); }
+.theme-swatch-light { background: #fff; }
+.theme-swatch-sepia { background: #f3ead9; }
+.theme-swatch-dim { background: #23272f; }
+.theme-swatch-dark { background: #0e1526; }
 
 /* Layout -------------------------------------------------------------- */
 
@@ -421,7 +671,49 @@ mark {
   color: var(--text-muted);
 }
 
+/* The top bar already shows the book's name and the V version on a wide
+   screen, so the sidebar does not repeat them there: it keeps only the logo
+   as a way home. On a phone the bar drops its text, and the drawer brings the
+   title and the version back. */
+@media (min-width: 761px) {
+  .toc-title,
+  .toc-sub { display: none; }
+}
+
 .toc-scroll { padding-top: 12px; }
+
+/* The page's own headings, above the book's contents. */
+.page-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 14px;
+  padding: 0 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.page-toc-title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.page-toc-link {
+  padding: 3px 8px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.page-toc-link:hover { background: var(--surface); color: var(--accent); text-decoration: none; }
+.page-toc-link.current {
+  border-inline-start-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.page-toc-nested { padding-inline-start: 18px; font-size: 12px; }
 
 .toc-part {
   margin: 16px 6px 6px;
@@ -469,8 +761,6 @@ mark {
 }
 .search-scrim[hidden] { display: none; }
 
-.search-close { display: none; }
-
 /* Landing ------------------------------------------------------------- */
 
 .landing {
@@ -509,7 +799,48 @@ mark {
 }
 .landing-langs a:hover { border-color: var(--accent); text-decoration: none; }
 
+/* Shown instead of the automatic redirect when the reader has progress. */
+.landing-continue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.landing-continue-link {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+.landing-continue-link:hover { background: var(--accent-strong); text-decoration: none; }
+.landing-restart { font-size: 13px; color: var(--text-muted); }
+:root[data-theme="dark"] .landing-continue-link,
+:root[data-theme="dim"] .landing-continue-link { color: #0b1230; }
+
 /* Pager and footer ---------------------------------------------------- */
+
+/* The edit link sits at the end of the text, where a reader who wants to
+   change something has just finished reading it. */
+.edit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.edit-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 .pager {
   display: flex;
@@ -557,6 +888,24 @@ mark {
   border-top: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-muted);
+}
+
+/* The GitHub button, moved here from the bar. */
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -7px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+.footer-github:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 /* Code blocks --------------------------------------------------------- */
@@ -676,6 +1025,10 @@ mark {
   display: block;
   min-width: 900px;
   height: auto;
+  /* The diagram's coordinates are laid out left to right, so the text inside a
+     node starts at its left edge. In an RTL page the inherited direction would
+     push every label out of its box. */
+  direction: ltr;
 }
 
 .roadmap-stage-box {
@@ -772,6 +1125,27 @@ mark {
   color: var(--accent);
 }
 
+/* A chapter that was opened but not finished: the outline turns dashed. */
+.roadmap-node.is-progress .roadmap-box {
+  stroke-dasharray: 5 3;
+}
+
+.roadmap-continue {
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.roadmap-continue:hover {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.roadmap-continue[hidden] { display: none; }
+
 .roadmap-source {
   margin: 10px 0 0;
   font-size: 13px;
@@ -792,6 +1166,211 @@ mark {
   padding-left: 2.6em;
   font-size: 12.5px;
 }
+
+/* The branch cards ----------------------------------------------------- */
+
+.roadmap-tracks {
+  margin: 0 0 26px;
+}
+
+.roadmap-track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.roadmap-track {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.roadmap-track-name {
+  margin: 0;
+  font-size: 15px;
+}
+
+.roadmap-track-desc {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.roadmap-track-path {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap-track-step {
+  position: relative;
+  padding-inline-start: 18px;
+}
+
+.roadmap-track-step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.roadmap-track-step.is-read::before { background: var(--accent); }
+.roadmap-track-step.is-progress::before { background: var(--mark); }
+
+.roadmap-track-link {
+  display: block;
+  padding: 3px 0;
+  font-size: 13px;
+  color: var(--text);
+}
+.roadmap-track-link:hover { color: var(--accent); text-decoration: none; }
+.roadmap-track-step.is-read .roadmap-track-link { color: var(--accent-strong); }
+
+.roadmap-track-progress {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.roadmap-track-continue {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.roadmap-track-pick {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.roadmap-track-pick:hover { border-color: var(--accent); color: var(--accent); }
+.roadmap-track-pick[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 620;
+}
+.roadmap-track.selected { border-color: var(--accent); }
+
+/* The tracks the reader added, kept above the cards. */
+.roadmap-mine {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.roadmap-mine[hidden] { display: none; }
+.roadmap-mine-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.roadmap-mine-list { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.roadmap-mine-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.roadmap-mine-percent { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+.roadmap-mine-go { font-size: 12px; }
+
+/* The roadmap drawer --------------------------------------------------- */
+
+/* The roadmap as a side sheet, opened from the bar on any page. It holds the
+   same figure the roadmap page renders, so it scrolls in both directions. */
+.roadmap-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgba(6, 10, 22, .5);
+}
+.roadmap-scrim[hidden] { display: none; }
+
+.roadmap-drawer {
+  position: fixed;
+  top: var(--bar-h);
+  inset-inline-end: 0;
+  z-index: 56;
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  height: calc(100vh - var(--bar-h));
+  border-inline-start: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: roadmap-in .18s ease;
+}
+.roadmap-drawer[hidden] { display: none; }
+
+@keyframes roadmap-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.roadmap-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.roadmap-drawer-head strong { font-size: 14px; }
+
+.roadmap-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.roadmap-close:hover { color: var(--text); border-color: var(--border-strong); }
+
+.roadmap-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.roadmap-drawer-body .roadmap-figure { margin: 0; }
+.roadmap-drawer-body .roadmap { box-shadow: none; }
+/* The drawer stacks the stages, so the wide diagram's min-width does not
+   apply there; the SVG keeps its stacked width and is centred. */
+.roadmap-drawer-body .roadmap-svg {
+  min-width: 0;
+  margin-inline: auto;
+}
+.roadmap-drawer-note { margin: 24px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
 
 /* The output of the block above it, shown in the book rather than left to the
    reader to run and hope. The pale plate keeps it in the code shell's family
@@ -863,79 +1442,71 @@ mark {
   .pager { flex-direction: column; }
   .counter { display: none; }
 
-  /* Search is a floating button on a phone. The button opens an overlay that
-     owns the whole screen: an opaque panel, one row with the icon, the field
-     and the close button, and the results scrolling under it. Escape, the close
-     button or a tap on the scrim takes it away. */
-  .search-toggle { display: inline-flex; }
+  /* Search is a floating button on a phone. It opens the palette as a full
+     screen sheet: the field on top, the results scrolling under it. Escape,
+     the close button or a tap on the scrim takes it away. */
+  .search-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 50;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .search-toggle:hover { background: var(--accent-strong); color: #fff; }
+  .search-toggle-label,
+  .search-toggle .search-kbd { display: none; }
 
-  /* The overlay owns the screen, so the row inside it is full width. */
+  /* The trigger is out of the flow on a phone, so the buttons keep the end of
+     the bar. */
+  .top-bar-actions { margin-inline-start: auto; }
+
+  /* A phone bar has no room for the language's name: the globe alone opens
+     the menu, which lists every language. */
+  .lang-button { width: 36px; max-width: none; padding: 0; gap: 0; }
+  .lang-current { display: none; }
+
+  .continue-link {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  .continue-label { display: none; }
+
+  .update-toast { bottom: 88px; }
+
+  .search {
+    padding: 0;
+    background: var(--surface);
+  }
+
   .search-row {
     width: 100%;
     max-width: none;
-    margin-inline: 0;
-  }
-
-  .search {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    width: 100%;
-    max-width: none;
     height: 100%;
-    padding: 14px 12px 0;
-    border: 0;
-    border-radius: 0;
-    background: var(--surface);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-  /* The base rule for :focus-within is more specific than .search, so the open
-     overlay names its own background. */
-  .search.open { display: flex; }
-  .search.open,
-  .search.open:focus-within { background: var(--surface); }
-  .search-icon { color: var(--text-muted); flex: 0 0 auto; }
-  .search-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 46px;
-    color: var(--text);    font-size: 16px;
-  }
-  .search-input::placeholder { color: var(--text-muted); }
-  .search-kbd { display: none; }
-  .search-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface-2);
-    color: var(--text-muted);
-    cursor: pointer;
-  }
-  .search-close:hover { color: var(--text); border-color: var(--border-strong); }
-
-  .search-panel {
-    position: static;
-    width: 100%;
-    max-width: none;
-    flex: 1 1 auto;
-    min-height: 0;
     max-height: none;
-    margin-top: 4px;
-    padding: 4px 0 24px;
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  }
+  .search-field { height: 60px; padding: 10px 12px 0; }
+  .search-input { height: 46px; font-size: 16px; }
+  .search-close { width: 42px; height: 42px; border-radius: 12px; }
+
+  .search-panel {
+    flex: 1 1 auto;
+    margin-top: 4px;
+    padding: 4px 0 24px;
+    border-top: 0;
   }
   .search-result { padding: 11px 10px; }
   .search-result-title { font-size: 15px; overflow-wrap: anywhere; }

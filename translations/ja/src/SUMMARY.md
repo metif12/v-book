@@ -68,6 +68,7 @@
 - [第22章：パフォーマンスとベンチマーク](ch22-performance-and-benchmarking.md)
 - [第23章：ORMとデータベース](ch23-orm.md)
 - [第24章：形式検証とV](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # 付録
 

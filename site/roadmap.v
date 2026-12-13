@@ -22,6 +22,9 @@ module main
 // roadmap_fence is the fence language that triggers the diagram.
 const roadmap_fence = 'roadmap'
 
+// tracks_fence is the fence language that triggers the branch cards.
+const tracks_fence = 'tracks'
+
 // RoadmapView is everything the template reads.
 struct RoadmapView {
 mut:
@@ -117,7 +120,7 @@ fn parse_roadmap(lines []string) []RoadmapStage {
 }
 
 // render_roadmap lays the fence out and draws it from the template.
-fn render_roadmap(fence []string) string {
+fn render_roadmap(fence []string, link_prefix string) string {
 	stages := parse_roadmap(fence)
 	pad_x := 12
 	pad_y := 12
@@ -152,16 +155,9 @@ fn render_roadmap(fence []string) string {
 			wrapped := wrap_label(node.label, col_w - 26)
 			// A node names its chapter the way SUMMARY.md does, with or without
 			// the .md suffix; the link that reaches it always ends in .html.
-			file := if node.href.ends_with('.html') {
-				node.href
-			} else if node.href.ends_with('.md') {
-				node.href.replace('.md', '.html')
-			} else {
-				node.href + '.html'
-			}
 			mut node_view := RoadmapNodeView{
 				label:  node.label
-				target: if node.href == '' { '' } else { base_path + file }
+				target: chapter_target(node.href, link_prefix)
 				y:      y
 				height: 16 + wrapped.len * line_h
 				text_x: x + 13
@@ -237,4 +233,112 @@ fn wrap_label(label string, width int) []string {
 		return cut
 	}
 	return out
+}
+
+// chapter_target turns a SUMMARY style href into the URL of the page,
+// optionally under one language's prefix.
+fn chapter_target(href string, prefix string) string {
+	if href == '' {
+		return ''
+	}
+	file := if href.ends_with('.html') {
+		href
+	} else if href.ends_with('.md') {
+		href.replace('.md', '.html')
+	} else {
+		href + '.html'
+	}
+	return prefix + file
+}
+
+// RoadmapTrack is one branch after the core path, as written in a `tracks`
+// fence: a title, a one line description, and the chapters to read in order.
+struct RoadmapTrack {
+	title string
+	desc  string
+mut:
+	nodes []RoadmapNode
+}
+
+// RoadmapTracksView is what the track template reads.
+struct RoadmapTracksView {
+mut:
+	tracks []RoadmapTrackView
+}
+
+struct RoadmapTrackView {
+	title string
+	desc  string
+	key   string
+mut:
+	nodes []RoadmapTrackNodeView
+}
+
+struct RoadmapTrackNodeView {
+	label  string
+	target string
+}
+
+// parse_tracks reads a `tracks` fence: a title line (with an optional
+// description after a pipe), then one indented chapter per line.
+fn parse_tracks(lines []string) []RoadmapTrack {
+	mut tracks := []RoadmapTrack{}
+	for line in lines {
+		if line.trim_space() == '' {
+			continue
+		}
+		if line.starts_with(' ') || line.starts_with('\t') {
+			if tracks.len == 0 {
+				continue
+			}
+			row := line.trim_space()
+			mut label := row
+			mut href := ''
+			if row.contains('|') {
+				bar := row.index('|') or { -1 }
+				label = row[..bar].trim_space()
+				href = row[bar + 1..].trim_space()
+			}
+			mut track := tracks[tracks.len - 1]
+			track.nodes << RoadmapNode{
+				label: label
+				href:  href
+			}
+			tracks[tracks.len - 1] = track
+			continue
+		}
+		mut title := line.trim_space()
+		mut desc := ''
+		if title.contains('|') {
+			bar := title.index('|') or { -1 }
+			desc = title[bar + 1..].trim_space()
+			title = title[..bar].trim_space()
+		}
+		tracks << RoadmapTrack{
+			title: title
+			desc:  desc
+			nodes: []RoadmapNode{}
+		}
+	}
+	return tracks
+}
+
+// render_tracks draws the branches that follow the core path.
+fn render_tracks(lines []string, link_prefix string) string {
+	mut view := RoadmapTracksView{}
+	for track in parse_tracks(lines) {
+		mut t := RoadmapTrackView{
+			title: track.title
+			desc:  track.desc
+			key:   track.title.to_lower().replace(' ', '-')
+		}
+		for node in track.nodes {
+			t.nodes << RoadmapTrackNodeView{
+				label:  node.label
+				target: chapter_target(node.href, link_prefix)
+			}
+		}
+		view.tracks << t
+	}
+	return $tmpl('templates/roadmap-track.html', view)
 }

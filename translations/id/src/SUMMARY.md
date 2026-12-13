@@ -68,6 +68,7 @@
 - [Bab 22: Performa dan Benchmarking](ch22-performance-and-benchmarking.md)
 - [Bab 23: ORM dan Database](ch23-orm.md)
 - [Bab 24: Formal Verification dan V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # Lampiran
 

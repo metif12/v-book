@@ -71,4 +71,4 @@ v run site                          # builds every language into dist/
 
 ## योगदान
 
-वर्कफ़्लो और नया लोकेल जोड़ने का तरीका [translations/README.md](../translations/README.md) में देखें।
+वर्कफ़्लो और नया लोकेल जोड़ने का तरीका [translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md) में देखें।

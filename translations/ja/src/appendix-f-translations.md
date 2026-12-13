@@ -61,4 +61,4 @@ v run site                          # builds every language into dist/
 
 ## 貢献
 
-ワークフローと新しいロケールの追加方法は[translations/README.md](../translations/README.md)を参照してください。
+ワークフローと新しいロケールの追加方法は[translations/README.md](https://github.com/metif12/v-book/blob/main/translations/README.md)を参照してください。

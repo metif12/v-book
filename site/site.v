@@ -17,7 +17,7 @@ const site_origin = 'https://metif12.github.io'
 
 // site_tagline sits under the name in the header, the way the tour labels its
 // edition.
-const site_tagline = 'V 0.5.2+'
+const site_tagline = 'V 0.5.3+'
 
 // repo_url is where the sources live.
 const repo_url = 'https://github.com/metif12/v-book'
@@ -154,7 +154,7 @@ pub fn locale_root(locale Locale, entries []NavEntry) string {
 }
 
 // build_toc renders the sidebar for one page.
-pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
+pub fn build_toc(entries []NavEntry, locale Locale, current string, headings []PageHeading) string {
 	mut sb := strings.new_builder(4096)
 	sb.write_string('<nav class="toc" id="toc" aria-label="Contents">\n')
 	sb.write_string('<div class="toc-head">\n')
@@ -163,6 +163,7 @@ pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
 	sb.write_string('<span class="toc-title">${site_name}</span>\n</a>\n')
 	sb.write_string('<p class="toc-sub">${site_tagline}</p>\n')
 	sb.write_string('</div>\n')
+	sb.write_string(page_toc(headings))
 	sb.write_string('<div class="toc-scroll">\n')
 	for e in entries {
 		if e.href == '' {
@@ -171,9 +172,27 @@ pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
 		}
 		cls := if e.href == current { 'toc-link current' } else { 'toc-link' }
 		indent := if e.depth > 1 { ' toc-nested' } else { '' }
-		sb.write_string('<a class="${cls}${indent}" href="${page_url(locale, e.href)}">${escape_text(e.title)}</a>\n')
+		mark := if e.href == current { ' aria-current="page"' } else { '' }
+		sb.write_string('<a class="${cls}${indent}" href="${page_url(locale, e.href)}"${mark}>${escape_text(e.title)}</a>\n')
 	}
 	sb.write_string('</div>\n')
+	sb.write_string('</nav>\n')
+	return sb.str()
+}
+
+// page_toc renders the "on this page" list, from the headings the page itself
+// already carries. The scroll spy in app.js marks the one being read.
+fn page_toc(headings []PageHeading) string {
+	if headings.len == 0 {
+		return ''
+	}
+	mut sb := strings.new_builder(512)
+	sb.write_string('<nav class="page-toc" aria-label="On this page">\n')
+	sb.write_string('<p class="page-toc-title">On this page</p>\n')
+	for h in headings {
+		cls := if h.level >= 3 { 'page-toc-link page-toc-nested' } else { 'page-toc-link' }
+		sb.write_string('<a class="${cls}" href="#${escape_attr(h.id)}">${escape_text(h.text)}</a>\n')
+	}
 	sb.write_string('</nav>\n')
 	return sb.str()
 }
@@ -202,33 +221,39 @@ pub fn lang_menu(current string, href string) string {
 
 // ui holds the chrome labels, which change with the language.
 struct Ui {
-	search       string
-	close_search string
-	contents     string
-	language     string
-	theme        string
-	edit         string
-	source       string
-	previous     string
-	next         string
-	no_results   string
-	result_count string
+	search        string
+	close_search  string
+	contents      string
+	language      string
+	theme         string
+	edit          string
+	source        string
+	previous      string
+	next          string
+	no_results    string
+	result_count  string
+	roadmap       string = 'Roadmap'
+	update        string = 'A new version of the book is ready.'
+	update_action string = 'Update'
 }
 
 // ui_en is the English chrome copy.
 fn ui_en() Ui {
 	return Ui{
-		search:       'Search the book'
-		close_search: 'Close search'
-		contents:     'Contents'
-		language:     'Language'
-		theme:        'Toggle theme'
-		edit:         'Edit this page on GitHub'
-		source:       'Source on GitHub'
-		previous:     'Previous'
-		next:         'Next'
-		no_results:   'No pages match'
-		result_count: 'result'
+		search:        'Search the book'
+		close_search:  'Close search'
+		contents:      'Contents'
+		language:      'Language'
+		theme:         'Toggle theme'
+		edit:          'Edit this page on GitHub'
+		source:        'Source on GitHub'
+		previous:      'Previous'
+		next:          'Next'
+		no_results:    'No pages match'
+		result_count:  'result'
+		roadmap:       'Roadmap'
+		update:        'A new version of the book is ready.'
+		update_action: 'Update'
 	}
 }
 
@@ -276,36 +301,42 @@ fn ui_for(locale Locale) Ui {
 // HTML is a veb.RawHtml, so the template emits it verbatim, and everything the
 // reader can write — a title, a label — is escaped in V before it lands here.
 struct PageData {
-	lang               string
-	dir                string
-	title              string
-	og_title           string
-	description        string
-	base               string
-	site_name          string
-	site_tagline       string
-	repo_url           string
-	repo_label         string
-	license            string
-	edit_url           string
-	canonical          string
-	og_image           string
-	hreflang           veb.RawHtml
-	json_ld            veb.RawHtml
-	search_placeholder string
-	search_close       string
-	search_index_path  string
-	ui_contents        string
-	ui_language        string
-	ui_theme           string
-	ui_source          string
-	ui_edit            string
-	ui_previous        string
-	ui_next            string
-	toc                veb.RawHtml
-	body               veb.RawHtml
-	lang_menu          veb.RawHtml
-	pager              veb.RawHtml
+	lang                  string
+	lang_name             string
+	dir                   string
+	title                 string
+	og_title              string
+	description           string
+	base                  string
+	site_name             string
+	site_tagline          string
+	repo_url              string
+	repo_label            string
+	license               string
+	edit_url              string
+	canonical             string
+	og_image              string
+	hreflang              veb.RawHtml
+	json_ld               veb.RawHtml
+	search_placeholder    string
+	search_close          string
+	search_index_path     string
+	offline_manifest_path string
+	roadmap_path          string
+	ui_contents           string
+	ui_language           string
+	ui_theme              string
+	ui_source             string
+	ui_edit               string
+	ui_roadmap            string
+	ui_update             string
+	ui_update_action      string
+	ui_previous           string
+	ui_next               string
+	toc                   veb.RawHtml
+	body                  veb.RawHtml
+	lang_menu             veb.RawHtml
+	pager                 veb.RawHtml
 }
 
 // canonical_url is the published address of one page, which every absolute URL
@@ -355,36 +386,42 @@ pub fn render_page(opts PageOpts) string {
 	prev_link := pager_link(opts.prev_url, opts.prev_text, 'prev-page', ui.previous, 'prev')
 	next_link := pager_link(opts.next_url, opts.next_text, 'next-page', ui.next, 'next')
 	page := PageData{
-		lang:               escape_attr(locale.code)
-		dir:                escape_attr(locale.dir)
-		title:              escape_attr(opts.title)
-		og_title:           escape_attr(opts.title.replace(' · ${site_name}', ''))
-		description:        escape_attr(opts.description)
-		base:               base_path.trim_right('/')
-		site_name:          escape_text(site_name)
-		site_tagline:       escape_text(site_tagline)
-		repo_url:           escape_attr(repo_url)
-		repo_label:         escape_text(repo_url.replace('https://', ''))
-		license:            escape_text(opts.license_src)
-		edit_url:           escape_attr(opts.edit_url)
-		canonical:          escape_attr(canonical_url(locale, opts.page_href))
-		og_image:           escape_attr(site_origin + base_path + 'og-image.png')
-		hreflang:           hreflang_links(opts.page_href)
-		json_ld:            json_ld(opts)
-		search_placeholder: escape_attr(ui.search)
-		search_close:       escape_attr(ui.close_search)
-		search_index_path:  '${locale_dir(locale)}search-index.js'
-		ui_contents:        escape_attr(ui.contents)
-		ui_language:        escape_attr(ui.language)
-		ui_theme:           escape_attr(ui.theme)
-		ui_source:          escape_attr(ui.source)
-		ui_edit:            escape_attr(ui.edit)
-		ui_previous:        escape_attr(ui.previous)
-		ui_next:            escape_attr(ui.next)
-		toc:                veb.RawHtml(opts.toc)
-		body:               veb.RawHtml(opts.body)
-		lang_menu:          veb.RawHtml(lang_menu(locale.code, opts.page_href))
-		pager:              veb.RawHtml(prev_link + '<span class="counter">${escape_text(opts.counter)}</span>' +
+		lang:                  escape_attr(locale.code)
+		lang_name:             escape_text(locale.name)
+		dir:                   escape_attr(locale.dir)
+		title:                 escape_attr(opts.title)
+		og_title:              escape_attr(opts.title.replace(' · ${site_name}', ''))
+		description:           escape_attr(opts.description)
+		base:                  base_path.trim_right('/')
+		site_name:             escape_text(site_name)
+		site_tagline:          escape_text(site_tagline)
+		repo_url:              escape_attr(repo_url)
+		repo_label:            escape_text(repo_url.replace('https://', ''))
+		license:               escape_text(opts.license_src)
+		edit_url:              escape_attr(opts.edit_url)
+		canonical:             escape_attr(canonical_url(locale, opts.page_href))
+		og_image:              escape_attr(site_origin + base_path + 'og-image.png')
+		hreflang:              hreflang_links(opts.page_href)
+		json_ld:               json_ld(opts)
+		search_placeholder:    escape_attr(ui.search)
+		search_close:          escape_attr(ui.close_search)
+		search_index_path:     '${locale_dir(locale)}search-index.js'
+		offline_manifest_path: '${locale_dir(locale)}offline-manifest.json'
+		roadmap_path:          '${locale_dir(locale)}roadmap.html'
+		ui_contents:           escape_attr(ui.contents)
+		ui_language:           escape_attr(ui.language)
+		ui_theme:              escape_attr(ui.theme)
+		ui_source:             escape_attr(ui.source)
+		ui_edit:               escape_attr(ui.edit)
+		ui_roadmap:            escape_attr(ui.roadmap)
+		ui_update:             escape_attr(ui.update)
+		ui_update_action:      escape_attr(ui.update_action)
+		ui_previous:           escape_attr(ui.previous)
+		ui_next:               escape_attr(ui.next)
+		toc:                   veb.RawHtml(opts.toc)
+		body:                  veb.RawHtml(opts.body)
+		lang_menu:             veb.RawHtml(lang_menu(locale.code, opts.page_href))
+		pager:                 veb.RawHtml(prev_link + '<span class="counter">${escape_text(opts.counter)}</span>' +
 			next_link)
 	}
 	return $tmpl('templates/page.html', page)

@@ -68,6 +68,7 @@
 - [فصل ۲۲: کارایی و بنچمارک](ch22-performance-and-benchmarking.md)
 - [فصل ۲۳: ORM و پایگاه‌های داده](ch23-orm.md)
 - [فصل ۲۴: تأیید رسمی و V](ch24-formal-verification.md)
+- [Chapter 25: Games and Graphics](ch25-game-development.md)
 
 # پیوست‌ها
 
