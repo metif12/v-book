@@ -65,6 +65,8 @@
 - [Chapter 19: 도구](ch19-tooling.md)
 - [Chapter 20: 최종 프로젝트: 웹 애플리케이션](ch20-final-project.md)
 - [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
+- [Chapter 23: ORM and Databases](ch23-orm.md)
+- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 - [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
 
 # 부록

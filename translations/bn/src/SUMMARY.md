@@ -66,6 +66,8 @@
 - [অধ্যায় 20: ফাইনাল প্রজেক্ট: ওয়েব অ্যাপ্লিকেশন](ch20-final-project.md)
 - [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
 - [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
+- [Chapter 23: ORM and Databases](ch23-orm.md)
+- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 
 # অতিরিক্ত
 

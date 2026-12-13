@@ -66,6 +66,8 @@
 - [Chapter 20: Final Project: Web Application](ch20-final-project.md)
 - [Chapter 21: Cross-Compilation and Deployment](ch21-cross-compilation-and-deployment.md)
 - [Chapter 22: Performance and Benchmarking](ch22-performance-and-benchmarking.md)
+- [Chapter 23: ORM and Databases](ch23-orm.md)
+- [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 
 # Appendices
 
