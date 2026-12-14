@@ -12,6 +12,33 @@
 	var root = doc.documentElement;
 	var THEME_KEY = 'vbook-theme';
 
+	// The chrome strings the page's own script builds at run time. The server
+	// writes them in window.VBOOK_UI; English is the fallback.
+	var UI = window.VBOOK_UI || {};
+
+	function uiText(key, fallback) {
+		return UI[key] || fallback;
+	}
+
+	// Elements the templates left with a data-ui key take their label from the
+	// same catalog.
+	function localizeDom() {
+		var nodes = doc.querySelectorAll('[data-ui]');
+		for (var n = 0; n < nodes.length; n++) {
+			var text = UI[nodes[n].getAttribute('data-ui')];
+			if (text) nodes[n].textContent = text;
+		}
+	}
+
+	// Remember the language the reader is actually in, so the landing page
+	// opens in it rather than in the browser's own language.
+	var pageLang = root.getAttribute('lang') || '';
+	if (pageLang) {
+		try {
+			window.localStorage.setItem('vbook-lang', pageLang);
+		} catch (e) { /* storage blocked */ }
+	}
+
 	/* Theme ------------------------------------------------------------- */
 
 	// The reading themes, in the menu's order. "auto" follows the system.
@@ -171,10 +198,42 @@
 	var searchToggle = doc.getElementById('search-toggle');
 	var scrim = doc.getElementById('search-scrim');
 	var searchClose = doc.getElementById('search-close');
-	var index = window.SEARCH_INDEX || [];
+	var index = null;
 	var results = [];
 	var active = -1;
 	var timer = 0;
+
+	// The index is the largest file the book ships, so it is fetched only when
+	// the reader actually opens the palette, not on every page.
+	function ensureIndex(done) {
+		if (index) {
+			done();
+			return;
+		}
+		if (window.SEARCH_INDEX) {
+			index = window.SEARCH_INDEX;
+			done();
+			return;
+		}
+		var src = root.getAttribute('data-search-index');
+		if (!src) {
+			index = [];
+			done();
+			return;
+		}
+		var script = doc.createElement('script');
+		script.src = src;
+		script.onload = function () {
+			index = window.SEARCH_INDEX || [];
+			done();
+		};
+		script.onerror = function () {
+			// Offline and never cached: the palette still opens, with nothing.
+			index = [];
+			done();
+		};
+		doc.head.appendChild(script);
+	}
 
 	// The palette is one overlay: the trigger opens it, the scrim covers the
 	// page, and the card holds the field and the results.
@@ -183,6 +242,7 @@
 		form.classList.add('open');
 		if (scrim) scrim.hidden = false;
 		if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+		ensureIndex(function () {});
 		if (input) {
 			input.focus();
 			input.select();
@@ -379,6 +439,10 @@
 	}
 
 	function render() {
+		if (index === null) {
+			ensureIndex(render);
+			return;
+		}
 		var q = input.value.trim().toLowerCase();
 		var terms = q.split(/\s+/).filter(Boolean);
 		results = [];
@@ -393,14 +457,17 @@
 		if (input) input.removeAttribute('aria-activedescendant');
 
 		if (results.length === 0) {
-			panel.innerHTML = '<div class="search-empty">No pages match</div>';
+			panel.innerHTML = '<div class="search-empty">' + escapeHtml(uiText('no_results', 'No pages match')) + '</div>';
 			show(panel, true);
 			if (input) input.setAttribute('aria-expanded', 'true');
 			return;
 		}
+		var countLabel = results.length === 1
+			? uiText('result_count', 'result')
+			: uiText('result_count_many', 'results');
 		var html = '<div class="search-head"><span class="search-count">' +
-			results.length + (results.length === 1 ? ' result' : ' results') +
-			'</span><span class="search-hint">↑↓ move · Enter open · Esc close</span></div>';
+			results.length + ' ' + escapeHtml(countLabel) +
+			'</span><span class="search-hint">' + escapeHtml(uiText('search_hint', '↑↓ move · Enter open · Esc close')) + '</span></div>';
 		for (var k = 0; k < results.length; k++) {
 			var d = results[k].doc;
 			html += '<a class="search-result" id="search-opt-' + k + '" role="option" href="' + d.url + '">';
@@ -722,8 +789,11 @@
 	// so the map always reflects the latest progress. The injected copy has its
 	// ids stripped, so everything is looked up by class within scope.
 	function initRoadmap(scope) {
-		var roadmap = scope.querySelector('.roadmap');
+		var roadmap = scope.querySelector('.roadmap-path');
 		if (!roadmap) return;
+		// The reader's selected tracks are drawn into the map before it is
+		// marked, so their nodes get the same progress classes.
+		renderMyRoadmap(scope);
 		var progress = scope.querySelector('.roadmap-progress');
 		var reset = scope.querySelector('.roadmap-reset');
 		var roadmapContinue = scope.querySelector('.roadmap-continue');
@@ -732,7 +802,7 @@
 		var total = 0;
 		var done = 0;
 		var percentSum = 0;
-		var nodes = roadmap.querySelectorAll('.roadmap-link[href]');
+		var nodes = roadmap.querySelectorAll('.roadmap-step-link[href]');
 		for (var i = 0; i < nodes.length; i++) {
 			var rel = relFromAbs(nodes[i].getAttribute('href'));
 			var node = nodes[i].parentNode;
@@ -795,7 +865,9 @@
 			var pick = card.querySelector('.roadmap-track-pick');
 			if (pick) {
 				pick.setAttribute('aria-pressed', String(mine));
-				pick.textContent = mine ? 'Remove from my roadmap' : 'Add to my roadmap';
+				pick.textContent = mine
+					? uiText('remove_track', 'Remove from my roadmap')
+					: uiText('add_track', 'Add to my roadmap');
 				if (!pick.getAttribute('data-bound')) {
 					pick.setAttribute('data-bound', '1');
 					pick.addEventListener('click', function () {
@@ -831,7 +903,7 @@
 					var mineGo = doc.createElement('a');
 					mineGo.className = 'roadmap-mine-go';
 					mineGo.href = chosen[m].href;
-					mineGo.textContent = 'Continue';
+					mineGo.textContent = uiText('continue_reading', 'Continue');
 					item.appendChild(mineGo);
 				}
 				mineList.appendChild(item);
@@ -840,7 +912,7 @@
 		}
 		if (roadmapContinue && savedProgress.last) {
 			roadmapContinue.href = savedProgress.last.url;
-			roadmapContinue.textContent = 'Continue · ' + savedProgress.last.percent + '%';
+			roadmapContinue.textContent = uiText('continue_reading', 'Continue') + ' · ' + savedProgress.last.percent + '%';
 			roadmapContinue.hidden = false;
 			if (!roadmapContinue.getAttribute('data-bound')) {
 				roadmapContinue.setAttribute('data-bound', '1');
@@ -883,7 +955,7 @@
 
 	// On the roadmap page the diagram is already there; the drawer would only
 	// repeat it.
-	if (doc.querySelector('.roadmap') && roadmapToggle) roadmapToggle.hidden = true;
+	if (doc.querySelector('.roadmap-path') && roadmapToggle) roadmapToggle.hidden = true;
 
 	function closeRoadmap(focusBack) {
 		if (!roadmapDrawer) return;
@@ -900,43 +972,63 @@
 		roadmapBody.innerHTML = '<p class="roadmap-drawer-note"><a href="' + url + '">' + escapeHtml(label) + '</a></p>';
 	}
 
-	// The drawer is a reading column, not a poster: the stages are stacked one
-	// under another at the same edge, and the arrows between columns go away.
-	// The SVG keeps its own coordinates; each stage group is translated.
-	function stackRoadmap(svg) {
-		if (!svg) return;
-		var i;
-		var arrows = svg.querySelectorAll('.roadmap-arrow');
-		for (i = 0; i < arrows.length; i++) arrows[i].parentNode.removeChild(arrows[i]);
-		// A stage name can be wider than its header; squeeze it to fit rather
-		// than let it hang over the edge of the stacked column.
-		var names = svg.querySelectorAll('.roadmap-stage-name');
-		for (i = 0; i < names.length; i++) {
-			var header = names[i].parentNode.querySelector('.roadmap-stage-box');
-			if (!header) continue;
-			var room = header.getBBox().width - 20;
-			if (names[i].getBBox().width > room) {
-				names[i].setAttribute('textLength', room);
-				names[i].setAttribute('lengthAdjust', 'spacingAndGlyphs');
+	/* The map the reader builds ------------------------------------------ */
+
+	// A selected track is added to the path as one more stage, after the
+	// printed ones. It is the same list markup, so it reads and wraps like the
+	// rest of the path.
+
+	// renderMyRoadmap redraws the extra stages from the saved tracks. It is
+	// idempotent: every stage it made is removed first, then the selected
+	// tracks are added back in the order the cards have.
+	function renderMyRoadmap(scope) {
+		var list = scope.querySelector('.roadmap-stages');
+		if (!list) return;
+		var added = list.querySelectorAll('.roadmap-stage[data-added]');
+		for (var i = 0; i < added.length; i++) added[i].parentNode.removeChild(added[i]);
+		var selected = loadTracks();
+		if (selected.length === 0) return;
+		var cards = scope.querySelectorAll('.roadmap-track');
+		for (var c = 0; c < cards.length; c++) {
+			var key = cards[c].getAttribute('data-track');
+			if (selected.indexOf(key) === -1) continue;
+			var stage = doc.createElement('li');
+			stage.className = 'roadmap-stage';
+			stage.setAttribute('data-added', '1');
+			var head = doc.createElement('p');
+			head.className = 'roadmap-stage-name';
+			var num = doc.createElement('span');
+			num.className = 'roadmap-stage-num';
+			num.setAttribute('aria-hidden', 'true');
+			num.textContent = '+';
+			var name = doc.createElement('span');
+			name.textContent = cards[c].querySelector('.roadmap-track-name').textContent;
+			head.appendChild(num);
+			head.appendChild(name);
+			stage.appendChild(head);
+			var steps = doc.createElement('ol');
+			steps.className = 'roadmap-steps';
+			var links = cards[c].querySelectorAll('.roadmap-track-link');
+			for (var l = 0; l < links.length; l++) {
+				var step = doc.createElement('li');
+				step.className = 'roadmap-step';
+				var link = doc.createElement('a');
+				link.className = 'roadmap-step-link';
+				link.href = links[l].getAttribute('href');
+				var dot = doc.createElement('span');
+				dot.className = 'roadmap-step-dot';
+				dot.setAttribute('aria-hidden', 'true');
+				var label = doc.createElement('span');
+				label.className = 'roadmap-step-label';
+				label.textContent = links[l].textContent;
+				link.appendChild(dot);
+				link.appendChild(label);
+				step.appendChild(link);
+				steps.appendChild(step);
 			}
+			stage.appendChild(steps);
+			list.appendChild(stage);
 		}
-		var stages = svg.querySelectorAll('.roadmap-stage');
-		if (stages.length === 0) return;
-		var boxes = [];
-		for (i = 0; i < stages.length; i++) boxes.push(stages[i].getBBox());
-		var pad = 12;
-		var gap = 18;
-		var y = pad;
-		var width = 0;
-		for (i = 0; i < stages.length; i++) {
-			var box = boxes[i];
-			stages[i].setAttribute('transform', 'translate(' + (pad - box.x) + ',' + (y - box.y) + ')');
-			y += box.height + gap;
-			if (box.width > width) width = box.width;
-		}
-		width += pad * 2;
-		svg.setAttribute('viewBox', '0 0 ' + width + ' ' + (y - gap + pad));
-		svg.style.maxWidth = Math.round(width) + 'px';
 	}
 
 	// The drawer shows the same roadmap page the book has, fetched once and
@@ -963,15 +1055,14 @@
 			})
 			.then(function (html) {
 				var parsed = new DOMParser().parseFromString(html, 'text/html');
-				var figure = parsed.querySelector('.roadmap-figure');
-				if (!figure) throw new Error('roadmap: no figure');
+				var figure = parsed.querySelector('.roadmap-path');
+				if (!figure) throw new Error('roadmap: no path');
 				var copy = doc.importNode(figure, true);
 				// The map in the drawer is a second copy on the roadmap page:
 				// ids would collide, and every lookup is scoped by class.
 				var ids = copy.querySelectorAll('[id]');
 				for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
 				roadmapBody.appendChild(copy);
-				stackRoadmap(copy.querySelector('.roadmap-svg'));
 				var tracks = parsed.querySelector('.roadmap-tracks');
 				if (tracks) {
 					var tcopy = doc.importNode(tracks, true);
@@ -981,6 +1072,7 @@
 				}
 				roadmapLoaded = true;
 				initRoadmap(roadmapBody);
+				localizeDom();
 			})
 			.catch(function () {
 				roadmapFallback(url);

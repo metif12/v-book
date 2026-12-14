@@ -1,12 +1,16 @@
 <section class="roadmap-tracks">
 <div class="roadmap-mine" hidden>
-<p class="roadmap-mine-title">Your roadmap</p>
+<p class="roadmap-mine-title" data-ui="your_roadmap">Your roadmap</p>
 <div class="roadmap-mine-list"></div>
 </div>
 <div class="roadmap-track-grid">
 @for track in view.tracks
 <article class="roadmap-track" data-track="@track.key">
+<header class="roadmap-track-head">
+<span class="roadmap-track-icon">@track.icon</span>
 <h3 class="roadmap-track-name">@track.title</h3>
+<span class="roadmap-track-progress" hidden></span>
+</header>
 @if track.desc != ''
 <p class="roadmap-track-desc">@track.desc</p>
 @end
@@ -15,9 +19,10 @@
 <li class="roadmap-track-step"><a class="roadmap-track-link" href="@node.target">@node.label</a></li>
 @end
 </ol>
-<p class="roadmap-track-progress" hidden></p>
-<a class="roadmap-track-continue" hidden>Continue</a>
+<div class="roadmap-track-foot">
+<a class="roadmap-track-continue" data-ui="continue_reading" hidden>Continue</a>
 <button class="roadmap-track-pick" type="button" data-track="@track.key" aria-pressed="false">Add to my roadmap</button>
+</div>
 </article>
 @end
 </div>

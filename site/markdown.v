@@ -204,31 +204,7 @@ fn render_block(block Block, link_prefix string) string {
 			return '<h${block.level} id="${id}">${render_inline(block.lines[0])}${anchor}</h${block.level}>\n'
 		}
 		.roadmap {
-			// The diagram itself comes from the template; the figure around it,
-			// the caption with its progress line, and the text form below are
-			// the page's own furniture.
-			mut sb := strings.new_builder(4096)
-			sb.write_string('<figure class="roadmap-figure">\n')
-			sb.write_string('<div class="roadmap" role="group" aria-label="The V roadmap">\n')
-			sb.write_string(render_roadmap(block.lines, link_prefix))
-			sb.write_string('</div>\n')
-			sb.write_string('<figcaption class="roadmap-caption">A node fills in once the chapter it links to has been opened. <span class="roadmap-progress" id="roadmap-progress" hidden></span><a class="roadmap-continue" id="roadmap-continue" hidden></a><button class="roadmap-reset" type="button" id="roadmap-reset" hidden>Start over</button></figcaption>\n')
-			sb.write_string('<details class="roadmap-source">\n<summary>The path as text</summary>\n')
-			for line in block.lines {
-				t := line.trim_space()
-				if t == '' {
-					continue
-				}
-				node_class := if line.starts_with(' ') || line.starts_with('\t') {
-					' is-node'
-				} else {
-					''
-				}
-				sb.write_string('<p class="roadmap-source-line${node_class}">${escape_text(t)}</p>\n')
-			}
-			sb.write_string('</details>\n')
-			sb.write_string('</figure>\n')
-			return sb.str()
+			return render_roadmap(block.lines, link_prefix)
 		}
 		.tracks {
 			return render_tracks(block.lines, link_prefix)
@@ -385,14 +361,41 @@ fn render_inline(text string) string {
 	mut i := 0
 	for i < s.len {
 		if s[i] == backtick {
-			end := s.index_after('`', i + 1) or {
+			// A code span opens with a run of N backticks and closes with the
+			// next run of exactly N, which is how a span can contain a
+			// backtick: `` `x` is immutable ``.
+			mut n := 0
+			for i + n < s.len && s[i + n] == backtick {
+				n++
+			}
+			needle := '`'.repeat(n)
+			mut from := i + n
+			mut end := -1
+			for {
+				at := s.index_after(needle, from) or { break }
+				mut run := 0
+				for at + run < s.len && s[at + run] == backtick {
+					run++
+				}
+				if run == n {
+					end = at
+					break
+				}
+				from = at + run
+			}
+			if end == -1 {
 				out.write_u8(s[i])
 				i++
 				continue
 			}
-			codes << s[i + 1..end]
+			mut code := s[i + n..end]
+			// CommonMark drops one space at each end when both are there.
+			if code.len >= 2 && code[0] == ` ` && code[code.len - 1] == ` ` {
+				code = code[1..code.len - 1]
+			}
+			codes << code
 			out.write_string('\x01${codes.len - 1}\x01')
-			i = end + 1
+			i = end + n
 			continue
 		}
 		out.write_u8(s[i])
@@ -402,10 +405,22 @@ fn render_inline(text string) string {
 	s = replace_bold(s)
 	s = replace_italic(s)
 	s = replace_links(s)
+	s = replace_install(s)
 	for idx, code in codes {
 		s = s.replace('\x01${idx}\x01', '<code>${code}</code>')
 	}
 	return s
+}
+
+// install_button is what the <install /> tag becomes: a button that
+// install.js shows once the browser says the app can be installed.
+const install_button = '<button class="install-app" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-ui="install_app">Install app</span></button>'
+
+// replace_install swaps the tag for the button. It runs after the inline
+// passes, on the escaped text, and before code spans are restored, so a tag
+// written inside backticks stays literal.
+fn replace_install(s string) string {
+	return s.replace('&lt;install /&gt;', install_button).replace('&lt;install/&gt;', install_button)
 }
 
 fn replace_bold(s string) string {

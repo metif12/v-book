@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="@landing.first">
+<link rel="canonical" href="@landing.canonical">
 <link rel="manifest" href="@landing.base/manifest.webmanifest">
 <meta name="theme-color" content="#0b1230">
 <meta name="description" content="The V Programming Language Book: a complete guide to V, with every code example compiled and run.">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="@landing.site_name">
 <meta property="og:title" content="@landing.site_name">
 <meta property="og:description" content="A complete guide to the V programming language, in 16 languages.">
-<meta property="og:url" content="@landing.first">
+<meta property="og:url" content="@landing.canonical">
 <meta property="og:image" content="@landing.base/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,17 +20,40 @@
 <meta name="twitter:image" content="@landing.base/og-image.png">
 <link rel="icon" href="@landing.base/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="@landing.base/icon-192.png">
-<title>@landing.site_name</title>
+<title>@landing.site_name - Learn the V programming language</title>
+@landing.json_ld
 <script src="@landing.base/theme.js"></script>
+<link rel="stylesheet" href="@landing.base/fonts.css">
 <link rel="stylesheet" href="@landing.base/app.css">
 </head>
 <body class="landing">
-<div class="landing-card">
-<img class="landing-logo" src="@landing.base/logo.svg" alt="" width="72" height="72">
-<h1 class="landing-title">@landing.site_name</h1>
-<p class="landing-text">The book opens in a moment. If it does not, <a href="@landing.first">open the first page</a>.</p>
-<nav class="landing-langs">@landing.langs</nav>
+<main class="landing-card">
+<img class="landing-logo" src="@landing.base/logo.svg" alt="" width="56" height="56">
+<p class="landing-kicker">@landing.tagline</p>
+<h1 class="landing-title" id="landing-title">@landing.site_name</h1>
+<p class="landing-text" id="landing-lead">A complete, example-first guide to the V programming language: from the first println to memory, concurrency and shipping one binary.</p>
+<div class="landing-actions">
+<a class="landing-primary" id="landing-start" href="@landing.first">
+<span class="landing-primary-label" id="landing-start-label">Start reading</span>
+<span class="landing-primary-title" id="landing-start-title" dir="auto" hidden></span>
+</a>
+<a class="landing-secondary" id="landing-restart" href="@landing.first" hidden>From the beginning</a>
 </div>
+<nav class="landing-langs" aria-label="Languages">
+<p class="landing-label" id="landing-label">Read in your language</p>
+@landing.langs
+</nav>
+<footer class="landing-foot">
+<a class="landing-github" href="@landing.repo_url" target="_blank" rel="noopener">GitHub</a>
+<button class="install-app landing-install" id="landing-install" type="button" hidden>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+<span id="landing-install-label">Install app</span>
+</button>
+<span id="landing-license">Released under the MIT license</span>
+</footer>
+</main>
+<script>@landing.i18n</script>
+<script src="@landing.base/install.js"></script>
 <script src="@landing.base/landing.js"></script>
 </body>
 </html>

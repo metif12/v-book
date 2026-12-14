@@ -2,6 +2,8 @@ module main
 
 import os
 import time
+import json2
+import strings
 import veb
 
 // out_dir is where the static site is written.
@@ -58,6 +60,8 @@ fn build(target string) {
 	// change on every deploy, or a browser that already installed it has no
 	// way to notice that the book moved.
 	stamp_service_worker(target) or { panic('stamping the service worker: ${err}') }
+	built_at := time.now().local_to_utc().format() + ' UTC'
+	edits := last_edit_dates()
 	mut total_pages := 0
 	mut sitemap := []string{}
 	for locale in locales {
@@ -66,12 +70,12 @@ fn build(target string) {
 			eprintln('site: no source for ${locale.code}, skipped')
 			continue
 		}
-		n := build_locale(locale, src_dir, target) or {
+		n := build_locale(locale, src_dir, target, built_at, edits) or {
 			eprintln('site: ${locale.code}: ${err.msg()}')
 			continue
 		}
 		total_pages += n
-		sitemap << index_urls(locale, src_dir)
+		sitemap << index_urls(locale, src_dir, edits)
 		println('site: ${locale.code}: ${n} pages')
 	}
 	write_root_index(target) or { panic(err) }
@@ -112,7 +116,7 @@ fn serve(target string) {
 }
 
 // build_locale renders one language into its own directory.
-fn build_locale(locale Locale, src_dir string, target string) !int {
+fn build_locale(locale Locale, src_dir string, target string, built_at string, edits map[string]string) !int {
 	summary := os.read_file(os.join_path(src_dir, 'SUMMARY.md'))!
 	entries := parse_summary(summary)
 	pages := pages_only(entries)
@@ -134,12 +138,14 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 		title := extract_title(raw, page.title)
 		prev := if i > 0 { pages[i - 1] } else { NavEntry{} }
 		next := if i < pages.len - 1 { pages[i + 1] } else { NavEntry{} }
+		headings := page_headings(raw)
 		opts := PageOpts{
 			locale:      locale
-			title:       '${title} · ${site_name}'
+			title:       title
 			description: page_description(raw, 'The V Programming Language Book: a practical, example first guide to V.')
 			body:        body
-			toc:         build_toc(entries, locale, page.href, page_headings(raw))
+			toc:         build_toc(entries, locale, page.href)
+			headings:    headings
 			prev_url:    if prev.href != '' { page_url(locale, prev.href) } else { '' }
 			prev_text:   prev.title
 			next_url:    if next.href != '' { page_url(locale, next.href) } else { '' }
@@ -147,6 +153,8 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 			counter:     '${i + 1} / ${pages.len}'
 			edit_url:    edit_target(locale, page.href)
 			page_href:   page.href
+			built_at:    built_at
+			edit_date:   edit_date_for(path, edits)
 		}
 		out := render_page(opts)
 		file := os.join_path(sub, page.href.replace('.md', '.html'))
@@ -154,7 +162,7 @@ fn build_locale(locale Locale, src_dir string, target string) !int {
 		offline_urls << page_url(locale, page.href.replace('.md', '.html'))
 		docs << build_search_docs(title, page_url(locale, page.href), part, raw)
 	}
-	write_not_found(locale, src_dir, sub) or { eprintln('site: ${locale.code}: ${err.msg()}') }
+	write_not_found(locale, src_dir, sub, built_at, edits) or { eprintln('site: ${locale.code}: ${err.msg()}') }
 	// The search index is language specific and sits beside the pages, so the
 	// client fetches it with one relative request.
 	os.write_file(os.join_path(sub, 'search-index.js'), build_search_index(flatten(docs)))!
@@ -176,7 +184,7 @@ fn flatten(groups [][]SearchDoc) []SearchDoc {
 }
 
 // write_not_found renders the 404 page from the locale's not_found.md.
-fn write_not_found(locale Locale, src_dir string, sub string) ! {
+fn write_not_found(locale Locale, src_dir string, sub string, built_at string, edits map[string]string) ! {
 	path := os.join_path(src_dir, 'not_found.md')
 	if !os.exists(path) {
 		return
@@ -186,7 +194,7 @@ fn write_not_found(locale Locale, src_dir string, sub string) ! {
 	body := render_markdown(raw, base_path)
 	opts := PageOpts{
 		locale:      locale
-		title:       '${title} · ${site_name}'
+		title:       title
 		description: 'That page does not exist.'
 		body:        body
 		toc:         '<nav class="toc" id="toc" aria-label="Contents"></nav>'
@@ -195,6 +203,10 @@ fn write_not_found(locale Locale, src_dir string, sub string) ! {
 		// The 404 page is named 404.html in every locale, so the language
 		// menu and the hreflang links point at a page that exists.
 		page_href:   '404.html'
+		built_at:    built_at
+		edit_date:   edit_date_for(path, edits)
+		// A not-found page should never sit in an index.
+		noindex:     true
 	}
 	os.write_file(os.join_path(sub, '404.html'), render_page(opts))!
 }
@@ -210,9 +222,14 @@ fn write_root_index(target string) ! {
 	root := locale_root(first, entries)
 	landing := LandingData{
 		first:     escape_attr(root)
+		canonical: escape_attr(site_origin + base_path)
+		json_ld:   veb.RawHtml(landing_json_ld(site_origin + base_path))
 		base:      base_path.trim_right('/')
 		site_name: escape_text(site_name)
+		tagline:   escape_text(site_tagline)
+		repo_url:  escape_attr(repo_url)
 		langs:     veb.RawHtml(language_links(entries))
+		i18n:      veb.RawHtml(landing_i18n())
 	}
 	os.write_file(os.join_path(target, 'index.html'), $tmpl('templates/landing.html', landing))!
 }
@@ -220,9 +237,104 @@ fn write_root_index(target string) ! {
 // LandingData is what the landing template receives.
 struct LandingData {
 	first     string
+	canonical string
+	json_ld   veb.RawHtml
 	base      string
 	site_name string
+	tagline   string
+	repo_url  string
 	langs     veb.RawHtml
+	i18n      veb.RawHtml
+}
+
+// LandingCopy is the landing page's text in one language.
+struct LandingCopy {
+	dir            string
+	book           string
+	lead           string
+	start          string
+	continue_at    string
+	from_beginning string
+	read_in        string
+	license        string
+	install        string
+}
+
+// LandingI18n is everything landing.js needs to speak the reader's language.
+struct LandingI18n {
+	fallback string
+	locales  map[string]LandingCopy
+}
+
+// landing_json_ld describes the front page as the book it belongs to.
+fn landing_json_ld(url string) string {
+	mut sb := strings.new_builder(512)
+	sb.write_string('<script type="application/ld+json">')
+	sb.write_string('{"@context":"https://schema.org","@type":"Book",')
+	sb.write_string('"name":${json_string(escape_text(site_name))},')
+	sb.write_string('"url":${json_string(escape_attr(url))},')
+	sb.write_string('"inLanguage":"en",')
+	sb.write_string('"description":"A complete guide to the V programming language, with every code example compiled and run.",')
+	sb.write_string('"license":"https://opensource.org/licenses/MIT",')
+	sb.write_string('"author":{"@type":"Organization","name":"The V Book contributors"}')
+	sb.write_string('}</script>\n')
+	return sb.str()
+}
+
+// landing_copy is the short UI text per language. A language without a
+// translation keeps the English, which is the book's rule everywhere.
+fn landing_copy(locale Locale, lead string) LandingCopy {
+	match locale.code {
+		'fa' {
+			return LandingCopy{
+				dir:            locale.dir
+				book:           'کتاب V'
+				lead:           lead
+				start:          'شروع مطالعه'
+				continue_at:    'ادامهٔ مطالعه'
+				from_beginning: 'از ابتدا'
+				read_in:        'به زبان خودتان بخوانید'
+				license:        'منتشرشده با لایسنس MIT'
+				install:        'نصب برنامه'
+			}
+		}
+		else {
+			return LandingCopy{
+				dir:            locale.dir
+				book:           'The V Book'
+				lead:           lead
+				start:          'Start reading'
+				continue_at:    'Continue reading'
+				from_beginning: 'From the beginning'
+				read_in:        'Read in your language'
+				license:        'Released under the MIT license'
+				install:        'Install app'
+			}
+		}
+	}
+}
+
+// landing_i18n builds the per language text the landing page switches to.
+//
+// The lead is the opening paragraph of each language's own introduction, so a
+// translated book already has a translated welcome. The short labels fall back
+// to English until a translation exists.
+fn landing_i18n() string {
+	english_lead := os.read_file(os.join_path(en_source, 'ch00-introduction.md')) or { '' }
+	fallback := page_description(english_lead, 'A complete guide to the V programming language.')
+	mut copies := map[string]LandingCopy{}
+	for l in locales {
+		src_dir := if l.code == 'en' { en_source } else { 'translations/${l.code}/src' }
+		raw := os.read_file(os.join_path(src_dir, 'ch00-introduction.md')) or { '' }
+		lead := if raw != '' { page_description(raw, fallback) } else { fallback }
+		copies[l.code] = landing_copy(l, lead)
+	}
+	data := LandingI18n{
+		fallback: 'en'
+		locales:  copies
+	}
+	// The JSON goes inside a script element, where a literal </ would end it.
+	return 'window.VBOOK_LANDING = ' + json2.encode(data, escape_unicode: false).replace('</', '<\\/') + ';'
 }
 
 // language_links renders the landing page language list.
@@ -243,7 +355,7 @@ fn language_links(entries []NavEntry) string {
 //
 // Each entry carries its language alternates and the page's own modification
 // time, so a crawler knows which edition to serve and when a page last moved.
-fn index_urls(locale Locale, src_dir string) string {
+fn index_urls(locale Locale, src_dir string, edits map[string]string) string {
 	content := os.read_file(os.join_path(src_dir, 'SUMMARY.md')) or { return '' }
 	mut sb := ''
 	for p in pages_only(parse_summary(content)) {
@@ -251,8 +363,9 @@ fn index_urls(locale Locale, src_dir string) string {
 		path := os.join_path(src_dir, p.href)
 		mut lastmod := ''
 		if os.is_file(path) {
-			stamp := time.unix(os.file_last_mod_unix(path)).format_rfc3339()
-			lastmod = '\n    <lastmod>${stamp}</lastmod>'
+			// The last commit, not the checkout time a fresh clone stamps on
+			// every file.
+			lastmod = '\n    <lastmod>${edit_date_for(path, edits)}</lastmod>'
 		}
 		sb += '  <url>\n    <loc>${canonical_url(locale, p.href)}</loc>${lastmod}\n'
 		for l in locales {
@@ -331,6 +444,48 @@ fn stamp_service_worker(target string) ! {
 	body := os.read_file(path)!
 	stamp := time.now().unix().str()
 	os.write_file(path, body.replace('__VBOOK_VERSION__', stamp))!
+}
+
+// last_edit_dates maps every tracked file to the date of its last commit.
+//
+// A fresh checkout gives every file the checkout time, so a file's own
+// timestamp is only the fallback: it is not an edit date in CI.
+fn last_edit_dates() map[string]string {
+	mut dates := map[string]string{}
+	res := os.exec(['git', 'log', '--format=%cs', '--name-only'])
+	if res.exit_code != 0 {
+		return dates
+	}
+	mut date := ''
+	for line in res.output.split_into_lines() {
+		t := line.trim_space()
+		if t == '' {
+			continue
+		}
+		if t.len == 10 && t[4] == `-` && t[7] == `-` {
+			date = t
+			continue
+		}
+		// git prints the newest commit first, so the first date for a file is
+		// its last edit.
+		if date != '' && t !in dates {
+			dates[t] = date
+		}
+	}
+	return dates
+}
+
+// edit_date_for is one page's last edit: the git date when there is one, the
+// file's own timestamp otherwise.
+fn edit_date_for(path string, edits map[string]string) string {
+	key := path.replace(os.path_separator, '/')
+	if key in edits {
+		return edits[key]
+	}
+	if os.is_file(path) {
+		return time.unix(os.file_last_mod_unix(path)).ymmdd()
+	}
+	return ''
 }
 
 // offline_manifest renders the list of URLs one language caches for offline

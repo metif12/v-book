@@ -1,0 +1,32 @@
+<section class="roadmap-path" aria-label="The core path">
+<div class="roadmap-path-meta">
+<span class="roadmap-progress" hidden></span>
+<a class="roadmap-continue" hidden></a>
+<button class="roadmap-reset" type="button" data-ui="start_over" hidden>Start over</button>
+</div>
+<ol class="roadmap-stages">
+@for stage in view.stages
+<li class="roadmap-stage">
+<p class="roadmap-stage-name"><span class="roadmap-stage-num" aria-hidden="true">@stage.number</span><span>@stage.name</span></p>
+<ol class="roadmap-steps">
+@for node in stage.nodes
+<li class="roadmap-step">
+@if node.target != ''
+<a class="roadmap-step-link" href="@node.target"><span class="roadmap-step-dot" aria-hidden="true"></span><span class="roadmap-step-label">@node.label</span></a>
+@else
+<span class="roadmap-step-link"><span class="roadmap-step-dot" aria-hidden="true"></span><span class="roadmap-step-label">@node.label</span></span>
+@end
+</li>
+@end
+</ol>
+</li>
+@end
+</ol>
+<span class="roadmap-fork" aria-hidden="true"></span>
+<details class="roadmap-source">
+<summary data-ui="path_as_text">The path as text</summary>
+@for line in view.source
+<p class="roadmap-source-line@line.cls">@line.text</p>
+@end
+</details>
+</section>

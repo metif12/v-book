@@ -15,8 +15,10 @@ function shellUrls() {
 	return [
 		BASE,
 		'app.css',
+		'fonts.css',
 		'book.css',
 		'app.js',
+		'install.js',
 		'landing.js',
 		'theme.js',
 		'logo.svg',

@@ -1,73 +1,37 @@
 module main
 
+import veb
+
 // roadmap generator.
 //
-// A `roadmap` fence holds the path through the book as compact lines — a stage
-// name at the left margin, then one node per line under it, with the label and
-// the chapter it links to:
+// A `roadmap` fence holds the core path through the book as compact lines - a
+// stage name at the left margin, then one node per line under it, with the
+// label and the chapter it links to:
 //
 //	```roadmap
 //	Stage 1 — The language
 //	  Install V and run your first program | ch01-01-installation
 //	```
 //
-// The fence is drawn as inline SVG by site/templates/roadmap.svg, one column
-// per stage, with every node a link into the book. This file does the layout:
-// where each column sits, how tall each node has to be for its label, and
-// which chapter a node opens. The template does the markup.
+// A `tracks` fence holds the branches after the core, one track per line with
+// its chapters indented under it:
 //
-// A node whose chapter has been opened is marked, and the browser keeps that
-// between visits, so the picture doubles as a progress map.
+//	```tracks
+//	Web and APIs | Services, APIs and data-backed apps
+//	  Routes and JSON | ch15-veb-web-framework
+//	```
+//
+// The path is drawn as a semantic list (site/templates/roadmap-path.html) and
+// the tracks as cards (site/templates/roadmap-track.html), so both wrap, read
+// in either direction and stay readable on a phone. A node whose chapter has
+// been opened is marked, and the browser keeps that between visits, so the
+// path doubles as a progress map.
 
-// roadmap_fence is the fence language that triggers the diagram.
+// roadmap_fence is the fence language that triggers the path.
 const roadmap_fence = 'roadmap'
 
 // tracks_fence is the fence language that triggers the branch cards.
 const tracks_fence = 'tracks'
-
-// RoadmapView is everything the template reads.
-struct RoadmapView {
-mut:
-	width    int
-	height   int
-	pad_x    int
-	pad_y    int
-	col_w    int
-	header_h int
-	line_h   int
-	stages   []RoadmapStageView
-}
-
-// RoadmapStageView is one column, already placed.
-struct RoadmapStageView {
-mut:
-	name      string
-	name_x    int
-	name_y    int
-	x         int
-	arrow_x   int
-	arrow_y   int
-	arrow_end int
-	has_next  bool
-	nodes     []RoadmapNodeView
-}
-
-// RoadmapNodeView is one step, already placed and wrapped.
-struct RoadmapNodeView {
-mut:
-	label  string
-	target string
-	y      int
-	height int
-	text_x int
-	lines  []RoadmapLineView
-}
-
-// RoadmapLineView is one wrapped line of a label, with where it sits.
-struct RoadmapLineView {
-	text string
-	y    int
-}
 
 // RoadmapNode is one step as written in the fence.
 struct RoadmapNode {
@@ -75,14 +39,41 @@ struct RoadmapNode {
 	href  string
 }
 
-// RoadmapStage is a column as written in the fence.
+// RoadmapStage is one stage as written in the fence.
 struct RoadmapStage {
 mut:
 	name  string
 	nodes []RoadmapNode
 }
 
-// parse_roadmap reads the fence body into stages and nodes.
+// RoadmapPathView is what the path template reads.
+struct RoadmapPathView {
+mut:
+	stages []RoadmapStageView
+	source []RoadmapSourceView
+}
+
+// RoadmapStageView is one numbered stage.
+struct RoadmapStageView {
+	number int
+	name   string
+mut:
+	nodes []RoadmapNodeView
+}
+
+// RoadmapNodeView is one step, already resolved to its page.
+struct RoadmapNodeView {
+	label  string
+	target string
+}
+
+// RoadmapSourceView is one line of the fence shown as plain text.
+struct RoadmapSourceView {
+	text string
+	cls  string
+}
+
+// parse_roadmap reads the fence body into stages.
 fn parse_roadmap(lines []string) []RoadmapStage {
 	mut stages := []RoadmapStage{}
 	mut inside := false
@@ -119,120 +110,19 @@ fn parse_roadmap(lines []string) []RoadmapStage {
 	return stages
 }
 
-// render_roadmap lays the fence out and draws it from the template.
-fn render_roadmap(fence []string, link_prefix string) string {
-	stages := parse_roadmap(fence)
-	pad_x := 12
-	pad_y := 12
-	col_w := 224
-	col_gap := 44
-	header_h := 38
-	node_gap := 12
-	line_h := 17
-	mut roadmap := RoadmapView{
-		width:    pad_x * 2 + stages.len * col_w + (stages.len - 1) * col_gap
-		pad_x:    pad_x
-		pad_y:    pad_y
-		col_w:    col_w
-		header_h: header_h
-		line_h:   line_h
-		height:   pad_y * 2 + header_h + node_gap
+// stage_number reads the number out of "Stage 2 — Data and errors".
+fn stage_number(name string, fallback int) int {
+	if !name.starts_with('Stage ') {
+		return fallback
 	}
-	for s, stage in stages {
-		x := pad_x + s * (col_w + col_gap)
-		mut column := RoadmapStageView{
-			name:      stage.name
-			x:         x
-			name_x:    x + 14
-			name_y:    pad_y + 24
-			has_next:  s + 1 < stages.len
-			arrow_x:   x + col_w + 8
-			arrow_y:   pad_y + header_h / 2
-			arrow_end: x + col_w + col_gap - 14
-		}
-		mut y := pad_y + header_h + node_gap
-		for node in stage.nodes {
-			wrapped := wrap_label(node.label, col_w - 26)
-			// A node names its chapter the way SUMMARY.md does, with or without
-			// the .md suffix; the link that reaches it always ends in .html.
-			mut node_view := RoadmapNodeView{
-				label:  node.label
-				target: chapter_target(node.href, link_prefix)
-				y:      y
-				height: 16 + wrapped.len * line_h
-				text_x: x + 13
-			}
-			for l, text in wrapped {
-				node_view.lines << RoadmapLineView{
-					text: text
-					y:    y + 24 + l * line_h
-				}
-			}
-			column.nodes << node_view
-			y += node_view.height + node_gap
-		}
-		roadmap.stages << column
-		each := pad_y + header_h + node_gap + column_height(column, node_gap) + pad_y * 2
-		if each > roadmap.height {
-			roadmap.height = each
-		}
-	}
-	return $tmpl('templates/roadmap.svg', roadmap)
+	word := name[6..].split(' ')[0]
+	return word.int()
 }
 
-// column_height is how tall one column's nodes are, gaps included.
-fn column_height(column RoadmapStageView, node_gap int) int {
-	mut total := 0
-	for node in column.nodes {
-		total += node.height + node_gap
-	}
-	return total
-}
-
-// wrap_label breaks a label into lines that fit a node, at word boundaries, and
-// never longer than three of them. A glyph in the roadmap's font is roughly
-// seven pixels wide, so a label of N pixels holds N / 7 characters.
-fn wrap_label(label string, width int) []string {
-	per_line := if width / 7 < 8 { 8 } else { width / 7 }
-	mut out := []string{}
-	mut current := ''
-	for word in label.split(' ') {
-		if word.len > per_line {
-			if current.trim_space() != '' {
-				out << current.trim_space()
-			}
-			current = ''
-			mut chunk := ''
-			for c in word {
-				chunk += c.ascii_str()
-				if chunk.len >= per_line {
-					out << chunk
-					chunk = ''
-				}
-			}
-			current = chunk
-			continue
-		}
-		if current != '' && current.len + 1 + word.len > per_line {
-			out << current.trim_space()
-			current = word
-			continue
-		}
-		if current == '' {
-			current = word
-		} else {
-			current += ' ' + word
-		}
-	}
-	if current.trim_space() != '' {
-		out << current.trim_space()
-	}
-	if out.len > 3 {
-		mut cut := out[..3].clone()
-		cut[2] = cut[2] + '…'
-		return cut
-	}
-	return out
+// stage_title drops the "Stage N — " prefix, when there is one.
+fn stage_title(name string) string {
+	dash := name.index('—') or { return name }
+	return name[dash + '—'.len..].trim_space()
 }
 
 // chapter_target turns a SUMMARY style href into the URL of the page,
@@ -249,6 +139,37 @@ fn chapter_target(href string, prefix string) string {
 		href + '.html'
 	}
 	return prefix + file
+}
+
+// render_roadmap draws the core path: one list of numbered stages, each a
+// list of chapters, plus the text form of the fence.
+fn render_roadmap(lines []string, link_prefix string) string {
+	mut view := RoadmapPathView{}
+	stages := parse_roadmap(lines)
+	for s, stage in stages {
+		mut sv := RoadmapStageView{
+			number: stage_number(stage.name, s + 1)
+			name:   stage_title(stage.name)
+		}
+		for node in stage.nodes {
+			sv.nodes << RoadmapNodeView{
+				label:  node.label
+				target: chapter_target(node.href, link_prefix)
+			}
+		}
+		view.stages << sv
+	}
+	for line in lines {
+		t := line.trim_space()
+		if t == '' {
+			continue
+		}
+		view.source << RoadmapSourceView{
+			text: t
+			cls:  if line.starts_with(' ') || line.starts_with('\t') { ' is-node' } else { '' }
+		}
+	}
+	return $tmpl('templates/roadmap-path.html', view)
 }
 
 // RoadmapTrack is one branch after the core path, as written in a `tracks`
@@ -270,6 +191,7 @@ struct RoadmapTrackView {
 	title string
 	desc  string
 	key   string
+	icon  veb.RawHtml
 mut:
 	nodes []RoadmapTrackNodeView
 }
@@ -277,6 +199,24 @@ mut:
 struct RoadmapTrackNodeView {
 	label  string
 	target string
+}
+
+// track_icon is the small drawing at the top of a track card.
+fn track_icon(key string) string {
+	open := '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+	if key.contains('web') {
+		return open + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>'
+	}
+	if key.contains('cli') {
+		return open + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>'
+	}
+	if key.contains('systems') {
+		return open + '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'
+	}
+	if key.contains('games') {
+		return open + '<path d="M6 9h4M8 7v4M15 8h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/>'
+	}
+	return open + '<path d="M8 3H6a2 2 0 0 0-2 2v3M16 3h2a2 2 0 0 1 2 2v3M8 21H6a2 2 0 0 1-2-2v-3M16 21h2a2 2 0 0 0 2-2v-3"/><path d="M9 9h6v6H9z"/></svg>'
 }
 
 // parse_tracks reads a `tracks` fence: a title line (with an optional
@@ -327,10 +267,12 @@ fn parse_tracks(lines []string) []RoadmapTrack {
 fn render_tracks(lines []string, link_prefix string) string {
 	mut view := RoadmapTracksView{}
 	for track in parse_tracks(lines) {
+		key := track.title.to_lower().replace(' ', '-')
 		mut t := RoadmapTrackView{
 			title: track.title
 			desc:  track.desc
-			key:   track.title.to_lower().replace(' ', '-')
+			key:   key
+			icon:  veb.RawHtml(track_icon(key))
 		}
 		for node in track.nodes {
 			t.nodes << RoadmapTrackNodeView{

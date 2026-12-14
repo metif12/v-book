@@ -1,0 +1,14 @@
+{
+  "search": "搜索本书",
+  "close_search": "关闭搜索",
+  "contents": "目录",
+  "language": "语言",
+  "theme": "切换主题",
+  "edit": "在 GitHub 上编辑此页",
+  "source": "GitHub 源码",
+  "previous": "上一页",
+  "next": "下一页",
+  "no_results": "没有匹配的页面",
+  "result_count": "条结果",
+  "result_count_many": "条结果"
+}

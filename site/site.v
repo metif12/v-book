@@ -1,5 +1,7 @@
 module main
 
+import os
+import json2
 import strings
 import veb
 
@@ -154,16 +156,11 @@ pub fn locale_root(locale Locale, entries []NavEntry) string {
 }
 
 // build_toc renders the sidebar for one page.
-pub fn build_toc(entries []NavEntry, locale Locale, current string, headings []PageHeading) string {
+pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
 	mut sb := strings.new_builder(4096)
-	sb.write_string('<nav class="toc" id="toc" aria-label="Contents">\n')
-	sb.write_string('<div class="toc-head">\n')
-	sb.write_string('<a class="toc-home" href="${base_path}">\n')
-	sb.write_string('<img class="toc-logo" src="${base_path}logo.svg" alt="" width="22" height="22">\n')
-	sb.write_string('<span class="toc-title">${site_name}</span>\n</a>\n')
-	sb.write_string('<p class="toc-sub">${site_tagline}</p>\n')
-	sb.write_string('</div>\n')
-	sb.write_string(page_toc(headings))
+	sb.write_string('<nav class="toc" id="toc" aria-label="${escape_attr(ui_for(locale).contents)}">\n')
+	// The bar carries the book's name at every width, so the sidebar starts
+	// with the book's contents.
 	sb.write_string('<div class="toc-scroll">\n')
 	for e in entries {
 		if e.href == '' {
@@ -182,13 +179,13 @@ pub fn build_toc(entries []NavEntry, locale Locale, current string, headings []P
 
 // page_toc renders the "on this page" list, from the headings the page itself
 // already carries. The scroll spy in app.js marks the one being read.
-fn page_toc(headings []PageHeading) string {
+fn page_toc(headings []PageHeading, title string) string {
 	if headings.len == 0 {
 		return ''
 	}
 	mut sb := strings.new_builder(512)
-	sb.write_string('<nav class="page-toc" aria-label="On this page">\n')
-	sb.write_string('<p class="page-toc-title">On this page</p>\n')
+	sb.write_string('<nav class="page-toc" aria-label="${escape_attr(title)}">\n')
+	sb.write_string('<p class="page-toc-title">${escape_text(title)}</p>\n')
 	for h in headings {
 		cls := if h.level >= 3 { 'page-toc-link page-toc-nested' } else { 'page-toc-link' }
 		sb.write_string('<a class="${cls}" href="#${escape_attr(h.id)}">${escape_text(h.text)}</a>\n')
@@ -201,10 +198,10 @@ fn page_toc(headings []PageHeading) string {
 //
 // Switching language keeps the reader on the same page, which is the behaviour
 // the selector in the header promises.
-pub fn lang_menu(current string, href string) string {
+pub fn lang_menu(current string, href string, label string) string {
 	mut sb := strings.new_builder(2048)
 	sb.write_string('<div class="lang-menu" id="lang-menu" hidden>\n')
-	sb.write_string('<p class="lang-menu-title">Language</p>\n')
+	sb.write_string('<p class="lang-menu-title">${escape_text(label)}</p>\n')
 	file := href.replace('.md', '.html')
 	for l in locales {
 		target := if l.code == 'en' { base_path + file } else { base_path + l.code + '/' + file }
@@ -219,82 +216,143 @@ pub fn lang_menu(current string, href string) string {
 	return sb.str()
 }
 
-// ui holds the chrome labels, which change with the language.
+// ui holds the chrome labels, which change with the language. Every field is
+// mutable so a locale's ui.json can replace them one at a time.
 struct Ui {
-	search        string
-	close_search  string
-	contents      string
-	language      string
-	theme         string
-	edit          string
-	source        string
-	previous      string
-	next          string
-	no_results    string
-	result_count  string
-	roadmap       string = 'Roadmap'
-	update        string = 'A new version of the book is ready.'
-	update_action string = 'Update'
+mut:
+	book_title        string
+	search            string
+	close_search      string
+	contents          string
+	language          string
+	theme             string
+	edit              string
+	source            string
+	previous          string
+	next              string
+	no_results        string
+	result_count      string
+	result_count_many string
+	roadmap           string
+	update            string
+	update_action     string
+	on_this_page      string
+	theme_menu        string
+	theme_auto        string
+	theme_light       string
+	theme_sepia       string
+	theme_dim         string
+	theme_dark        string
+	start_over        string
+	continue_reading  string
+	your_roadmap      string
+	add_track         string
+	remove_track      string
+	path_as_text      string
+	skip_to_content   string
+	last_edited       string
+	built             string
+	install_app       string
+	search_hint       string
 }
 
-// ui_en is the English chrome copy.
+// ui_en is the English chrome copy, and the fallback for every other language.
 fn ui_en() Ui {
 	return Ui{
-		search:        'Search the book'
-		close_search:  'Close search'
-		contents:      'Contents'
-		language:      'Language'
-		theme:         'Toggle theme'
-		edit:          'Edit this page on GitHub'
-		source:        'Source on GitHub'
-		previous:      'Previous'
-		next:          'Next'
-		no_results:    'No pages match'
-		result_count:  'result'
-		roadmap:       'Roadmap'
-		update:        'A new version of the book is ready.'
-		update_action: 'Update'
+		book_title:        'The V Book'
+		search:            'Search the book'
+		close_search:      'Close search'
+		contents:          'Contents'
+		language:          'Language'
+		theme:             'Toggle theme'
+		edit:              'Edit this page on GitHub'
+		source:            'Source on GitHub'
+		previous:          'Previous'
+		next:              'Next'
+		no_results:        'No pages match'
+		result_count:      'result'
+		result_count_many: 'results'
+		roadmap:           'Roadmap'
+		update:            'A new version of the book is ready.'
+		update_action:     'Update'
+		on_this_page:      'On this page'
+		theme_menu:        'Theme'
+		theme_auto:        'System'
+		theme_light:       'Light'
+		theme_sepia:       'Sepia'
+		theme_dim:         'Dim'
+		theme_dark:        'Dark'
+		start_over:        'Start over'
+		continue_reading:  'Continue'
+		your_roadmap:      'Your roadmap'
+		add_track:         'Add to my roadmap'
+		remove_track:      'Remove from my roadmap'
+		path_as_text:      'The path as text'
+		skip_to_content:   'Skip to content'
+		last_edited:       'Last edited'
+		built:             'Built'
+		install_app:       'Install app'
+		search_hint:       '↑↓ move · Enter open · Esc close'
 	}
 }
 
 // ui_for picks the chrome copy for a locale. Every language shows the English
-// label until a translation ships, and the fallback is visible in the menu.
+// label until a translation ships, and a translation is one JSON file of
+// overrides: translations/<code>/ui.json.
 fn ui_for(locale Locale) Ui {
-	match locale.code {
-		'de' {
-			return Ui{
-				search:       'Buch durchsuchen'
-				close_search: 'Suche schließen'
-				contents:     'Inhalt'
-				language:     'Sprache'
-				theme:        'Design wechseln'
-				edit:         'Diese Seite auf GitHub bearbeiten'
-				source:       'Quellcode auf GitHub'
-				previous:     'Zurück'
-				next:         'Weiter'
-				no_results:   'Keine Treffer'
-				result_count: 'Treffer'
-			}
+	mut ui := ui_en()
+	path := 'translations/${locale.code}/ui.json'
+	if !os.exists(path) {
+		return ui
+	}
+	raw := os.read_file(path) or { return ui }
+	overrides := json2.decode[map[string]string](raw) or {
+		eprintln('ui: ${path}: ${err.msg()}')
+		return ui
+	}
+	for key, value in overrides {
+		if value == '' {
+			continue
 		}
-		'zh' {
-			return Ui{
-				search:       '搜索本书'
-				close_search: '关闭搜索'
-				contents:     '目录'
-				language:     '语言'
-				theme:        '切换主题'
-				edit:         '在 GitHub 上编辑此页'
-				source:       'GitHub 源码'
-				previous:     '上一页'
-				next:         '下一页'
-				no_results:   '没有匹配的页面'
-				result_count: '条结果'
-			}
-		}
-		else {
-			return ui_en()
+		match key {
+			'book_title' { ui.book_title = value }
+			'search' { ui.search = value }
+			'close_search' { ui.close_search = value }
+			'contents' { ui.contents = value }
+			'language' { ui.language = value }
+			'theme' { ui.theme = value }
+			'edit' { ui.edit = value }
+			'source' { ui.source = value }
+			'previous' { ui.previous = value }
+			'next' { ui.next = value }
+			'no_results' { ui.no_results = value }
+			'result_count' { ui.result_count = value }
+			'result_count_many' { ui.result_count_many = value }
+			'roadmap' { ui.roadmap = value }
+			'update' { ui.update = value }
+			'update_action' { ui.update_action = value }
+			'on_this_page' { ui.on_this_page = value }
+			'theme_menu' { ui.theme_menu = value }
+			'theme_auto' { ui.theme_auto = value }
+			'theme_light' { ui.theme_light = value }
+			'theme_sepia' { ui.theme_sepia = value }
+			'theme_dim' { ui.theme_dim = value }
+			'theme_dark' { ui.theme_dark = value }
+			'start_over' { ui.start_over = value }
+			'continue_reading' { ui.continue_reading = value }
+			'your_roadmap' { ui.your_roadmap = value }
+			'add_track' { ui.add_track = value }
+			'remove_track' { ui.remove_track = value }
+			'path_as_text' { ui.path_as_text = value }
+			'skip_to_content' { ui.skip_to_content = value }
+			'last_edited' { ui.last_edited = value }
+			'built' { ui.built = value }
+			'install_app' { ui.install_app = value }
+			'search_hint' { ui.search_hint = value }
+			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
+	return ui
 }
 
 // PageData is what the page shell template receives. Every string that carries
@@ -333,7 +391,26 @@ struct PageData {
 	ui_update_action      string
 	ui_previous           string
 	ui_next               string
+	ui_on_this_page       string
+	ui_theme_menu         string
+	ui_theme_auto         string
+	ui_theme_light        string
+	ui_theme_sepia        string
+	ui_theme_dim          string
+	ui_theme_dark         string
+	ui_start_over         string
+	ui_continue           string
+	ui_your_roadmap       string
+	ui_path_as_text       string
+	ui_skip               string
+	ui_last_edited        string
+	ui_built              string
+	ui_json               veb.RawHtml
+	built_at              string
+	edit_date             string
+	robots                string
 	toc                   veb.RawHtml
+	page_toc              veb.RawHtml
 	body                  veb.RawHtml
 	lang_menu             veb.RawHtml
 	pager                 veb.RawHtml
@@ -361,19 +438,46 @@ fn hreflang_links(href string) veb.RawHtml {
 // json_ld describes a page to a crawler as one chapter of one book, which is
 // what it is: a titled section of a published work.
 fn json_ld(opts PageOpts) veb.RawHtml {
-	mut sb := strings.new_builder(512)
+	url := canonical_url(opts.locale, opts.page_href)
+	mut sb := strings.new_builder(768)
 	sb.write_string('<script type="application/ld+json">')
 	sb.write_string('{"@context":"https://schema.org","@type":"Article",')
 	sb.write_string('"headline":')
 	sb.write_string(json_string(escape_text(opts.title)))
 	sb.write_string(',"description":')
 	sb.write_string(json_string(escape_text(opts.description)))
-	sb.write_string(',"url":${json_string(escape_attr(canonical_url(opts.locale, opts.page_href)))},')
-	sb.write_string('"inLanguage":"${escape_attr(opts.locale.code)}","isPartOf":')
-	sb.write_string(json_string(escape_text(site_name)))
-	sb.write_string(',"license":"https://opensource.org/licenses/MIT"')
+	sb.write_string(',"url":${json_string(escape_attr(url))},')
+	sb.write_string('"mainEntityOfPage":${json_string(escape_attr(url))},')
+	sb.write_string('"image":${json_string(escape_attr(site_origin + base_path + 'og-image.png'))},')
+	sb.write_string('"inLanguage":"${escape_attr(opts.locale.code)}",')
+	sb.write_string('"author":{"@type":"Organization","name":"The V Book contributors"},')
+	if opts.edit_date != '' {
+		sb.write_string('"dateModified":${json_string(opts.edit_date)},')
+	}
+	sb.write_string('"isPartOf":{"@type":"Book","name":${json_string(escape_text(ui_for(opts.locale).book_title))},"url":${json_string(site_origin + base_path)}},')
+	sb.write_string('"license":"https://opensource.org/licenses/MIT"')
 	sb.write_string('}</script>\n')
 	return veb.RawHtml(sb.str())
+}
+
+// ui_script hands the strings app.js builds at run time to the page, so the
+// search and the roadmap speak the reader's language too.
+fn ui_script(ui Ui) veb.RawHtml {
+	labels := {
+		'no_results':        ui.no_results
+		'result_count':      ui.result_count
+		'result_count_many': ui.result_count_many
+		'search_hint':       ui.search_hint
+		'add_track':         ui.add_track
+		'remove_track':      ui.remove_track
+		'continue_reading':  ui.continue_reading
+		'install_app':       ui.install_app
+		'start_over':        ui.start_over
+		'your_roadmap':      ui.your_roadmap
+		'path_as_text':      ui.path_as_text
+	}
+	body := json2.encode(labels, escape_unicode: false).replace('</', '<\\/')
+	return veb.RawHtml('window.VBOOK_UI = ' + body + ';')
 }
 
 // render_page wraps rendered content in the shared page shell.
@@ -389,11 +493,11 @@ pub fn render_page(opts PageOpts) string {
 		lang:                  escape_attr(locale.code)
 		lang_name:             escape_text(locale.name)
 		dir:                   escape_attr(locale.dir)
-		title:                 escape_attr(opts.title)
-		og_title:              escape_attr(opts.title.replace(' · ${site_name}', ''))
+		title:                 escape_attr('${opts.title} · ${ui.book_title}')
+		og_title:              escape_attr(opts.title)
 		description:           escape_attr(opts.description)
 		base:                  base_path.trim_right('/')
-		site_name:             escape_text(site_name)
+		site_name:             escape_text(ui.book_title)
 		site_tagline:          escape_text(site_tagline)
 		repo_url:              escape_attr(repo_url)
 		repo_label:            escape_text(repo_url.replace('https://', ''))
@@ -418,9 +522,32 @@ pub fn render_page(opts PageOpts) string {
 		ui_update_action:      escape_attr(ui.update_action)
 		ui_previous:           escape_attr(ui.previous)
 		ui_next:               escape_attr(ui.next)
+		ui_on_this_page:       escape_text(ui.on_this_page)
+		ui_theme_menu:         escape_text(ui.theme_menu)
+		ui_theme_auto:         escape_text(ui.theme_auto)
+		ui_theme_light:        escape_text(ui.theme_light)
+		ui_theme_sepia:        escape_text(ui.theme_sepia)
+		ui_theme_dim:          escape_text(ui.theme_dim)
+		ui_theme_dark:         escape_text(ui.theme_dark)
+		ui_start_over:         escape_text(ui.start_over)
+		ui_continue:           escape_text(ui.continue_reading)
+		ui_your_roadmap:       escape_text(ui.your_roadmap)
+		ui_path_as_text:       escape_text(ui.path_as_text)
+		ui_skip:               escape_text(ui.skip_to_content)
+		ui_last_edited:        escape_text(ui.last_edited)
+		ui_built:              escape_text(ui.built)
+		ui_json:               ui_script(ui)
+		built_at:              escape_text(opts.built_at)
+		edit_date:             escape_text(opts.edit_date)
+		robots:                if opts.noindex {
+			'noindex, follow'
+		} else {
+			'index, follow, max-image-preview:large'
+		}
 		toc:                   veb.RawHtml(opts.toc)
+		page_toc:              veb.RawHtml(page_toc(opts.headings, ui.on_this_page))
 		body:                  veb.RawHtml(opts.body)
-		lang_menu:             veb.RawHtml(lang_menu(locale.code, opts.page_href))
+		lang_menu:             veb.RawHtml(lang_menu(locale.code, opts.page_href, ui.language))
 		pager:                 veb.RawHtml(prev_link + '<span class="counter">${escape_text(opts.counter)}</span>' +
 			next_link)
 	}
@@ -442,6 +569,10 @@ pub struct PageOpts {
 	edit_url    string
 	license_src string = 'Released under the MIT license'
 	page_href   string
+	headings    []PageHeading = []
+	built_at    string
+	edit_date   string
+	noindex     bool
 }
 
 fn pager_link(url string, text string, cls string, label string, dir string) string {
