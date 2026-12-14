@@ -307,6 +307,7 @@ img { max-width: 100%; }
   #roadmap-toggle { order: 3; }
   .lang-wrap { order: 4; }
   .theme-wrap { order: 5; }
+  .install-toggle { order: 6; }
 }
 
 .menu-wrap { position: relative; }
@@ -1089,9 +1090,23 @@ mark {
 :root[data-theme="dim"] .install-app:hover { color: #0b1230; }
 
 .landing-install {
+  align-self: center;
   margin: 0;
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* A quiet third action: it is an offer, not the way into the book. The dark
+   theme rules for the filled button are overridden with the same weight. */
+.landing-install:hover,
+:root[data-theme="dark"] .landing-install:hover,
+:root[data-theme="dim"] .landing-install:hover {
+  background: transparent;
+  color: var(--accent);
 }
 
 /* Code blocks --------------------------------------------------------- */
@@ -1693,6 +1708,9 @@ mark {
     justify-content: center;
   }
   .continue-label { display: none; }
+
+  /* The install offer stays in the top bar on a phone, at its far end. */
+  .install-toggle { margin-inline-start: auto; }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }

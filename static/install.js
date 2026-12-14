@@ -9,7 +9,7 @@
 	'use strict';
 
 	var deferred = null;
-	var buttons = document.querySelectorAll('.install-app');
+	var buttons = document.querySelectorAll('[data-install]');
 
 	function show(on) {
 		for (var i = 0; i < buttons.length; i++) buttons[i].hidden = !on;

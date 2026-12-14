@@ -387,6 +387,7 @@ struct PageData {
 	ui_source             string
 	ui_edit               string
 	ui_roadmap            string
+	ui_install            string
 	ui_update             string
 	ui_update_action      string
 	ui_previous           string
@@ -518,6 +519,7 @@ pub fn render_page(opts PageOpts) string {
 		ui_source:             escape_attr(ui.source)
 		ui_edit:               escape_attr(ui.edit)
 		ui_roadmap:            escape_attr(ui.roadmap)
+		ui_install:            escape_attr(ui.install_app)
 		ui_update:             escape_attr(ui.update)
 		ui_update_action:      escape_attr(ui.update_action)
 		ui_previous:           escape_attr(ui.previous)

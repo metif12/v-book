@@ -414,7 +414,7 @@ fn render_inline(text string) string {
 
 // install_button is what the <install /> tag becomes: a button that
 // install.js shows once the browser says the app can be installed.
-const install_button = '<button class="install-app" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-ui="install_app">Install app</span></button>'
+const install_button = '<button class="install-app" type="button" data-install hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-ui="install_app">Install app</span></button>'
 
 // replace_install swaps the tag for the button. It runs after the inline
 // passes, on the escaped text, and before code spans are restored, so a tag
