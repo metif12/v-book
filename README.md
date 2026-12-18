@@ -196,6 +196,11 @@ v-book/
 - **Chapter 21**: Cross-Compilation and Deployment
 - **Chapter 22**: Performance and Benchmarking
 
+### Part IV: V by Example
+- Nine short runnable pages: Hello World, Variables and Types, Flow of
+  Control, Functions and Closures, Structs, Enums and Match, Collections,
+  Errors: Option and Result, Generics and Comptime, Concurrency
+
 ### Appendices
 - **Appendix A**: Keywords
 - **Appendix B**: Operators
