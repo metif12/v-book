@@ -271,6 +271,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc`는 공유 소유권 프리미티브입니다: `Arc[T]`는 여러 소유자가 복제본을 들고 있는 동안 힙 값 하나를 살려 두고, 마지막 하나가 드롭될 때 해제합니다. 카운트는 아토믹하게 갱신되므로, 복제본이 고루틴 경계를 넘을 수 있습니다:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+이것은 소유권 모드(`v -ownership run main.v`)를 필요로 합니다: 소유권이 추적되면 컴파일러는 각 핸들이 언제 스코프를 벗어나 드롭되는지 압니다. `Weak[T]`(`shared.downgrade()` 후 `weak.upgrade()`)는 할당을 살려 두지 않고도 관찰할 수 있습니다. Chapter 18에서 소유권 모드 자체를 다룹니다.
+
 ### 공유 변수
 
 V에는 언어 수준의 `shared` 표시자도 있습니다. 공유 변수는 `lock`(쓰기) 또는 `rlock`(읽기) 블록 안에서만 다룰 수 있고, 컴파일러가 그것을 강제합니다:

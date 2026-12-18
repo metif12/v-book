@@ -273,6 +273,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` হল শেয়ারড-ওনারশিপ primitive: একটি `Arc[T]` একটি হিপ মান বাঁচিয়ে রাখে যখন কয়েকজন মালিক তার clone ধরে রাখে, আর শেষ মালিকটি চলে গেলে তা মুক্ত করে। কাউন্টারটি atomically আপডেট হয়, তাই clone-গুলো goroutine সীমানা পেরোতে পারে:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+এর জন্য ownership মোড দরকার (`v -ownership run main.v`): ownership ট্র্যাক থাকলে কম্পাইলার জানে প্রতিটি handle কখন স্কোপ ছাড়ে আর তা ছেড়ে দেয়। একটি `Weak[T]` (`shared.downgrade()`, তারপর `weak.upgrade()`) অ্যালোকেশনটি সচল না রেখেও তা পর্যবেক্ষণ করতে পারে। অধ্যায় 18 নিজেই ownership মোড কভার করে।
+
 ### Shared ভেরিয়েবল
 
 V-তে ভাষা-স্তরের `shared` চিহ্নও আছে। shared ভেরিয়েবলে শুধু `lock` (লেখা) বা `rlock` (পড়া) ব্লকের ভিতরে হাত দেওয়া যায়, আর কম্পাইলার তা প্রয়োগ করে:

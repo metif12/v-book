@@ -14,6 +14,9 @@ V 是用 V 写的。你运行的编译器是一个能编译自身的 V 程序—
 | 变换 | `transform/`、`markused/` | 重写并裁剪语法树 |
 | 生成 | `gen/` | 输出目标语言 |
 
+运行这条流水线的编译器是 **V3**，它自 V 0.5.3 起就是默认编译器。
+旧的兼容编译器及其 `-new-compiler` 标志已在该版本中移除。
+
 输出进入 `gen/` 中的某个后端：
 
 - `gen/c/` - 主要的 C 后端：V 源码变成 C，再由 C 编译器构建二进制文件。
@@ -46,7 +49,7 @@ v -o program.c program.v    # write the C instead of a binary
 |---|---|
 | `cmd/v/` | `v` 前端：参数解析与分派 |
 | `cmd/tools/` | 子命令背后的工具：`vpm`、`vcreate`（`v new`/`v init`）、`vdoc` 等 |
-| `cmd/v3/` | 正在开发的下一代编译器代码库 |
+| `vlib/v/driver/` | 编译器驱动程序：运行流水线和各后端 |
 
 这些工具是普通的 V 程序：`v install` 运行 `vpm` 工具，就像本书自己的 `tools/` 脚本一样。
 

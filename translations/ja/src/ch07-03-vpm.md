@@ -66,6 +66,18 @@ Module {
 v install
 ```
 
+依存関係の文字列はバージョンでも範囲でもよく、マニフェストは何をインストールするか以上のことを言えます：
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPMはすべての要件を満たすタグ付きリリースを選び、それらが衝突するときは古いリリースへバックトラックします。ルートのマニフェストの`dependency_overrides`は、グラフ全体で1つのパッケージのバージョンを強制できます。
+
 解決されたコミットは`v.mod`の隣の`v.mod.lock`に記録されます。プロジェクトのすべてのチェックアウトが同じ依存関係のバージョンでビルドされるようにしたいときは、ロックファイルをコミットしてください。
 
 ## さらに深く
@@ -79,6 +91,8 @@ v install --local PACKAGE
 ```
 
 これでプロジェクトが自己完結し、依存関係がチェックアウトの一部になります。`--locked`は`v.mod.lock`と違う解決を拒否し、CIがたいてい欲しがるのはこれです。
+
+範囲を持つプロジェクトではより正確な更新ができます：`v update -p PACKAGE --precise REF`はすべての制約を確認しながら1つの正確なrefを選び、`v update --latest`は直接の要件を、最新の解決可能な安定リリースのためのキャレット範囲へ広げます。`v install --frozen`はロックファイルを書き換えずに使います。バージョンが*なぜ*選ばれたかを見るには、`v why PACKAGE`が各親の制約を表示し、`v mod graph`が依存関係の辺をバージョン付きで表示します。
 
 ### 開発中のモジュールをリンクする
 

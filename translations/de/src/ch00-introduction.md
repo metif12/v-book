@@ -11,34 +11,18 @@ V ist eine kleine, statisch typisierte Sprache, die über C zu nativen Binaries 
 - **Sicher** - standardmäßig kein null (`?T` und `!T` stattdessen), unveränderliche Variablen als Standard, Bereichsprüfung für Arrays.
 - **Wartbar** - eine kleine Sprache mit einer reichen Standardbibliothek.
 
-## Für wen dieses Buch ist
+## Wo anfangen
 
-Beide Arten von Lesern:
+Das [Vorwort](preface.md) erklärt, für wen das Buch gedacht ist, die Lesepfade
+und die Konventionen der Codebeispiele. Kurz gesagt: Lesen Sie die Kapitel der
+Reihe nach, führen Sie die Beispiele aus, und behandeln Sie jede Seite als
+Nachschlagewerk, zu dem Sie zurückkehren können.
 
-- **Neu in der Programmierung oder in V** - lesen Sie die Kapitel der Reihe nach und hören Sie vor den Abschnitten *Tiefer gehen* auf.
-- **Erfahrene Programmierer** - jede Seite ist zugleich Nachschlagewerk: springen Sie zu den Tabellen, den Abschnitten *Tiefer gehen* und den Anhängen.
+## Vs Philosophie auf einer Seite
 
-V-Kenntnisse werden nicht vorausgesetzt. Erfahrung mit einer anderen Sprache macht die frühen Kapitel schnell.
-
-## Wie man dieses Buch verwendet
-
-Das Buch ist in Teile gegliedert:
-
-- **Teil I: Erste Schritte** - V installieren, Ihr erstes Programm schreiben, die Projektstruktur verstehen.
-- **Teil II: Häufige Programmierkonzepte** - Variablen, Typen, Funktionen, Kontrollfluss, Speicher, Structs, Enums, Module, Collections, Fehlerbehandlung.
-- **Teil III: Fortgeschrittenes V** - Generics, Testen, Nebenläufigkeit, Webentwicklung, C-Interop, fortgeschrittene Merkmale, Werkzeuge und vollständige Projekte.
-- **Anhänge** - Referenzen zu Schlüsselwörtern, Operatoren und Syntax, die Karte der Standardbibliothek, Übungen und Übersetzungen.
-
-Jedes Kapitel baut auf den vorherigen auf, aber jede Seite steht auch für sich allein, wenn Sie etwas nachschlagen möchten.
-
-## Codebeispiele
-
-Jeder V-Codeblock in diesem Buch wird in CI automatisch kompiliert und ausgeführt:
-
-- `v`-Blöcke werden kompiliert und ausgeführt.
-- `v ignore`-Blöcke werden nicht kompiliert (Pseudocode oder unvollständige Beispiele).
-- `v no_run`-Blöcke werden kompiliert, aber nicht ausgeführt (Beispiele, die blockieren oder Eingaben erfordern würden).
-- `output`-Blöcke zeigen genau, was der Block darüber ausgibt - und CI schlägt fehl, wenn Programm und gezeigte Ausgabe nicht übereinstimmen.
+Vs Design folgt vier Worten - einfach, schnell, sicher, wartbar. Die Seite
+[Vs Philosophie und Ziele](v-philosophy.md) entfaltet sie und erklärt die
+Abwägungen hinter den Sprachregeln, die Sie gleich kennenlernen werden.
 
 ## Versionen und Genauigkeit
 

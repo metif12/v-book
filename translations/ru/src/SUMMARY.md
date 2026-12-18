@@ -1,6 +1,10 @@
 # Содержание
 
+[Предисловие](preface.md)
+
 [Введение](ch00-introduction.md)
+
+[Философия и цели V](v-philosophy.md)
 
 [Дорожная карта V](roadmap.md)
 

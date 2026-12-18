@@ -14,6 +14,8 @@ Bir derleyici metni başka bir programa dönüştürür. V bunu aşamalar halind
 | Dönüştür | `transform/`, `markused/` | Ağacı yeniden yaz ve buda |
 | Üret | `gen/` | Hedef dili yay |
 
+Bu hattı çalıştıran derleyici, V 0.5.3'ten beri varsayılan olan **V3**'tür. Eski uyumluluk derleyicisi ve onun `-new-compiler` bayrağı o sürümde kaldırıldı.
+
 Çıktı `gen/` içindeki arka uçlardan birine gider:
 
 - `gen/c/` - ana C arka ucu: V kaynağı C olur, sonra bir C derleyicisi ikili dosyayı derler.
@@ -46,7 +48,7 @@ Aynı komut derleyicinin kendi kaynağına yöneltildiğinde derleyicinin C'sini
 |---|---|
 | `cmd/v/` | `v` ön yüzü: argüman ayrıştırma ve dağıtım |
 | `cmd/tools/` | Alt komutların arkasındaki araçlar: `vpm`, `vcreate` (`v new`/`v init`), `vdoc` ve daha fazlası |
-| `cmd/v3/` | Geliştirilmekte olan yeni nesil derleyici kod tabanı |
+| `vlib/v/driver/` | Derleyici sürücüsü: hattı ve arka uçları çalıştırır |
 
 Araçlar sıradan V programlarıdır: `v install`, `vpm` aracını çalıştırır, tıpkı kitabın kendi `tools/` script'leri gibi.
 

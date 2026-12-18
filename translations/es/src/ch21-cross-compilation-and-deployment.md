@@ -30,6 +30,8 @@ v -os macos   -arch arm64 -o app-macos main.v
 
 Los objetivos probados continuamente son `windows`, `linux` y `macos`. `v help build-c` lista el resto - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` y más - pero el soporte cambia con el tiempo, así que la salida de ayuda de tu propio `v` es la autoridad.
 
+Las propias releases de V incluyen binarios nativos de Windows ARM64, así que el compilador también corre nativamente en esa plataforma. La compilación cruzada *hacia* una arquitectura sigue sujeta a las reglas del toolchain del host de abajo.
+
 Lo que realmente ocurre depende del host. Un programa que solo usa V puro no necesita bibliotecas del objetivo para *generar* código, pero el enlazado final igual ejecuta un compilador de C para el objetivo. En un host Windows con el compilador por defecto, un objetivo Linux se detiene en el enlazado:
 
 ```text

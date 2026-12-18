@@ -66,6 +66,21 @@ Sind die Pakete dort aufgelistet, installiert `v install` ohne Argumente alle:
 v install
 ```
 
+Eine Abhängigkeitsangabe kann eine Version oder ein Bereich sein, und das
+Manifest kann mehr sagen als nur, was zu installieren ist:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM wählt ein getaggtes Release, das jede Anforderung erfüllt, und geht bei
+Konflikten zu älteren Releases zurück. `dependency_overrides` im Root-Manifest
+kann die Version eines Pakets im gesamten Graphen erzwingen.
+
 Aufgelöste Commits werden in `v.mod.lock` neben `v.mod` festgehalten. Committen Sie die Lock-Datei, wenn jeder Checkout des Projekts mit denselben Abhängigkeitsversionen bauen soll.
 
 ## Tiefer gehen
@@ -79,6 +94,8 @@ v install --local PACKAGE
 ```
 
 Das hält ein Projekt in sich geschlossen und macht die Abhängigkeit zu einem Teil des Checkouts. `--locked` weigert sich, eine Abhängigkeit anders als in `v.mod.lock` aufzulösen, was CI üblicherweise will.
+
+Projekte mit Bereichen haben präzisere Updates: `v update -p PACKAGE --precise REF` wählt einen exakten Ref und prüft dabei jede Einschränkung, und `v update --latest` erweitert direkte Anforderungen zu Caret-Bereichen für das neueste auflösbare stabile Release. `v install --frozen` verwendet die Lock-Datei, ohne sie zu schreiben. Um zu sehen, *warum* eine Version gewählt wurde, zeigt `v why PACKAGE` die Einschränkung jedes Elternteils, und `v mod graph` gibt die Abhängigkeitskanten mit ihren Versionen aus.
 
 ### Ein Modul verlinken, an dem Sie entwickeln
 

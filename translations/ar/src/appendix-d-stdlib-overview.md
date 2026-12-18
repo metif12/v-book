@@ -62,7 +62,7 @@ fn main() {
 | `bytes` | مساعدات مخازن البايتات |
 | `bitfield` | حقول بتية |
 | `datatypes` | حاويات معممة (مجموعات، مكدسات، طوابير) |
-| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool` |
+| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool`، `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | برك كائنات |
 | `arena`, `dlmalloc` | مخصصات |
 | `coroutines`, `goroutines` | مساعدات coroutines |
@@ -103,11 +103,11 @@ fn main() {
 
 | الوحدة | ما هي |
 |---|---|
-| `net.http` | عميل وخادم HTTP |
+| `net.http` | عميل وخادم HTTP (HTTP/2؛ وعميل HTTP/3 مع `-d http3`) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | قطع شبكية ذات صلة |
 | `veb` | إطار الويب المستخدم في هذا الكتاب |
 | `fasthttp` | أوليات HTTP منخفضة المستوى |
-| `mcp` | Model Context Protocol (جديد في 0.5.2) |
+| `mcp` | Model Context Protocol (جديد في 0.5.2؛ و`v mcp` يقدّم المصرِّف من خلاله) |
 | `ratelimit` | تحديد المعدل |
 | `db`, `orm` | الوصول إلى قواعد البيانات والـ ORM |
 

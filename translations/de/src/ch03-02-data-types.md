@@ -25,6 +25,11 @@ V ist statisch typisiert: Jeder Wert hat einen Typ, den der Compiler kennt, bevo
 
 Älterer V-Code verwendet `byte`; es wurde entfernt. Schreiben Sie `u8`.
 
+`isize` und `usize` sind die alten Namen für `int` und `uint`; das aktuelle V
+stuft sie als veraltet ein. Denken Sie daran, dass `int` die Pointer-Breite des
+Ziels hat - verwenden Sie `i64`/`i32` (oder `u64`/`u32`), wenn die Größe nicht
+vom Ziel abhängen darf.
+
 ## Ganzzahlen
 
 ```v

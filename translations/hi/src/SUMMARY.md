@@ -1,6 +1,10 @@
 # सारांश
 
+[प्रस्तावना](preface.md)
+
 [परिचय](ch00-introduction.md)
+
+[V का दर्शन और लक्ष्य](v-philosophy.md)
 
 [The V Roadmap](roadmap.md)
 

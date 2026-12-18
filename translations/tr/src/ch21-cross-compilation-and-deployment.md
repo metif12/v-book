@@ -33,6 +33,8 @@ build-c` gerisini listeler - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
 `wasm32` ve daha fazlası - ama onlar için destek zamanla değişir, bu yüzden
 kendi `v`'nizin yardım çıktısı yetkilidir.
 
+V'nin kendi sürümleri yerel Windows ARM64 ikili dosyaları içerir, yani derleyici o platformda da yerel olarak çalışır. Bir mimariye *çapraz* derleme yapmak yine de aşağıdaki ana makine araç zinciri kurallarına tabidir.
+
 Gerçekte ne olacağı ana makineye bağlıdır. Yalnızca saf V kullanan bir programın kod *üretmek* için hedef kütüphanelere ihtiyacı yoktur, ama son bağlama yine hedef için bir C derleyicisi çalıştırır. Varsayılan derleyiciye sahip bir Windows ana makinede Linux hedefi bağlama adımında durur:
 
 ```text

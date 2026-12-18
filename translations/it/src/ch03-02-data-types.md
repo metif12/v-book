@@ -27,6 +27,10 @@ e quali errori vengono intercettati a tempo di compilazione invece che in produz
 
 Il codice V più vecchio usa `byte`; è stato rimosso. Scrivi `u8`.
 
+`isize` e `usize` sono i vecchi nomi di `int` e `uint`; il V attuale
+li depreca. Ricorda che `int` è la larghezza del puntatore del target - usa
+`i64`/`i32` (o `u64`/`u32`) quando la dimensione non deve dipendere dal target.
+
 ## Interi
 
 ```v

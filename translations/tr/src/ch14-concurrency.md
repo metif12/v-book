@@ -272,6 +272,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` paylaşımlı sahiplik ilkelidir: bir `Arc[T]`, birkaç sahip onun klonlarını tutarken tek bir heap değerini canlı tutar ve son sahip düştüğünde onu serbest bırakır. Sayaç atomik olarak güncellenir, yani klonlar goroutine sınırlarını aşabilir:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+Sahiplik modunu (`v -ownership run main.v`) gerektirir: sahiplik izlendiğinde derleyici her tutamacın kapsamdan ne zaman çıkıp düşeceğini bilir. Bir `Weak[T]` (`shared.downgrade()`, ardından `weak.upgrade()`) ayırmayı canlı tutmadan gözlemleyebilir. Bölüm 18 sahiplik modunun kendisini kapsar.
+
 ### Paylaşılan değişkenler
 
 V'de ayrıca dil düzeyinde bir `shared` işaretçisi vardır. Paylaşılan bir değişkene yalnızca `lock` (yazma) ya da `rlock` (okuma) bloklarının içinde dokunulabilir ve derleyici bunu zorunlu kılar:

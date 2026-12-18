@@ -1,6 +1,10 @@
 # Ringkasan
 
+[Prakata](preface.md)
+
 [Pengantar](ch00-introduction.md)
+
+[Filosofi dan Tujuan V](v-philosophy.md)
 
 [Roadmap V](roadmap.md)
 

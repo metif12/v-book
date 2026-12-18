@@ -39,6 +39,10 @@ build-c` lista o resto - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
 `wasm32` e mais - mas o suporte a eles muda com o tempo, então a saída de help
 do seu próprio `v` é a autoridade.
 
+As próprias releases de V incluem binários nativos para Windows ARM64, então o compilador roda
+nativamente nessa plataforma também. Compilar *para* uma arquitetura continua
+sujeito às regras da toolchain do host abaixo.
+
 O que realmente acontece depende do host. Um programa que só usa V puro
 não precisa de bibliotecas do alvo para *gerar* código, mas o link final ainda roda um
 compilador C para o alvo. Em um host Windows com o compilador padrão, um

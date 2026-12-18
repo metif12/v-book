@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | 바이트 버퍼 헬퍼 |
 | `bitfield` | 비트 필드 |
 | `datatypes` | 제네릭 컨테이너 (집합, 스택, 큐) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | 객체 풀 |
 | `arena`, `dlmalloc` | 할당자 |
 | `coroutines`, `goroutines` | 코루틴 헬퍼 |
@@ -100,11 +100,11 @@ fn main() {
 
 | 모듈 | 무엇인가 |
 |---|---|
-| `net.http` | HTTP 클라이언트와 서버 |
+| `net.http` | HTTP 클라이언트와 서버 (HTTP/2; `-d http3`로 HTTP/3 클라이언트) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | 관련 네트워크 조각들 |
 | `veb` | 이 책에서 쓰는 웹 프레임워크 |
 | `fasthttp` | 저수준 HTTP 프리미티브 |
-| `mcp` | Model Context Protocol (0.5.2의 새로운 기능) |
+| `mcp` | Model Context Protocol (0.5.2의 새로운 기능; `v mcp`가 이를 통해 컴파일러를 제공) |
 | `ratelimit` | 속도 제한 |
 | `db`, `orm` | 데이터베이스 접근과 ORM |
 

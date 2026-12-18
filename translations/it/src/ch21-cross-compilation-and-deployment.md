@@ -39,6 +39,10 @@ build-c` elenca gli altri - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
 `wasm32` e altri - ma il supporto per essi cambia nel tempo, quindi l'output
 di help del tuo `v` è l'autorità.
 
+Le release di V includono binari nativi Windows ARM64, quindi il compilatore gira
+nativamente anche su quella piattaforma. Compilare *verso* un'architettura resta
+comunque soggetto alle regole della toolchain dell'host descritte sotto.
+
 Cosa avviene davvero dipende dall'host. Un programma che usa solo V puro
 non ha bisogno delle librerie del target per *generare* codice, ma il link finale esegue comunque un
 compilatore C per il target. Su un host Windows con il compilatore

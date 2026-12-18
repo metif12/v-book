@@ -30,6 +30,8 @@ v -os macos   -arch arm64 -o app-macos main.v
 
 Die kontinuierlich getesteten Ziele sind `windows`, `linux` und `macos`. `v help build-c` listet den Rest - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` und mehr - aber ihre Unterstützung ändert sich mit der Zeit, die Hilfe-Ausgabe Ihres eigenen `v` ist also maßgeblich.
 
+Vs eigene Releases enthalten native Windows-ARM64-Binaries, sodass der Compiler auch auf dieser Plattform nativ läuft. Das Cross-Kompilieren *zu* einer Architektur unterliegt weiterhin den unten beschriebenen Regeln der Host-Toolchain.
+
 Was tatsächlich passiert, hängt vom Host ab. Ein Programm, das nur reines V verwendet, braucht keine Zielbibliotheken, um Code zu *erzeugen*, aber das abschließende Linken führt trotzdem einen C-Compiler für das Ziel aus. Auf einem Windows-Host mit dem Standard-Compiler stoppt ein Linux-Ziel beim Linken:
 
 ```text

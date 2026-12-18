@@ -253,7 +253,6 @@ fn main() {
 ```
 
 `sync.Once` سومین عنصر ساده روزمره است: یک تابع را دقیقاً یک بار اجرا می‌کند، حتی وقتی چند goroutine صدایش بزنند:
-
 ```v
 import sync
 
@@ -270,6 +269,25 @@ fn main() {
 ```output
 runs once
 ```
+
+`sync.arc` عنصر مالکیت مشترک است: یک `Arc[T]` یک مقدار هیپ را تا وقتی چند مالک کلون‌هایش را نگه داشته‌اند زنده نگه می‌دارد و وقتی آخرین‌شان رها شود آزادش می‌کند. شمارش به صورت اتمیک به‌روزرسانی می‌شود، پس کلون‌ها می‌توانند از مرزهای goroutine عبور کنند:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+به حالت مالکیت نیاز دارد (`v -ownership run main.v`): وقتی مالکیت ردیابی شود، کامپایلر می‌داند هر دسته کجا از محدوده خارج می‌شود و آن را رها می‌کند. یک `Weak[T]` (`shared.downgrade()`، سپس `weak.upgrade()`) می‌تواند تخصیص را بدون زنده نگه داشتنش مشاهده کند. فصل ۱۸ خودِ حالت مالکیت را پوشش می‌دهد.
 
 ### متغیرهای مشترک
 

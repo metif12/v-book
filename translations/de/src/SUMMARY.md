@@ -1,6 +1,10 @@
 # Inhaltsverzeichnis
 
+[Vorwort](preface.md)
+
 [Einleitung](ch00-introduction.md)
+
+[Vs Philosophie und Ziele](v-philosophy.md)
 
 [Die V-Roadmap](roadmap.md)
 

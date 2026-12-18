@@ -291,6 +291,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` مشترکہ ملکیت کا primitive ہے: ایک `Arc[T]` ایک ہیپ قدر کو زندہ رکھتا ہے جبکہ کئی مالک اس کے کلونز رکھتے ہیں، اور جب آخری والا ڈراپ ہو تو اسے آزاد کر دیتا ہے۔ گنتی ایٹومک طور پر اپ ڈیٹ ہوتی ہے، اس لیے کلونز گورٹین کی حدود پار کر سکتے ہیں:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+اس کے لیے ملکیت موڈ درکار ہے (`v -ownership run main.v`): ملکیت ٹریک ہونے پر کمپائلر جانتا ہے کہ ہر ہینڈل کب اسکوپ سے نکلتا ہے اور اسے ڈراپ کرتا ہے۔ ایک `Weak[T]` (`shared.downgrade()`، پھر `weak.upgrade()`) ایلوکیشن کو زندہ رکھے بغیر اس کا مشاہدہ کر سکتا ہے۔ باب ۱۸ خود ملکیت موڈ ڈھانپتا ہے۔
+
 ### مشترکہ متغیرات
 
 V میں زبان کی سطح پر `shared` نشان بھی ہے۔ مشترکہ متغیر صرف

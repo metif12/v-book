@@ -1,6 +1,10 @@
 # Özet
 
+[Önsöz](preface.md)
+
 [Giriş](ch00-introduction.md)
+
+[V'nin Felsefesi ve Hedefleri](v-philosophy.md)
 
 [V Yol Haritası](roadmap.md)
 

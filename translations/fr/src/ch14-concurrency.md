@@ -271,6 +271,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` est la primitive de propriété partagée : un `Arc[T]` garde une valeur du tas en vie pendant que plusieurs propriétaires en détiennent des clones, et la libère quand le dernier est abandonné. Le compteur est mis à jour atomiquement, donc les clones peuvent traverser les frontières entre goroutines :
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+Cela exige le mode propriété (`v -ownership run main.v`) : quand la propriété est suivie, le compilateur sait quand chaque détenteur quitte la portée et l'abandonne. Un `Weak[T]` (`shared.downgrade()`, puis `weak.upgrade()`) peut observer l'allocation sans la garder en vie. Le chapitre 18 couvre le mode propriété lui-même.
+
 ### Variables partagées
 
 V a aussi un marqueur `shared` au niveau du langage. Une variable partagée ne peut être touchée que dans des blocs `lock` (écriture) ou `rlock` (lecture), et le compilateur l'impose :

@@ -30,6 +30,8 @@ v -os macos   -arch arm64 -o app-macos main.v
 
 Target yang diuji terus-menerus adalah `windows`, `linux` dan `macos`. `v help build-c` mencantumkan sisanya - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` dan lainnya - tetapi dukungannya berubah seiring waktu, jadi output help dari `v` Anda sendiri adalah otoritasnya.
 
+Rilis V sendiri menyertakan biner native Windows ARM64, jadi kompilernya juga berjalan native di platform itu. Kompilasi silang *ke* sebuah arsitektur tetap tunduk pada aturan toolchain host di bawah.
+
 Apa yang sebenarnya terjadi bergantung pada host. Program yang hanya memakai V murni tidak butuh library target untuk *menghasilkan* kode, tetapi link akhirnya tetap menjalankan kompiler C untuk target. Di host Windows dengan kompiler default, target Linux berhenti di tahap link:
 
 ```text

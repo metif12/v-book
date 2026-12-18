@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | Helper buffer byte |
 | `bitfield` | Bit field |
 | `datatypes` | Container generik (set, stack, queue) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | Object pool |
 | `arena`, `dlmalloc` | Alokator |
 | `coroutines`, `goroutines` | Helper coroutine |
@@ -100,11 +100,11 @@ fn main() {
 
 | Modul | Isinya |
 |---|---|
-| `net.http` | Klien dan server HTTP |
+| `net.http` | Klien dan server HTTP (HTTP/2; klien HTTP/3 dengan `-d http3`) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | Bagian jaringan terkait |
 | `veb` | Web framework yang dipakai buku ini |
 | `fasthttp` | Primitif HTTP level rendah |
-| `mcp` | Model Context Protocol (baru di 0.5.2) |
+| `mcp` | Model Context Protocol (baru di 0.5.2; `v mcp` menyajikan kompiler melaluinya) |
 | `ratelimit` | Pembatasan laju |
 | `db`, `orm` | Akses database dan ORM |
 

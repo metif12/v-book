@@ -62,7 +62,7 @@ fn main() {
 | `bytes` | Помощники для байтовых буферов |
 | `bitfield` | Битовые поля |
 | `datatypes` | Обобщённые контейнеры (множества, стеки, очереди) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | Пулы объектов |
 | `arena`, `dlmalloc` | Аллокаторы |
 | `coroutines`, `goroutines` | Помощники для корутин |
@@ -103,11 +103,11 @@ fn main() {
 
 | Модуль | Что это |
 |---|---|
-| `net.http` | HTTP-клиент и сервер |
+| `net.http` | HTTP-клиент и сервер (HTTP/2; клиент HTTP/3 с `-d http3`) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | Связанные сетевые части |
 | `veb` | Веб-фреймворк, используемый в этой книге |
 | `fasthttp` | Низкоуровневые примитивы HTTP |
-| `mcp` | Model Context Protocol (новое в 0.5.2) |
+| `mcp` | Model Context Protocol (новое в 0.5.2; `v mcp` открывает компилятор через него) |
 | `ratelimit` | Ограничение частоты |
 | `db`, `orm` | Доступ к базам данных и ORM |
 

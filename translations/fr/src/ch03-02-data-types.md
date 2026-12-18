@@ -25,6 +25,8 @@ V est à typage statique : chaque valeur a un type que le compilateur connaît a
 
 L'ancien code V utilise `byte` ; il a été supprimé. Écrivez `u8`.
 
+`isize` et `usize` sont les anciens noms de `int` et `uint` ; le V actuel les déprécie. Rappelez-vous que `int` correspond à la largeur du pointeur de la cible - utilisez `i64`/`i32` (ou `u64`/`u32`) quand la taille ne doit pas dépendre de la cible.
+
 ## Entiers
 
 ```v

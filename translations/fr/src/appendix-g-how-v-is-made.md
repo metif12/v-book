@@ -14,6 +14,8 @@ Un compilateur transforme du texte en un autre programme. V le fait par étapes,
 | Transform | `transform/`, `markused/` | Réécrit et élague l'arbre |
 | Generate | `gen/` | Émet le langage cible |
 
+Le compilateur qui exécute ce pipeline est **V3**, le défaut depuis V 0.5.3. L'ancien compilateur de compatibilité et son drapeau `-new-compiler` ont été retirés dans cette release.
+
 La sortie va vers l'un des backends de `gen/` :
 
 - `gen/c/` - le backend C principal : la source V devient du C, puis un compilateur C construit le binaire.
@@ -46,7 +48,7 @@ La même commande appliquée à la source du compilateur produit le C du compila
 |---|---|
 | `cmd/v/` | Le frontal `v` : analyse et répartition des arguments |
 | `cmd/tools/` | Les outils derrière les sous-commandes : `vpm`, `vcreate` (`v new`/`v init`), `vdoc`, et d'autres |
-| `cmd/v3/` | Le code de la prochaine génération de compilateur en développement |
+| `vlib/v/driver/` | Le pilote du compilateur : exécute le pipeline et les backends |
 
 Les outils sont des programmes V ordinaires : `v install` exécute l'outil `vpm`, exactement comme les scripts de `tools/` de ce livre.
 

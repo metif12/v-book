@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | کمک‌تابع‌های بافر بایتی |
 | `bitfield` | فیلدهای بیتی |
 | `datatypes` | نگهدارنده‌های ژنریک (مجموعه‌ها، پشته‌ها، صف‌ها) |
-| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool` |
+| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool`، `arc` (`Arc`، `Weak`، `Atomic`) |
 | `pool` | استخرهای شیء |
 | `arena`، `dlmalloc` | تخصیص‌دهنده‌ها |
 | `coroutines`، `goroutines` | کمک‌تابع‌های coroutine |
@@ -100,11 +100,11 @@ fn main() {
 
 | ماژول | چیست |
 |---|---|
-| `net.http` | کلاینت و سرور HTTP |
+| `net.http` | کلاینت و سرور HTTP (HTTP/2؛ کلاینت HTTP/3 با `-d http3`) |
 | `net.websocket`، `net.ssl`، `net.urllib`، `net.html` | اجزای شبکه مرتبط |
 | `veb` | فریم‌ورک وب این کتاب |
 | `fasthttp` | ابتدایی‌های HTTP سطح پایین |
-| `mcp` | Model Context Protocol (جدید در 0.5.2) |
+| `mcp` | Model Context Protocol (جدید در 0.5.2؛ `v mcp` کامپایلر را از طریق آن سرو می‌کند) |
 | `ratelimit` | محدودسازی نرخ |
 | `db`، `orm` | دسترسی به پایگاه داده و ORM |
 

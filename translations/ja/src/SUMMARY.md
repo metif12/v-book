@@ -1,6 +1,10 @@
 # 概要
 
+[まえがき](preface.md)
+
 [はじめに](ch00-introduction.md)
+
+[Vの哲学と目標](v-philosophy.md)
 
 [Vロードマップ](roadmap.md)
 

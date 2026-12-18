@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | بائٹ بفر کے مددگار |
 | `bitfield` | بٹ فیلڈز |
 | `datatypes` | جنرک کنٹینرز (سیٹس، اسٹیکس، کیوز) |
-| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool` |
+| `sync` | `Mutex`، `RwMutex`، `WaitGroup`، `Once`، `Pool`، `arc` (`Arc`، `Weak`، `Atomic`) |
 | `pool` | آبجیکٹ پولز |
 | `arena`، `dlmalloc` | الاکیٹرز |
 | `coroutines`، `goroutines` | کوروٹین مددگار |
@@ -100,11 +100,11 @@ fn main() {
 
 | ماڈیول | کیا ہے |
 |---|---|
-| `net.http` | HTTP کلائنٹ اور سرور |
+| `net.http` | HTTP کلائنٹ اور سرور (HTTP/2؛ `-d http3` کے ساتھ HTTP/3 کلائنٹ) |
 | `net.websocket`، `net.ssl`، `net.urllib`، `net.html` | متعلقہ نیٹ ورک حصے |
 | `veb` | یہ کتاب جس ویب فریم ورک کو استعمال کرتی ہے |
 | `fasthttp` | نچلی سطح کے HTTP primitives |
-| `mcp` | Model Context Protocol (0.5.2 میں نیا) |
+| `mcp` | Model Context Protocol (0.5.2 میں نیا؛ `v mcp` اس کے ذریعے کمپائلر پیش کرتا ہے) |
 | `ratelimit` | ریٹ لمیٹنگ |
 | `db`، `orm` | ڈیٹا بیس رسائی اور ORM |
 

@@ -296,6 +296,30 @@ fn main() {
 runs once
 ```
 
+`sync.arc` 是共享所有权的原语：`Arc[T]` 在多个所有者持有其克隆时让一个堆上的值
+保持存活，并在最后一个所有者被丢弃时释放它。计数以原子方式更新，所以克隆可以
+跨越 goroutine 边界：
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+它需要所有权模式（`v -ownership run main.v`）：在跟踪所有权时，
+编译器知道每个句柄何时离开作用域并将其丢弃。`Weak[T]`
+（先 `shared.downgrade()`，再 `weak.upgrade()`）可以观察该分配而不让它保持存活。
+第 18 章会讲所有权模式本身。
+
 ### 共享变量
 
 V 还有语言层面的 `shared` 标记。共享变量只能在

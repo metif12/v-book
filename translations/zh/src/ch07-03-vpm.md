@@ -74,6 +74,20 @@ Module {
 v install
 ```
 
+依赖字符串可以是版本或版本范围，而清单能表达的还不止要安装什么：
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM 会挑选满足所有要求的带标签发布版本，当它们冲突时会回溯到
+更旧的发布版本。根清单中的 `dependency_overrides` 可以强制整个依赖图
+使用某一个包的版本。
+
 解析出的提交记录在 `v.mod.lock` 中，与 `v.mod` 相邻。当你希望项目的
 每个检出都使用相同的依赖版本构建时，请提交锁文件。
 
@@ -91,6 +105,13 @@ v install --local PACKAGE
 这保持项目自包含，并让依赖成为
 检出的一部分。`--locked` 拒绝以不同于 `v.mod.lock` 的方式
 解析依赖，这通常是 CI 想要的。
+
+使用版本范围的项目有更精确的更新方式：`v update -p PACKAGE --precise REF`
+在检查所有约束的同时选择一个确切的 ref，而 `v update --latest`
+会把直接依赖放宽为插入符（caret）范围，以匹配可解析到的最新稳定
+版本。`v install --frozen` 使用锁文件但不写入它。想弄清
+*为什么*选择了某个版本，`v why PACKAGE` 会显示每个父级的约束，
+`v mod graph` 则打印带版本的依赖边。
 
 ### 链接正在开发的模块
 

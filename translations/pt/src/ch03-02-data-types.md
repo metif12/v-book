@@ -27,6 +27,10 @@ e quais erros são pegos em tempo de compilação em vez de em produção.
 
 Código V antigo usa `byte`; ele foi removido. Escreva `u8`.
 
+`isize` e `usize` são os nomes antigos de `int` e `uint`; o V atual os
+deprecia. Lembre-se de que `int` é a largura do ponteiro do alvo - use
+`i64`/`i32` (ou `u64`/`u32`) quando o tamanho não puder depender do alvo.
+
 ## Inteiros
 
 ```v

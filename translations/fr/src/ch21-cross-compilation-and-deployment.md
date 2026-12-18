@@ -30,6 +30,8 @@ v -os macos   -arch arm64 -o app-macos main.v
 
 Les cibles testées en continu sont `windows`, `linux` et `macos`. `v help build-c` liste les autres - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` et davantage - mais leur support change au fil du temps, donc la sortie d'aide de votre propre `v` fait foi.
 
+Les releases de V incluent des binaires Windows ARM64 natifs, donc le compilateur tourne aussi nativement sur cette plateforme. La compilation croisée *vers* une architecture reste soumise aux règles de chaîne d'outils de l'hôte ci-dessous.
+
 Ce qui se passe réellement dépend de l'hôte. Un programme qui n'utilise que du V pur n'a besoin d'aucune bibliothèque cible pour *générer* du code, mais l'édition de liens finale exécute toujours un compilateur C pour la cible. Sur un hôte Windows avec le compilateur par défaut, une cible Linux s'arrête à l'édition de liens :
 
 ```text

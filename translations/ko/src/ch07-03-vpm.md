@@ -75,6 +75,18 @@ Module {
 v install
 ```
 
+의존성 문자열은 버전이거나 범위일 수 있고, 매니페스트는 설치할 것 이상을 말할 수 있습니다:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM은 모든 요구 사항을 만족하는 태그된 릴리스를 고르고, 서로 충돌하면 더 오래된 릴리스로 되짚어 갑니다. 루트 매니페스트의 `dependency_overrides`는 그래프 전체에 걸쳐 한 패키지의 버전을 강제할 수 있습니다.
+
 해석된 커밋은 `v.mod` 옆의 `v.mod.lock`에 기록됩니다. 프로젝트의 모든
 체크아웃이 같은 의존성 버전으로 빌드되기를 원할 때 잠금 파일을
 커밋하세요.
@@ -93,6 +105,8 @@ v install --local PACKAGE
 이렇게 하면 프로젝트가 자족적이 되고 의존성이 체크아웃의 일부가 됩니다.
 `--locked`는 `v.mod.lock`과 다르게 의존성을 해석하는 것을 거부하며, 보통
 CI가 원하는 것이 바로 그것입니다.
+
+범위를 쓰는 프로젝트는 더 정밀한 업데이트가 가능합니다: `v update -p PACKAGE --precise REF`는 모든 제약을 확인하면서 정확히 하나의 ref를 고르고, `v update --latest`는 직접 요구 사항을 가장 새롭게 해석 가능한 안정 릴리스의 캐럿 범위로 넓힙니다. `v install --frozen`은 잠금 파일을 쓰지 않고 사용합니다. 버전이 *왜* 선택되었는지 보려면 `v why PACKAGE`가 각 부모의 제약을 보여 주고, `v mod graph`가 의존성 간선을 버전과 함께 출력합니다.
 
 ### 개발 중인 모듈 링크하기
 

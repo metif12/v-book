@@ -1,6 +1,10 @@
 # 目录
 
+[前言](preface.md)
+
 [简介](ch00-introduction.md)
+
+[V 的设计哲学与目标](v-philosophy.md)
 
 [V 学习路线图](roadmap.md)
 

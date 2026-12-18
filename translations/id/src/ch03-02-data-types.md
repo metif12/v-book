@@ -27,6 +27,10 @@ operasi, dan kesalahan mana yang tertangkap saat kompilasi alih-alih di produksi
 
 Kode V lama memakai `byte`; tipe itu sudah dihapus. Tulis `u8`.
 
+`isize` dan `usize` adalah nama lama untuk `int` dan `uint`; V saat ini
+mendeprekasinya. Ingat bahwa `int` mengikuti lebar pointer target - gunakan
+`i64`/`i32` (atau `u64`/`u32`) ketika ukurannya tidak boleh bergantung pada target.
+
 ## Integer
 
 ```v

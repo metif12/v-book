@@ -1,6 +1,10 @@
 # خلاصه
 
+[پیشگفتار](preface.md)
+
 [مقدمه](ch00-introduction.md)
+
+[فلسفه و اهداف V](v-philosophy.md)
 
 [نقشه راه V](roadmap.md)
 

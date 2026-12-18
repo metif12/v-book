@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | বাইট-বাফারের helper |
 | `bitfield` | বিট ফিল্ড |
 | `datatypes` | জেনেরিক কন্টেইনার (set, stack, queue) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | অবজেক্ট পুল |
 | `arena`, `dlmalloc` | অ্যালোকেটর |
 | `coroutines`, `goroutines` | করুটিন helper |
@@ -100,11 +100,11 @@ fn main() {
 
 | Module | কী |
 |---|---|
-| `net.http` | HTTP ক্লায়েন্ট আর সার্ভার |
+| `net.http` | HTTP ক্লায়েন্ট আর সার্ভার (HTTP/2; `-d http3` দিয়ে HTTP/3 ক্লায়েন্ট) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | সংশ্লিষ্ট নেটওয়ার্কের টুকরো |
 | `veb` | এই বইয়ে ব্যবহৃত ওয়েব ফ্রেমওয়ার্ক |
 | `fasthttp` | লো-লেভেল HTTP primitive |
-| `mcp` | Model Context Protocol (0.5.2-এ নতুন) |
+| `mcp` | Model Context Protocol (0.5.2-এ নতুন; `v mcp` এর মাধ্যমে কম্পাইলারটি সার্ভ করে) |
 | `ratelimit` | রেট লিমিটিং |
 | `db`, `orm` | ডেটাবেস অ্যাক্সেস আর ORM |
 

@@ -271,6 +271,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` ist das Primitiv für gemeinsames Eigentum: Ein `Arc[T]` hält einen Heap-Wert am Leben, während mehrere Eigentümer Klone davon besitzen, und gibt ihn frei, wenn der letzte fallen gelassen wird. Der Zähler wird atomar aktualisiert, sodass Klone Goroutine-Grenzen überschreiten können:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+Es erfordert den Ownership-Modus (`v -ownership run main.v`): Mit verfolgtem Ownership weiß der Compiler, wann jeder Handle den Gültigkeitsbereich verlässt, und gibt ihn dann frei. Ein `Weak[T]` (`shared.downgrade()`, dann `weak.upgrade()`) kann die Allokation beobachten, ohne sie am Leben zu halten. Kapitel 18 behandelt den Ownership-Modus selbst.
+
 ### Shared-Variablen
 
 V hat außerdem einen `shared`-Marker auf Sprachebene. Eine shared-Variable darf nur innerhalb von `lock`- (Schreiben) oder `rlock`-Blöcken (Lesen) angefasst werden, und der Compiler erzwingt das:

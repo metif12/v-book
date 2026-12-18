@@ -67,6 +67,18 @@ Paketler orada listelenmişse argümansız `v install` hepsini kurar:
 v install
 ```
 
+Bir bağımlılık dizesi bir sürüm ya da bir aralık olabilir ve manifest neyin kurulacağından fazlasını söyleyebilir:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM her gereksinimi karşılayan etiketli bir sürüm seçer ve bunlar çakıştığında daha eski sürümlere geri izleme yapar. Kök manifestteki `dependency_overrides` bir paketin sürümünü tüm grafik boyunca zorlayabilir.
+
 Çözümlenen commit'ler `v.mod`'un yanındaki `v.mod.lock` içinde kaydedilir. Projenin her checkout'unun aynı bağımlılık sürümleriyle derlenmesini istiyorsanız kilit dosyasını commit edin.
 
 ## Derinlemesine
@@ -80,6 +92,8 @@ v install --local PACKAGE
 ```
 
 Bu bir projeyi kendi kendine yeterli tutar ve bağımlılığı checkout'un parçası yapar. `--locked` bir bağımlılığı `v.mod.lock`'tan farklı çözümlemeyi reddeder; CI'ın genellikle istediği budur.
+
+Aralıklı projelerde daha kesin güncellemeler vardır: `v update -p PACKAGE --precise REF` her kısıtı kontrol ederek tek bir tam ref seçer ve `v update --latest` doğrudan gereksinimleri çözümlenebilen en yeni kararlı sürüm için caret aralıklarına genişletir. `v install --frozen` kilit dosyasını yazmadan kullanır. Bir sürümün *neden* seçildiğini görmek için `v why PACKAGE` her ebeveynin kısıtını gösterir ve `v mod graph` bağımlılık kenarlarını sürümleriyle yazdırır.
 
 ### Geliştirdiğiniz bir modülü bağlama
 

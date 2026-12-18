@@ -61,7 +61,7 @@ fn main() {
 | `bytes` | 字节缓冲区辅助函数 |
 | `bitfield` | 位字段 |
 | `datatypes` | 泛型容器（集合、栈、队列） |
-| `sync` | `Mutex`、`RwMutex`、`WaitGroup`、`Once`、`Pool` |
+| `sync` | `Mutex`、`RwMutex`、`WaitGroup`、`Once`、`Pool`、`arc`（`Arc`、`Weak`、`Atomic`） |
 | `pool` | 对象池 |
 | `arena`、`dlmalloc` | 分配器 |
 | `coroutines`、`goroutines` | 协程辅助函数 |
@@ -102,11 +102,11 @@ fn main() {
 
 | 模块 | 它是什么 |
 |---|---|
-| `net.http` | HTTP 客户端与服务器 |
+| `net.http` | HTTP 客户端与服务器（HTTP/2；使用 `-d http3` 时支持 HTTP/3 客户端） |
 | `net.websocket`、`net.ssl`、`net.urllib`、`net.html` | 相关网络组件 |
 | `veb` | 本书使用的 Web 框架 |
 | `fasthttp` | 底层 HTTP 原语 |
-| `mcp` | Model Context Protocol（0.5.2 新增） |
+| `mcp` | Model Context Protocol（0.5.2 新增；`v mcp` 通过它提供编译器服务） |
 | `ratelimit` | 限流 |
 | `db`、`orm` | 数据库访问与 ORM |
 

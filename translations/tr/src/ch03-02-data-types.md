@@ -27,6 +27,8 @@ ve hangi hataların üretimde değil derleme zamanında yakalandığına karar v
 
 Eski V kodu `byte` kullanır; o kaldırıldı. `u8` yazın.
 
+`isize` ve `usize`, `int` ve `uint` için eski adlardır; güncel V bunları kullanımdan kaldırır. `int`'in hedefin pointer genişliği olduğunu unutmayın - boyut hedefe bağlı olmamalıysa `i64`/`i32` (ya da `u64`/`u32`) kullanın.
+
 ## Tamsayılar
 
 ```v

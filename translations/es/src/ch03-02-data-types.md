@@ -25,6 +25,8 @@ V tiene tipado estático: cada valor tiene un tipo que el compilador conoce ante
 
 El código V antiguo usa `byte`; se ha eliminado. Escribe `u8`.
 
+`isize` y `usize` son los nombres antiguos de `int` y `uint`; el V actual los deprecia. Recuerda que `int` es el ancho del puntero del objetivo - usa `i64`/`i32` (o `u64`/`u32`) cuando el tamaño no deba depender del objetivo.
+
 ## Enteros
 
 ```v

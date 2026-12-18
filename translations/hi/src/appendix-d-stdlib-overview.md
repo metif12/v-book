@@ -60,7 +60,7 @@ fn main() {
 | `bytes` | बाइट-बफ़र हेल्पर्स |
 | `bitfield` | बिट फ़ील्ड्स |
 | `datatypes` | जेनरिक कंटेनर (सेट, स्टैक, क्यू) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | ऑब्जेक्ट पूल |
 | `arena`, `dlmalloc` | एलोकेटर्स |
 | `coroutines`, `goroutines` | कोरूटीन हेल्पर्स |
@@ -101,11 +101,11 @@ fn main() {
 
 | मॉड्यूल | क्या है |
 |---|---|
-| `net.http` | HTTP क्लाइंट और सर्वर |
+| `net.http` | HTTP क्लाइंट और सर्वर (HTTP/2; `-d http3` के साथ HTTP/3 क्लाइंट) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | जुड़े नेटवर्क हिस्से |
 | `veb` | इस पुस्तक में इस्तेमाल हुआ वेब फ्रेमवर्क |
 | `fasthttp` | लो-लेवल HTTP प्रिमिटिव्स |
-| `mcp` | Model Context Protocol (0.5.2 में नया) |
+| `mcp` | Model Context Protocol (0.5.2 में नया; `v mcp` इसके ज़रिए कंपाइलर सर्व करता है) |
 | `ratelimit` | रेट लिमिटिंग |
 | `db`, `orm` | डेटाबेस एक्सेस और ORM |
 

@@ -66,6 +66,18 @@ Con paquetes listados ahí, `v install` sin argumentos los instala todos:
 v install
 ```
 
+Una cadena de dependencia puede ser una versión o un rango, y el manifiesto puede decir más que qué instalar:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM elige una release etiquetada que satisface cada requisito, y retrocede a releases más antiguas cuando entran en conflicto. `dependency_overrides` en el manifiesto raíz puede forzar la versión de un paquete en todo el grafo.
+
 Los commits resueltos se registran en `v.mod.lock`, junto a `v.mod`. Haz commit del archivo de bloqueo cuando quieras que cada checkout del proyecto compile con las mismas versiones de dependencias.
 
 ## Profundizando
@@ -79,6 +91,8 @@ v install --local PACKAGE
 ```
 
 Eso mantiene un proyecto autocontenido y hace la dependencia parte del checkout. `--locked` se niega a resolver una dependencia de forma distinta a `v.mod.lock`, que es lo que normalmente quiere CI.
+
+Los proyectos con rangos tienen actualizaciones más precisas: `v update -p PACKAGE --precise REF` selecciona una referencia exacta mientras comprueba cada restricción, y `v update --latest` amplía los requisitos directos a rangos caret para la release estable más nueva que se pueda resolver. `v install --frozen` usa el archivo de bloqueo sin escribirlo. Para ver *por qué* se eligió una versión, `v why PACKAGE` muestra la restricción de cada padre y `v mod graph` imprime las aristas de dependencia con sus versiones.
 
 ### Enlazar un módulo que estás desarrollando
 

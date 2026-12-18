@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | Bayt tamponu yardımcıları |
 | `bitfield` | Bit alanları |
 | `datatypes` | Generic kaplar (kümeler, yığınlar, kuyruklar) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | Nesne havuzları |
 | `arena`, `dlmalloc` | Ayırıcılar |
 | `coroutines`, `goroutines` | Korutin yardımcıları |
@@ -100,11 +100,11 @@ fn main() {
 
 | Modül | Ne olduğu |
 |---|---|
-| `net.http` | HTTP istemcisi ve sunucusu |
+| `net.http` | HTTP istemcisi ve sunucusu (HTTP/2; `-d http3` ile HTTP/3 istemcisi) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | İlgili ağ parçaları |
 | `veb` | Bu kitapta kullanılan web çerçevesi |
 | `fasthttp` | Düşük seviye HTTP ilkelleri |
-| `mcp` | Model Context Protocol (0.5.2'de yeni) |
+| `mcp` | Model Context Protocol (0.5.2'de yeni; `v mcp` derleyiciyi bunun üzerinden sunar) |
 | `ratelimit` | Hız sınırlama |
 | `db`, `orm` | Veritabanı erişimi ve ORM |
 

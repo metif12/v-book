@@ -66,6 +66,18 @@ Avec des paquets listés là, `v install` sans argument les installe tous :
 v install
 ```
 
+Une chaîne de dépendance peut être une version ou une plage, et le manifeste peut dire plus que quoi installer :
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM choisit une release étiquetée qui satisfait chaque exigence, et revient à des releases plus anciennes quand elles entrent en conflit. `dependency_overrides` dans le manifeste racine peut forcer la version d'un paquet dans tout le graphe.
+
 Les commits résolus sont enregistrés dans `v.mod.lock`, à côté de `v.mod`. Commitez le fichier de verrouillage quand vous voulez que chaque copie du projet se compile avec les mêmes versions de dépendances.
 
 ## Pour aller plus loin
@@ -79,6 +91,8 @@ v install --local PACKAGE
 ```
 
 Cela garde un projet autonome et fait de la dépendance une partie de la copie du dépôt. `--locked` refuse de résoudre une dépendance autrement que selon `v.mod.lock`, ce que la CI veut généralement.
+
+Les projets à plages de versions ont des mises à jour plus précises : `v update -p PACKAGE --precise REF` sélectionne une référence exacte tout en vérifiant chaque contrainte, et `v update --latest` élargit les exigences directes en plages caret pour la dernière release stable résoluble. `v install --frozen` utilise le fichier de verrouillage sans l'écrire. Pour voir *pourquoi* une version a été choisie, `v why PACKAGE` montre la contrainte de chaque parent et `v mod graph` affiche les arêtes de dépendance avec leurs versions.
 
 ### Lier un module que vous développez
 

@@ -1,6 +1,10 @@
 # সারসংক্ষেপ
 
+[প্রাক্কথন](preface.md)
+
 [ভূমিকা](ch00-introduction.md)
+
+[V-এর দর্শন ও লক্ষ্য](v-philosophy.md)
 
 [The V Roadmap](roadmap.md)
 

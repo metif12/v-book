@@ -1,6 +1,10 @@
 # Resumen
 
+[Prefacio](preface.md)
+
 [Introducción](ch00-introduction.md)
+
+[Filosofía y Objetivos de V](v-philosophy.md)
 
 [La Hoja de Ruta de V](roadmap.md)
 

@@ -11,34 +11,17 @@ V è un linguaggio piccolo e tipizzato staticamente che compila in binari nativi
 - **Sicuro** - niente null per impostazione predefinita (`?T` e `!T` al suo posto), variabili immutabili per impostazione predefinita, array con controllo dei limiti.
 - **Manutenibile** - un linguaggio piccolo con una ricca libreria standard.
 
-## Per chi è questo libro
+## Da dove iniziare
 
-Entrambi i tipi di lettori:
+La [Prefazione](preface.md) spiega per chi è il libro, i percorsi di lettura e
+le convenzioni degli esempi di codice. In breve: leggi i capitoli in ordine, esegui
+gli esempi, e tratta ogni pagina come un riferimento a cui puoi tornare.
 
-- **Nuovi alla programmazione o a V** - leggete i capitoli in ordine e fermatevi prima delle sezioni *Approfondimento*.
-- **Programmatori esperti** - ogni pagina è anche un riferimento: saltate alle tabelle, alle sezioni *Approfondimento* e alle appendici.
+## La filosofia di V in una pagina
 
-Non si presuppone alcuna conoscenza di V. L'esperienza con qualsiasi altro linguaggio rende rapidi i primi capitoli.
-
-## Come usare questo libro
-
-Il libro è organizzato in parti:
-
-- **Parte I: Per Iniziare** - installare V, scrivere il primo programma, capire la struttura del progetto.
-- **Parte II: Concetti di Programmazione Comuni** - variabili, tipi, funzioni, flusso di controllo, memoria, struct, enum, moduli, collezioni, gestione degli errori.
-- **Parte III: V Intermedio** - generics, testing, concorrenza, sviluppo web, interop con C, funzionalità avanzate, tooling e progetti completi.
-- **Appendici** - riferimenti a parole chiave, operatori e sintassi, la mappa della libreria standard, esercizi e traduzioni.
-
-Ogni capitolo si basa sui precedenti, ma ogni pagina è anche autosufficiente quando devi cercare qualcosa.
-
-## Esempi di codice
-
-Ogni blocco di codice V in questo libro è compilato ed eseguito automaticamente in CI:
-
-- I blocchi `v` sono compilati ed eseguiti.
-- I blocchi `v ignore` non sono compilati (pseudocodice o esempi incompleti).
-- I blocchi `v no_run` sono compilati ma non eseguiti (esempi che bloccherebbero o richiederebbero input).
-- I blocchi `output` mostrano esattamente ciò che stampa il blocco sopra - e la CI fallisce se il programma e l'output mostrato non concordano mai.
+Il design di V segue quattro parole - semplice, veloce, sicuro, manutenibile. La pagina su
+[Filosofia e Obiettivi di V](v-philosophy.md) le approfondisce e spiega i
+compromessi dietro le regole del linguaggio che stai per imparare.
 
 ## Versioni e accuratezza
 

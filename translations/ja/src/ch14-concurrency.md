@@ -253,7 +253,6 @@ fn main() {
 ```
 
 `sync.Once`は3つ目の日常的なプリミティブです：複数のgoroutineが呼んでも、関数をちょうど1回だけ実行します：
-
 ```v
 import sync
 
@@ -270,6 +269,25 @@ fn main() {
 ```output
 runs once
 ```
+
+`sync.arc`は共有所有権のプリミティブです：`Arc[T]`は複数の所有者がそのクローンを持つ間、1つのヒープ上の値を生かし続け、最後の1つがドロップされたときに解放します。カウントはアトミックに更新されるので、クローンはgoroutineの境界を越えられます：
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+これは所有権モード（`v -ownership run main.v`）を必要とします：所有権が追跡されると、コンパイラは各ハンドルがスコープを離れるときを知り、ドロップします。`Weak[T]`（`shared.downgrade()`、そして`weak.upgrade()`）はアロケーションを生かし続けずに観察できます。第18章が所有権モード自体を扱います。
 
 ### 共有変数
 

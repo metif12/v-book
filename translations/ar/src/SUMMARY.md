@@ -1,6 +1,10 @@
 # الملخص
 
+[تمهيد](preface.md)
+
 [المقدمة](ch00-introduction.md)
+
+[فلسفة V وأهدافها](v-philosophy.md)
 
 [خارطة طريق V](roadmap.md)
 

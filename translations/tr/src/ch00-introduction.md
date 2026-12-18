@@ -11,34 +11,13 @@ V, C üzerinden yerel ikili dosyalara (ve bir bayrakla JavaScript'e veya yerel m
 - **Güvenli** - varsayılan olarak null yok (yerine `?T` ve `!T`), varsayılan olarak değişmez değişkenler, sınırları denetlenen diziler.
 - **Bakımı kolay** - zengin bir standart kütüphaneye sahip küçük bir dil.
 
-## Bu kitap kim için
+## Nereden başlamalı
 
-Her iki tür okur için:
+[Önsöz](preface.md) kitabın kim için olduğunu, okuma yollarını ve kod örneği geleneklerini açıklar. Kısaca: bölümleri sırayla okuyun, örnekleri çalıştırın ve her sayfayı geri dönebileceğiniz bir başvuru kaynağı olarak görün.
 
-- **Programlamaya veya V'ye yeni** - bölümleri sırayla okuyun ve *Derinlemesine* bölümlerinden önce durun.
-- **Deneyimli programcı** - her sayfa aynı zamanda bir başvuru kaynağıdır: tablolara, *Derinlemesine* bölümlerine ve eklere atlayın.
+## V'nin felsefesi tek sayfada
 
-V bilgisi varsayılmaz. Başka bir dille deneyim, ilk bölümleri hızlı hale getirir.
-
-## Bu kitap nasıl kullanılır
-
-Kitap bölümlere ayrılmıştır:
-
-- **Bölüm I: Başlangıç** - V'yi kurun, ilk programınızı yazın, proje yapısını anlayın.
-- **Bölüm II: Ortak Programlama Kavramları** - değişkenler, tipler, fonksiyonlar, kontrol akışı, bellek, struct'lar, enum'lar, modüller, koleksiyonlar, hata yönetimi.
-- **Bölüm III: Orta Seviye V** - generics, test etme, eşzamanlılık, web geliştirme, C birlikte çalışma, gelişmiş özellikler, araçlar ve tam projeler.
-- **Ekler** - anahtar kelime, operatör ve sözdizimi başvuruları, standart kütüphane haritası, alıştırmalar ve çeviriler.
-
-Her bölüm öncekilerin üzerine kurulur, ancak bir şeye bakmanız gerektiğinde her sayfa tek başına da anlaşılabilir.
-
-## Kod örnekleri
-
-Bu kitaptaki her V kod bloğu CI'da otomatik olarak derlenir ve çalıştırılır:
-
-- `v` blokları derlenir ve çalıştırılır.
-- `v ignore` blokları derlenmez (pseudocode veya eksik örnekler).
-- `v no_run` blokları derlenir ama çalıştırılmaz (engelleyecek veya girdi gerektirecek örnekler).
-- `output` blokları üstteki bloğun tam olarak ne yazdırdığını gösterir - ve program ile gösterilen çıktı birbirini tutmazsa CI başarısız olur.
+V'nin tasarımı dört kelimeyi izler - basit, hızlı, güvenli, bakımı kolay. [V'nin Felsefesi ve Hedefleri](v-philosophy.md) sayfası bunları açar ve öğrenmek üzere olduğunuz dil kurallarının arkasındaki ödünleşimleri açıklar.
 
 ## Sürümler ve doğruluk
 

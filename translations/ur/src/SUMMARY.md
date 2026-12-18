@@ -1,6 +1,10 @@
 # خلاصہ
 
+[دیباچہ](preface.md)
+
 [تعارف](ch00-introduction.md)
+
+[V کا فلسفہ اور اہداف](v-philosophy.md)
 
 [V کا روڈ میپ](roadmap.md)
 

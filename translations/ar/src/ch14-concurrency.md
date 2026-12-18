@@ -298,6 +298,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` هو بدائي الملكية المشتركة: يبقي `Arc[T]` قيمة واحدة في الكومة حية بينما تحمل عدة مالكين نسخاً منها، ويحرّرها عندما يُسقَط آخر مالك. يُحدَّث العداد ذرياً، لذا يمكن للنسخ عبور حدود goroutines:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+يتطلب ذلك وضع الملكية (`v -ownership run main.v`): مع تتبع الملكية، يعرف المصرِّف متى يخرج كل مقبض من النطاق فيُسقطه. و`Weak[T]` (`shared.downgrade()`، ثم `weak.upgrade()`) يمكنه مراقبة التخصيص دون إبقائه حياً. يغطي الفصل 18 وضع الملكية نفسه.
+
 ### المتغيرات المشتركة
 
 لدى V أيضاً علامة `shared` على مستوى اللغة. المتغير المشترك لا يمكن

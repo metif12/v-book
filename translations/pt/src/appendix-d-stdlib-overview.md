@@ -62,7 +62,7 @@ fn main() {
 | `bytes` | Helpers de buffer de bytes |
 | `bitfield` | Campos de bits |
 | `datatypes` | Contêineres genéricos (sets, stacks, filas) |
-| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool` |
+| `sync` | `Mutex`, `RwMutex`, `WaitGroup`, `Once`, `Pool`, `arc` (`Arc`, `Weak`, `Atomic`) |
 | `pool` | Pools de objetos |
 | `arena`, `dlmalloc` | Alocadores |
 | `coroutines`, `goroutines` | Helpers de corrotina |
@@ -103,11 +103,11 @@ fn main() {
 
 | Módulo | O que é |
 |---|---|
-| `net.http` | Cliente e servidor HTTP |
+| `net.http` | Cliente e servidor HTTP (HTTP/2; cliente HTTP/3 com `-d http3`) |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | Peças de rede relacionadas |
 | `veb` | O framework web usado neste livro |
 | `fasthttp` | Primitivas HTTP de baixo nível |
-| `mcp` | Model Context Protocol (novo em 0.5.2) |
+| `mcp` | Model Context Protocol (novo em 0.5.2; `v mcp` serve o compilador através dele) |
 | `ratelimit` | Limitação de taxa |
 | `db`, `orm` | Acesso a banco de dados e o ORM |
 

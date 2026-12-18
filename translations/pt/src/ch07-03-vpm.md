@@ -75,6 +75,21 @@ Com pacotes listados ali, `v install` sem argumentos instala todos eles:
 v install
 ```
 
+Uma string de dependência pode ser uma versão ou um intervalo, e o manifesto pode dizer mais
+do que o que instalar:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+O VPM escolhe uma release com tag que satisfaça todo requisito, e faz backtracking para
+releases mais antigas quando elas conflitam. `dependency_overrides` no manifesto raiz
+pode forçar a versão de um pacote em todo o grafo.
+
 Commits resolvidos são registrados em `v.mod.lock`, ao lado de `v.mod`. Faça commit do arquivo
 de lock quando você quiser que todo checkout do projeto compile com as mesmas
 versões de dependências.
@@ -93,6 +108,13 @@ v install --local PACKAGE
 Isso mantém um projeto autocontido e torna a dependência parte do
 checkout. `--locked` se recusa a resolver uma dependência de forma diferente de
 `v.mod.lock`, que é o que a CI geralmente quer.
+
+Projetos com intervalos têm atualizações mais precisas: `v update -p PACKAGE --precise REF`
+seleciona uma referência exata enquanto confere cada restrição, e `v update --latest`
+amplia requisitos diretos para intervalos com caret para a release estável mais nova
+que puder ser resolvida. `v install --frozen` usa o arquivo de lock sem escrevê-lo. Para ver
+*por que* uma versão foi escolhida, `v why PACKAGE` mostra a restrição de cada pai e
+`v mod graph` imprime as arestas de dependência com suas versões.
 
 ### Vinculando um módulo que você está desenvolvendo
 

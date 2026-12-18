@@ -14,6 +14,10 @@ Un compilatore trasforma testo in un altro programma. V lo fa per stadi, ognuno 
 | Transform | `transform/`, `markused/` | Riscrive e pota l'albero |
 | Generate | `gen/` | Emette il linguaggio target |
 
+Il compilatore che esegue questa pipeline è **V3**, predefinito dalla
+V 0.5.3. Il vecchio compilatore di compatibilità e il suo flag `-new-compiler` sono stati
+rimossi in quella release.
+
 L'output va a uno dei backend in `gen/`:
 
 - `gen/c/` - il backend C principale: il sorgente V diventa C, poi un compilatore C costruisce il binario.
@@ -46,7 +50,7 @@ Lo stesso comando puntato al sorgente del compilatore produce il C del compilato
 |---|---|
 | `cmd/v/` | Il front end `v`: parsing degli argomenti e dispatch |
 | `cmd/tools/` | Gli strumenti dietro i sottocomandi: `vpm`, `vcreate` (`v new`/`v init`), `vdoc`, e altri |
-| `cmd/v3/` | Il codebase del compilatore di nuova generazione in sviluppo |
+| `vlib/v/driver/` | Il driver del compilatore: esegue la pipeline e i backend |
 
 Gli strumenti sono normali programmi V: `v install` esegue lo strumento `vpm`, esattamente come gli script `tools/` di questo libro.
 

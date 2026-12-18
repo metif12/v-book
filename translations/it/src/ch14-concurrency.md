@@ -297,6 +297,31 @@ fn main() {
 runs once
 ```
 
+`sync.arc` è la primitiva di proprietà condivisa: un `Arc[T]` mantiene vivo un valore
+sull'heap finché diversi proprietari ne tengono cloni, e lo libera quando l'ultimo
+viene rilasciato. Il conteggio è aggiornato atomicamente, quindi i cloni possono attraversare
+i confini delle goroutine:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+Richiede la modalità ownership (`v -ownership run main.v`): con l'ownership tracciata,
+il compilatore sa quando ogni handle esce dallo scope e lo rilascia. Un `Weak[T]`
+(`shared.downgrade()`, poi `weak.upgrade()`) può osservare l'allocazione senza
+tenerla viva. Il capitolo 18 copre la modalità ownership stessa.
+
 ### Variabili shared
 
 V ha anche un marcatore `shared` a livello di linguaggio. Una variabile shared si può

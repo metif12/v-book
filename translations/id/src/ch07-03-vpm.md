@@ -75,6 +75,18 @@ Dengan paket terdaftar di sana, `v install` tanpa argumen memasang semuanya:
 v install
 ```
 
+String dependensi bisa berupa versi atau rentang, dan manifest bisa menyatakan lebih dari sekadar apa yang dipasang:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM memilih rilis bertag yang memenuhi setiap persyaratan, dan melakukan backtracking ke rilis lama ketika terjadi konflik. `dependency_overrides` di manifest root bisa memaksa versi satu paket di seluruh graf.
+
 Commit yang sudah diresolusi dicatat di `v.mod.lock`, di samping `v.mod`. Commit lock file
 ketika Anda ingin setiap checkout proyek dibangun dengan versi dependensi
 yang sama.
@@ -93,6 +105,8 @@ v install --local PACKAGE
 Itu membuat proyek mandiri dan menjadikan dependensi bagian dari
 checkout. `--locked` menolak me-resolusi dependensi secara berbeda dari
 `v.mod.lock`, yang biasanya diinginkan CI.
+
+Proyek dengan rentang punya update yang lebih presisi: `v update -p PACKAGE --precise REF` memilih satu ref persis sambil memeriksa setiap constraint, dan `v update --latest` melebarkan persyaratan langsung menjadi rentang caret untuk rilis stabil terbaru yang bisa diresolusi. `v install --frozen` memakai lock file tanpa menulisnya. Untuk melihat *mengapa* sebuah versi dipilih, `v why PACKAGE` menampilkan constraint setiap induknya dan `v mod graph` mencetak sisi dependensi beserta versinya.
 
 ### Menautkan modul yang sedang Anda kembangkan
 

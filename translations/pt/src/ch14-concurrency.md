@@ -280,7 +280,6 @@ fn main() {
 
 `sync.Once` é o terceiro primitivo cotidiano: ele roda uma função exatamente uma vez,
 mesmo quando várias goroutines o chamam:
-
 ```v
 import sync
 
@@ -297,6 +296,31 @@ fn main() {
 ```output
 runs once
 ```
+
+`sync.arc` é o primitivo de posse compartilhada: um `Arc[T]` mantém um valor no heap
+vivo enquanto vários donos mantêm clones dele, e o libera quando o último
+é descartado. A contagem é atualizada atomicamente, então clones podem atravessar
+fronteiras de goroutines:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+Ele requer o modo de posse (`v -ownership run main.v`): com a posse rastreada,
+o compilador sabe quando cada handle sai de escopo e o descarta. Um `Weak[T]`
+(`shared.downgrade()`, depois `weak.upgrade()`) pode observar a alocação sem
+mantê-la viva. O Capítulo 18 cobre o próprio modo de posse.
 
 ### Variáveis compartilhadas
 

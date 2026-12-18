@@ -14,6 +14,8 @@ Kompiler mengubah teks menjadi program lain. V melakukannya bertahap, masing-mas
 | Transform | `transform/`, `markused/` | Menulis ulang dan memangkas pohon |
 | Generate | `gen/` | Menghasilkan bahasa target |
 
+Kompiler yang menjalankan pipeline ini adalah **V3**, yang menjadi default sejak V 0.5.3. Kompiler kompatibilitas yang lebih lama dan flag `-new-compiler`-nya dihapus pada rilis itu.
+
 Outputnya menuju salah satu backend di `gen/`:
 
 - `gen/c/` - backend C utama: sumber V menjadi C, lalu kompiler C membangun binernya.
@@ -46,7 +48,7 @@ Perintah yang sama yang diarahkan ke sumber kompiler sendiri menghasilkan C komp
 |---|---|
 | `cmd/v/` | Front end `v`: parsing argumen dan dispatch |
 | `cmd/tools/` | Alat di balik subperintah: `vpm`, `vcreate` (`v new`/`v init`), `vdoc`, dan lainnya |
-| `cmd/v3/` | Basis kode kompiler generasi berikutnya yang sedang dikembangkan |
+| `vlib/v/driver/` | Driver kompiler: menjalankan pipeline dan backend-nya |
 
 Alat-alatnya adalah program V biasa: `v install` menjalankan tool `vpm`, persis seperti skrip `tools/` milik buku ini.
 

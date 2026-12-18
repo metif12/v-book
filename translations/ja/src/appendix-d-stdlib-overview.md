@@ -59,7 +59,7 @@ fn main() {
 | `bytes` | バイトバッファのヘルパー |
 | `bitfield` | ビットフィールド |
 | `datatypes` | ジェネリックなコンテナ（集合、スタック、キュー） |
-| `sync` | `Mutex`、`RwMutex`、`WaitGroup`、`Once`、`Pool` |
+| `sync` | `Mutex`、`RwMutex`、`WaitGroup`、`Once`、`Pool`、`arc`（`Arc`、`Weak`、`Atomic`） |
 | `pool` | オブジェクトプール |
 | `arena`, `dlmalloc` | アロケータ |
 | `coroutines`, `goroutines` | コルーチンのヘルパー |
@@ -100,11 +100,11 @@ fn main() {
 
 | モジュール | 何か |
 |---|---|
-| `net.http` | HTTPクライアントとサーバー |
+| `net.http` | HTTPクライアントとサーバー（HTTP/2。`-d http3`でHTTP/3クライアント） |
 | `net.websocket`, `net.ssl`, `net.urllib`, `net.html` | 関連するネットワークの部品 |
 | `veb` | この本で使うWebフレームワーク |
 | `fasthttp` | 低レベルのHTTPプリミティブ |
-| `mcp` | Model Context Protocol（0.5.2で追加） |
+| `mcp` | Model Context Protocol（0.5.2で追加。`v mcp`がこれを介してコンパイラを提供） |
 | `ratelimit` | レート制限 |
 | `db`, `orm` | データベースアクセスとORM |
 

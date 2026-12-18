@@ -1,6 +1,10 @@
 # 목차
 
+[서문](preface.md)
+
 [소개](ch00-introduction.md)
+
+[V의 철학과 목표](v-philosophy.md)
 
 [V 로드맵](roadmap.md)
 

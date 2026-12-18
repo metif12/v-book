@@ -11,34 +11,13 @@ V adalah bahasa kecil dengan tipe statis yang mengompilasi ke biner native melal
 - **Aman** - tanpa null secara default (`?T` dan `!T` sebagai gantinya), variabel immutable secara default, array dengan pemeriksaan batas.
 - **Mudah dipelihara** - bahasa kecil dengan standard library yang kaya.
 
-## Untuk siapa buku ini
+## Mulai dari mana
 
-Untuk kedua jenis pembaca:
+[Prakata](preface.md) menjelaskan untuk siapa buku ini, jalur membacanya dan konvensi contoh kode. Singkatnya: baca bab-bab secara berurutan, jalankan contohnya, dan perlakukan setiap halaman sebagai referensi yang bisa Anda buka kembali.
 
-- **Baru di pemrograman atau di V** - baca bab-bab secara berurutan dan berhenti sebelum bagian *Menyelam lebih dalam*.
-- **Programmer berpengalaman** - setiap halaman juga berfungsi sebagai referensi: lompat ke tabel, bagian *Menyelam lebih dalam* dan lampiran.
+## Filosofi V dalam satu halaman
 
-Tidak diperlukan pengetahuan V sebelumnya. Pengalaman dengan bahasa lain membuat bab-bab awal cepat dilalui.
-
-## Cara menggunakan buku ini
-
-Buku ini terorganisir menjadi beberapa bagian:
-
-- **Bagian I: Memulai** - instal V, tulis program pertama Anda, pahami struktur proyek.
-- **Bagian II: Konsep Pemrograman Umum** - variabel, tipe, fungsi, alur kontrol, memori, struct, enum, modul, koleksi, penanganan error.
-- **Bagian III: V Menengah** - generics, testing, konkurensi, pengembangan web, C interop, fitur lanjutan, tooling, dan proyek lengkap.
-- **Lampiran** - referensi kata kunci, operator dan sintaks, peta standard library, latihan dan terjemahan.
-
-Setiap bab membangun dari bab sebelumnya, tetapi setiap halaman juga berdiri sendiri saat Anda perlu mencari sesuatu.
-
-## Contoh kode
-
-Setiap blok kode V di buku ini dikompilasi dan dijalankan secara otomatis di CI:
-
-- Blok `v` dikompilasi dan dijalankan.
-- Blok `v ignore` tidak dikompilasi (pseudocode atau contoh yang belum lengkap).
-- Blok `v no_run` dikompilasi tetapi tidak dijalankan (contoh yang akan memblokir atau memerlukan input).
-- Blok `output` menunjukkan persis apa yang dicetak blok di atasnya - dan CI gagal jika program dan output yang ditampilkan tidak pernah cocok.
+Desain V mengikuti empat kata - sederhana, cepat, aman, mudah dipelihara. Halaman [Filosofi dan Tujuan V](v-philosophy.md) menguraikannya dan menjelaskan trade-off di balik aturan bahasa yang akan segera Anda pelajari.
 
 ## Versi dan akurasi
 

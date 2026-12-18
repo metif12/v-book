@@ -295,6 +295,25 @@ fn main() {
 runs once
 ```
 
+`sync.arc` साझा-स्वामित्व का प्रिमिटिव है: एक `Arc[T]` एक हीप वैल्यू को तब तक जीवित रखता है जब तक कई मालिक उसके क्लोन रखे रहते हैं, और आखिरी क्लोन ड्रॉप होने पर उसे फ्री कर देता है। काउंट एटॉमिकली अपडेट होता है, इसलिए क्लोन goroutine सीमाओं के पार जा सकते हैं:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+इसके लिए ओनरशिप मोड चाहिए (`v -ownership run main.v`): ओनरशिप ट्रैक होने पर कंपाइलर जानता है कि हर हैंडल स्कोप कब छोड़ता है और उसे ड्रॉप कर देता है। एक `Weak[T]` (`shared.downgrade()`, फिर `weak.upgrade()`) एलोकेशन को जीवित रखे बिना उसे देख सकता है। अध्याय 18 ओनरशिप मोड को खुद कवर करता है।
+
 ### साझा वेरिएबल्स
 
 V में भाषा-स्तर का `shared` मार्कर भी है। साझा वेरिएबल को सिर्फ़

@@ -14,6 +14,8 @@ Ein Compiler verwandelt Text in ein anderes Programm. V tut das in Stufen, jede 
 | Transform | `transform/`, `markused/` | Den Baum umschreiben und ausdünnen |
 | Generate | `gen/` | Die Zielsprache ausgeben |
 
+Der Compiler, der diese Pipeline ausführt, ist **V3**, seit V 0.5.3 der Standard. Der ältere Kompatibilitätscompiler und sein Flag `-new-compiler` wurden in dieser Version entfernt.
+
 Die Ausgabe geht an eines der Backends in `gen/`:
 
 - `gen/c/` - das Haupt-C-Backend: V-Quellcode wird zu C, dann baut ein C-Compiler die Binary.
@@ -46,7 +48,7 @@ Derselbe Befehl auf den Quellcode des Compilers selbst gerichtet erzeugt das C d
 |---|---|
 | `cmd/v/` | Das `v`-Frontend: Argumentparsing und Dispatch |
 | `cmd/tools/` | Die Werkzeuge hinter Unterbefehlen: `vpm`, `vcreate` (`v new`/`v init`), `vdoc` und mehr |
-| `cmd/v3/` | Die in Entwicklung befindliche Compiler-Codebasis der nächsten Generation |
+| `vlib/v/driver/` | Der Compiler-Treiber: führt die Pipeline und die Backends aus |
 
 Die Werkzeuge sind gewöhnliche V-Programme: `v install` führt das `vpm`-Werkzeug aus, genau wie die `tools/`-Skripte dieses Buchs.
 
