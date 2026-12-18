@@ -22,7 +22,7 @@ A comprehensive book for the [V programming language](https://vlang.io), inspire
 | Book structure validator | Complete |
 | Chapters 0-25 | Written |
 | Front matter | Preface and V's philosophy |
-| Appendices A-H | Written |
+| Appendices A-I | Written |
 | Code examples | 171/171 passing |
 | Translations (16 languages) | Complete |
 
