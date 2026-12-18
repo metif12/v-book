@@ -112,6 +112,18 @@
 		});
 	}
 
+	// Bring the current page's entry into view in the sidebar. The table of
+	// contents is taller than the window, and after a page change the reader
+	// should see where they are without hunting for it. The position is set on
+	// the sidebar itself: scrollIntoView would also move the page.
+	var currentTocLink = toc && toc.querySelector('.toc-link.current');
+	if (currentTocLink) {
+		var tocBox = toc.getBoundingClientRect();
+		var linkBox = currentTocLink.getBoundingClientRect();
+		var centred = linkBox.top - tocBox.top + toc.scrollTop - (toc.clientHeight - linkBox.height) / 2;
+		toc.scrollTop = Math.max(0, centred);
+	}
+
 	if (langToggle) {
 		langToggle.addEventListener('click', function (e) {
 			e.stopPropagation();
