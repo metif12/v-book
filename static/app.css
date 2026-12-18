@@ -1700,16 +1700,26 @@ mark {
   .brand-text { display: flex; }
   .pager { flex-direction: column; }
   .counter { display: none; }
+  .continue-label { display: none; }
+
+  /* The install offer stays in the top bar on a phone, at its far end,
+     with the continue chip beside it. */
+  .install-toggle { margin-inline-start: auto; }
   .continue-link {
-    width: 32px;
+    width: 36px;
+    height: 36px;
     margin-inline-start: auto;
     padding: 0;
     justify-content: center;
+    border: 0;
+    border-radius: 9px;
+    color: var(--bar-muted);
   }
-  .continue-label { display: none; }
-
-  /* The install offer stays in the top bar on a phone, at its far end. */
-  .install-toggle { margin-inline-start: auto; }
+  .continue-link:hover { color: var(--bar-fg); background: var(--bar-hover); }
+  .continue-link svg { width: 18px; height: 18px; }
+  /* Two auto margins would split the free space and strand the chip in the
+     middle, so the pair keeps one. When the chip is hidden, install owns it. */
+  .top-bar:has(.continue-link:not([hidden])) .install-toggle { margin-inline-start: 0; }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }

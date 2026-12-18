@@ -667,7 +667,12 @@
 		var title = shortTitle(doc.title);
 		var entry = { percent: pagePercent(), title: title, at: Date.now() };
 		progress.pages[url] = entry;
-		progress.last = { url: url, title: title, percent: entry.percent, at: entry.at };
+		// The chip points at the page the reader last read. Scrolling a
+		// different page must not retarget it, or it would vanish as soon as
+		// they start reading; it moves on only once they return to that page.
+		if (!progress.last || !progress.last.url || progress.last.url === url) {
+			progress.last = { url: url, title: title, percent: entry.percent, at: entry.at };
+		}
 		saveProgress(progress);
 		updateContinueLink(progress);
 	}
