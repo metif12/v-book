@@ -74,6 +74,18 @@
 - [第24章：形式検証とV](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# 第IV部：例で学ぶV
+
+- [Hello World](by-example-01-hello-world.md)
+- [変数と型](by-example-02-variables-and-types.md)
+- [制御フロー](by-example-03-flow-of-control.md)
+- [関数とクロージャ](by-example-04-functions-and-closures.md)
+- [struct、enum、match](by-example-05-structs-and-enums.md)
+- [コレクション](by-example-06-collections.md)
+- [エラー：OptionとResult](by-example-07-errors.md)
+- [ジェネリクスとコンパイル時](by-example-08-generics-and-comptime.md)
+- [並行性](by-example-09-concurrency.md)
+
 # 付録
 
 - [付録A：キーワード](appendix-a-keywords.md)

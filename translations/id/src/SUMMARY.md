@@ -74,6 +74,18 @@
 - [Bab 24: Formal Verification dan V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# Bagian IV: V dengan Contoh
+
+- [Hello World](by-example-01-hello-world.md)
+- [Variabel dan Tipe](by-example-02-variables-and-types.md)
+- [Alur Kontrol](by-example-03-flow-of-control.md)
+- [Fungsi dan Closure](by-example-04-functions-and-closures.md)
+- [Struct, Enum dan Match](by-example-05-structs-and-enums.md)
+- [Koleksi](by-example-06-collections.md)
+- [Error: Option dan Result](by-example-07-errors.md)
+- [Generics dan Comptime](by-example-08-generics-and-comptime.md)
+- [Konkurensi](by-example-09-concurrency.md)
+
 # Lampiran
 
 - [Lampiran A: Kata Kunci](appendix-a-keywords.md)

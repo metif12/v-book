@@ -74,6 +74,18 @@
 - [باب ۲۴: رسمی تصدیق اور V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# حصہ چهارم: مثالوں کے ذریعے V
+
+- [ہیلو، ورلڈ!](by-example-01-hello-world.md)
+- [متغیرات اور اقسام](by-example-02-variables-and-types.md)
+- [کنٹرول فلو](by-example-03-flow-of-control.md)
+- [فنکشنز اور کلوزرز](by-example-04-functions-and-closures.md)
+- [structs، enums اور match](by-example-05-structs-and-enums.md)
+- [کلکشنز](by-example-06-collections.md)
+- [خرابیاں: Option اور Result](by-example-07-errors.md)
+- [جنرکس اور کمپ ٹائم](by-example-08-generics-and-comptime.md)
+- [ہم آہنگی](by-example-09-concurrency.md)
+
 # ضمائم
 
 - [ضمیمہ A: کی ورڈز](appendix-a-keywords.md)

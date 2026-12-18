@@ -74,6 +74,18 @@
 - [Глава 24: Формальная верификация и V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# Часть IV: V на примерах
+
+- [Привет, мир!](by-example-01-hello-world.md)
+- [Переменные и типы](by-example-02-variables-and-types.md)
+- [Управляющие конструкции](by-example-03-flow-of-control.md)
+- [Функции и замыкания](by-example-04-functions-and-closures.md)
+- [Структуры, перечисления и match](by-example-05-structs-and-enums.md)
+- [Коллекции](by-example-06-collections.md)
+- [Ошибки: Option и Result](by-example-07-errors.md)
+- [Дженерики и время компиляции](by-example-08-generics-and-comptime.md)
+- [Конкурентность](by-example-09-concurrency.md)
+
 # Приложения
 
 - [Приложение A: Ключевые слова](appendix-a-keywords.md)

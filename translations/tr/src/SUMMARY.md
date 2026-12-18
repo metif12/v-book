@@ -74,6 +74,18 @@
 - [Bölüm 24: Formal Doğrulama ve V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# Bölüm IV: Örneklerle V
+
+- [Merhaba Dünya](by-example-01-hello-world.md)
+- [Değişkenler ve Tipler](by-example-02-variables-and-types.md)
+- [Kontrol Akışı](by-example-03-flow-of-control.md)
+- [Fonksiyonlar ve Closure'lar](by-example-04-functions-and-closures.md)
+- [Struct'lar, Enum'lar ve Match](by-example-05-structs-and-enums.md)
+- [Koleksiyonlar](by-example-06-collections.md)
+- [Hatalar: Option ve Result](by-example-07-errors.md)
+- [Generics ve Comptime](by-example-08-generics-and-comptime.md)
+- [Eşzamanlılık](by-example-09-concurrency.md)
+
 # Ekler
 
 - [Ek A: Anahtar Kelimeler](appendix-a-keywords.md)

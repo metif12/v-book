@@ -74,6 +74,18 @@
 - [Capítulo 24: Verificação Formal e V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# Parte IV: V por Exemplo
+
+- [Olá, Mundo!](by-example-01-hello-world.md)
+- [Variáveis e Tipos](by-example-02-variables-and-types.md)
+- [Fluxo de Controle](by-example-03-flow-of-control.md)
+- [Funções e Closures](by-example-04-functions-and-closures.md)
+- [Structs, Enums e Match](by-example-05-structs-and-enums.md)
+- [Coleções](by-example-06-collections.md)
+- [Erros: Option e Result](by-example-07-errors.md)
+- [Generics e Comptime](by-example-08-generics-and-comptime.md)
+- [Concorrência](by-example-09-concurrency.md)
+
 # Apêndices
 
 - [Apêndice A: Palavras-chave](appendix-a-keywords.md)

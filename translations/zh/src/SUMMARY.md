@@ -74,6 +74,18 @@
 - [第 24 章：形式化验证与 V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# 第四部分：以示例学 V
+
+- [Hello World](by-example-01-hello-world.md)
+- [变量与类型](by-example-02-variables-and-types.md)
+- [控制流](by-example-03-flow-of-control.md)
+- [函数与闭包](by-example-04-functions-and-closures.md)
+- [结构体、枚举与 match](by-example-05-structs-and-enums.md)
+- [集合](by-example-06-collections.md)
+- [错误：Option 与 Result](by-example-07-errors.md)
+- [泛型与编译期](by-example-08-generics-and-comptime.md)
+- [并发](by-example-09-concurrency.md)
+
 # 附录
 
 - [附录 A：关键字](appendix-a-keywords.md)

@@ -74,6 +74,18 @@
 - [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# भाग IV: उदाहरणों के ज़रिए V
+
+- [Hello World](by-example-01-hello-world.md)
+- [वेरिएबल और टाइप्स](by-example-02-variables-and-types.md)
+- [कंट्रोल फ़्लो](by-example-03-flow-of-control.md)
+- [फ़ंक्शन और क्लोज़र्स](by-example-04-functions-and-closures.md)
+- [Structs, Enums और Match](by-example-05-structs-and-enums.md)
+- [कलेक्शन](by-example-06-collections.md)
+- [एरर: Option और Result](by-example-07-errors.md)
+- [जेनरिक्स और कंपाइल-टाइम](by-example-08-generics-and-comptime.md)
+- [कॉनकरेंसी](by-example-09-concurrency.md)
+
 # अपेंडिक्स
 
 - [अपेंडिक्स A: कीवर्ड](appendix-a-keywords.md)

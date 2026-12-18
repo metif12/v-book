@@ -74,6 +74,18 @@
 - [الفصل 24: التحقق الشكلي و V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# الجزء الرابع: V بالأمثلة
+
+- [مرحباً، عالم!](by-example-01-hello-world.md)
+- [المتغيرات والأنواع](by-example-02-variables-and-types.md)
+- [التحكم في التدفق](by-example-03-flow-of-control.md)
+- [الدوال والإغلاقات](by-example-04-functions-and-closures.md)
+- [Structs وEnums والمطابقة](by-example-05-structs-and-enums.md)
+- [المجموعات](by-example-06-collections.md)
+- [الأخطاء: Option وResult](by-example-07-errors.md)
+- [التعميمات ووقت التصريف](by-example-08-generics-and-comptime.md)
+- [التزامن](by-example-09-concurrency.md)
+
 # الملاحق
 
 - [الملحق A: الكلمات المفتاحية](appendix-a-keywords.md)

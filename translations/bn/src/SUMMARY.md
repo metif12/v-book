@@ -74,6 +74,18 @@
 - [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# পর্ব IV: উদাহরণে V
+
+- [হ্যালো, ওয়ার্ল্ড!](by-example-01-hello-world.md)
+- [ভেরিয়েবল এবং টাইপ](by-example-02-variables-and-types.md)
+- [কন্ট্রোল ফ্লো](by-example-03-flow-of-control.md)
+- [ফাংশন এবং ক্লোজার](by-example-04-functions-and-closures.md)
+- [struct, enum এবং match](by-example-05-structs-and-enums.md)
+- [কালেকশন](by-example-06-collections.md)
+- [এরর: Option এবং Result](by-example-07-errors.md)
+- [জেনেরিক্স এবং কম্পটাইম](by-example-08-generics-and-comptime.md)
+- [কনকারেন্সি](by-example-09-concurrency.md)
+
 # অতিরিক্ত
 
 - [অতিরিক্ত A: কীওয়ার্ড](appendix-a-keywords.md)

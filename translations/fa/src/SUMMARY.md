@@ -74,6 +74,18 @@
 - [فصل ۲۴: تأیید رسمی و V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
 
+# بخش چهارم: V با مثال
+
+- [سلام، دنیا!](by-example-01-hello-world.md)
+- [متغیرها و انواع](by-example-02-variables-and-types.md)
+- [کنترل جریان](by-example-03-flow-of-control.md)
+- [توابع و کلوزرها](by-example-04-functions-and-closures.md)
+- [struct ها، enum ها و match](by-example-05-structs-and-enums.md)
+- [مجموعه‌ها](by-example-06-collections.md)
+- [خطاها: Option و Result](by-example-07-errors.md)
+- [ژنریک‌ها و comptime](by-example-08-generics-and-comptime.md)
+- [همزمانی](by-example-09-concurrency.md)
+
 # پیوست‌ها
 
 - [پیوست A: کلمات کلیدی](appendix-a-keywords.md)
