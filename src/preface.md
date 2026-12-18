@@ -2,8 +2,7 @@
 
 This book teaches the V programming language by building programs, one small
 idea at a time. It is written for people who learn by doing: every concept
-arrives with code you can run, and the code in this book is tested by the V
-compiler itself.
+arrives with code you can run.
 
 ## Who this book is for
 
@@ -19,7 +18,7 @@ No V knowledge is assumed. Experience with any other language - especially Go,
 C, Rust or Python - makes the early chapters quick, but the language rules are
 explained from the start.
 
-## How to read this book
+## How this book is organized
 
 The book has four parts:
 
@@ -30,11 +29,13 @@ The book has four parts:
 - **Part III: Intermediate V** - generics, testing, concurrency, web
   development, C interop, tooling, and complete projects.
 - **Appendices** - keyword, operator and syntax references, the standard
-  library map, exercises and translations.
+  library map, exercises, a history of V, and translations.
 
 Chapters build on each other, but each page stands alone when you need to look
 something up. The [V Roadmap](roadmap.md) turns the book into a path: it names
 the order to read things in and the projects to build along the way.
+
+## How to read a page
 
 A few conventions repeat across every chapter:
 
@@ -46,37 +47,30 @@ A few conventions repeat across every chapter:
 
 ## Code examples
 
-Every V code block in this book is compiled and run automatically in CI:
+- `v` blocks are complete V programs you can run.
+- `v ignore` blocks are pseudocode or incomplete examples - not meant to run.
+- `v no_run` blocks are complete but would block or need input, so they are
+  shown without being run.
+- `output` blocks show exactly what the block above prints.
 
-- `v` blocks are compiled and run.
-- `v ignore` blocks are not compiled (pseudocode or incomplete examples).
-- `v no_run` blocks are compiled but not run (examples that would block or
-  need input).
-- `output` blocks show exactly what the block above prints - and CI fails if
-  the program and the shown output ever disagree.
-
-Shell commands appear in `bash` blocks; they are for your terminal, not the
-tester. To run an example yourself, put it in a file and run it:
+Shell commands appear in `bash` blocks; they are for your terminal. To run an
+example yourself, put it in a file and run it:
 
 ```bash
 v run main.v
 ```
 
-## The website
+This book is written against **V 0.5.x** (0.5.3 during this revision), and
+features added in the 0.5 series are marked as such. V is still pre-1.0, so
+small details can change - when something looks different on your machine, the
+compiler is the source of truth.
 
-The book is also a website, generated from this same Markdown by a program
-written in V. The left sidebar is the table of contents, `Ctrl`/`Cmd`+`K` (or
-`/`) opens search, and the theme follows your system until you pick light or
-dark. The language menu keeps you on the same page when a translation exists,
-and the site works offline once you have opened it.
+## Using the website
 
-## Versions and accuracy
-
-This book is written against **V 0.5.x** (0.5.3 during this revision).
-Features added in the 0.5 series are marked as such. V is still pre-1.0, so
-small details can change: every claim here was checked against the compiler,
-and when something looks different on your machine, the compiler is the source
-of truth.
+The book is also a website. The left sidebar is the table of contents,
+`Ctrl`/`Cmd`+`K` (or `/`) opens search, and the theme follows your system until
+you pick light, sepia, dim or dark. The language menu keeps you on the same page
+when a translation exists, and the site works offline once you have opened it.
 
 ## Translations
 
@@ -85,7 +79,6 @@ This book is available in 16 languages besides English. See
 
 ## Contributing
 
-This book is a community project. The source, the issue tracker and the
-translation guide live in
-[the GitHub repository](https://github.com/metif12/v-book). Corrections,
-new exercises and translation help are all welcome.
+Corrections, new exercises and translation help are welcome. See
+[Appendix J](appendix-j-how-this-book-is-made.md) for how the book is built and
+where the source lives.
