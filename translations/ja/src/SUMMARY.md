@@ -84,3 +84,4 @@
 - [付録F：翻訳](appendix-f-translations.md)
 - [付録G：Vの作られ方](appendix-g-how-v-is-made.md)
 - [付録H：演習](appendix-h-exercises.md)
+- [付録I：Vの歴史](appendix-i-history.md)

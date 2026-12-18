@@ -84,3 +84,4 @@
 - [Lampiran F: Terjemahan](appendix-f-translations.md)
 - [Lampiran G: Cara V Dibuat](appendix-g-how-v-is-made.md)
 - [Lampiran H: Latihan](appendix-h-exercises.md)
+- [Lampiran I: Sejarah V](appendix-i-history.md)

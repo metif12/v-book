@@ -84,3 +84,4 @@
 - [Apéndice F: Traducciones](appendix-f-translations.md)
 - [Apéndice G: Cómo se Hace V](appendix-g-how-v-is-made.md)
 - [Apéndice H: Ejercicios](appendix-h-exercises.md)
+- [Apéndice I: Una historia de V](appendix-i-history.md)

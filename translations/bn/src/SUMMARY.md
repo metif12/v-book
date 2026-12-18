@@ -84,3 +84,4 @@
 - [অতিরিক্ত F: অনুবাদ](appendix-f-translations.md)
 - [অতিরিক্ত G: V কীভাবে তৈরি](appendix-g-how-v-is-made.md)
 - [Appendix H: Exercises](appendix-h-exercises.md)
+- [পরিশিষ্ট I: V-এর ইতিহাস](appendix-i-history.md)

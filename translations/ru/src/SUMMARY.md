@@ -84,3 +84,4 @@
 - [Приложение F: Переводы](appendix-f-translations.md)
 - [Приложение G: Как устроен V](appendix-g-how-v-is-made.md)
 - [Приложение H: Упражнения](appendix-h-exercises.md)
+- [Приложение I: История V](appendix-i-history.md)

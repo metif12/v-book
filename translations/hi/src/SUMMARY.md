@@ -84,3 +84,4 @@
 - [अपेंडिक्स F: अनुवाद](appendix-f-translations.md)
 - [अपेंडिक्स G: V कैसे बनाया गया](appendix-g-how-v-is-made.md)
 - [Appendix H: Exercises](appendix-h-exercises.md)
+- [अपेंडिक्स I: V का इतिहास](appendix-i-history.md)

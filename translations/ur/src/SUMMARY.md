@@ -84,3 +84,4 @@
 - [ضمیمہ F: ترجمے](appendix-f-translations.md)
 - [ضمیمہ G: V کیسے بنایا گیا](appendix-g-how-v-is-made.md)
 - [ضمیمہ H: مشقیں](appendix-h-exercises.md)
+- [ضمیمہ I: V کی تاریخ](appendix-i-history.md)

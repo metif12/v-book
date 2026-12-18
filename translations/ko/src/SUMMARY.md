@@ -84,3 +84,4 @@
 - [부록 F: 번역](appendix-f-translations.md)
 - [부록 G: V는 어떻게 만들어지는가](appendix-g-how-v-is-made.md)
 - [부록 H: 연습 문제](appendix-h-exercises.md)
+- [부록 I: V의 역사](appendix-i-history.md)

@@ -84,3 +84,4 @@
 - [الملحق F: الترجمات](appendix-f-translations.md)
 - [الملحق G: كيف يُصنع V](appendix-g-how-v-is-made.md)
 - [الملحق H: التمارين](appendix-h-exercises.md)
+- [الملحق I: تاريخ V](appendix-i-history.md)
