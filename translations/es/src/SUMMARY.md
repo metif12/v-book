@@ -85,3 +85,4 @@
 - [Apéndice G: Cómo se Hace V](appendix-g-how-v-is-made.md)
 - [Apéndice H: Ejercicios](appendix-h-exercises.md)
 - [Apéndice I: Una historia de V](appendix-i-history.md)
+- [Apéndice J: Cómo se Hace Este Libro](appendix-j-how-this-book-is-made.md)

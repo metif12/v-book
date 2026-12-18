@@ -85,3 +85,4 @@
 - [پیوست G: V چگونه ساخته شده است](appendix-g-how-v-is-made.md)
 - [پیوست H: تمرین‌ها](appendix-h-exercises.md)
 - [پیوست I: تاریخچه V](appendix-i-history.md)
+- [پیوست J: این کتاب چگونه ساخته شده است](appendix-j-how-this-book-is-made.md)

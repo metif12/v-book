@@ -85,3 +85,4 @@
 - [ضمیمہ G: V کیسے بنایا گیا](appendix-g-how-v-is-made.md)
 - [ضمیمہ H: مشقیں](appendix-h-exercises.md)
 - [ضمیمہ I: V کی تاریخ](appendix-i-history.md)
+- [ضمیمہ J: یہ کتاب کیسے بنی](appendix-j-how-this-book-is-made.md)

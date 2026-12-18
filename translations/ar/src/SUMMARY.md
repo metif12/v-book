@@ -85,3 +85,4 @@
 - [الملحق G: كيف يُصنع V](appendix-g-how-v-is-made.md)
 - [الملحق H: التمارين](appendix-h-exercises.md)
 - [الملحق I: تاريخ V](appendix-i-history.md)
+- [الملحق J: كيف يُصنع هذا الكتاب](appendix-j-how-this-book-is-made.md)

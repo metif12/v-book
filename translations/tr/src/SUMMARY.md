@@ -85,3 +85,4 @@
 - [Ek G: V Nasıl Yapılır](appendix-g-how-v-is-made.md)
 - [Ek H: Alıştırmalar](appendix-h-exercises.md)
 - [Ek I: V'nin Tarihi](appendix-i-history.md)
+- [Ek J: Bu Kitap Nasıl Yapılıyor](appendix-j-how-this-book-is-made.md)

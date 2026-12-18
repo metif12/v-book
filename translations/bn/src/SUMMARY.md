@@ -85,3 +85,4 @@
 - [অতিরিক্ত G: V কীভাবে তৈরি](appendix-g-how-v-is-made.md)
 - [Appendix H: Exercises](appendix-h-exercises.md)
 - [পরিশিষ্ট I: V-এর ইতিহাস](appendix-i-history.md)
+- [পরিশিষ্ট J: এই বই কীভাবে তৈরি](appendix-j-how-this-book-is-made.md)

@@ -85,3 +85,4 @@
 - [Приложение G: Как устроен V](appendix-g-how-v-is-made.md)
 - [Приложение H: Упражнения](appendix-h-exercises.md)
 - [Приложение I: История V](appendix-i-history.md)
+- [Приложение J: Как создаётся эта книга](appendix-j-how-this-book-is-made.md)
