@@ -180,10 +180,9 @@
 }
 
 /* White text on a light accent is not readable in the two dark themes, so
-   accent surfaces switch to the bar's ink instead. */
-:root[data-theme="dark"] .search-toggle,
-:root[data-theme="dim"] .search-toggle { color: #0b1230; }
-
+   accent surfaces switch to the bar's ink instead. The search pill is not an
+   accent surface: its background is the dark bar itself, so it keeps the bar's
+   muted ink in every theme. */
 :root[data-theme="dark"] .roadmap-stage-name,
 :root[data-theme="dim"] .roadmap-stage-name { fill: #0b1230; }
 
