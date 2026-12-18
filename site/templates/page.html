@@ -43,10 +43,6 @@
 <span class="brand-sub">@page.site_tagline</span>
 </span>
 </a>
-<a class="continue-link" id="continue-link" href="#" hidden>
-<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-<span class="continue-label" id="continue-label"></span>
-</a>
 <button class="bar-button install-toggle" id="install-toggle" type="button" data-install aria-label="@page.ui_install" hidden>
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
 </button>
@@ -150,6 +146,11 @@
 </div>
 <div class="roadmap-drawer-body" id="roadmap-drawer-body"></div>
 </aside>
+<div class="update-toast continue-toast" id="continue-toast" role="status" aria-live="polite" hidden>
+<span class="update-text" id="continue-toast-text"></span>
+<a class="update-button" id="continue-toast-link" href="#">@page.ui_continue</a>
+<button class="update-dismiss" id="continue-toast-dismiss" type="button" aria-label="@page.search_close">×</button>
+</div>
 <div class="update-toast" id="update-toast" role="status" aria-live="polite" hidden>
 <span class="update-text">@page.ui_update</span>
 <button class="update-button" id="update-reload" type="button">@page.ui_update_action</button>

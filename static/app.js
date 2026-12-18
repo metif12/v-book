@@ -690,19 +690,20 @@
 	}
 
 	function updateContinueLink(progress) {
-		var link = doc.getElementById('continue-link');
-		if (!link) return;
+		var toast = doc.getElementById('continue-toast');
+		if (!toast) return;
 		var last = progress && progress.last;
 		if (!last || !last.url || last.url === window.location.pathname) {
-			link.hidden = true;
+			show(toast, false);
 			return;
 		}
-		var label = doc.getElementById('continue-label');
-		if (label) {
-			label.textContent = shortTitle(last.title) + (last.percent > 0 ? ' · ' + last.percent + '%' : '');
+		var text = doc.getElementById('continue-toast-text');
+		if (text) {
+			text.textContent = shortTitle(last.title) + (last.percent > 0 ? ' · ' + last.percent + '%' : '');
 		}
-		link.href = last.url;
-		link.hidden = false;
+		var link = doc.getElementById('continue-toast-link');
+		if (link) link.href = last.url;
+		show(toast, true);
 	}
 
 	// Clicking either continue control arms a one-shot resume: the target page
@@ -713,8 +714,14 @@
 		try { window.sessionStorage.setItem(RESUME_KEY, last.url); } catch (e) { /* ignore */ }
 	}
 
-	var continueLink = doc.getElementById('continue-link');
+	var continueLink = doc.getElementById('continue-toast-link');
 	if (continueLink) continueLink.addEventListener('click', armResume);
+	var continueDismiss = doc.getElementById('continue-toast-dismiss');
+	if (continueDismiss) {
+		continueDismiss.addEventListener('click', function () {
+			show(doc.getElementById('continue-toast'), false);
+		});
+	}
 
 	if (doc.getElementById('prose')) {
 		window.addEventListener('scroll', function () {

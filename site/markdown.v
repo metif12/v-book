@@ -260,13 +260,13 @@ fn render_code_block(lang string, lines []string) string {
 			// The output of the block above it, printed in the book rather than
 			// left to the reader to run and hope. tools/code_check.vsh checks
 			// that it is still what V really prints.
-			sb.write_string('<pre class="output"><code>${escape_html(body)}</code></pre>\n')
+			sb.write_string('<pre class="output">${escape_html(body)}</pre>\n')
 		}
 		'bash', 'sh', 'powershell' {
-			sb.write_string('<pre class="shell"><code>${escape_html(body)}</code></pre>\n')
+			sb.write_string('<pre class="shell">${escape_html(body)}</pre>\n')
 		}
 		else {
-			sb.write_string('<pre><code>${escape_html(body)}</code></pre>\n')
+			sb.write_string('<pre>${escape_html(body)}</pre>\n')
 		}
 	}
 	sb.write_string('</div>\n')

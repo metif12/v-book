@@ -302,7 +302,6 @@ img { max-width: 100%; }
   .brand { order: 0; }
   .toc-button { order: -1; }
   .search-toggle { order: 1; }
-  .continue-link { order: 2; }
   #roadmap-toggle { order: 3; }
   .lang-wrap { order: 4; }
   .theme-wrap { order: 5; }
@@ -489,24 +488,8 @@ img { max-width: 100%; }
 }
 .search-empty { padding: 18px 12px; text-align: center; color: var(--text-muted); font-size: 13px; }
 
-/* The continue chip in the bar: the page the reader stopped on. */
-.continue-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 210px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--bar-border);
-  border-radius: 999px;
-  color: var(--bar-fg);
-  font-size: 12px;
-  white-space: nowrap;
-}
-.continue-link:hover { background: var(--bar-hover); text-decoration: none; }
-.continue-link[hidden] { display: none; }
-.continue-link svg { flex: 0 0 auto; }
-.continue-label { overflow: hidden; text-overflow: ellipsis; }
+/* The continue offer reuses the update toast's shell, above it. */
+.update-toast.continue-toast { bottom: 74px; }
 
 /* The update offer: shown while a new service worker waits to take over. */
 .update-toast {
@@ -1649,14 +1632,6 @@ mark {
   color: var(--text);
 }
 
-.code-block[data-lang="output"] pre.output code {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  font-size: inherit;
-}
-
 /* Narrow screens ------------------------------------------------------ */
 
 @media (max-width: 1180px) {
@@ -1700,26 +1675,14 @@ mark {
   .brand-text { display: flex; }
   .pager { flex-direction: column; }
   .counter { display: none; }
-  .continue-label { display: none; }
 
-  /* The install offer stays in the top bar on a phone, at its far end,
-     with the continue chip beside it. */
+  /* The install offer stays in the top bar on a phone, at its far end. */
   .install-toggle { margin-inline-start: auto; }
-  .continue-link {
-    width: 36px;
-    height: 36px;
-    margin-inline-start: auto;
-    padding: 0;
-    justify-content: center;
-    border: 0;
-    border-radius: 9px;
-    color: var(--bar-muted);
-  }
-  .continue-link:hover { color: var(--bar-fg); background: var(--bar-hover); }
-  .continue-link svg { width: 18px; height: 18px; }
-  /* Two auto margins would split the free space and strand the chip in the
-     middle, so the pair keeps one. When the chip is hidden, install owns it. */
-  .top-bar:has(.continue-link:not([hidden])) .install-toggle { margin-inline-start: 0; }
+
+  /* The toasts sit above the bottom bar, and the continue offer above the
+     update one. */
+  .update-toast { bottom: calc(var(--bottom-h) + 14px); }
+  .update-toast.continue-toast { bottom: calc(var(--bottom-h) + 72px); }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }
