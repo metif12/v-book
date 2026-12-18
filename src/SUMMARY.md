@@ -1,6 +1,10 @@
 # Summary
 
+[Preface](preface.md)
+
 [Introduction](ch00-introduction.md)
+
+[V's Philosophy and Goals](v-philosophy.md)
 
 [The V Roadmap](roadmap.md)
 

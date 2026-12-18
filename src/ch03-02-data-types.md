@@ -27,6 +27,10 @@ and which mistakes are caught at compile time instead of in production.
 
 Older V code uses `byte`; it has been removed. Write `u8`.
 
+`isize` and `usize` are the old names for `int` and `uint`; current V
+deprecates them. Remember that `int` is the target's pointer width - use
+`i64`/`i32` (or `u64`/`u32`) when the size must not depend on the target.
+
 ## Integers
 
 ```v

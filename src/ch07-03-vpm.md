@@ -75,6 +75,21 @@ With packages listed there, `v install` with no arguments installs all of them:
 v install
 ```
 
+A dependency string can be a version or a range, and the manifest can say more
+than what to install:
+
+```v ignore
+Module {
+    dependencies: ['vsl@^0.1.47', 'nedpals.args@>=0.4.0 <0.6.0']
+    dev_dependencies: ['markdown'] // needed by this project, not by its users
+    min_v: '0.5.3'                 // refuse to resolve on an older V
+}
+```
+
+VPM picks a tagged release that satisfies every requirement, and backtracks to
+older releases when they conflict. `dependency_overrides` in the root manifest
+can force one package's version across the whole graph.
+
 Resolved commits are recorded in `v.mod.lock`, next to `v.mod`. Commit the lock
 file when you want every checkout of the project to build with the same
 dependency versions.
@@ -93,6 +108,13 @@ v install --local PACKAGE
 That keeps a project self-contained and makes the dependency part of the
 checkout. `--locked` refuses to resolve a dependency differently from
 `v.mod.lock`, which is what CI usually wants.
+
+Ranged projects have more precise updates: `v update -p PACKAGE --precise REF`
+selects one exact ref while checking every constraint, and `v update --latest`
+widens direct requirements to caret ranges for the newest resolvable stable
+release. `v install --frozen` uses the lock file without writing it. To see
+*why* a version was chosen, `v why PACKAGE` shows each parent's constraint and
+`v mod graph` prints the dependency edges with their versions.
 
 ### Linking a module you are developing
 

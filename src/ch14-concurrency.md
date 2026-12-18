@@ -280,7 +280,6 @@ fn main() {
 
 `sync.Once` is the third everyday primitive: it runs a function exactly once,
 even when several goroutines call it:
-
 ```v
 import sync
 
@@ -297,6 +296,31 @@ fn main() {
 ```output
 runs once
 ```
+
+`sync.arc` is the shared-ownership primitive: an `Arc[T]` keeps one heap
+value alive while several owners hold clones of it, and frees it when the last
+one is dropped. The count is updated atomically, so clones can cross goroutine
+boundaries:
+
+```v ignore
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn main() {
+	shared := arc.new(Config{ name: 'server' })
+	copy := shared.clone()
+	println(copy.get().name)       // both handles see the same value
+	println(shared.strong_count()) // 2
+}
+```
+
+It requires ownership mode (`v -ownership run main.v`): with ownership tracked,
+the compiler knows when each handle leaves scope and drops it. A `Weak[T]`
+(`shared.downgrade()`, then `weak.upgrade()`) can observe the allocation without
+keeping it alive. Chapter 18 covers ownership mode itself.
 
 ### Shared variables
 

@@ -14,6 +14,10 @@ A compiler turns text into another program. V does it in stages, each a director
 | Transform | `transform/`, `markused/` | Rewrite and prune the tree |
 | Generate | `gen/` | Emit the target language |
 
+The compiler that runs this pipeline is **V3**, which has been the default since
+V 0.5.3. The older compatibility compiler and its `-new-compiler` flag were
+removed in that release.
+
 The output goes to one of the backends in `gen/`:
 
 - `gen/c/` - the main C backend: V source becomes C, then a C compiler builds the binary.
@@ -46,7 +50,7 @@ The same command pointed at the compiler's own source produces the compiler's C 
 |---|---|
 | `cmd/v/` | The `v` front end: argument parsing and dispatch |
 | `cmd/tools/` | The tools behind subcommands: `vpm`, `vcreate` (`v new`/`v init`), `vdoc`, and more |
-| `cmd/v3/` | The next-generation compiler codebase under development |
+| `vlib/v/driver/` | The compiler driver: runs the pipeline and the backends |
 
 The tools are ordinary V programs: `v install` runs the `vpm` tool, exactly like the book's own `tools/` scripts.
 

@@ -39,6 +39,10 @@ build-c` lists the rest - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
 `wasm32` and more - but support for them changes over time, so the help
 output of your own `v` is the authority.
 
+V's own releases include native Windows ARM64 binaries, so the compiler runs
+natively on that platform too. Cross-compiling *to* an architecture is still
+subject to the host toolchain rules below.
+
 What actually happens depends on the host. A program that only uses pure V
 needs no target libraries to *generate* code, but the final link still runs a
 C compiler for the target. On a Windows host with the default compiler, a

@@ -20,10 +20,11 @@ A comprehensive book for the [V programming language](https://vlang.io), inspire
 | CI pipeline | Complete |
 | Code tester | Complete |
 | Book structure validator | Complete |
-| Chapters 0-22 | Written |
+| Chapters 0-25 | Written |
+| Front matter | Preface and V's philosophy |
 | Appendices A-H | Written |
 | Code examples | 171/171 passing |
-| Translations (15 languages) | Complete |
+| Translations (16 languages) | Complete |
 
 ## The Site
 

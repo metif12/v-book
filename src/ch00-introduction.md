@@ -11,34 +11,17 @@ V is a small statically typed language that compiles to native binaries through 
 - **Safe** - no null by default (`?T` and `!T` instead), immutable variables by default, bounds-checked arrays.
 - **Maintainable** - a small language with a rich standard library.
 
-## Who this book is for
+## Where to start
 
-Both kinds of readers:
+The [Preface](preface.md) explains who the book is for, the reading paths and
+the code example conventions. In short: read the chapters in order, run the
+examples, and treat every page as a reference you can come back to.
 
-- **New to programming or to V** - read the chapters in order and stop before the *Going deeper* sections.
-- **Experienced programmer** - every page is also a reference: skip to the tables, the *Going deeper* sections and the appendices.
+## V's philosophy in one page
 
-No V knowledge is assumed. Experience with any other language makes the early chapters quick.
-
-## How to use this book
-
-The book is organized into parts:
-
-- **Part I: Getting Started** - install V, write your first program, understand project structure.
-- **Part II: Common Programming Concepts** - variables, types, functions, control flow, memory, structs, enums, modules, collections, error handling.
-- **Part III: Intermediate V** - generics, testing, concurrency, web development, C interop, advanced features, tooling, and complete projects.
-- **Appendices** - keyword, operator and syntax references, the standard library map, exercises and translations.
-
-Each chapter builds on the previous ones, but each page also stands alone when you need to look something up.
-
-## Code examples
-
-Every V code block in this book is compiled and run automatically in CI:
-
-- `v` blocks are compiled and run.
-- `v ignore` blocks are not compiled (pseudocode or incomplete examples).
-- `v no_run` blocks are compiled but not run (examples that would block or need input).
-- `output` blocks show exactly what the block above prints - and CI fails if the program and the shown output ever disagree.
+V's design follows four words - simple, fast, safe, maintainable. The page on
+[V's Philosophy and Goals](v-philosophy.md) unpacks them and explains the
+trade-offs behind the language rules you are about to learn.
 
 ## Versions and accuracy
 
