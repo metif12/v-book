@@ -345,6 +345,26 @@ img { max-width: 100%; }
 }
 .search-toggle .search-kbd { flex: 0 0 auto; }
 
+/* Below the wide layout the labelled search pill no longer fits: it becomes
+   one more icon button, in the group on the right, with no text or key hint. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .search-toggle {
+    order: 2;
+    width: 36px;
+    height: 36px;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+  .search-toggle:hover { background: var(--bar-hover); color: var(--bar-fg); }
+  .search-toggle svg { width: 22px; height: 22px; }
+  .search-toggle-label,
+  .search-toggle .search-kbd { display: none; }
+}
+
 /* The card the palette draws: the field on top, the results under it. */
 .search-row {
   pointer-events: auto;
