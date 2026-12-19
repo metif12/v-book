@@ -508,9 +508,6 @@ img { max-width: 100%; }
 }
 .search-empty { padding: 18px 12px; text-align: center; color: var(--text-muted); font-size: 13px; }
 
-/* The continue offer reuses the update toast's shell, above it. */
-.update-toast.continue-toast { bottom: 74px; }
-
 /* The update offer: shown while a new service worker waits to take over. */
 .update-toast {
   position: fixed;
@@ -1163,10 +1160,22 @@ mark {
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 1.6;
+  /* The plate is dark in every theme, so plain pre blocks (shell, console)
+     take the light on-dark text too, not the page's text colour. */
+  color: var(--code-fg);
   /* Code and the output it prints are read left to right in every language,
      including the right-to-left ones. */
   direction: ltr;
   text-align: left;
+}
+
+/* Plain fences (bash, text, console) are not CodeMirror: they need the
+   padding and the horizontal scroll the editor gets from its own styles. */
+.code-block > pre {
+  padding: 12px 16px;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  tab-size: 4;
 }
 
 .code-fallback {
@@ -1198,7 +1207,7 @@ mark {
   background: var(--code-bg) !important;
   border-right: 1px solid var(--code-border) !important;
 }
-.CodeMirror-linenumber { color: #4b5a80 !important; }
+.CodeMirror-linenumber { color: var(--code-comment) !important; }
 .CodeMirror-cursor { border-left: 1px solid var(--code-fg) !important; }
 .CodeMirror-selected { background: rgba(124, 155, 255, .25) !important; }
 
@@ -1306,17 +1315,32 @@ mark {
 }
 .roadmap-step-link:hover { background: var(--surface-2); color: var(--accent); text-decoration: none; }
 
-/* The dot sits on the spine, which runs 44px to the inline-start of it. */
-.roadmap-step-dot {
+/* The dot sits on the spine, and is the switch that marks the page read. */
+.roadmap-step-mark {
   position: absolute;
-  inset-inline-start: -33px;
-  top: 9px;
+  inset-inline-start: -39px;
+  top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.roadmap-step-mark.is-static { cursor: default; }
+.roadmap-step-dot {
   width: 9px;
   height: 9px;
   border: 2px solid var(--border-strong);
   border-radius: 50%;
   background: var(--page-bg);
+  transition: background .12s ease, border-color .12s ease, transform .12s ease;
 }
+.roadmap-step-mark:hover .roadmap-step-dot { transform: scale(1.35); border-color: var(--accent); }
 
 .roadmap-step.is-read .roadmap-step-dot { border-color: var(--accent); background: var(--accent); }
 .roadmap-step.is-progress .roadmap-step-dot { border-color: var(--mark); background: var(--mark); }
@@ -1699,10 +1723,8 @@ mark {
   /* The install offer stays in the top bar on a phone, at its far end. */
   .install-toggle { margin-inline-start: auto; }
 
-  /* The toasts sit above the bottom bar, and the continue offer above the
-     update one. */
+  /* The update toast sits above the bottom bar. */
   .update-toast { bottom: calc(var(--bottom-h) + 14px); }
-  .update-toast.continue-toast { bottom: calc(var(--bottom-h) + 72px); }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }

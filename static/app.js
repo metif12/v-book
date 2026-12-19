@@ -686,41 +686,16 @@
 			progress.last = { url: url, title: title, percent: entry.percent, at: entry.at };
 		}
 		saveProgress(progress);
-		updateContinueLink(progress);
+		// Reaching the end is what makes a page read; opening it is not enough.
+		if (entry.percent >= 95) markRead(url);
 	}
 
-	function updateContinueLink(progress) {
-		var toast = doc.getElementById('continue-toast');
-		if (!toast) return;
-		var last = progress && progress.last;
-		if (!last || !last.url || last.url === window.location.pathname) {
-			show(toast, false);
-			return;
-		}
-		var text = doc.getElementById('continue-toast-text');
-		if (text) {
-			text.textContent = shortTitle(last.title) + (last.percent > 0 ? ' · ' + last.percent + '%' : '');
-		}
-		var link = doc.getElementById('continue-toast-link');
-		if (link) link.href = last.url;
-		show(toast, true);
-	}
-
-	// Clicking either continue control arms a one-shot resume: the target page
+	// Clicking the roadmap's continue arms a one-shot resume: the target page
 	// reads the flag and scrolls back to the saved spot.
 	function armResume() {
 		var last = loadProgress().last;
 		if (!last) return;
 		try { window.sessionStorage.setItem(RESUME_KEY, last.url); } catch (e) { /* ignore */ }
-	}
-
-	var continueLink = doc.getElementById('continue-toast-link');
-	if (continueLink) continueLink.addEventListener('click', armResume);
-	var continueDismiss = doc.getElementById('continue-toast-dismiss');
-	if (continueDismiss) {
-		continueDismiss.addEventListener('click', function () {
-			show(doc.getElementById('continue-toast'), false);
-		});
 	}
 
 	if (doc.getElementById('prose')) {
@@ -745,7 +720,6 @@
 				});
 			}
 		}
-		updateContinueLink(loadProgress());
 	}
 
 	/* The roadmap ------------------------------------------------------- */
@@ -774,6 +748,25 @@
 		try {
 			window.localStorage.setItem(READ_KEY, JSON.stringify(pages));
 		} catch (e) { /* storage blocked, the map just stays empty */ }
+	}
+
+	// toggleRead is the manual switch on a roadmap step. Unmarking also drops
+	// the saved position, or the next scroll would mark the page read again.
+	function toggleRead(path) {
+		var pages = readPages();
+		var at = pages.indexOf(path);
+		if (at === -1) {
+			pages.push(path);
+		} else {
+			pages.splice(at, 1);
+			var progress = loadProgress();
+			if (progress.pages[path]) delete progress.pages[path];
+			if (progress.last && progress.last.url === path) progress.last.percent = 0;
+			saveProgress(progress);
+		}
+		try {
+			window.localStorage.setItem(READ_KEY, JSON.stringify(pages));
+		} catch (e) { /* ignore */ }
 	}
 
 	// The tracks the reader added to their own roadmap.
@@ -833,17 +826,41 @@
 			total++;
 			var savedPage = savedProgress.pages[rel];
 			var current = window.location.pathname === rel;
-			var opened = pages.indexOf(rel) !== -1 || current;
-			node.classList.toggle('is-read', opened);
+			var read = pages.indexOf(rel) !== -1;
+			node.classList.toggle('is-read', read);
 			node.classList.toggle('is-current', current);
 			node.classList.toggle('is-progress', !!(savedPage && savedPage.percent > 2 && savedPage.percent < 95));
-			if (opened) done++;
-			percentSum += current ? 100 : (savedPage ? savedPage.percent : 0);
+			if (read) done++;
+			percentSum += savedPage ? savedPage.percent : 0;
+		}
+		// The dot on each step is the manual switch: pressed means read, and
+		// pressing it again forgets the page.
+		var marks = roadmap.querySelectorAll('.roadmap-step-mark');
+		for (var k = 0; k < marks.length; k++) {
+			var mark = marks[k];
+			var markLink = mark.parentNode.querySelector('.roadmap-step-link[href]');
+			if (!markLink) continue;
+			var markRel = relFromAbs(markLink.getAttribute('href'));
+			var markRead = pages.indexOf(markRel) !== -1;
+			mark.setAttribute('aria-pressed', String(markRead));
+			mark.setAttribute('aria-label', markRead ? uiText('mark_unread', 'Mark unread') : uiText('mark_read', 'Mark read'));
+			mark.title = mark.getAttribute('aria-label');
+			if (!mark.getAttribute('data-bound')) {
+				mark.setAttribute('data-bound', '1');
+				mark.addEventListener('click', function () {
+					var link = this.parentNode.querySelector('.roadmap-step-link[href]');
+					if (link) toggleRead(relFromAbs(link.getAttribute('href')));
+					initRoadmap(scope);
+				});
+			}
 		}
 		var overall = total > 0 ? Math.round(percentSum / total) : 0;
 		if (progress) {
 			progress.hidden = false;
-			progress.textContent = done + ' of ' + total + ' opened' + (overall > 0 ? ' · ' + overall + '% read' : '');
+			var readText = uiText('read_progress', '{done} of {total} read')
+				.replace('{done}', done)
+				.replace('{total}', total);
+			progress.textContent = readText + (overall > 0 ? ' · ' + overall + '%' : '');
 		}
 		// The branch cards use the same history: a dot per chapter, a percent
 		// per track, and a Continue that points at the first unfinished step.
@@ -861,7 +878,7 @@
 				var lentry = savedProgress.pages[lrel];
 				var lcurrent = window.location.pathname === lrel;
 				var lpct = lcurrent ? 100 : (lentry ? lentry.percent : 0);
-				step.classList.toggle('is-read', lcurrent || pages.indexOf(lrel) !== -1 || lpct >= 95);
+				step.classList.toggle('is-read', pages.indexOf(lrel) !== -1);
 				step.classList.toggle('is-progress', !!(lentry && lentry.percent > 2 && lentry.percent < 95));
 				cardSum += lpct;
 				if (lpct < 95 && !next) next = links[l];
@@ -956,7 +973,6 @@
 						window.localStorage.removeItem(TRACK_KEY);
 					} catch (e) { /* ignore */ }
 					initRoadmap(scope);
-					updateContinueLink({ last: null, pages: {} });
 				});
 			}
 		}
@@ -964,9 +980,9 @@
 
 	initRoadmap(doc);
 
-	// Every page the reader opens is remembered, so the roadmap knows where
-	// they have been even when they never visit the map itself.
-	markRead(window.location.pathname);
+	// A page shorter than the screen is already at its end; a longer one is
+	// marked read when the reader scrolls to it.
+	if (doc.getElementById('prose') && pagePercent() >= 95) markRead(window.location.pathname);
 
 	/* The roadmap drawer ----------------------------------------------- */
 
@@ -1036,17 +1052,22 @@
 			for (var l = 0; l < links.length; l++) {
 				var step = doc.createElement('li');
 				step.className = 'roadmap-step';
-				var link = doc.createElement('a');
-				link.className = 'roadmap-step-link';
-				link.href = links[l].getAttribute('href');
+				var mark = doc.createElement('button');
+				mark.className = 'roadmap-step-mark';
+				mark.type = 'button';
+				mark.setAttribute('aria-pressed', 'false');
 				var dot = doc.createElement('span');
 				dot.className = 'roadmap-step-dot';
 				dot.setAttribute('aria-hidden', 'true');
+				mark.appendChild(dot);
+				var link = doc.createElement('a');
+				link.className = 'roadmap-step-link';
+				link.href = links[l].getAttribute('href');
 				var label = doc.createElement('span');
 				label.className = 'roadmap-step-label';
 				label.textContent = links[l].textContent;
-				link.appendChild(dot);
 				link.appendChild(label);
+				step.appendChild(mark);
 				step.appendChild(link);
 				steps.appendChild(step);
 			}

@@ -254,6 +254,9 @@ mut:
 	built             string
 	install_app       string
 	search_hint       string
+	mark_read         string
+	mark_unread       string
+	read_progress     string
 }
 
 // ui_en is the English chrome copy, and the fallback for every other language.
@@ -293,6 +296,9 @@ fn ui_en() Ui {
 		built:             'Built'
 		install_app:       'Install app'
 		search_hint:       '↑↓ move · Enter open · Esc close'
+		mark_read:         'Mark read'
+		mark_unread:       'Mark unread'
+		read_progress:     '{done} of {total} read'
 	}
 }
 
@@ -349,6 +355,9 @@ fn ui_for(locale Locale) Ui {
 			'built' { ui.built = value }
 			'install_app' { ui.install_app = value }
 			'search_hint' { ui.search_hint = value }
+			'mark_read' { ui.mark_read = value }
+			'mark_unread' { ui.mark_unread = value }
+			'read_progress' { ui.read_progress = value }
 			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
@@ -476,6 +485,9 @@ fn ui_script(ui Ui) veb.RawHtml {
 		'start_over':        ui.start_over
 		'your_roadmap':      ui.your_roadmap
 		'path_as_text':      ui.path_as_text
+		'mark_read':         ui.mark_read
+		'mark_unread':       ui.mark_unread
+		'read_progress':     ui.read_progress
 	}
 	body := json2.encode(labels, escape_unicode: false).replace('</', '<\\/')
 	return veb.RawHtml('window.VBOOK_UI = ' + body + ';')

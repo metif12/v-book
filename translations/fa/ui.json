@@ -32,5 +32,8 @@
   "last_edited": "آخرین ویرایش",
   "built": "ساخته‌شده",
   "install_app": "نصب برنامه",
-  "search_hint": "↑↓ حرکت · Enter باز کردن · Esc بستن"
+  "search_hint": "↑↓ حرکت · Enter باز کردن · Esc بستن",
+  "mark_read": "علامت‌گذاری به‌عنوان خوانده‌شده",
+  "mark_unread": "علامت‌گذاری به‌عنوان خوانده‌نشده",
+  "read_progress": "{done} از {total} خوانده‌شده"
 }

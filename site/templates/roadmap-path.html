@@ -12,9 +12,11 @@
 @for node in stage.nodes
 <li class="roadmap-step">
 @if node.target != ''
-<a class="roadmap-step-link" href="@node.target"><span class="roadmap-step-dot" aria-hidden="true"></span><span class="roadmap-step-label">@node.label</span></a>
+<button class="roadmap-step-mark" type="button" aria-pressed="false" aria-label="Mark read"><span class="roadmap-step-dot" aria-hidden="true"></span></button>
+<a class="roadmap-step-link" href="@node.target"><span class="roadmap-step-label">@node.label</span></a>
 @else
-<span class="roadmap-step-link"><span class="roadmap-step-dot" aria-hidden="true"></span><span class="roadmap-step-label">@node.label</span></span>
+<span class="roadmap-step-mark is-static" aria-hidden="true"><span class="roadmap-step-dot"></span></span>
+<span class="roadmap-step-link"><span class="roadmap-step-label">@node.label</span></span>
 @end
 </li>
 @end
