@@ -27,7 +27,7 @@ V is a great language.
 
 ## Interpolasi string
 
-`${...}` di dalam string berkutip tunggal mengevaluasi ekspresi dan mengonversi
+`${expr}` di dalam string berkutip tunggal mengevaluasi ekspresi dan mengonversi
 hasilnya menjadi teks:
 
 ```v

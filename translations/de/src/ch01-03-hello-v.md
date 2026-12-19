@@ -27,7 +27,7 @@ V is a great language.
 
 ## String-Interpolation
 
-`${...}` innerhalb eines Strings in einfachen Anführungszeichen wertet den Ausdruck aus und wandelt sein Ergebnis in Text um:
+`${expr}` innerhalb eines Strings in einfachen Anführungszeichen wertet den Ausdruck aus und wandelt sein Ergebnis in Text um:
 
 ```v
 fn main() {

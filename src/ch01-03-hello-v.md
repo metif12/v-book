@@ -27,7 +27,7 @@ V is a great language.
 
 ## String interpolation
 
-`${...}` inside a single-quoted string evaluates the expression and converts
+`${expr}` inside a single-quoted string evaluates the expression and converts
 its result to text:
 
 ```v

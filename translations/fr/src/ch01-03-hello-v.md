@@ -27,7 +27,7 @@ V is a great language.
 
 ## Interpolation de chaînes
 
-`${...}` à l'intérieur d'une chaîne entre guillemets simples évalue l'expression et convertit son résultat en texte :
+`${expr}` à l'intérieur d'une chaîne entre guillemets simples évalue l'expression et convertit son résultat en texte :
 
 ```v
 fn main() {

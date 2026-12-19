@@ -27,7 +27,7 @@ V is a great language.
 
 ## Interpolación de strings
 
-`${...}` dentro de un string entre comillas simples evalúa la expresión y convierte su resultado a texto:
+`${expr}` dentro de un string entre comillas simples evalúa la expresión y convierte su resultado a texto:
 
 ```v
 fn main() {

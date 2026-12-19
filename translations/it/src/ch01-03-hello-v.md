@@ -27,7 +27,7 @@ V is a great language.
 
 ## Interpolazione delle stringhe
 
-`${...}` dentro una stringa con apici singoli valuta l'espressione e converte
+`${expr}` dentro una stringa con apici singoli valuta l'espressione e converte
 il suo risultato in testo:
 
 ```v

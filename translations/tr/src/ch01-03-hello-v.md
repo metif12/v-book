@@ -27,7 +27,7 @@ V is a great language.
 
 ## String enterpolasyonu
 
-Tek tırnaklı bir string içindeki `${...}` ifadeyi değerlendirir ve
+Tek tırnaklı bir string içindeki `${expr}` ifadeyi değerlendirir ve
 sonucunu metne dönüştürür:
 
 ```v

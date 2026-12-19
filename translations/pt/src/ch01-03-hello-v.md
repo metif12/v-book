@@ -27,7 +27,7 @@ V is a great language.
 
 ## Interpolação de strings
 
-`${...}` dentro de uma string entre aspas simples avalia a expressão e converte
+`${expr}` dentro de uma string entre aspas simples avalia a expressão e converte
 seu resultado em texto:
 
 ```v
