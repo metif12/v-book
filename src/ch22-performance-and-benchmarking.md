@@ -319,6 +319,19 @@ resort after profiling, not a first move.
 - Keep the assertion in the timed program.
 - If a change does not show up outside the noise, it did not happen.
 
+### Profile-guided optimisation
+
+`-profile` shows where the time goes; PGO lets the C compiler optimise for the paths your program really takes. It needs Clang and a representative workload:
+
+```bash
+v -cc clang -prod -cflags -fprofile-generate -o pgo_gen .
+./pgo_gen                       # run the workload, once or many times
+llvm-profdata merge -o default.profdata *.profraw
+v -cc clang -prod -cflags "-fprofile-use=$PWD/default.profdata" -o app .
+```
+
+The instrumented build writes `.profraw` files; merged into `default.profdata`, they tell Clang which branches are hot. Compare the result against the plain `-prod` build on the same input: the gain depends on how representative the training run was.
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |

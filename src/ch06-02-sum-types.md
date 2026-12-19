@@ -213,6 +213,24 @@ string hi
 ints [1, 2]
 ```
 
+## Unions
+
+A `union` is a struct whose fields share one memory location - only one of them is valid at a time:
+
+```v
+union Value {
+	i int
+	f f64
+}
+
+fn main() {
+	value := Value{i: 42}
+	println(unsafe { value.i })
+}
+```
+
+Its size is that of its largest member, which saves memory when a value is one of several shapes. Every access needs `unsafe`, because nothing tracks which member is valid - unlike a sum type, which tags the variant and checks it. Unions are mainly for C interop and low-level code; the safe equivalent is a sum type, `type Value = int | f64`.
+
 ## Going deeper
 
 ### Matches must be exhaustive

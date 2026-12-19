@@ -186,6 +186,39 @@ true
 false
 ```
 
+## Defer
+
+A `defer` block runs when the surrounding scope ends - on the normal path, on `return`, and even when a function unwinds on an error - so cleanup stays next to the code that needs it:
+
+```v
+import os
+
+fn main() {
+	mut f := os.create('demo.txt')!
+	defer { f.close() }
+	f.writeln('hello')!
+	println('written')
+}
+```
+
+Several defers in one scope run in reverse order (the last registered runs first), and inside a loop each iteration's defer runs at the end of that iteration, not at the end of the function.
+
+## Goto
+
+`goto` jumps to a label in the same function. It needs `unsafe`, because the jump can skip a variable's initialization or land in code whose memory is already freed:
+
+```v ignore
+if ready {
+	unsafe {
+		goto done
+	}
+}
+// ...
+done:
+```
+
+Prefer a loop, or a labelled `break`/`continue` to leave a nested loop. V keeps `goto` mainly for translating low-level C.
+
 ## Going deeper
 
 - A range `a .. b` with `a > b` runs zero times, which makes `for i in 0 .. n`

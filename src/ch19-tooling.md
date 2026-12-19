@@ -91,6 +91,54 @@ once. `-all` includes private declarations, `-os cross` documents every
 platform's symbols, and `-check-examples` compiles the examples in the doc
 comments without running them.
 
+### The debugger
+
+V ships a small debugger. Put `$dbg` where you want to stop, run the program, and a REPL opens with the scope ready:
+
+```v no_run
+fn main() {
+	for i in 0 .. 3 {
+		$dbg
+		println(i)
+	}
+}
+```
+
+Commands include `scope`, `p <var>`, `w`/`u` to watch and unwatch, `l` to list source, `bt` for a backtrace, `c` to continue and `q` to quit. For C-level debugging, build with `-g` (V source locations) or `-cg` (C locations) and open the binary in `gdb` or `lldb`.
+
+### Vsh scripts
+
+A `.vsh` file is a V script: it runs without a separate compile step, and `os` is imported for you, so `mkdir()` works unqualified:
+
+```bash
+#!/usr/bin/env -S v
+mkdir('build')!
+execute('ls')
+```
+
+`v script.vsh` runs it, and on Unix-like systems `chmod +x` plus the shebang makes it directly executable. The book's own `tools/*.vsh` gates are written this way.
+
+### Watching a program
+
+`v watch run main.v` rebuilds and restarts the program whenever a `.v` file changes. With veb, `v watch -d veb_livereload run .` also refreshes the browser: stylesheet changes apply in place, and page edits keep scroll position, focus and typed form values.
+
+### Dumping an expression
+
+`dump(expr)` prints the source location, the expression and its value, and returns the value, so it can wrap anything:
+
+```v
+fn main() {
+	x := 21
+	println(dump(x * 2))
+}
+```
+
+It is a quick trace when a debugger is more than the problem needs.
+
+### Graphics tooling: `v shader`
+
+Graphical apps can write shaders in an annotated GLSL dialect and compile them for every target with `v shader <file or project dir>`. `v help` lists it with the other bundled tools.
+
 ## Going deeper
 
 ### Reading code through the compiler

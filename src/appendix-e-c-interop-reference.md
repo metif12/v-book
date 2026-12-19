@@ -86,6 +86,17 @@ v -cflags "-O2" main.v        # extra C compiler flags
 v -shared -o libmylib.so mylib.v   # build a shared library
 ```
 
+## #pkgconfig
+
+`#pkgconfig` asks `pkg-config` for a C library's compile and link flags:
+
+```v ignore
+#pkgconfig sqlite3
+#pkgconfig --cflags --libs sqlite3 // the same, spelled out
+```
+
+`pkg-config` must be installed and the package must resolve; otherwise the directive silently contributes nothing and the build fails later on a missing header or symbol. Guard it with the compile-time probe `$if $pkgconfig('sqlite3') { ... }` and give fallback `#flag`s in the `$else` branch, as `vlib/db/sqlite` does. Extra `.pc` paths come from `PKG_CONFIG_PATH`.
+
 ## Reference
 
 | Form | Meaning |

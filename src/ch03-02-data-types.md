@@ -228,6 +228,20 @@ fn main() {
 [1, 2, 3]
 ```
 
+## 128-bit integers
+
+`i128` and `u128` hold 128 bits, with the usual arithmetic, bitwise operators, shifts, comparisons and casts:
+
+```v
+fn main() {
+	total := u128(1) << 100
+	assert total / u128(4) == u128(1) << 98
+	assert i128(-8) >> 1 == i128(-4) // an arithmetic shift keeps the sign
+}
+```
+
+A shift by 128 or more gives `0`, overflow wraps, and division by zero panics like the other integer types. The compiler lowers each operation to a small helper: the C compiler's native `__int128` where it exists, and a portable two-limb implementation elsewhere (`-d v3_no_native_int128` forces the portable one). Literals can exceed 64 bits and keep their exact value, so `u128(31732946804115296442105984367)` is precise.
+
 ## Going deeper: sizes
 
 `sizeof(T)` is a compile-time constant. It is useful when a type's size matters

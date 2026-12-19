@@ -182,6 +182,44 @@ fn main() {
 hello, up to 8 players
 ```
 
+## Global variables
+
+V allows no global variables by default. A low-level program opts in with the `-enable-globals` flag, and declares them inside a `__global` block:
+
+```v ignore
+__global (
+	counter int
+	label   string = 'v'
+)
+
+fn main() {
+	counter++
+	println(label)
+}
+```
+
+Globals are shared by every thread, so they need the care of any shared state: `shared` declarations with `lock` blocks, atomics, or a mutex. Ordinary code should pass values as arguments instead.
+
+## Static variables
+
+A `static` variable is a global with a narrow scope: it lives inside one `@[unsafe]` function, is initialized once, and keeps its value between calls:
+
+```v
+@[unsafe]
+fn counter() int {
+	mut static n := 0
+	n++
+	return n
+}
+
+fn main() {
+	println(unsafe { counter() }) // 1
+	println(unsafe { counter() }) // 2
+}
+```
+
+Statics need no `-enable-globals` flag, since only that one function can touch them. They exist mostly so C code can be translated; a struct field or a parameter is usually clearer.
+
 ## Going deeper: what a variable holds
 
 Assignment behaves differently for two groups of types:

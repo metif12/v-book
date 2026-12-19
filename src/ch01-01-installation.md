@@ -84,6 +84,16 @@ v up
 
 No PATH change is needed afterwards — the symlink still points at the same executable.
 
+## Project-local compiler versions
+
+A project can pin its compiler with a `.vvmrc` file: one version per file, such as `0.4.12` or `v0.4.12`. When a command runs inside the project, V delegates it to that compiler, so builds, `run`, `test`, `fmt`, `vet` and `doc` all use the pinned version; commands that maintain the running compiler itself (`v up`, `v self`, `v doctor`, and package commands) ignore the pin. The values `latest` and `current` keep the running compiler.
+
+```text
+0.4.12
+```
+
+V searches upward from the target path and stops at repository boundaries such as `.git`. A pin whose compiler is not installed stops the command with an error - install that version, or set `V_SKIP_VVMRC=1` to use the running compiler.
+
 ## When something goes wrong
 
 The V team keeps an [Installation Issues](https://github.com/vlang/v/discussions/categories/installation-issues) discussion board. Search it for your operating system before opening a thread, and include the output of `v doctor`, which prints the compiler version, the git state and the C toolchain details a maintainer needs.

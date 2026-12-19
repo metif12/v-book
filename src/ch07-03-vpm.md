@@ -94,6 +94,32 @@ Resolved commits are recorded in `v.mod.lock`, next to `v.mod`. Commit the lock
 file when you want every checkout of the project to build with the same
 dependency versions.
 
+### Locking dependency revisions
+
+Inside a project with a `v.mod`, `v install` records what it resolved in `v.mod.lock`. Commit that file so every machine and CI job builds the same revisions.
+
+```bash
+v install               # resolve the dependencies and write v.mod.lock
+v install --locked      # fail instead of resolving anything anew (CI)
+v update mypackage      # move one dependency to its latest revision
+```
+
+Each entry records the requested version, the resolved tag or pseudo-version, the full revision SHA and the source URL.
+
+### Publishing a package
+
+A package is a folder with a `v.mod` and a `module` line in its sources:
+
+```bash
+v new mypackage
+cd mypackage
+git init
+git add .
+git commit -m INIT
+```
+
+Push it to a public GitHub repository, then register it at <https://vpm.vlang.io/new> (log in with GitHub). The published name is `<github-user>.<package>`, so `v install myuser.mypackage` works anywhere. Check the name and URL twice: the entry cannot be edited after submission.
+
 ## Going deeper
 
 ### Local installs

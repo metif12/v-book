@@ -141,6 +141,27 @@ Vec{
 }
 ```
 
+## Static methods
+
+A method defined on the type itself, with no receiver, is a static method - a namespaced function rather than a constructor in the class sense:
+
+```v
+struct User {
+	name string
+}
+
+fn User.new(name string) User {
+	return User{name: name}
+}
+
+fn main() {
+	user := User.new('Ada')
+	println(user.name)
+}
+```
+
+Call it as `User.new(...)`. It may share its name with an instance method (`User.draw()` and `user.draw()` resolve separately), and grouping a type's helpers under its name keeps callers organized.
+
 ## Going deeper
 
 - Methods live in the type's namespace: `Point.str` and `Vec.str` do not
