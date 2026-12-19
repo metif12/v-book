@@ -8,110 +8,12 @@
 工具链链接它。`-os` 和 `-arch` 选择目标；你能否得到
 可执行文件，取决于是否有匹配的链接器。
 
-## 基础
 
-### 为宿主机构建
+## In this chapter
 
-不带标志时，`v file.v` 会在源码旁边写出可执行文件，`-o`
-指定位置：
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` 会创建 `build/` 不是猜测：V 会创建输出路径。
-
-### 选择目标
-
-`-os` 选择操作系统，`-arch` 选择 CPU 架构：
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-持续测试的目标是 `windows`、`linux` 和 `macos`。`v help
-build-c` 列出其余目标——`freebsd`、`openbsd`、`android`、`ios`、`haiku`、
-`wasm32` 等——但它们支持随时间变化，所以以你自己 `v`
-的帮助输出为准。
-
-V 自己的发行版包含原生 Windows ARM64 二进制文件，所以编译器在该平台上
-也能原生运行。交叉编译*到*某个架构仍然受下面介绍的宿主工具链规则约束。
-
-实际发生什么取决于宿主。只使用纯 V 的程序在*生成*
-代码时不需要目标库，但最终链接仍会为目标运行
-C 编译器。在使用默认编译器的 Windows 宿主上，Linux
-目标会停在链接阶段：
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-这条消息就是指令。生成 C 并交给了解目标的
-工具链：
-
-```bash
-v -os linux -o app.c main.v
-```
-
-在安装了匹配交叉编译器的宿主上，同样的命令可以
-直接链接；`-cc` 选择 C 编译器，而
-`VCROSS_COMPILER_NAME` 环境变量在本次会话中覆盖默认的交叉
-编译器（帮助中提到 Windows 目标用 `x86_64-w64-mingw32-gcc`，
-Linux 目标用 `clang`）。
-
-### `cross` 伪目标
-
-`-os cross` 要求可移植的 C，而不是二进制文件：
-
-```bash
-v -os cross -o app.c main.v
-```
-
-帮助文本对此说得很精确：V 在生成时不解析依赖目标的
-`$if`；它保留每个分支，并把条件作为 C
-预处理守卫发出。你可以在生成的文件中看到效果——
-`-os linux` 构建只包含 Linux 分支的字面量，而
-`-os cross` 构建包含全部。守卫的形状如下：
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-引导用的 `vc/v.c` 就是这样产生的：一个任何平台的
-编译器都能完成的 C 文件。
-
-### 平台相关代码
-
-`$if` 是编译期的：只为目标发出匹配的分支。
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-该块是 `v no_run`，因为它的输出因平台而异，但这正是重点：
-错误平台的分支永远不会被发出，所以交叉构建从不需要在 Linux 上编译注册表调用，
-或在 Windows 上编译 `epoll` 调用。
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## 深入
 

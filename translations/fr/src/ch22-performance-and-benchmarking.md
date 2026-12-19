@@ -4,93 +4,11 @@ Optimisez ce que vous avez mesuré, et arrêtez quand la mesure dit que vous pou
 
 Deux règles le traversent. D'abord, un programme plus rapide doit toujours calculer la même réponse - chaque benchmark ici garde son assertion. Ensuite, un chiffre d'une seule exécution est du bruit : les temps varient avec la machine, la compilation et la météo, donc le livre ne vous promet jamais un gain précis, seulement un moyen de trouver le vôtre.
 
-## Les bases
 
-### Un micro-benchmark
+## In this chapter
 
-Un chronomètre, une boucle, et assez d'itérations pour que le bruit du minuteur disparaisse :
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` démarre une horloge, et `sw.elapsed()` renvoie une `time.Duration` avec les accesseurs `nanoseconds()`, `microseconds()` et `milliseconds()`. Le bloc est `v no_run` parce que sa sortie est du timing - lancez-le vous-même, plusieurs fois.
-
-Lancez-le plusieurs fois et prenez le meilleur chiffre plutôt que la moyenne : le bruit ne fait qu'ajouter du temps, donc le minimum est le plus proche de la vérité.
-
-### La compilation compte plus que le code
-
-Le plus gros gain est généralement la compilation de release :
-
-```bash
-v -prod -o bench bench.v
-```
-
-Un second réglage, plus petit, est le ramasse-miettes, choisi avec `-gc`. Le défaut est Boehm dans son mode standard ; `v help build-c` liste les variantes :
-
-| Mode | Ce que dit l'aide |
-|---|---|
-| (défaut) `-gc boehm` | Le ramasse-miettes par défaut |
-| `-gc boehm_full` / `boehm_full_opt` | Collecte complète, éventuellement optimisée |
-| `-gc boehm_incr` / `boehm_incr_opt` | Incrémentale/générationnelle, éventuellement optimisée |
-| `-gc boehm_leak` | Mode détection de fuites, pour le débogage |
-| `-gc none` | Aucun ramasse-miettes du tout |
-
-Comparez les chiffres obtenus, dans cet ordre, avant de toucher une ligne de code :
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Gardez une assertion
-
-Un benchmark qui calcule vite la mauvaise réponse ne vaut rien. Chaque exemple qui compare deux implémentations se termine par `assert` :
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Pour aller plus loin
 

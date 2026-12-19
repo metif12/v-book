@@ -9,98 +9,11 @@ risposta - ogni benchmark qui mantiene la sua asserzione. Secondo, un numero da 
 esecuzione è rumore: i tempi variano con la macchina, la build e il meteo, quindi il
 libro non ti promette mai uno speed-up specifico, solo un modo di trovare il tuo.
 
-## Le basi
 
-### Un micro-benchmark
+## In this chapter
 
-Un cronometro, un ciclo, e abbastanza iterazioni che il rumore del timer sparisca:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` avvia un orologio, e `sw.elapsed()` restituisce un
-`time.Duration` con gli accessor `nanoseconds()`, `microseconds()` e `milliseconds()`. Il blocco è `v no_run` perché il suo output sono dati di timing - eseguilo
-tu, diverse volte.
-
-Eseguilo più volte e prendi il numero migliore invece della media: il rumore
-aggiunge sempre tempo, quindi il minimo è il più vicino alla verità.
-
-### La build conta più del codice
-
-Il guadagno singolo più grande è di solito la build di release:
-
-```bash
-v -prod -o bench bench.v
-```
-
-Una seconda manopola, più piccola, è il garbage collector, scelto con `-gc`. Il
-default è Boehm nella sua modalità standard; `v help build-c` elenca le varianti:
-
-| Modalità | Cosa dice l'help |
-|---|---|
-| (predefinito) `-gc boehm` | Il garbage collector predefinito |
-| `-gc boehm_full` / `boehm_full_opt` | Collezione completa, opzionalmente ottimizzata |
-| `-gc boehm_incr` / `boehm_incr_opt` | Incrementale/generazionale, opzionalmente ottimizzata |
-| `-gc boehm_leak` | Modalità rilevamento perdite, per il debug |
-| `-gc none` | Nessun garbage collector |
-
-Confronta i numeri che ottieni, in quell'ordine, prima di toccare una riga di codice:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Mantieni un'asserzione
-
-Un benchmark che calcola la risposta sbagliata in fretta non vale nulla. Ogni
-esempio che confronta due implementazioni termina con `assert`:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Approfondimento
 

@@ -4,90 +4,12 @@ Bahasa terkompilasi membuktikan nilainya di ujung pipeline: satu perintah mengha
 
 Satu gagasan di balik semua ini: V menghasilkan C untuk *target*, dan toolchain C menautkannya. `-os` dan `-arch` memilih target; apakah Anda mendapat executable bergantung pada apakah linker yang cocok tersedia.
 
-## Dasarnya
 
-### Membangun untuk host
+## In this chapter
 
-Tanpa flag, `v file.v` menulis executable di samping sumbernya, dan `-o` menentukan di mana:
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` membuat `build/` bukan tebakan: V membuat path output.
-
-### Memilih target
-
-`-os` memilih sistem operasi dan `-arch` arsitektur CPU:
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-Target yang diuji terus-menerus adalah `windows`, `linux` dan `macos`. `v help build-c` mencantumkan sisanya - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` dan lainnya - tetapi dukungannya berubah seiring waktu, jadi output help dari `v` Anda sendiri adalah otoritasnya.
-
-Rilis V sendiri menyertakan biner native Windows ARM64, jadi kompilernya juga berjalan native di platform itu. Kompilasi silang *ke* sebuah arsitektur tetap tunduk pada aturan toolchain host di bawah.
-
-Apa yang sebenarnya terjadi bergantung pada host. Program yang hanya memakai V murni tidak butuh library target untuk *menghasilkan* kode, tetapi link akhirnya tetap menjalankan kompiler C untuk target. Di host Windows dengan kompiler default, target Linux berhenti di tahap link:
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-Pesannya adalah instruksinya. Hasilkan C lalu serahkan ke toolchain yang tahu targetnya:
-
-```bash
-v -os linux -o app.c main.v
-```
-
-Di host dengan cross compiler yang cocok terpasang, perintah yang sama bisa langsung menautkan; `-cc` memilih kompiler C, dan variabel lingkungan `VCROSS_COMPILER_NAME` menimpa cross compiler default untuk satu sesi (help menyebut `x86_64-w64-mingw32-gcc` untuk target Windows dan `clang` untuk target Linux).
-
-### Pseudo-target `cross`
-
-`-os cross` meminta C portabel alih-alih biner:
-
-```bash
-v -os cross -o app.c main.v
-```
-
-Teks help-nya presisi soal ini: V tidak me-resolusi `$if` yang bergantung target saat menghasilkan kode; ia mempertahankan setiap cabang dan mengeluarkan kondisinya sebagai guard preprocessor C. Anda bisa melihat efeknya di file yang dihasilkan - build `-os linux` hanya berisi literal cabang Linux, sementara build `-os cross` berisi semuanya. Guard-nya berbentuk seperti ini:
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-Begitulah `vc/v.c` bootstrap dihasilkan: satu file C yang bisa diselesaikan kompiler platform mana pun.
-
-### Kode khusus platform
-
-`$if` berlaku saat kompilasi: hanya cabang yang cocok yang dihasilkan untuk target.
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-Blok ini `v no_run` karena outputnya berbeda per platform, tetapi itulah tepatnya intinya: cabang untuk platform yang salah tidak pernah dihasilkan, jadi cross build tidak pernah harus mengompilasi panggilan registry di Linux atau panggilan `epoll` di Windows.
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## Menyelam lebih dalam
 

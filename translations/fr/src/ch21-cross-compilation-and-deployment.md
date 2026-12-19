@@ -4,90 +4,12 @@ Un langage compilé vaut son coût en bout de chaîne : une commande produit un 
 
 L'idée unique derrière tout cela : V génère du C pour la *cible*, et une chaîne d'outils C l'édite en liens. `-os` et `-arch` choisissent la cible ; obtenir un exécutable dépend de la disponibilité d'un éditeur de liens correspondant.
 
-## Les bases
 
-### Compiler pour la machine hôte
+## In this chapter
 
-Sans drapeaux, `v file.v` écrit un exécutable à côté de la source, et `-o` dit où :
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` qui crée `build/` n'est pas une supposition : V crée le chemin de sortie.
-
-### Choisir une cible
-
-`-os` sélectionne le système d'exploitation et `-arch` l'architecture du processeur :
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-Les cibles testées en continu sont `windows`, `linux` et `macos`. `v help build-c` liste les autres - `freebsd`, `openbsd`, `android`, `ios`, `haiku`, `wasm32` et davantage - mais leur support change au fil du temps, donc la sortie d'aide de votre propre `v` fait foi.
-
-Les releases de V incluent des binaires Windows ARM64 natifs, donc le compilateur tourne aussi nativement sur cette plateforme. La compilation croisée *vers* une architecture reste soumise aux règles de chaîne d'outils de l'hôte ci-dessous.
-
-Ce qui se passe réellement dépend de l'hôte. Un programme qui n'utilise que du V pur n'a besoin d'aucune bibliothèque cible pour *générer* du code, mais l'édition de liens finale exécute toujours un compilateur C pour la cible. Sur un hôte Windows avec le compilateur par défaut, une cible Linux s'arrête à l'édition de liens :
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-Le message est l'instruction. Générez du C et remettez-le à une chaîne d'outils qui connaît la cible :
-
-```bash
-v -os linux -o app.c main.v
-```
-
-Sur un hôte avec le compilateur croisé correspondant installé, la même commande peut éditer directement les liens ; `-cc` choisit le compilateur C, et la variable d'environnement `VCROSS_COMPILER_NAME` remplace le compilateur croisé par défaut pour une session (l'aide mentionne `x86_64-w64-mingw32-gcc` pour les cibles Windows et `clang` pour les cibles Linux).
-
-### La pseudo-cible `cross`
-
-`-os cross` demande du C portable au lieu d'un binaire :
-
-```bash
-v -os cross -o app.c main.v
-```
-
-Le texte d'aide est précis à ce sujet : V ne résout pas un `$if` dépendant de la cible pendant la génération ; il garde chaque branche et émet la condition comme garde de préprocesseur C. Vous pouvez voir l'effet dans les fichiers générés - une compilation `-os linux` ne contient que les littéraux de la branche Linux, tandis qu'une compilation `-os cross` les contient tous. Les gardes ont cette forme :
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-C'est ainsi qu'est produit le `vc/v.c` de bootstrap : un fichier C que le compilateur de n'importe quelle plateforme peut terminer.
-
-### Code spécifique à une plateforme
-
-`$if` est à la compilation : seule la branche correspondante est émise pour la cible.
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-Le bloc est `v no_run` parce que sa sortie diffère selon la plateforme, mais c'est justement le but : la branche de la mauvaise plateforme n'est jamais émise, donc une compilation croisée n'a jamais à compiler l'appel au registre sur Linux ou l'appel `epoll` sur Windows.
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## Pour aller plus loin
 

@@ -9,112 +9,12 @@ A única ideia por trás de tudo aqui: V gera C para o *alvo*, e uma toolchain C
 o linka. `-os` e `-arch` escolhem o alvo; se você obtém um
 executável depende de haver um linker correspondente disponível.
 
-## O básico
 
-### Compilando para o host
+## In this chapter
 
-Sem flags, `v file.v` escreve um executável ao lado do código-fonte, e `-o`
-diz onde:
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` criar `build/` não é um palpite: V cria o caminho de saída.
-
-### Escolhendo um alvo
-
-`-os` seleciona o sistema operacional e `-arch` a arquitetura de CPU:
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-Os alvos testados continuamente são `windows`, `linux` e `macos`. `v help
-build-c` lista o resto - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
-`wasm32` e mais - mas o suporte a eles muda com o tempo, então a saída de help
-do seu próprio `v` é a autoridade.
-
-As próprias releases de V incluem binários nativos para Windows ARM64, então o compilador roda
-nativamente nessa plataforma também. Compilar *para* uma arquitetura continua
-sujeito às regras da toolchain do host abaixo.
-
-O que realmente acontece depende do host. Um programa que só usa V puro
-não precisa de bibliotecas do alvo para *gerar* código, mas o link final ainda roda um
-compilador C para o alvo. Em um host Windows com o compilador padrão, um
-alvo Linux para no link:
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-A mensagem é a instrução. Gere C e entregue a uma toolchain que
-conhece o alvo:
-
-```bash
-v -os linux -o app.c main.v
-```
-
-Em um host com o compilador cruzado correspondente instalado, o mesmo comando pode
-linkar diretamente; `-cc` seleciona o compilador C, e a
-variável de ambiente `VCROSS_COMPILER_NAME` substitui o compilador cruzado
-padrão por uma sessão (o help nota `x86_64-w64-mingw32-gcc` para alvos
-Windows e `clang` para alvos Linux).
-
-### O pseudo-alvo `cross`
-
-`-os cross` pede C portátil em vez de um binário:
-
-```bash
-v -os cross -o app.c main.v
-```
-
-O texto de help é preciso sobre isso: V não resolve um `$if` dependente de alvo
-enquanto gera; ele mantém todo ramo e emite a condição como uma guarda de
-pré-processador C. Você pode ver o efeito nos arquivos gerados - um
-build `-os linux` contém só os literais do ramo Linux, enquanto um
-build `-os cross` contém todos eles. As guardas têm esta forma:
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-É assim que o bootstrap `vc/v.c` é produzido: um arquivo C que o
-compilador de qualquer plataforma consegue terminar.
-
-### Código específico de plataforma
-
-`$if` é de tempo de compilação: só o ramo correspondente é emitido para o alvo.
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-O bloco é `v no_run` porque sua saída difere por plataforma, mas é
-exatamente esse o ponto: o ramo da plataforma errada nunca é emitido, então um
-build cruzado nunca precisa compilar a chamada de registro no Linux ou a chamada
-`epoll` no Windows.
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## Aprofundando
 

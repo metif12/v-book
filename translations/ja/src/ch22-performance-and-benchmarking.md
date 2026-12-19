@@ -4,93 +4,11 @@
 
 2つのルールが全体を通ります。第一に、速くなったプログラムも同じ答えを計算しなければならない - ここにあるすべてのベンチマークはアサーションを保ちます。第二に、1回の実行の数値はノイズです：時間はマシン、ビルド、そして天候で変わるので、この本は特定の高速化を約束せず、あなた自身のものを見つける方法だけを約束します。
 
-## 基本
 
-### マイクロベンチマーク
+## In this chapter
 
-ストップウォッチ、ループ、そしてタイマーのノイズが消えるだけの反復：
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()`が時計を始め、`sw.elapsed()`は`nanoseconds()`、`microseconds()`、`milliseconds()`のアクセサを持つ`time.Duration`を返します。このブロックが`v no_run`なのは出力が時間のデータだからです - 自分で何度か実行してください。
-
-何度か実行し、平均ではなく最良の数値を取ってください：ノイズは時間を足すことしかないので、最小値が真実に最も近いのです。
-
-### ビルドはコードより大事
-
-単一の最大の利益はふつうリリースビルドです：
-
-```bash
-v -prod -o bench bench.v
-```
-
-2つ目はより小さなつまみ、`-gc`で選ぶガベージコレクタです。デフォルトは標準モードのBoehmで、`v help build-c`が変種を列挙します：
-
-| モード | ヘルプの言うこと |
-|---|---|
-| （デフォルト）`-gc boehm` | デフォルトのガベージコレクタ |
-| `-gc boehm_full` / `boehm_full_opt` | 完全回収、任意で最適化 |
-| `-gc boehm_incr` / `boehm_incr_opt` | インクリメンタル／世代別、任意で最適化 |
-| `-gc boehm_leak` | デバッグ用のリーク検出モード |
-| `-gc none` | ガベージコレクタなし |
-
-コードに一行も触れる前に、その順序で得られる数値を比較してください：
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### アサーションを保つ
-
-間違った答えを速く計算するベンチマークは無価値です。2つの実装を比較するすべての例は`assert`で終わります：
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## さらに深く
 

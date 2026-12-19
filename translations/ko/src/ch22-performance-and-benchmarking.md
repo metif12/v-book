@@ -4,93 +4,11 @@
 
 두 가지 규칙이 장 전체를 관통합니다. 첫째, 더 빠른 프로그램도 같은 답을 계산해야 합니다 - 여기의 모든 벤치마크는 자기 어서션을 유지합니다. 둘째, 한 번의 실행에서 나온 숫자는 잡음입니다: 시간은 기계, 빌드, 날씨에 따라 달라지므로, 이 책은 구체적인 속도 향상을 약속하지 않고 여러분이 직접 찾는 방법만 약속합니다.
 
-## 기초
 
-### 마이크로 벤치마크
+## In this chapter
 
-스톱워치, 루프, 그리고 타이머의 잡음이 사라질 만큼 많은 반복:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()`가 시계를 시작하고, `sw.elapsed()`는 `nanoseconds()`, `microseconds()`, `milliseconds()` 접근자를 가진 `time.Duration`을 반환합니다. 이 블록이 `v no_run`인 것은 출력이 타이밍 데이터이기 때문입니다 - 직접 여러 번 실행해 보세요.
-
-여러 번 실행하고 평균이 아니라 최선의 숫자를 취하세요: 잡음은 시간을 더할 뿐이므로, 최솟값이 진실에 가장 가깝습니다.
-
-### 빌드가 코드보다 더 중요하다
-
-가장 큰 단일 이득은 보통 릴리스 빌드입니다:
-
-```bash
-v -prod -o bench bench.v
-```
-
-두 번째로 작은 손잡이는 `-gc`로 고르는 가비지 컬렉터입니다. 기본은 표준 모드의 Boehm이고, `v help build-c`가 변형들을 나열합니다:
-
-| 모드 | 도움말이 말하는 것 |
-|---|---|
-| (기본) `-gc boehm` | 기본 가비지 컬렉터 |
-| `-gc boehm_full` / `boehm_full_opt` | 전체 수집, 선택적으로 최적화 |
-| `-gc boehm_incr` / `boehm_incr_opt` | 점진적/세대별, 선택적으로 최적화 |
-| `-gc boehm_leak` | 디버깅을 위한 누수 탐지 모드 |
-| `-gc none` | 가비지 컬렉터 전혀 없음 |
-
-코드 한 줄을 건드리기 전에, 그 순서대로 나온 숫자를 비교하세요:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### 어서션을 유지하라
-
-빠르게 틀린 답을 계산하는 벤치마크는 무가치합니다. 두 구현을 비교하는 모든 예제는 `assert`로 끝납니다:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## 더 깊이 들어가기
 

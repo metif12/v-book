@@ -8,108 +8,12 @@
 ٹول چین اسے لنک کرتی ہے۔ `-os` اور `-arch` ہدف چنتے ہیں؛ ایگزیکیوٹیبل ملتا ہے یا نہیں،
 اس پر منحصر ہے کہ مطابق لنکر دستیاب ہو۔
 
-## بنیادی باتیں
 
-### میزبان کے لیے بنانا
+## In this chapter
 
-فلیگز کے بغیر `v file.v` سورس کے ساتھ ایک ایگزیکیوٹیبل لکھتا ہے، اور `-o`
-بتاتا ہے کہاں:
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` کا `build/` بنانا کوئی اندازہ نہیں: V آؤٹ پٹ راستہ بنا دیتا ہے۔
-
-### ہدف چننا
-
-`-os` آپریٹنگ سسٹم چنتا ہے اور `-arch` CPU آرکیٹیکچر:
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-مسلسل جانچے جانے والے ہدف `windows`، `linux` اور `macos` ہیں۔ `v help
-build-c` باقی گنواتا ہے - `freebsd`، `openbsd`، `android`، `ios`، `haiku`،
-`wasm32` وغیرہ - لیکن ان کی معاونت وقت کے ساتھ بدلتی ہے، اس لیے آپ کے اپنے `v` کا
-ہیلپ آؤٹ پٹ ہی حتمی حوالہ ہے۔
-
-V کی اپنی ریلیزز میں نیٹو Windows ARM64 بائنریز شامل ہیں، اس لیے کمپائلر اس پلیٹ فارم پر بھی نیٹو چلتا ہے۔ کسی آرکیٹیکچر *کی طرف* کراس کمپائلیشن پھر بھی نیچے دیے گئے میزبان ٹول چین قواعد کے تابع ہے۔
-
-اصل میں کیا ہوتا ہے، میزبان پر منحصر ہے۔ جو پروگرام صرف خالص V استعمال کرے
-اسے کوڈ *پیدا* کرنے کے لیے ہدف کی لائبریریوں کی ضرورت نہیں، لیکن آخری لنک پھر بھی ہدف کے لیے
-ایک C کمپائلر چلاتا ہے۔ ونڈوز میزبان پر ڈیفالٹ کمپائلر کے ساتھ، لینکس ہدف لنک پر رک جاتا ہے:
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-یہ پیغام ہی ہدایت ہے۔ C پیدا کریں اور اسے ایسی ٹول چین کو دیں جو
-ہدف جانتی ہو:
-
-```bash
-v -os linux -o app.c main.v
-```
-
-جس میزبان پر مطابق کراس کمپائلر انسٹال ہو، وہاں وہی کمانڈ سیدھا
-لنک کر سکتی ہے؛ `-cc` C کمپائلر چنتا ہے، اور
-`VCROSS_COMPILER_NAME` ماحولیاتی متغیر سیشن کے لیے ڈیفالٹ کراس
-کمپائلر کو بدل دیتا ہے (ہیلپ ونڈوز ہدف کے لیے `x86_64-w64-mingw32-gcc` اور
-لینکس ہدف کے لیے `clang` نوٹ کرتا ہے)۔
-
-### `cross` نقلی ہدف
-
-`-os cross` بائنری کے بجائے پورٹیبل C مانگتا ہے:
-
-```bash
-v -os cross -o app.c main.v
-```
-
-ہیلپ متن اس بارے میں درست ہے: V پیدا کرتے وقت ہدف پر منحصر
-`$if` حل نہیں کرتا؛ ہر شاخ رکھتا ہے اور شرط کو C
-پری پروسیسر گارڈ کے طور پر لکھتا ہے۔ اثر پیدا شدہ فائلوں میں دیکھا جا سکتا ہے - `-os linux`
-بلڈ میں صرف لینکس شاخ کے لٹرلز ہوتے ہیں، جبکہ
-`-os cross` بلڈ میں وہ سب۔ گارڈز کی شکل یہ ہے:
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-اسی طرح بوٹ اسٹرپ `vc/v.c` بنتا ہے: ایک C فائل جسے کسی بھی پلیٹ فارم کا
-کمپائلر مکمل کر سکتا ہے۔
-
-### پلیٹ فارم سے مخصوص کوڈ
-
-`$if` کمپائل ٹائم ہے: ہدف کے لیے صرف مطابق شاخ پیدا ہوتی ہے۔
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-یہ بلاک `v no_run` ہے کیونکہ اس کا آؤٹ پٹ ہر پلیٹ فارم پر مختلف ہوتا ہے، لیکن یہی اصل مقصد ہے:
-غلط پلیٹ فارم کی شاخ کبھی پیدا نہیں ہوتی، اس لیے کراس بلڈ کو کبھی لینکس پر رجسٹری کال یا
-ونڈوز پر `epoll` کال کمپائل نہیں کرنی پڑتی۔
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## گہرا جائزہ
 

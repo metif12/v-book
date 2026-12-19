@@ -4,93 +4,11 @@ Optimalkan yang sudah Anda ukur, dan berhenti ketika pengukuran mengatakan Anda 
 
 Dua aturan mengalir di sepanjang bab ini. Pertama, program yang lebih cepat tetap harus menghitung jawaban yang sama - setiap benchmark di sini mempertahankan assertion-nya. Kedua, angka dari satu run adalah noise: waktu bervariasi menurut mesin, build dan cuaca, jadi buku ini tidak pernah menjanjikan percepatan spesifik, hanya cara menemukannya sendiri.
 
-## Dasarnya
 
-### Micro-benchmark
+## In this chapter
 
-Stopwatch, loop, dan iterasi cukup banyak agar noise timer hilang:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` memulai jam, dan `sw.elapsed()` mengembalikan `time.Duration` dengan aksesor `nanoseconds()`, `microseconds()` dan `milliseconds()`. Blok ini `v no_run` karena outputnya data waktu - jalankan sendiri, beberapa kali.
-
-Jalankan beberapa kali dan ambil angka terbaik alih-alih rata-rata: noise hanya menambah waktu, jadi minimum adalah yang paling dekat dengan kebenaran.
-
-### Build lebih penting daripada kodenya
-
-Kemenangan terbesar tunggal biasanya build rilis:
-
-```bash
-v -prod -o bench bench.v
-```
-
-Knob kedua yang lebih kecil adalah garbage collector, dipilih dengan `-gc`. Default-nya Boehm dengan mode standarnya; `v help build-c` mencantumkan variannya:
-
-| Mode | Kata help-nya |
-|---|---|
-| (default) `-gc boehm` | Garbage collector default |
-| `-gc boehm_full` / `boehm_full_opt` | Koleksi penuh, opsional teroptimasi |
-| `-gc boehm_incr` / `boehm_incr_opt` | Inkremental/generasional, opsional teroptimasi |
-| `-gc boehm_leak` | Mode deteksi kebocoran, untuk debugging |
-| `-gc none` | Tanpa garbage collector sama sekali |
-
-Bandingkan angka yang Anda dapat, dalam urutan itu, sebelum menyentuh satu baris kode:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Pertahankan assertion
-
-Benchmark yang menghitung jawaban salah dengan cepat tidak ada gunanya. Setiap contoh yang membandingkan dua implementasi diakhiri `assert`:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Menyelam lebih dalam
 

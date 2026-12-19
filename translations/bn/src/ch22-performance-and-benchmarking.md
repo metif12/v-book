@@ -4,93 +4,11 @@
 
 এর মধ্য দিয়ে দুটি নিয়ম চলে। প্রথমত, দ্রুততর প্রোগ্রামকে তবুও একই উত্তর হিসাব করতে হবে - এখানকার প্রতিটি বেঞ্চমার্ক তার assertion রাখে। দ্বিতীয়ত, এক রানের সংখ্যা হল শব্দ (noise): সময় মেশিন, বিল্ড আর আবহাওয়ার সাথে বদলায়, তাই বই কখনো নির্দিষ্ট গতি-উন্নতির প্রতিশ্রুতি দেয় না, শুধু আপনার নিজেরটি খুঁজে বের করার উপায়।
 
-## মূল বিষয়
 
-### একটি মাইক্রো-বেঞ্চমার্ক
+## In this chapter
 
-একটি স্টপওয়াচ, একটি লুপ, আর যথেষ্ট ইটারেশন যাতে টাইমারের শব্দ হারিয়ে যায়:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` ঘড়ি শুরু করে, আর `sw.elapsed()` একটি `time.Duration` দেয়, `nanoseconds()`, `microseconds()` আর `milliseconds()` অ্যাক্সেসরসহ। ব্লকটি `v no_run` কারণ এর আউটপুট টাইমিং ডেটা - নিজে চালান, কয়েকবার।
-
-কয়েকবার চালিয়ে গড়ের বদলে সেরা সংখ্যাটি নিন: শব্দ কেবল সময় যোগ করে, তাই সর্বনিম্নটিই সত্যের সবচেয়ে কাছাকাছি।
-
-### বিল্ড কোডের চেয়ে বেশি গুরুত্বপূর্ণ
-
-একক সবচেয়ে বড় লাভ সাধারণত রিলিজ বিল্ড:
-
-```bash
-v -prod -o bench bench.v
-```
-
-দ্বিতীয়, ছোট নব হল গার্বেজ কালেক্টর, `-gc` দিয়ে বেছে নেওয়া। ডিফল্ট Boehm তার স্ট্যান্ডার্ড মোডে; `v help build-c` রূপগুলো তালিকাভুক্ত করে:
-
-| মোড | Help যা বলে |
-|---|---|
-| (ডিফল্ট) `-gc boehm` | ডিফল্ট গার্বেজ কালেক্টর |
-| `-gc boehm_full` / `boehm_full_opt` | পূর্ণ সংগ্রহ, ঐচ্ছিকভাবে অপ্টিমাইজড |
-| `-gc boehm_incr` / `boehm_incr_opt` | ইনক্রিমেন্টাল/জেনারেশনাল, ঐচ্ছিকভাবে অপ্টিমাইজড |
-| `-gc boehm_leak` | লিক ডিটেকশন মোড, ডিবাগিংয়ের জন্য |
-| `-gc none` | একেবারেই গার্বেজ কালেক্টর নেই |
-
-কোডের একটি লাইনও না ছুঁয়ে, সেই ক্রমে թվগুলো তুলনা করুন:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### একটি assertion রাখুন
-
-যে বেঞ্চমার্ক দ্রুত ভুল উত্তর হিসাব করে তা মূল্যহীন। দুটি ইমপ্লিমেন্টেশন তুলনা করা প্রতিটি উদাহরণ `assert` দিয়ে শেষ হয়:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## আরও গভীরে
 

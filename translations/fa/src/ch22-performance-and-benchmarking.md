@@ -4,93 +4,11 @@
 
 دو قاعده در سراسر آن جریان دارد. اول، برنامه سریع‌تر باید هنوز همان پاسخ را حساب کند - هر بنچمارک اینجا assert خودش را نگه می‌دارد. دوم، عدد یک اجرا نویز است: زمان‌ها با ماشین، ساخت و هوا تغییر می‌کنند، پس کتاب هرگز سرعت مشخصی را به شما وعده نمی‌دهد، فقط راهی برای یافتن سرعت خودتان.
 
-## مبانی
 
-### یک بنچمارک خرد
+## در این فصل
 
-یک کرنومتر، یک حلقه، و تکرارهای کافی که نویز تایمر ناپدید شود:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` یک ساعت را شروع می‌کند و `sw.elapsed()` یک `time.Duration` با دسترسی‌های `nanoseconds()`، `microseconds()` و `milliseconds()` برمی‌گرداند. بلوک `v no_run` است چون خروجی‌اش داده زمان‌بندی است - خودتان چند بار اجرایش کنید.
-
-چند بار اجرا کنید و بهترین عدد را به جای میانگین بگیرید: نویز فقط زمان اضافه می‌کند، پس کمینه نزدیک‌ترین به حقیقت است.
-
-### ساخت مهم‌تر از کد است
-
-بزرگ‌ترین برد معمولاً ساخت انتشار است:
-
-```bash
-v -prod -o bench bench.v
-```
-
-دومین اهرم کوچک‌تر جمع‌آورنده زباله است، که با `-gc` انتخاب می‌شود. پیش‌فرض Boehm با حالت استانداردش است؛ `v help build-c` گونه‌ها را فهرست می‌کند:
-
-| حالت | آنچه help می‌گوید |
-|---|---|
-| (پیش‌فرض) `-gc boehm` | جمع‌آورنده زباله پیش‌فرض |
-| `-gc boehm_full` / `boehm_full_opt` | جمع‌آوری کامل، به‌صورت اختیاری بهینه‌شده |
-| `-gc boehm_incr` / `boehm_incr_opt` | افزایشی/نسلی، به‌صورت اختیاری بهینه‌شده |
-| `-gc boehm_leak` | حالت تشخیص نشت، برای اشکال‌زدایی |
-| `-gc none` | هیچ جمع‌آورنده زباله‌ای |
-
-اعدادی که می‌گیرید را، به همین ترتیب، پیش از دست زدن به یک خط کد مقایسه کنید:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### یک assert نگه دارید
-
-بنچمارکی که پاسخ غلط را سریع حساب می‌کند بی‌ارزش است. هر مثالی که دو پیاده‌سازی را مقایسه می‌کند با `assert` تمام می‌شود:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [یک micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [build و assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## عمیق‌تر
 

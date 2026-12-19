@@ -9,98 +9,11 @@
 بالجهاز والبناء والجو، لذا لا يعدك الكتاب أبداً بسرعة معينة،
 بل بطريقة تجد سرعتك أنت.
 
-## الأساسيات
 
-### معيار دقيق (micro-benchmark)
+## In this chapter
 
-ساعة إيقاف، وحلقة، وتكرارات كافية لتختفي ضوضاء المؤقت:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` تبدأ ساعة، و`sw.elapsed()` تعيد
-`time.Duration` فيها `nanoseconds()` و `microseconds()` و `milliseconds()`.
-الكتلة `v no_run` لأن مخرجاتها بيانات توقيت - شغّلها
-بنفسك، عدة مرات.
-
-شغّلها عدة مرات وخذ أفضل رقم بدلاً من المتوسط: الضجيج
-يزيد الوقت فقط، فالأدنى أقرب إلى الحقيقة.
-
-### البناء يهم أكثر من الكود
-
-أكبر مكسب منفرد هو عادةً بناء الإصدار:
-
-```bash
-v -prod -o bench bench.v
-```
-
-المقبض الثاني، الأصغر، هو جامع القمامة، المختار بـ `-gc`. الافتراضي هو Boehm بوضعه القياسي؛ `v help build-c` يسرد المتغيرات:
-
-| الوضع | ما تقوله المساعدة |
-|---|---|
-| (افتراضي) `-gc boehm` | جامع القمامة الافتراضي |
-| `-gc boehm_full` / `boehm_full_opt` | جمع كامل، محسّن اختيارياً |
-| `-gc boehm_incr` / `boehm_incr_opt` | تزايدي/أجيالي، محسّن اختيارياً |
-| `-gc boehm_leak` | وضع اكتشاف التسربات، للتصحيح |
-| `-gc none` | بلا جامع قمامة إطلاقاً |
-
-قارن الأرقام التي تحصل عليها، بهذا الترتيب، قبل لمس سطر كود:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### احتفظ بتأكيد
-
-المعيار الذي يحسب الإجابة الخاطئة بسرعة عديم القيمة. كل
-مثال يقارن تنفيذين ينتهي بـ `assert`:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## التعمق أكثر
 

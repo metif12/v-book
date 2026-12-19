@@ -4,93 +4,12 @@ Derlenmiş bir dil, hattın sonunda karşılığını verir: tek bir komut, kuru
 
 Buradaki her şeyin arkasındaki tek fikir: V *hedef* için C üretir ve bir C araç zinciri onu bağlar. `-os` ve `-arch` hedefi seçer; bir çalıştırılabilir dosya alıp almayacağınız uygun bir bağlayıcının mevcut olup olmadığına bağlıdır.
 
-## Temeller
 
-### Ana makine için derleme
+## In this chapter
 
-Bayraksız `v file.v`, kaynağın yanına bir çalıştırılabilir dosya yazar ve `-o` nereye yazılacağını söyler:
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app`'in `build/` oluşturması bir tahmin değildir: V çıktı yolunu oluşturur.
-
-### Bir hedef seçme
-
-`-os` işletim sistemini, `-arch` CPU mimarisini seçer:
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-Sürekli test edilen hedefler `windows`, `linux` ve `macos`'tur. `v help
-build-c` gerisini listeler - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
-`wasm32` ve daha fazlası - ama onlar için destek zamanla değişir, bu yüzden
-kendi `v`'nizin yardım çıktısı yetkilidir.
-
-V'nin kendi sürümleri yerel Windows ARM64 ikili dosyaları içerir, yani derleyici o platformda da yerel olarak çalışır. Bir mimariye *çapraz* derleme yapmak yine de aşağıdaki ana makine araç zinciri kurallarına tabidir.
-
-Gerçekte ne olacağı ana makineye bağlıdır. Yalnızca saf V kullanan bir programın kod *üretmek* için hedef kütüphanelere ihtiyacı yoktur, ama son bağlama yine hedef için bir C derleyicisi çalıştırır. Varsayılan derleyiciye sahip bir Windows ana makinede Linux hedefi bağlama adımında durur:
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-Mesaj talimatın kendisidir. C üretin ve onu hedefi bilen bir araç zincirine verin:
-
-```bash
-v -os linux -o app.c main.v
-```
-
-Uygun çapraz derleyicinin kurulu olduğu bir ana makinede aynı komut doğrudan bağlayabilir; `-cc` C derleyicisini seçer ve `VCROSS_COMPILER_NAME` ortam değişkeni bir oturum için varsayılan çapraz derleyiciyi geçersiz kılar (yardım Windows hedefleri için `x86_64-w64-mingw32-gcc` ve Linux hedefleri için `clang` not eder).
-
-### `cross` sözde hedefi
-
-`-os cross` bir ikili dosya yerine taşınabilir C ister:
-
-```bash
-v -os cross -o app.c main.v
-```
-
-Yardım metni bu konuda kesindir: V üretim sırasında hedefe bağlı bir `$if`'i çözmez; her dalı korur ve koşulu bir C ön işlemci koruması olarak yayar. Etkiyi üretilen dosyalarda görebilirsiniz - `-os linux` derlemesi yalnızca Linux dalının sabitlerini içerir, `-os cross` derlemesi ise hepsini içerir. Korumalar şu şekildedir:
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-Bootstrap `vc/v.c` böyle üretilir: her platformun derleyicisinin bitirebileceği tek bir C dosyası.
-
-### Platforma özgü kod
-
-`$if` derleme zamanıdır: hedef için yalnızca eşleşen dal yayılır.
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-Blok `v no_run`'dur çünkü çıktısı platforma göre değişir, ama mesele tam da budur: yanlış platforma ait dal hiç yayılmaz, yani bir çapraz derleme Linux'ta registry çağrısını ya da Windows'ta `epoll` çağrısını asla derlemek zorunda kalmaz.
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## Derinlemesine
 

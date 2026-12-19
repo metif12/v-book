@@ -4,94 +4,11 @@
 
 इसमें दो नियम बने हुए हैं। पहला, तेज़ प्रोग्राम को फिर भी वही जवाब निकालना चाहिए - यहाँ हर बेंचमार्क अपना असर्शन रखता है। दूसरा, एक रन का नंबर शोर है: टाइमिंग मशीन, बिल्ड और मौसम के साथ बदलती है, इसलिए पुस्तक आपको कभी कोई खास स्पीड-अप नहीं देती, सिर्फ़ अपना खुद का खोजने का तरीका।
 
-## मूल बातें
 
-### एक माइक्रो-बेंचमार्क
+## In this chapter
 
-एक स्टॉपवॉच, एक लूप, और इतने इटरेशन कि टाइमर का शोर गायब हो जाए:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` एक घड़ी शुरू करता है, और `sw.elapsed()` एक
-`time.Duration` लौटाता है जिसमें `nanoseconds()`, `microseconds()` और `milliseconds()` एक्सेसर हैं। ब्लॉक `v no_run` है क्योंकि इसका आउटपुट टाइमिंग डेटा है - इसे खुद कई बार चलाएँ।
-
-कई बार चलाएँ और औसत के बजाय सबसे अच्छा नंबर लें: शोर सिर्फ़ समय जोड़ता है, इसलिए न्यूनतम सच के सबसे करीब है।
-
-### बिल्ड कोड से ज़्यादा मायने रखता है
-
-सबसे बड़ा फ़ायदा आम तौर पर रिलीज़ बिल्ड है:
-
-```bash
-v -prod -o bench bench.v
-```
-
-दूसरा, छोटा नॉब गार्बेज कलेक्टर है, जो `-gc` से चुना जाता है। डिफ़ॉल्ट Boehm अपने मानक मोड में है; `v help build-c` रूपों की सूची देता है:
-
-| मोड | हेल्प क्या कहता है |
-|---|---|
-| (डिफ़ॉल्ट) `-gc boehm` | डिफ़ॉल्ट गार्बेज कलेक्टर |
-| `-gc boehm_full` / `boehm_full_opt` | फ़ुल कलेक्शन, चाहें तो ऑप्टिमाइज़्ड |
-| `-gc boehm_incr` / `boehm_incr_opt` | इंक्रीमेंटल/जेनरेशनल, चाहें तो ऑप्टिमाइज़्ड |
-| `-gc boehm_leak` | लीक डिटेक्शन मोड, डिबगिंग के लिए |
-| `-gc none` | कोई गार्बेज कलेक्टर नहीं |
-
-कोड की एक लाइन छूने से पहले, उसी क्रम में मिले नंबरों की तुलना करें:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### एक असर्शन रखें
-
-जो बेंचमार्क गलत जवाब जल्दी निकालता है वह बेकार है। हर उदाहरण जो दो इम्प्लीमेंटेशनों की तुलना करता है, `assert` पर खत्म होता है:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## गहराई में जाना
 

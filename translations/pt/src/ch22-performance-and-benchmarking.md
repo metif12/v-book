@@ -9,99 +9,11 @@ resposta - todo benchmark aqui mantém sua asserção. Segundo, um número de um
 execução é ruído: tempos variam com a máquina, o build e o clima, então o
 livro nunca promete a você um ganho específico, só uma forma de encontrar o seu.
 
-## O básico
 
-### Um micro-benchmark
+## In this chapter
 
-Um cronômetro, um laço, e iterações suficientes para o ruído do timer desaparecer:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` inicia um relógio, e `sw.elapsed()` retorna um
-`time.Duration` com acessores `nanoseconds()`, `microseconds()` e `milliseconds()`.
-O bloco é `v no_run` porque sua saída são dados de tempo - rode-o
-você mesmo, várias vezes.
-
-Rode-o várias vezes e pegue o melhor número em vez da média: o ruído
-só adiciona tempo, então o mínimo é o mais próximo da verdade.
-
-### O build importa mais que o código
-
-O maior ganho único geralmente é o build de release:
-
-```bash
-v -prod -o bench bench.v
-```
-
-Um segundo ajuste, menor, é o coletor de lixo, escolhido com `-gc`. O
-padrão é Boehm no seu modo padrão; `v help build-c` lista as variantes:
-
-| Modo | O que o help diz |
-|---|---|
-| (padrão) `-gc boehm` | O coletor de lixo padrão |
-| `-gc boehm_full` / `boehm_full_opt` | Coleta completa, opcionalmente otimizada |
-| `-gc boehm_incr` / `boehm_incr_opt` | Incremental/generacional, opcionalmente otimizada |
-| `-gc boehm_leak` | Modo de detecção de vazamentos, para depuração |
-| `-gc none` | Nenhum coletor de lixo |
-
-Compare os números que você obtém, nessa ordem, antes de tocar em uma linha de código:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Mantenha uma asserção
-
-Um benchmark que calcula a resposta errada rapidamente não vale nada. Todo
-exemplo que compara duas implementações termina com `assert`:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Aprofundando
 

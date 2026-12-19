@@ -4,100 +4,12 @@
 
 यहाँ सब कुछ जिस एक विचार पर टिका है: V *टार्गेट* के लिए C बनाता है, और एक C टूलचेन उसे लिंक करता है। `-os` और `-arch` टार्गेट चुनते हैं; एक्ज़ीक्यूटेबल मिलेगा या नहीं यह इस पर है कि मिलता-जुलता लिंकर उपलब्ध है या नहीं।
 
-## मूल बातें
 
-### होस्ट के लिए बिल्ड करना
+## In this chapter
 
-बिना फ़्लैग, `v file.v` सोर्स के बगल में एक्ज़ीक्यूटेबल लिखता है, और `-o` बताता है कहाँ:
-
-```bash
-v main.v               # ./main next to main.v
-v -o build/app main.v  # the parent directory is created if needed
-v run main.v           # build, run, and delete the binary afterwards
-```
-
-`-o build/app` का `build/` बनाना कोई अंदाज़ा नहीं: V आउटपुट पाथ बना देता है।
-
-### टार्गेट चुनना
-
-`-os` ऑपरेटिंग सिस्टम चुनता है और `-arch` CPU आर्किटेक्चर:
-
-```bash
-v -os windows -arch amd64 -o app.exe main.v
-v -os linux   -arch amd64 -o app-linux main.v
-v -os macos   -arch arm64 -o app-macos main.v
-```
-
-लगातार जाँचे जाने वाले टार्गेट `windows`, `linux` और `macos` हैं। `v help
-build-c` बाकी की सूची देता है - `freebsd`, `openbsd`, `android`, `ios`, `haiku`,
-`wasm32` और और भी - लेकिन उनका सपोर्ट समय के साथ बदलता है, इसलिए आपके अपने `v` का
-हेल्प आउटपुट ही अधिकार है।
-
-V के अपने रिलीज़ों में नेटिव Windows ARM64 बाइनरीज़ शामिल हैं, इसलिए कंपाइलर उस
-प्लेटफ़ॉर्म पर भी नेटिव रूप से चलता है। किसी आर्किटेक्चर *के लिए* क्रॉस-कंपाइल करना अब
-भी नीचे दिए होस्ट टूलचेन नियमों के अधीन है।
-
-असल में क्या होता है यह होस्ट पर निर्भर है। जो प्रोग्राम सिर्फ़ शुद्ध V इस्तेमाल करता है उसे कोड *जनरेट* करने के लिए टार्गेट लाइब्रेरी नहीं चाहिए, लेकिन आखिरी लिंक फिर भी टार्गेट के लिए एक C कंपाइलर चलाता है। डिफ़ॉल्ट कंपाइलर वाले Windows होस्ट पर, Linux टार्गेट लिंक पर रुक जाता है:
-
-```text
-linking target linux/amd64 from host windows/amd64 is not supported by the
-default C compiler; use -o file.c and compile it with a target toolchain
-```
-
-संदेश ही निर्देश है। C जनरेट करें और उसे ऐसे टूलचेन को दें जो टार्गेट जानता हो:
-
-```bash
-v -os linux -o app.c main.v
-```
-
-जिस होस्ट पर मिलता क्रॉस कंपाइलर इंस्टॉल हो, वही कमांड सीधे लिंक भी कर सकती है; `-cc` C कंपाइलर चुनता है, और `VCROSS_COMPILER_NAME` एनवायरनमेंट वेरिएबल एक सेशन के लिए डिफ़ॉल्ट क्रॉस
-कंपाइलर को ओवरराइड करता है (हेल्प Windows टार्गेट के लिए `x86_64-w64-mingw32-gcc` और Linux टार्गेट के लिए `clang` का ज़िक्र करता है)।
-
-### `cross` स्यूडो-टार्गेट
-
-`-os cross` बाइनरी के बजाय पोर्टेबल C मांगता है:
-
-```bash
-v -os cross -o app.c main.v
-```
-
-हेल्प टेक्स्ट इस पर सटीक है: जनरेट करते समय V टार्गेट-निर्भर `$if` हल नहीं करता; वह हर ब्रांच रखता है और शर्त को C
-प्रीप्रोसेसर गार्ड के रूप में निकालता है। असर बनी फ़ाइलों में दिखता है - `-os linux` बिल्ड में सिर्फ़ Linux ब्रांच के लिटरल हैं, जबकि
-`-os cross` बिल्ड में सब हैं। गार्ड्स की शक्ल ऐसी होती है:
-
-```c
-#if (defined(__linux__) && !defined(__ANDROID__))
-...
-#else
-...
-#endif
-```
-
-बूटस्ट्रैप `vc/v.c` इसी तरह बनता है: एक C फ़ाइल जिसे किसी भी प्लेटफ़ॉर्म का कंपाइलर पूरा कर सकता है।
-
-### प्लेटफ़ॉर्म-विशिष्ट कोड
-
-`$if` कंपाइल-टाइम है: टार्गेट के लिए सिर्फ़ मिलती ब्रांच निकलती है।
-
-```v no_run
-fn data_dir() string {
-	$if windows {
-		return 'C:/ProgramData/app'
-	} $else $if macos {
-		return '/Library/Application Support/app'
-	} $else {
-		return '/var/lib/app'
-	}
-}
-
-fn main() {
-	println(data_dir())
-}
-```
-
-यह ब्लॉक `v no_run` है क्योंकि इसका आउटपुट प्लेटफ़ॉर्म के अनुसार अलग होता है, लेकिन बात यही है: गलत
-प्लेटफ़ॉर्म की ब्रांच कभी निकलती ही नहीं, इसलिए क्रॉस बिल्ड को Linux पर रजिस्ट्री कॉल या Windows पर `epoll`
-कॉल कभी कंपाइल नहीं करनी पड़ती।
+- [Building for a Target](ch21-01-building-for-a-target.md)
+- [The cross Target](ch21-02-the-cross-target.md)
+- [Platform-Specific Code](ch21-03-platform-specific-code.md)
 
 ## गहराई में जाना
 

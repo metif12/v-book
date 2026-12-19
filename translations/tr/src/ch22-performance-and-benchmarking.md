@@ -4,93 +4,11 @@
 
 İçinden iki kural geçer. Birincisi, daha hızlı bir program hâlâ aynı yanıtı hesaplamalıdır - buradaki her benchmark kendi assert'ini korur. İkincisi, tek bir çalıştırmadan gelen sayı gürültüdür: süreler makineye, derlemeye ve havaya göre değişir, bu yüzden kitap size asla belirli bir hızlanma vaat etmez, yalnızca kendinizinkini bulmanın bir yolunu sunar.
 
-## Temeller
 
-### Bir mikro-benchmark
+## In this chapter
 
-Bir kronometre, bir döngü ve zamanlayıcının gürültüsünün kaybolacağı kadar yineleme:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` bir saat başlatır ve `sw.elapsed()` `nanoseconds()`, `microseconds()` ve `milliseconds()` erişimcileri olan bir `time.Duration` döndürür. Blok `v no_run`'dur çünkü çıktısı zamanlama verisidir - onu kendiniz, birkaç kez çalıştırın.
-
-Birkaç kez çalıştırın ve ortalama yerine en iyi sayıyı alın: gürültü yalnızca süre ekler, yani minimum gerçeğe en yakın olanıdır.
-
-### Derleme koddan daha önemlidir
-
-Tek en büyük kazanç genellikle sürüm derlemesidir:
-
-```bash
-v -prod -o bench bench.v
-```
-
-İkinci, daha küçük düğme `-gc` ile seçilen çöp toplayıcıdır. Varsayılan, standart moduyla Boehm'dir; `v help build-c` varyantları listeler:
-
-| Mod | Yardım metninin dediği |
-|---|---|
-| (varsayılan) `-gc boehm` | Varsayılan çöp toplayıcı |
-| `-gc boehm_full` / `boehm_full_opt` | Tam toplama, isteğe bağlı optimize |
-| `-gc boehm_incr` / `boehm_incr_opt` | Artımlı/nesilsel, isteğe bağlı optimize |
-| `-gc boehm_leak` | Sızıntı tespit modu, hata ayıklama için |
-| `-gc none` | Hiç çöp toplayıcı yok |
-
-Kodun tek satırına dokunmadan önce elde ettiğiniz sayıları bu sırayla karşılaştırın:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Bir assert tutun
-
-Yanlış yanıtı hızlıca hesaplayan bir benchmark değersizdir. İki uygulamayı karşılaştıran her örnek `assert` ile biter:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Derinlemesine
 

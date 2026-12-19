@@ -4,93 +4,11 @@ Optimieren Sie, was Sie gemessen haben, und hören Sie auf, wenn die Messung sag
 
 Zwei Regeln ziehen sich durch. Erstens: Ein schnelleres Programm muss noch dieselbe Antwort berechnen - jeder Benchmark hier behält seine Assertion. Zweitens: Eine Zahl aus einem Lauf ist Rauschen: Zeiten variieren mit der Maschine, dem Build und dem Wetter, das Buch verspricht Ihnen also nie eine bestimmte Beschleunigung, nur einen Weg, Ihre eigene zu finden.
 
-## Die Grundlagen
 
-### Ein Micro-Benchmark
+## In this chapter
 
-Eine Stoppuhr, eine Schleife und genug Iterationen, dass das Rauschen des Timers verschwindet:
-
-```v no_run
-import time
-
-fn sum_slice(s []int) int {
-	mut total := 0
-	for v in s {
-		total += v
-	}
-	return total
-}
-
-fn bench(iters int) (i64, int) {
-	data := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-	mut sw := time.new_stopwatch()
-	mut last := 0
-	for _ in 0 .. iters {
-		last = sum_slice(data)
-	}
-	elapsed := sw.elapsed().nanoseconds()
-	return elapsed, last
-}
-
-fn main() {
-	iters := 200000
-	elapsed_ns, last := bench(iters)
-	println('${iters} iterations in ${elapsed_ns} ns')
-	println('${f64(elapsed_ns) / 200000.0:.1f} ns per call, result ${last}')
-}
-```
-
-`time.new_stopwatch()` startet eine Uhr, und `sw.elapsed()` gibt eine `time.Duration` mit den Zugriffsmethoden `nanoseconds()`, `microseconds()` und `milliseconds()` zurück. Der Block ist `v no_run`, weil seine Ausgabe Timing-Daten sind - führen Sie ihn selbst aus, mehrmals.
-
-Führen Sie ihn mehrmals aus und nehmen Sie die beste Zahl statt des Durchschnitts: Rauschen fügt nur Zeit hinzu, das Minimum ist also am nächsten an der Wahrheit.
-
-### Der Build zählt mehr als der Code
-
-Der größte einzelne Gewinn ist meist der Release-Build:
-
-```bash
-v -prod -o bench bench.v
-```
-
-Ein zweites, kleineres Stellrad ist der Garbage Collector, gewählt mit `-gc`. Der Standard ist Boehm in seinem Standardmodus; `v help build-c` listet die Varianten:
-
-| Modus | Was die Hilfe sagt |
-|---|---|
-| (Standard) `-gc boehm` | Der Standard-Garbage-Collector |
-| `-gc boehm_full` / `boehm_full_opt` | Vollständige Sammlung, optional optimiert |
-| `-gc boehm_incr` / `boehm_incr_opt` | Inkrementell/generationell, optional optimiert |
-| `-gc boehm_leak` | Leck-Erkennungsmodus, zum Debuggen |
-| `-gc none` | Überhaupt kein Garbage Collector |
-
-Vergleichen Sie die Zahlen, die Sie bekommen, in dieser Reihenfolge, bevor Sie eine Codezeile anfassen:
-
-```bash
-v run bench.v
-v -prod -o bench bench.v
-./bench
-```
-
-### Eine Assertion behalten
-
-Ein Benchmark, der die falsche Antwort schnell berechnet, ist wertlos. Jedes Beispiel, das zwei Implementierungen vergleicht, endet mit `assert`:
-
-```v
-import strings
-
-fn main() {
-	mut slow := ''
-	mut fast := strings.new_builder(64)
-	for i in 0 .. 100 {
-		slow += '${i},'
-		fast.write_string('${i},')
-	}
-	assert slow == fast.str()
-	println('both produce ${slow.len} chars')
-}
-```
-```output
-both produce 290 chars
-```
+- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Tiefer gehen
 

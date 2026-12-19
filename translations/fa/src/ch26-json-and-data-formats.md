@@ -2,96 +2,12 @@
 
 Almost every program that talks to the outside world meets JSON: an API response, a config file, a package manifest, a log line. V ships `json2`, a pure V encoder and decoder built on compile-time reflection - it reads your struct's fields while compiling, so decoding costs nothing at run time.
 
-## The basics
+## در این فصل
 
-Decoding turns a JSON string into a V value, and the target type is the generic argument:
-
-```v
-import json2
-
-struct Point {
-	x int
-	y int
-}
-
-fn main() {
-	p := json2.decode[Point]('{"x": 1, "y": 2}') or {
-		eprintln('bad json: ${err}')
-		return
-	}
-	println(p.x + p.y) // 3
-}
-```
-
-Encoding is the other direction, and returns a string:
-
-```v
-import json2
-
-struct Point {
-	x int
-	y int
-}
-
-fn main() {
-	println(json2.encode(Point{x: 1, y: 2})) // {"x":1,"y":2}
-}
-```
-
-Arrays, maps and nested structs work the same way: `json2.decode[[]Point](text)` returns a `[]Point`, and `json2.encode(map[string]int{})` writes a JSON object.
-
-## Mapping field names
-
-A V field and a JSON key rarely agree exactly. Attributes describe the mapping on the field:
-
-```v
-import json2
-
-struct User {
-	name      string @[required]
-	age       int
-	last_name string @[json: lastName]
-	nick      string @[skip]
-}
-
-fn main() {
-	data := '{"name": "Frodo", "lastName": "Baggins", "age": 25}'
-	user := json2.decode[User](data) or {
-		eprintln('bad json: ${err}')
-		return
-	}
-	println('${user.name} ${user.last_name}, ${user.age}')
-}
-```
-
-- `@[json: lastName]` maps the field to the key `lastName`.
-- `@[skip]` leaves the field out of both encoding and decoding.
-- `@[required]` makes decoding fail when the key is absent. Without it a missing key is not an error: the field keeps its default value (`0`, `''`, or the field's default).
-
-## Decoding into a real file
-
-A config loader shows the shape of a program that tolerates a missing file and bad JSON:
-
-```v
-import os
-import json2
-
-struct Config {
-	port int    = 8080
-	host string = 'localhost'
-}
-
-fn load(path string) Config {
-	text := os.read_file(path) or { return Config{} }
-	return json2.decode[Config](text) or { Config{} }
-}
-
-fn main() {
-	println(load('missing.json').port) // 8080
-}
-```
-
-Both `or` branches fall back to the defaults, so a fresh checkout and a corrupt file behave the same.
+- [The Basics](ch26-01-the-basics.md)
+- [Mapping Field Names](ch26-02-mapping-field-names.md)
+- [Decoding a File](ch26-03-decoding-a-file.md)
+- [Protocol Buffers](ch26-04-protocol-buffers.md)
 
 ## Going deeper
 
@@ -133,16 +49,6 @@ Encoding takes options as well: `json2.encode(value, escape_unicode: true)` esca
 | `@[json: 'name']` | Map a field to a JSON key |
 | `@[skip]` | Omit the field in both directions |
 | `@[required]` | Fail decoding when the key is missing |
-
-## Protocol Buffers
-
-V also ships `encoding.protobuf`, the Protocol Buffers binary wire format in pure V - no C dependency and no `protoc` at build time. You normally do not write it by hand: `v pbgen` reads a `.proto` file and writes the message structs, their codecs and gRPC service declarations:
-
-```bash
-v pbgen -m kv -o kv/codec.v kv.proto
-```
-
-Only proto3 is supported. `v help pbgen` documents the options, and `vlib/encoding/protobuf/README.md` documents the runtime.
 
 ## Exercises
 
