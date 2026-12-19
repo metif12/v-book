@@ -98,3 +98,4 @@
 - [پیوست H: تمرین‌ها](appendix-h-exercises.md)
 - [پیوست I: تاریخچه V](appendix-i-history.md)
 - [پیوست J: این کتاب چگونه ساخته شده است](appendix-j-how-this-book-is-made.md)
+- [پیوست K: مشارکت در V](appendix-k-contributing-to-v.md)

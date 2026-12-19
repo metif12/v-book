@@ -98,3 +98,4 @@
 - [Appendix H: Exercises](appendix-h-exercises.md)
 - [Appendice I: Una storia di V](appendix-i-history.md)
 - [Appendice J: Come è Fatto Questo Libro](appendix-j-how-this-book-is-made.md)
+- [Appendix K: Contributing to V](appendix-k-contributing-to-v.md)

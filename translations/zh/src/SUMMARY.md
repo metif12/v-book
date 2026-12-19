@@ -98,3 +98,4 @@
 - [附录 H：练习](appendix-h-exercises.md)
 - [附录 I：V 的历史](appendix-i-history.md)
 - [附录 J：本书是如何制作的](appendix-j-how-this-book-is-made.md)
+- [Appendix K: Contributing to V](appendix-k-contributing-to-v.md)

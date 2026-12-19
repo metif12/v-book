@@ -98,3 +98,4 @@
 - [Appendix H: Exercises](appendix-h-exercises.md)
 - [পরিশিষ্ট I: V-এর ইতিহাস](appendix-i-history.md)
 - [পরিশিষ্ট J: এই বই কীভাবে তৈরি](appendix-j-how-this-book-is-made.md)
+- [Appendix K: Contributing to V](appendix-k-contributing-to-v.md)

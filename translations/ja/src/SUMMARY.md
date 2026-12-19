@@ -98,3 +98,4 @@
 - [付録H：演習](appendix-h-exercises.md)
 - [付録I：Vの歴史](appendix-i-history.md)
 - [付録J：この本の作られ方](appendix-j-how-this-book-is-made.md)
+- [Appendix K: Contributing to V](appendix-k-contributing-to-v.md)
