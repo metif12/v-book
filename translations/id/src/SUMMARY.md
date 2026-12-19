@@ -38,6 +38,7 @@
   - [Metode](ch05-02-methods.md)
   - [Struct Tersemat](ch05-03-embedded-structs.md)
   - [Modifier Akses](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [Bab 6: Enum dan Tipe Sum](ch06-enums-and-sum-types.md)
   - [Enum](ch06-01-enums.md)
   - [Tipe Sum](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [Bab 23: ORM dan Database](ch23-orm.md)
 - [Bab 24: Formal Verification dan V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # Bagian IV: V dengan Contoh
 

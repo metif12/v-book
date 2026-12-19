@@ -38,6 +38,7 @@
   - [متدها](ch05-02-methods.md)
   - [struct های تودرتو](ch05-03-embedded-structs.md)
   - [اصلاح‌کننده‌های دسترسی](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [فصل ۶: enum ها و انواع جمع](ch06-enums-and-sum-types.md)
   - [enum ها](ch06-01-enums.md)
   - [انواع جمع](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [فصل ۲۳: ORM و پایگاه‌های داده](ch23-orm.md)
 - [فصل ۲۴: تأیید رسمی و V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # بخش چهارم: V با مثال
 

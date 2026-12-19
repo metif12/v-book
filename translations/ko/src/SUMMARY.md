@@ -38,6 +38,7 @@
   - [메서드](ch05-02-methods.md)
   - [임베디드 Struct](ch05-03-embedded-structs.md)
   - [접근 제어자](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [Chapter 6: Enum과 Sum Type](ch06-enums-and-sum-types.md)
   - [Enum](ch06-01-enums.md)
   - [Sum Type](ch06-02-sum-types.md)
@@ -72,6 +73,7 @@
 - [Chapter 23: ORM과 데이터베이스](ch23-orm.md)
 - [Chapter 24: 형식 검증과 V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 - [Chapter 21: 크로스 컴파일과 배포](ch21-cross-compilation-and-deployment.md)
 
 # Part IV: 예제로 배우는 V

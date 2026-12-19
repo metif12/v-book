@@ -38,6 +38,7 @@
   - [मेथड्स](ch05-02-methods.md)
   - [एम्बेडेड Structs](ch05-03-embedded-structs.md)
   - [एक्सेस मॉडिफायर](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [अध्याय 6: Enums और Sum Types](ch06-enums-and-sum-types.md)
   - [Enums](ch06-01-enums.md)
   - [Sum Types](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [Chapter 23: ORM and Databases](ch23-orm.md)
 - [Chapter 24: Formal Verification and V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # भाग IV: उदाहरणों के ज़रिए V
 

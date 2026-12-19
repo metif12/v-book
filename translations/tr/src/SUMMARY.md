@@ -38,6 +38,7 @@
   - [Metotlar](ch05-02-methods.md)
   - [Gömülü Struct'lar](ch05-03-embedded-structs.md)
   - [Erişim Belirleyiciler](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [Bölüm 6: Enum'lar ve Toplam Tipler](ch06-enums-and-sum-types.md)
   - [Enum'lar](ch06-01-enums.md)
   - [Toplam Tipler](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [Bölüm 23: ORM ve Veritabanları](ch23-orm.md)
 - [Bölüm 24: Formal Doğrulama ve V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # Bölüm IV: Örneklerle V
 

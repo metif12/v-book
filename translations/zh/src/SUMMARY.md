@@ -38,6 +38,7 @@
   - [方法](ch05-02-methods.md)
   - [内嵌结构体](ch05-03-embedded-structs.md)
   - [访问修饰符](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [第 6 章：枚举与和类型](ch06-enums-and-sum-types.md)
   - [枚举](ch06-01-enums.md)
   - [和类型](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [第 23 章：ORM 与数据库](ch23-orm.md)
 - [第 24 章：形式化验证与 V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # 第四部分：以示例学 V
 

@@ -38,6 +38,7 @@
   - [الدوال المرتبطة (Methods)](ch05-02-methods.md)
   - [Structs المضمنة](ch05-03-embedded-structs.md)
   - [محددات الوصول](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [الفصل 6: Enums وأنواع الجمع](ch06-enums-and-sum-types.md)
   - [Enums](ch06-01-enums.md)
   - [أنواع الجمع](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [الفصل 23: ORM وقواعد البيانات](ch23-orm.md)
 - [الفصل 24: التحقق الشكلي و V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # الجزء الرابع: V بالأمثلة
 

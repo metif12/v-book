@@ -38,6 +38,7 @@
   - [メソッド](ch05-02-methods.md)
   - [埋め込みstruct](ch05-03-embedded-structs.md)
   - [アクセス修飾子](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [第6章：enumとsum型](ch06-enums-and-sum-types.md)
   - [enum](ch06-01-enums.md)
   - [sum型](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [第23章：ORMとデータベース](ch23-orm.md)
 - [第24章：形式検証とV](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # 第IV部：例で学ぶV
 

@@ -38,6 +38,7 @@
   - [Методы](ch05-02-methods.md)
   - [Встроенные структуры](ch05-03-embedded-structs.md)
   - [Модификаторы доступа](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [Глава 6: Перечисления и суммирующие типы](ch06-enums-and-sum-types.md)
   - [Перечисления](ch06-01-enums.md)
   - [Суммирующие типы](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [Глава 23: ORM и базы данных](ch23-orm.md)
 - [Глава 24: Формальная верификация и V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # Часть IV: V на примерах
 

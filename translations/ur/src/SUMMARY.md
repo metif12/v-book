@@ -38,6 +38,7 @@
   - [میتھڈز](ch05-02-methods.md)
   - [ایمبیڈڈ structs](ch05-03-embedded-structs.md)
   - [رسائی کی تعدیل کار](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [باب ۶: enums اور سم ٹائپس](ch06-enums-and-sum-types.md)
   - [enums](ch06-01-enums.md)
   - [سم ٹائپس](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [باب ۲۳: ORM اور ڈیٹا بیسز](ch23-orm.md)
 - [باب ۲۴: رسمی تصدیق اور V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # حصہ چهارم: مثالوں کے ذریعے V
 

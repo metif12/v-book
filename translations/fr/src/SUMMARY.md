@@ -38,6 +38,7 @@
   - [Méthodes](ch05-02-methods.md)
   - [Structs imbriquées](ch05-03-embedded-structs.md)
   - [Modificateurs d'accès](ch05-04-access-modifiers.md)
+  - [Interfaces](ch05-05-interfaces.md)
 - [Chapitre 6 : Enums et types somme](ch06-enums-and-sum-types.md)
   - [Enums](ch06-01-enums.md)
   - [Types somme](ch06-02-sum-types.md)
@@ -73,6 +74,7 @@
 - [Chapitre 23 : ORM et bases de données](ch23-orm.md)
 - [Chapitre 24 : Vérification formelle et V](ch24-formal-verification.md)
 - [Chapter 25: Games and Graphics](ch25-game-development.md)
+- [Chapter 26: JSON and Data Formats](ch26-json-and-data-formats.md)
 
 # Partie IV : V par l'exemple
 
