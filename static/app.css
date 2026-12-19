@@ -32,16 +32,20 @@
   --v-blue: #5d87bf;
   --mark: #ffcc33;
 
-  --code-bg: #0a0f22;
-  --code-fg: #e6edf8;
-  --code-border: rgba(255, 255, 255, .09);
-  --code-chip: rgba(255, 255, 255, .08);
-  --code-comment: #7d8bb0;
-  --code-keyword: #7ea6ff;
-  --code-string: #a5e3a0;
-  --code-number: #f5c98a;
-  --code-type: #7ee0d5;
-  --code-fn: #ffe08a;
+  --code-bg: #ffffff;
+  --code-fg: #1c2742;
+  --code-border: #dfe4f0;
+  --code-chip: rgba(23, 32, 58, .06);
+  --code-comment: #667291;
+  --code-keyword: #2440b3;
+  --code-string: #157347;
+  --code-number: #a15c00;
+  --code-type: #0f6d7a;
+  --code-fn: #8a5a00;
+  --code-op: #4a5f8a;
+  --code-selection: rgba(61, 99, 216, .18);
+  --code-copy-bg: rgba(23, 32, 58, .05);
+  --code-copy-hover: rgba(23, 32, 58, .11);
 
   --shadow-sm: 0 1px 2px rgba(12, 20, 45, .08);
   --shadow-md: 0 12px 32px rgba(12, 20, 45, .16);
@@ -106,13 +110,15 @@
   --accent-soft: rgba(124, 155, 255, .14);
   --mark: #ffcc33;
 
+  --code-bg: #0a0f22;
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
   --shadow-md: 0 14px 36px rgba(0, 0, 0, .45);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, .6);
 }
 
-/* Sepia: warm paper for long reading, with the bar and the code shell pulled
-   into the same brown family. */
+/* Sepia: warm paper for long reading, with the bar pulled into the same brown
+   family. The code plate is paper too, not a dark shell. */
 :root[data-theme="sepia"] {
   color-scheme: light;
   --bar-bg: #2c2116;
@@ -136,11 +142,20 @@
   --v-blue: #8a6a45;
   --mark: #f0c66a;
 
-  --code-bg: #241d15;
-  --code-fg: #f0e6d6;
-  --code-border: rgba(255, 236, 205, .1);
-  --code-chip: rgba(255, 236, 205, .09);
-  --code-comment: #a8997f;
+  --code-bg: #fbf4e6;
+  --code-fg: #3a2e22;
+  --code-border: #e3d6bf;
+  --code-chip: rgba(58, 46, 34, .07);
+  --code-comment: #7d6a50;
+  --code-keyword: #7b4520;
+  --code-string: #4a6b2f;
+  --code-number: #96521f;
+  --code-type: #1f6b66;
+  --code-fn: #7a5900;
+  --code-op: #6a5a43;
+  --code-selection: rgba(154, 91, 44, .2);
+  --code-copy-bg: rgba(58, 46, 34, .06);
+  --code-copy-hover: rgba(58, 46, 34, .13);
 
   --shadow-sm: 0 1px 2px rgba(80, 55, 25, .1);
   --shadow-md: 0 12px 32px rgba(80, 55, 25, .16);
@@ -171,12 +186,29 @@
   --mark: #e8c56a;
 
   --code-bg: #101318;
-  --code-fg: #e2e7f0;
-  --code-border: rgba(255, 255, 255, .08);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
   --shadow-md: 0 14px 36px rgba(0, 0, 0, .4);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+/* The two dark themes share the on-dark syntax palette; the light themes
+   define theirs above. */
+:root[data-theme="dark"],
+:root[data-theme="dim"] {
+  --code-fg: #e6edf8;
+  --code-border: rgba(255, 255, 255, .09);
+  --code-chip: rgba(255, 255, 255, .08);
+  --code-comment: #7d8bb0;
+  --code-keyword: #7ea6ff;
+  --code-string: #a5e3a0;
+  --code-number: #f5c98a;
+  --code-type: #7ee0d5;
+  --code-fn: #ffe08a;
+  --code-op: #9fb4e8;
+  --code-selection: rgba(124, 155, 255, .25);
+  --code-copy-bg: rgba(255, 255, 255, .06);
+  --code-copy-hover: rgba(255, 255, 255, .14);
 }
 
 /* White text on a light accent is not readable in the two dark themes, so
@@ -1127,7 +1159,7 @@ mark {
   padding: 3px 10px;
   border-bottom-left-radius: 8px;
   background: var(--code-chip);
-  color: #93a3c7;
+  color: var(--code-comment);
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: .04em;
@@ -1142,8 +1174,8 @@ mark {
   padding: 3px 9px;
   border: 1px solid var(--code-border);
   border-radius: 7px;
-  background: rgba(255, 255, 255, .06);
-  color: #c9d6f0;
+  background: var(--code-copy-bg);
+  color: var(--code-fg);
   font-family: var(--mono);
   font-size: 10.5px;
   cursor: pointer;
@@ -1151,7 +1183,7 @@ mark {
   transition: opacity .12s ease;
 }
 .code-block:hover .code-copy { opacity: 1; }
-.code-copy:hover { background: rgba(255, 255, 255, .14); }
+.code-copy:hover { background: var(--code-copy-hover); }
 
 .code-block pre,
 .code-block .CodeMirror {
@@ -1160,8 +1192,8 @@ mark {
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 1.6;
-  /* The plate is dark in every theme, so plain pre blocks (shell, console)
-     take the light on-dark text too, not the page's text colour. */
+  /* The plate follows the theme, so plain pre blocks (shell, console) take
+     its text colour, not the page's. */
   color: var(--code-fg);
   /* Code and the output it prints are read left to right in every language,
      including the right-to-left ones. */
@@ -1189,7 +1221,7 @@ mark {
   text-align: left;
 }
 
-/* CodeMirror theme overrides, so the editor matches the dark plate. */
+/* CodeMirror theme overrides, so the editor matches the plate. */
 .CodeMirror {
   /* The positioned rule matters: CodeMirror keeps a hidden 1000px input
      absolutely positioned inside the editor, and without a positioned parent
@@ -1209,7 +1241,7 @@ mark {
 }
 .CodeMirror-linenumber { color: var(--code-comment) !important; }
 .CodeMirror-cursor { border-left: 1px solid var(--code-fg) !important; }
-.CodeMirror-selected { background: rgba(124, 155, 255, .25) !important; }
+.CodeMirror-selected { background: var(--code-selection) !important; }
 
 .cm-s-default .cm-comment { color: var(--code-comment) !important; font-style: italic; }
 .cm-s-default .cm-keyword { color: var(--code-keyword) !important; font-weight: 600; }
@@ -1221,7 +1253,8 @@ mark {
 .cm-s-default .cm-def { color: var(--code-fn) !important; }
 .cm-s-default .cm-variable { color: var(--code-fg) !important; }
 .cm-s-default .cm-variable-2 { color: var(--code-fn) !important; }
-.cm-s-default .cm-operator { color: #9fb4e8 !important; }
+.cm-s-default .cm-operator { color: var(--code-op) !important; }
+.cm-s-default .cm-bracket { color: var(--code-op) !important; }
 .cm-s-default .cm-builtin { color: var(--code-type) !important; }
 
 /* The roadmap path ----------------------------------------------------- */
