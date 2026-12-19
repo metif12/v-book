@@ -191,15 +191,26 @@
 		else if (mq.addListener) mq.addListener(onSystemChange);
 	}
 
-	/* Keyboard navigation between pages --------------------------------- */
+	/* Keyboard navigation ---------------------------------------------- */
 
 	var prevLink = doc.querySelector('.pager a.prev-page');
 	var nextLink = doc.querySelector('.pager a.next-page');
 
+	// ArrowLeft/ArrowRight turn the page; PageUp/PageDown are left to the
+	// browser, which scrolls the content. In a right-to-left language the
+	// pager is mirrored, so the arrows are too: left goes forward.
 	doc.addEventListener('keydown', function (e) {
-		if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-		if (e.key === 'PageDown' && nextLink) { e.preventDefault(); window.location.href = nextLink.href; }
-		if (e.key === 'PageUp' && prevLink) { e.preventDefault(); window.location.href = prevLink.href; }
+		if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		var target = e.target;
+		if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+		if (doc.querySelector('#search-form.open, .roadmap-drawer:not([hidden])')) return;
+		var rtl = getComputedStyle(doc.body).direction === 'rtl';
+		var forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+		var back = rtl ? 'ArrowRight' : 'ArrowLeft';
+		var link = e.key === forward ? nextLink : e.key === back ? prevLink : null;
+		if (!link) return;
+		e.preventDefault();
+		window.location.href = link.href;
 	});
 
 	/* Search ------------------------------------------------------------ */
