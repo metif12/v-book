@@ -840,6 +840,7 @@ mark {
 }
 .toc-link:hover { background: var(--surface); color: var(--accent); text-decoration: none; }
 .toc-link.toc-nested { padding-inline-start: 18px; font-size: 13px; color: var(--text-muted); }
+.toc-link.toc-parent { font-weight: 600; }
 .toc-link.current {
   background: var(--accent-soft);
   border-inline-start-color: var(--accent);

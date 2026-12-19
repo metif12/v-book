@@ -73,14 +73,17 @@ pub fn parse_summary(src string) []NavEntry {
 		if s == '' {
 			continue
 		}
-		mut depth := 0
-		for depth < s.len && s[depth] == ` ` {
-			depth++
+		// The indentation is what nests an entry under the one above it, so
+		// it is counted on the raw line, before trimming.
+		mut indent := 0
+		for indent < line.len && line[indent] == ` ` {
+			indent++
 		}
+		mut depth := 0
 		// A list marker ('-' or '*') followed by a space.
-		if s.len > depth + 1 && (s[depth] == `-` || s[depth] == `*`) && s[depth + 1] == ` ` {
-			s = s[depth + 1..].trim_space()
-			depth = (depth / 2) + 1
+		if s.len > 1 && (s[0] == `-` || s[0] == `*`) && s[1] == ` ` {
+			s = s[2..].trim_space()
+			depth = (indent / 2) + 1
 		} else if s.starts_with('#') {
 			title := s.trim_string_left('#').trim_space()
 			if title == '' || title == 'Summary' {
@@ -162,15 +165,22 @@ pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
 	// The bar carries the book's name at every width, so the sidebar starts
 	// with the book's contents.
 	sb.write_string('<div class="toc-scroll">\n')
-	for e in entries {
+	for i, e in entries {
 		if e.href == '' {
 			sb.write_string('<p class="toc-part">${escape_text(e.title)}</p>\n')
 			continue
 		}
-		cls := if e.href == current { 'toc-link current' } else { 'toc-link' }
-		indent := if e.depth > 1 { ' toc-nested' } else { '' }
+		mut cls := if e.href == current { 'toc-link current' } else { 'toc-link' }
+		if e.depth > 1 {
+			cls += ' toc-nested'
+		}
+		// A chapter that owns the entries below it is marked, so its title
+		// stands apart from them.
+		if i + 1 < entries.len && entries[i + 1].depth > e.depth {
+			cls += ' toc-parent'
+		}
 		mark := if e.href == current { ' aria-current="page"' } else { '' }
-		sb.write_string('<a class="${cls}${indent}" href="${page_url(locale, e.href)}"${mark}>${escape_text(e.title)}</a>\n')
+		sb.write_string('<a class="${cls}" href="${page_url(locale, e.href)}"${mark}>${escape_text(e.title)}</a>\n')
 	}
 	sb.write_string('</div>\n')
 	sb.write_string('</nav>\n')
