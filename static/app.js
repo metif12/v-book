@@ -598,6 +598,22 @@
 
 	/* Code blocks ------------------------------------------------------- */
 
+	// A toast confirms a copy: the button sits in the corner of the block and
+	// its label is easy to miss. It stays for a moment, then goes away.
+	var copyToast = doc.createElement('div');
+	copyToast.className = 'copy-toast';
+	copyToast.setAttribute('role', 'status');
+	copyToast.setAttribute('aria-live', 'polite');
+	copyToast.hidden = true;
+	doc.body.appendChild(copyToast);
+	var copyTimer = 0;
+	function showCopied() {
+		copyToast.textContent = uiText('copied', 'Copied');
+		copyToast.hidden = false;
+		window.clearTimeout(copyTimer);
+		copyTimer = window.setTimeout(function () { copyToast.hidden = true; }, 2000);
+	}
+
 	var blocks = doc.querySelectorAll('textarea.code-source');
 	for (var i = 0; i < blocks.length; i++) {
 		var ta = blocks[i];
@@ -619,8 +635,7 @@
 		// CodeMirror replaces the textarea, so the source is captured before
 		// the conversion and the button copies what it captured.
 		copy.addEventListener('click', function () {
-			var label = this;
-			var done = function () { label.textContent = 'copied'; };
+			var done = showCopied;
 			if (navigator.clipboard && navigator.clipboard.writeText) {
 				navigator.clipboard.writeText(code).then(done, function () {});
 			} else {
@@ -1188,6 +1203,13 @@
 	if (updateDismiss) {
 		updateDismiss.addEventListener('click', function () { show(updateToast, false); });
 	}
+	if (updateToast) {
+		// Do not take the offer away while it is being read or reached for.
+		updateToast.addEventListener('mouseenter', function () { window.clearTimeout(updateTimer); });
+		updateToast.addEventListener('focusin', function () { window.clearTimeout(updateTimer); });
+	}
+
+	var updateTimer = 0;
 
 	// A new worker is installed but waits: offer it instead of taking the page
 	// out from under the reader.
@@ -1195,6 +1217,9 @@
 		if (!worker || !navigator.serviceWorker.controller) return;
 		pendingWorker = worker;
 		show(updateToast, true);
+		// The offer closes itself after a while; the reader can also dismiss it.
+		window.clearTimeout(updateTimer);
+		updateTimer = window.setTimeout(function () { show(updateToast, false); }, 15000);
 	}
 
 	function watchUpdates(registration) {

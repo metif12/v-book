@@ -560,6 +560,27 @@ img { max-width: 100%; }
   font-size: 13px;
 }
 .update-toast[hidden] { display: none; }
+
+/* The copy confirmation: a short pill that sits above the update offer. */
+.copy-toast {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 74px;
+  z-index: 71;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 12.5px;
+  text-align: center;
+  pointer-events: none;
+}
+.copy-toast[hidden] { display: none; }
 .update-text { flex: 1 1 auto; min-width: 0; }
 .update-button {
   flex: 0 0 auto;
@@ -1165,12 +1186,18 @@ mark {
   letter-spacing: .04em;
   text-transform: uppercase;
   pointer-events: none;
+  transition: opacity .12s ease;
 }
+
+/* The copy button owns the corner on hover; the language label steps aside
+   instead of colliding with it. */
+.code-block:hover::before { opacity: 0; }
 
 .code-copy {
   position: absolute;
   top: 6px;
-  right: 64px;
+  right: 8px;
+  z-index: 1;
   padding: 3px 9px;
   border: 1px solid var(--code-border);
   border-radius: 7px;
@@ -1758,6 +1785,7 @@ mark {
 
   /* The update toast sits above the bottom bar. */
   .update-toast { bottom: calc(var(--bottom-h) + 14px); }
+  .copy-toast { bottom: calc(var(--bottom-h) + 68px); }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }

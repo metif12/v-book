@@ -257,6 +257,7 @@ mut:
 	mark_read         string
 	mark_unread       string
 	read_progress     string
+	copied            string
 }
 
 // ui_en is the English chrome copy, and the fallback for every other language.
@@ -299,6 +300,7 @@ fn ui_en() Ui {
 		mark_read:         'Mark read'
 		mark_unread:       'Mark unread'
 		read_progress:     '{done} of {total} read'
+		copied:            'Copied'
 	}
 }
 
@@ -358,6 +360,7 @@ fn ui_for(locale Locale) Ui {
 			'mark_read' { ui.mark_read = value }
 			'mark_unread' { ui.mark_unread = value }
 			'read_progress' { ui.read_progress = value }
+			'copied' { ui.copied = value }
 			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
@@ -488,6 +491,7 @@ fn ui_script(ui Ui) veb.RawHtml {
 		'mark_read':         ui.mark_read
 		'mark_unread':       ui.mark_unread
 		'read_progress':     ui.read_progress
+		'copied':            ui.copied
 	}
 	body := json2.encode(labels, escape_unicode: false).replace('</', '<\\/')
 	return veb.RawHtml('window.VBOOK_UI = ' + body + ';')

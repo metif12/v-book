@@ -35,5 +35,6 @@
   "search_hint": "↑↓ حرکت · Enter باز کردن · Esc بستن",
   "mark_read": "علامت‌گذاری به‌عنوان خوانده‌شده",
   "mark_unread": "علامت‌گذاری به‌عنوان خوانده‌نشده",
-  "read_progress": "{done} از {total} خوانده‌شده"
+  "read_progress": "{done} از {total} خوانده‌شده",
+  "copied": "کپی شد"
 }
