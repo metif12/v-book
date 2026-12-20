@@ -61,6 +61,7 @@ fn build(target string) {
 	// way to notice that the book moved.
 	stamp_service_worker(target) or { panic('stamping the service worker: ${err}') }
 	built_at := time.now().local_to_utc().format() + ' UTC'
+	commit := build_commit()
 	edits := last_edit_dates()
 	mut total_pages := 0
 	mut sitemap := []string{}
@@ -70,7 +71,7 @@ fn build(target string) {
 			eprintln('site: no source for ${locale.code}, skipped')
 			continue
 		}
-		n := build_locale(locale, src_dir, target, built_at, edits) or {
+		n := build_locale(locale, src_dir, target, built_at, commit, edits) or {
 			eprintln('site: ${locale.code}: ${err.msg()}')
 			continue
 		}
@@ -116,7 +117,7 @@ fn serve(target string) {
 }
 
 // build_locale renders one language into its own directory.
-fn build_locale(locale Locale, src_dir string, target string, built_at string, edits map[string]string) !int {
+fn build_locale(locale Locale, src_dir string, target string, built_at string, commit string, edits map[string]string) !int {
 	summary := os.read_file(os.join_path(src_dir, 'SUMMARY.md'))!
 	entries := parse_summary(summary)
 	pages := pages_only(entries)
@@ -154,6 +155,7 @@ fn build_locale(locale Locale, src_dir string, target string, built_at string, e
 			edit_url:    edit_target(locale, page.href)
 			page_href:   page.href
 			built_at:    built_at
+			commit:      commit
 			edit_date:   edit_date_for(path, edits)
 		}
 		out := render_page(opts)
@@ -162,7 +164,7 @@ fn build_locale(locale Locale, src_dir string, target string, built_at string, e
 		offline_urls << page_url(locale, page.href.replace('.md', '.html'))
 		docs << build_search_docs(title, page_url(locale, page.href), part, raw)
 	}
-	write_not_found(locale, src_dir, sub, built_at, edits) or { eprintln('site: ${locale.code}: ${err.msg()}') }
+	write_not_found(locale, src_dir, sub, built_at, commit, edits) or { eprintln('site: ${locale.code}: ${err.msg()}') }
 	// The search index is language specific and sits beside the pages, so the
 	// client fetches it with one relative request.
 	os.write_file(os.join_path(sub, 'search-index.js'), build_search_index(flatten(docs)))!
@@ -184,7 +186,7 @@ fn flatten(groups [][]SearchDoc) []SearchDoc {
 }
 
 // write_not_found renders the 404 page from the locale's not_found.md.
-fn write_not_found(locale Locale, src_dir string, sub string, built_at string, edits map[string]string) ! {
+fn write_not_found(locale Locale, src_dir string, sub string, built_at string, commit string, edits map[string]string) ! {
 	path := os.join_path(src_dir, 'not_found.md')
 	if !os.exists(path) {
 		return
@@ -204,6 +206,7 @@ fn write_not_found(locale Locale, src_dir string, sub string, built_at string, e
 		// menu and the hreflang links point at a page that exists.
 		page_href:   '404.html'
 		built_at:    built_at
+		commit:      commit
 		edit_date:   edit_date_for(path, edits)
 		// A not-found page should never sit in an index.
 		noindex:     true
@@ -444,6 +447,21 @@ fn stamp_service_worker(target string) ! {
 	body := os.read_file(path)!
 	stamp := time.now().unix().str()
 	os.write_file(path, body.replace('__VBOOK_VERSION__', stamp))!
+}
+
+// build_commit is the commit the site was built from, shown in the footer.
+// A CI checkout can have no git history, so the GitHub Actions SHA is the
+// fallback.
+fn build_commit() string {
+	res := os.exec(['git', 'rev-parse', '--short', 'HEAD'])
+	if res.exit_code == 0 {
+		return res.output.trim_space()
+	}
+	sha := os.getenv('GITHUB_SHA')
+	if sha.len > 7 {
+		return sha[..7]
+	}
+	return sha
 }
 
 // last_edit_dates maps every tracked file to the date of its last commit.

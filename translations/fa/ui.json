@@ -38,5 +38,9 @@
   "read_progress": "{done} از {total} خوانده‌شده",
   "copied": "کپی شد",
   "share": "اشتراک‌گذاری",
-  "link_copied": "لینک کپی شد"
+  "link_copied": "لینک کپی شد",
+  "v_language": "زبان V",
+  "documentation": "مستندات",
+  "this_book": "این کتاب",
+  "commit": "کامیت"
 }

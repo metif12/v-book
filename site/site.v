@@ -276,6 +276,10 @@ mut:
 	copied            string
 	share             string
 	link_copied       string
+	v_language        string
+	documentation     string
+	this_book         string
+	commit            string
 }
 
 // ui_en is the English chrome copy, and the fallback for every other language.
@@ -321,6 +325,10 @@ fn ui_en() Ui {
 		copied:            'Copied'
 		share:             'Share'
 		link_copied:       'Link copied'
+		v_language:        'The V language'
+		documentation:     'Documentation'
+		this_book:         'This book'
+		commit:            'Commit'
 	}
 }
 
@@ -383,6 +391,10 @@ fn ui_for(locale Locale) Ui {
 			'copied' { ui.copied = value }
 			'share' { ui.share = value }
 			'link_copied' { ui.link_copied = value }
+			'v_language' { ui.v_language = value }
+			'documentation' { ui.documentation = value }
+			'this_book' { ui.this_book = value }
+			'commit' { ui.commit = value }
 			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
@@ -421,6 +433,11 @@ struct PageData {
 	ui_source             string
 	ui_edit               string
 	ui_share              string
+	ui_v_language         string
+	ui_docs               string
+	ui_this_book          string
+	ui_commit             string
+	commit_hash           string
 	ui_roadmap            string
 	ui_install            string
 	ui_update             string
@@ -560,6 +577,11 @@ pub fn render_page(opts PageOpts) string {
 		ui_source:             escape_attr(ui.source)
 		ui_edit:               escape_attr(ui.edit)
 		ui_share:              escape_attr(ui.share)
+		ui_v_language:         escape_text(ui.v_language)
+		ui_docs:               escape_text(ui.documentation)
+		ui_this_book:          escape_text(ui.this_book)
+		ui_commit:             escape_text(ui.commit)
+		commit_hash:           escape_text(opts.commit)
 		ui_roadmap:            escape_attr(ui.roadmap)
 		ui_install:            escape_attr(ui.install_app)
 		ui_update:             escape_attr(ui.update)
@@ -615,6 +637,7 @@ pub struct PageOpts {
 	page_href   string
 	headings    []PageHeading = []
 	built_at    string
+	commit      string
 	edit_date   string
 	noindex     bool
 }
