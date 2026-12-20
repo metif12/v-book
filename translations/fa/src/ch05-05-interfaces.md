@@ -150,4 +150,4 @@ Reach for a sum type when the variants are known and should be handled exhaustiv
 
 ## Next
 
-[Chapter 6: Enums and Sum Types](ch06-enums-and-sum-types.md) covers the closed version of the same idea.
+[درون structها](ch05-06-struct-internals.md) covers the closed version of the same idea.

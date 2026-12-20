@@ -86,7 +86,7 @@ spettro: il GC tracing predefinito per comodità, `-autofree` per lasciare che i
 compilatore inserisca le free (ancora sperimentale), `-gc none` per il controllo
 manuale, `-prealloc` per le arene, e l'opzionale controllo `-ownership` per un
 move checking in stile Rust. La ragione è che uno strumento CLI, un server web e
-un kernel hanno esigenze diverse. Il Capitolo 18 copre ogni modalità.
+un kernel hanno esigenze diverse. Il Capitolo 4 copre ogni modalità.
 
 ### Un linguaggio piccolo con un solo stile
 
@@ -111,7 +111,7 @@ V distribuisce il suo formatter, test runner, generatore di documentazione,
 profiler, package manager e language server (VLS, scritto in V). La serie 0.5 ha
 aggiunto strumenti per gli agenti di programmazione: il compilatore parla il
 Model Context Protocol (`v mcp`), e distribuisce agent skills (`v skills`). Il
-Capitolo 19 copre entrambi.
+Capitolo 17 copre entrambi.
 
 ## Le persone
 

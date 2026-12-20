@@ -64,7 +64,7 @@
 
 ## কীওয়ার্ড নয়: `$` রূপ
 
-Comptime গঠন `$` দিয়ে শুরু আর সংরক্ষিত শব্দ নয়: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`। এগুলো ডকুমেন্টেড আছে [অধ্যায় 17: অ্যাডভান্সড ফিচার](ch17-advanced-features.md)-এ।
+Comptime গঠন `$` দিয়ে শুরু আর সংরক্ষিত শব্দ নয়: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`। এগুলো ডকুমেন্টেড আছে [অধ্যায় 12: অ্যাডভান্সড ফিচার](ch12-advanced-features.md)-এ।
 
 ## পরবর্তী
 

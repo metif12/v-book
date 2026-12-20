@@ -115,4 +115,4 @@ v install PACKAGE
 
 ## Далее
 
-[Система модулей](ch07-01-module-system.md)
+[Глава 8: Коллекции](ch08-collections.md)

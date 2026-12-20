@@ -162,4 +162,4 @@ fn main() {
 
 ## 下一步
 
-[第 6 章：枚举与和类型](ch06-enums-and-sum-types.md)
+[接口](ch05-05-interfaces.md)

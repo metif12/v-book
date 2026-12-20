@@ -102,6 +102,7 @@ Un match sur un type somme doit couvrir chaque variante, sinon le compilateur le
 | [Enums](ch06-01-enums.md) | Variantes, valeurs, `from`, drapeaux, types sous-jacents |
 | [Types somme](ch06-02-sum-types.md) | Unions de types, `is`, `as`, méthodes, exhaustivité |
 | [Filtrage par motif](ch06-03-pattern-matching.md) | Formes de `match`, plages, options, gardes via `match true` |
+| [Structs, enums et match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Erreurs courantes
 

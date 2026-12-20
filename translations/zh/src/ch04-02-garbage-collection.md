@@ -48,7 +48,7 @@ v -gc none main.v
 
 你放弃的是：引用环会泄漏，长期运行的程序会无界增长，
 除非用 `unsafe { ptr.free() }` 手动释放（见
-[内存管理](ch18-memory-management.md)）。
+[内存管理](ch04-ownership-and-memory.md)）。
 
 ## -prealloc
 
@@ -117,6 +117,103 @@ ThreadSanitizer 看不到分配。想进行竞态测试的程序，
 1. 分别用默认 GC 和 `-gc none` 构建同一个程序，并比较 `v -stats run` 的输出。
 2. 解释为什么服务器不应该用 `-prealloc` 构建。
 3. 为什么 `-race` 不能与 `-gc none` 一起工作？
+
+## 默认垃圾回收器
+
+默认情况下 V 附带垃圾回收器：不再被任何东西指向的堆内存
+会被回收。你正常分配，从不需要调用 `free`：
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+默认回收器是 Boehm-Demers-Weiser 回收器（`-gc boehm`）。它
+追踪程序仍能到达的东西并回收其余部分：没有任何东西指向的内存
+被释放，仍然可达的内存被保留，即使
+它比严格需要的多保留了一会儿。
+
+你可以问回收器它在做什么。`gc_heap_usage()` 返回一个
+`GCHeapUsage` 结构体，`gc_memory_use()` 返回正在使用的字节数：
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+同一个程序用 `-gc none` 编译会打印三次 `false`：没有
+回收器，就没有什么可报告的。
+
+## Arena 分配：`-prealloc`
+
+`-prealloc` 从大的 arena 分配并成批释放。它面向
+短命、单线程、批处理风格的程序——与 `-gc none` 相同的领域，
+但无需手动释放：
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` 打印 `arena allocation`。`$if prealloc`
+条件让库代码适应这种模式。
+
+对于程序内部的局部 arena，请导入 `arena` 模块。当一个 arena 被
+压入某个线程时，该线程的分配来自它，并一起释放：
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()` 在 `reset()` 复用内存之前把每个结果复制出 arena。
+Arena 让用 `-gc none` 构建的长期运行程序中的内存保持有界。
 
 ## 下一步
 

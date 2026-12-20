@@ -20,6 +20,7 @@ se un programma concorrente è corretto o solo fortunato.
 - [Stato condiviso e lock](ch14-03-shared-state-and-locks.md)
 - [Atomici e select](ch14-04-atomics-and-select.md)
 - [Concorrenza strutturata](ch14-05-structured-concurrency.md)
+- [Concorrenza](ch14-06-by-example-concurrency.md)
 
 ## Approfondimento
 
@@ -348,4 +349,4 @@ predefinita.
 
 ## Avanti
 
-[Capitolo 15: Framework Web Veb](ch15-veb-web-framework.md)
+[Capitolo 15: Interop con C](ch15-c-interop.md)

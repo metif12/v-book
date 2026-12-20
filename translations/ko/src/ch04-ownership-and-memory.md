@@ -5,12 +5,13 @@
 기본적으로 안전하게 - 가비지 컬렉터 - 그리고 필요할 때 직접 제어할 수 있는
 명시적인 방법들을 제공하는 것입니다.
 
-이 장은 그 정신 모델을 세웁니다. 네 절이 더 깊이 들어갑니다:
+이 장은 그 정신 모델을 세웁니다. 다섯 절이 더 깊이 들어갑니다:
 
 - [스택과 힙](ch04-01-stack-and-heap.md) - 값이 사는 곳.
 - [가비지 컬렉션](ch04-02-garbage-collection.md) - 메모리 해제의 기본 정책.
 - [Autofree](ch04-03-autofree.md) - 컬렉터 없이 해제하기.
 - [참조](ch04-04-references.md) - 값이 어떻게 공유되고 바뀌는가.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## 한 그림으로 보는 모델
 

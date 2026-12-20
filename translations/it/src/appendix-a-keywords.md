@@ -64,7 +64,7 @@ Queste 48 parole sono riservate dal compilatore V - non puoi usarle come nomi di
 
 ## Non parole chiave: le forme `$`
 
-I costrutti comptime iniziano con `$` e non sono parole riservate: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Sono documentati in [Capitolo 17: Funzionalità Avanzate](ch17-advanced-features.md).
+I costrutti comptime iniziano con `$` e non sono parole riservate: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Sono documentati in [Capitolo 12: Funzionalità Avanzate](ch12-advanced-features.md).
 
 ## Avanti
 

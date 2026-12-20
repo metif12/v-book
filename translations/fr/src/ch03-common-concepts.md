@@ -9,6 +9,8 @@ C'est le cœur du langage : les concepts que tout programme V utilise. Chaque se
 - [Fonctions](ch03-03-functions.md) - paramètres, valeurs de retour, variadiques, fonctions comme valeurs.
 - [Commentaires](ch03-04-comments.md) - commentaires de ligne et de bloc.
 - [Flux de contrôle](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Variables et types](ch03-06-by-example-variables-and-types.md)
+- [Flux de contrôle](ch03-07-by-example-flow-of-control.md)
 
 ## Un avant-goût
 

@@ -65,6 +65,37 @@ fn main() {
 1. 分别带和不带 `-autofree` 构建示例，观察两者打印相同的结果。
 2. 解释为什么自动释放无法跟踪存放在两个地方的数组。
 
+## 自动释放
+
+`-autofree` 让编译器在值的生命周期结束时插入 `free`
+调用，这样更少的对象会到达回收器：
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+编译器释放它能证明已死的东西，其余的留给 GC，所以
+自动释放不是移除回收器的开关——而是一种补充。它
+仍被标记为开发中；默认回收器仍是安全的选择。
+`-manualfree` 关闭插入的释放，可按构建或用
+`@[manualfree]` 按函数。
+
 ## 下一步
 
 [引用](ch04-04-references.md)

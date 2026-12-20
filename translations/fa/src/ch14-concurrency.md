@@ -16,6 +16,7 @@
 - [وضعیت مشترک و lockها](ch14-03-shared-state-and-locks.md)
 - [atomics و select](ch14-04-atomics-and-select.md)
 - [همزمانی ساختاریافته](ch14-05-structured-concurrency.md)
+- [همزمانی](ch14-06-by-example-concurrency.md)
 
 ## عمیق‌تر
 
@@ -313,4 +314,4 @@ v -race run main.v
 
 ## بعدی
 
-[فصل ۱۵: فریم‌ورک وب Veb](ch15-veb-web-framework.md)
+[فصل ۱۵: همکاری با C](ch15-c-interop.md)

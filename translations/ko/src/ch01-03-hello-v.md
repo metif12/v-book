@@ -131,4 +131,4 @@ point: (1, 2)
 
 ## 다음
 
-[Chapter 2: 프로젝트 구성하기](ch02-building-a-project.md)
+[Hello World](ch01-04-by-example-hello-world.md)

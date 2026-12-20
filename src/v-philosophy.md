@@ -63,7 +63,7 @@ rather than purist:
 
 - **Memory management is a choice.** The default is a tracing GC, but
   `-autofree`, `-gc none`, `-prealloc` and optional `-ownership` checking let
-  you move along the spectrum from convenience to control (Chapter 18).
+  you move along the spectrum from convenience to control (Chapter 4).
 - **C is a feature.** V compiles to C and talks to C without ceremony, so it
   reuses decades of toolchains and libraries instead of hiding them.
 - **Pragmatism over purity.** Features land when they are ready, and the
@@ -85,7 +85,7 @@ The project's stated goals, in short:
   codebase can ship everywhere.
 - **Tools included**: formatter, test runner, documentation, profiler, package
   manager, and now the agent tooling in
-  [Chapter 19](ch19-tooling.md).
+  [Chapter 17](ch17-tooling.md).
 
 The project tracks what remains before 1.0 in its
 [roadmap](https://github.com/vlang/v/blob/master/ROADMAP.md), and the release

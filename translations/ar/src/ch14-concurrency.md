@@ -20,6 +20,7 @@
 - [الحالة المشتركة والأقفال](ch14-03-shared-state-and-locks.md)
 - [العمليات الذرية و select](ch14-04-atomics-and-select.md)
 - [التزامن المنظم](ch14-05-structured-concurrency.md)
+- [التزامن](ch14-06-by-example-concurrency.md)
 
 ## التعمق أكثر
 
@@ -348,4 +349,4 @@ Windows يطبع قائمة المنصات المدعومة. استخدمها ف
 
 ## التالي
 
-[الفصل 15: إطار عمل Veb للويب](ch15-veb-web-framework.md)
+[الفصل 15: التفاعل مع C](ch15-c-interop.md)

@@ -64,7 +64,7 @@ Bu 48 kelime V derleyicisi tarafından ayrılmıştır - onları değişken, fon
 
 ## Anahtar kelime değil: `$` biçimleri
 
-Comptime yapıları `$` ile başlar ve ayrılmış kelimeler değildir: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. [Bölüm 17: Gelişmiş Özellikler](ch17-advanced-features.md) içinde belgelenmiştir.
+Comptime yapıları `$` ile başlar ve ayrılmış kelimeler değildir: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. [Bölüm 12: Gelişmiş Özellikler](ch12-advanced-features.md) içinde belgelenmiştir.
 
 ## Sonraki
 

@@ -7,6 +7,7 @@ Este capítulo pone V en tu máquina y ejecuta tus primeros programas. Nada aqu�
 - [Instalación](ch01-01-installation.md) - compila V desde el código fuente, ponlo en tu PATH, actualízalo.
 - [¡Hola, Mundo!](ch01-02-hello-world.md) - el primer programa, y qué significa cada palabra en él.
 - [¡Hola, V!](ch01-03-hello-v.md) - variables e interpolación de strings.
+- [Hola, Mundo](ch01-04-by-example-hello-world.md)
 
 ## Los comandos que necesitarás
 

@@ -102,6 +102,7 @@ sum型に対するmatchはすべてのバリアントをカバーしなければ
 | [enum](ch06-01-enums.md) | バリアント、値、`from`、フラグ、基底型 |
 | [sum型](ch06-02-sum-types.md) | 型の和集合、`is`、`as`、メソッド、網羅性 |
 | [パターンマッチング](ch06-03-pattern-matching.md) | `match`の形、範囲、option、`match true`によるガード |
+| [struct、enum、match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## よくある間違い
 

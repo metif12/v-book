@@ -58,6 +58,32 @@ Le compilateur ne peut libérer que ce qu'il peut suivre. Le code qui partage un
 1. Compilez l'exemple avec et sans `-autofree` et observez que les deux affichent le même résultat.
 2. Expliquez pourquoi autofree ne peut pas suivre un tableau stocké à deux endroits.
 
+## Autofree
+
+`-autofree` fait insérer par le compilateur des appels `free` là où la durée de vie d'une valeur se termine, donc moins d'objets atteignent jamais le collecteur :
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+Le compilateur libère ce qu'il peut prouver mort et laisse le reste au GC, donc autofree n'est pas un interrupteur qui supprime le collecteur - c'est un complément. Il est toujours marqué en cours de développement ; le collecteur par défaut reste le choix sûr. `-manualfree` désactive les libérations insérées, par compilation ou par fonction avec `@[manualfree]`.
+
 ## Suivant
 
 [Références](ch04-04-references.md)

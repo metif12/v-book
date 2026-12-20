@@ -237,4 +237,4 @@ fn main() {
 
 ## Далее
 
-[Приложение D: Обзор стандартной библиотеки](appendix-d-stdlib-overview.md)
+[Приложение F: Переводы](appendix-f-translations.md)

@@ -191,7 +191,7 @@ fn main() {
 ```
 
 Anonymous functions written with `fn (...) { ... }` are covered in more depth
-in [Functional Features](ch13-functional-features.md).
+in [Functional Features](ch11-functional-features.md).
 
 ## Recursion
 
@@ -237,7 +237,7 @@ That is the subject of [Error Handling](ch09-error-handling.md).
 - Everything declared inside a function is local to it; nothing leaks out
   except through the return value (or a `mut` argument).
 - `@[inline]` asks the compiler to inline a small function - a hint for
-  hot paths, covered in [Performance](ch22-performance-and-benchmarking.md).
+  hot paths, covered in [Performance](ch19-performance-and-benchmarking.md).
 
 ## Common mistakes
 

@@ -16,6 +16,7 @@ Este capítulo empieza con las formas simples y termina con los detalles que dec
 - [Estado compartido y locks](ch14-03-shared-state-and-locks.md)
 - [Atómicos y select](ch14-04-atomics-and-select.md)
 - [Concurrencia estructurada](ch14-05-structured-concurrency.md)
+- [Concurrencia](ch14-06-by-example-concurrency.md)
 
 ## Profundizando
 
@@ -313,4 +314,4 @@ Las compilaciones con race informan accesos en conflicto con stack traces. Son m
 
 ## Siguiente
 
-[Capítulo 15: Framework Web Veb](ch15-veb-web-framework.md)
+[Capítulo 15: Interoperabilidad con C](ch15-c-interop.md)

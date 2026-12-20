@@ -151,8 +151,8 @@ V n'a pas d'annotations de durée de vie à la Rust ; il vérifie ce qu'il peut 
 ## Pour aller plus loin
 
 - L'adresse d'une locale est une adresse de pile. `&x` est autorisé en code sûr, mais la stocker au-delà de la vie de la variable ne l'est pas.
-- L'arithmétique de pointeurs (`p + 1`) n'est disponible que dans `unsafe` - voir [Chapitre 17 : Fonctionnalités avancées](ch17-advanced-features.md).
-- L'interop C échange des pointeurs bruts (`voidptr`) à travers la frontière ; les règles pour les garder vivants sont dans [Interop C](ch16-c-interop.md).
+- L'arithmétique de pointeurs (`p + 1`) n'est disponible que dans `unsafe` - voir [Chapitre 12 : Fonctionnalités avancées](ch12-advanced-features.md).
+- L'interop C échange des pointeurs bruts (`voidptr`) à travers la frontière ; les règles pour les garder vivants sont dans [Interop C](ch15-c-interop.md).
 
 ## Erreurs courantes
 
@@ -183,4 +183,4 @@ V n'a pas d'annotations de durée de vie à la Rust ; il vérifie ce qu'il peut 
 
 ## Suivant
 
-[Chapitre 5 : Structs](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

@@ -130,4 +130,4 @@ point: (1, 2)
 
 ## 下一步
 
-[第 2 章：构建项目](ch02-building-a-project.md)
+[Hello World](ch01-04-by-example-hello-world.md)

@@ -64,7 +64,7 @@
 
 ## 키워드가 아닌 것: `$` 형태
 
-컴프타임 구성은 `$`로 시작하며 예약어가 아닙니다: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. [Chapter 17: 고급 기능](ch17-advanced-features.md)에서 문서화합니다.
+컴프타임 구성은 `$`로 시작하며 예약어가 아닙니다: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. [Chapter 12: 고급 기능](ch12-advanced-features.md)에서 문서화합니다.
 
 ## 다음
 

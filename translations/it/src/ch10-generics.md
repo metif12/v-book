@@ -14,6 +14,7 @@ produce una versione concreta del codice - l'output C di un programma che chiama
 - [Funzioni generiche](ch10-01-generic-functions.md)
 - [Struct generiche](ch10-02-generic-structs.md)
 - [Parametri di tipo](ch10-03-type-parameters.md)
+- [Generics e Comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## Approfondimento
 

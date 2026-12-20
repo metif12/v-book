@@ -163,9 +163,9 @@ eder, gerisi sizin sorumluluğunuzdur.
 - Yerelin adresi bir yığın adresidir. `&x` güvenli kodda izinlidir, ama onu
   değişkenin ömrünün ötesinde saklamak güvenli değildir.
 - Pointer aritmetiği (`p + 1`) yalnızca `unsafe` içinde kullanılabilir - bkz.
-  [Bölüm 17: Gelişmiş Özellikler](ch17-advanced-features.md).
+  [Bölüm 12: Gelişmiş Özellikler](ch12-advanced-features.md).
 - C birlikte çalışma sınırın ötesine ham pointer'lar (`voidptr`) geçirir; onları
-  canlı tutmanın kuralları [C Birlikte Çalışma](ch16-c-interop.md) içinde.
+  canlı tutmanın kuralları [C Birlikte Çalışma](ch15-c-interop.md) içinde.
 
 ## Yaygın hatalar
 
@@ -196,4 +196,4 @@ eder, gerisi sizin sorumluluğunuzdur.
 
 ## Sonraki
 
-[Bölüm 5: Struct'lar](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

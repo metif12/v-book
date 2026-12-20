@@ -14,6 +14,7 @@ produces a concrete version of the code - the C output of a program that calls
 - [Generic Functions](ch10-01-generic-functions.md)
 - [Generic Structs](ch10-02-generic-structs.md)
 - [Type Parameters](ch10-03-type-parameters.md)
+- [Generics and Comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## Going deeper
 

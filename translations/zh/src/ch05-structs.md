@@ -203,6 +203,7 @@ fn main() {
 | [方法](ch05-02-methods.md) | 接收者、`str()`、指针接收者、链式调用 |
 | [内嵌结构体](ch05-03-embedded-structs.md) | 字段与方法提升、名称冲突 |
 | [访问修饰符](ch05-04-access-modifiers.md) | `pub`、`mut`、`pub mut`、模块边界 |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## 常见错误
 

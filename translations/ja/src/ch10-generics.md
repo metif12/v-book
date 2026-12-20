@@ -9,6 +9,7 @@ Vはコンパイル時にジェネリクスを解決します。使う型ごと�
 - [ジェネリック関数](ch10-01-generic-functions.md)
 - [ジェネリック構造体](ch10-02-generic-structs.md)
 - [型パラメータ](ch10-03-type-parameters.md)
+- [ジェネリクスとコンパイル時](ch10-04-by-example-generics-and-comptime.md)
 
 ## さらに深く
 

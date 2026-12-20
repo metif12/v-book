@@ -237,4 +237,4 @@ fn main() {
 
 ## পরবর্তী
 
-[অতিরিক্ত D: স্ট্যান্ডার্ড লাইব্রেরি ওভারভিউ](appendix-d-stdlib-overview.md)
+[অতিরিক্ত F: অনুবাদ](appendix-f-translations.md)

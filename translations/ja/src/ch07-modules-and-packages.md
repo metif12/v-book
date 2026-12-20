@@ -108,4 +108,4 @@ v install PACKAGE
 
 ## 次へ
 
-[モジュールシステム](ch07-01-module-system.md)
+[第8章：コレクション](ch08-collections.md)

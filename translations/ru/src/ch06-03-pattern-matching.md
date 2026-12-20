@@ -314,4 +314,4 @@ right
 
 ## Далее
 
-[Глава 7: Модули и пакеты](ch07-modules-and-packages.md)
+[Структуры, перечисления и match](ch06-04-by-example-structs-and-enums.md)

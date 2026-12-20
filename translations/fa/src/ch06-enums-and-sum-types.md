@@ -102,6 +102,7 @@ no value
 | [enum ها](ch06-01-enums.md) | واریانت‌ها، مقادیر، `from`، پرچم‌ها، انواع پایه |
 | [انواع جمع](ch06-02-sum-types.md) | اجتماع انواع، `is`، `as`، متدها، کامل بودن |
 | [تطبیق الگو](ch06-03-pattern-matching.md) | شکل‌های `match`، بازه‌ها، option ها، گاردها با `match true` |
+| [struct ها، enum ها و match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## اشتباهات رایج
 

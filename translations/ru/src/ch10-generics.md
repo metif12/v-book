@@ -14,6 +14,7 @@ V разрешает дженерики во время компиляции. Д
 - [Обобщённые функции](ch10-01-generic-functions.md)
 - [Обобщённые структуры](ch10-02-generic-structs.md)
 - [Параметры типа](ch10-03-type-parameters.md)
+- [Дженерики и время компиляции](ch10-04-by-example-generics-and-comptime.md)
 
 ## Глубже
 

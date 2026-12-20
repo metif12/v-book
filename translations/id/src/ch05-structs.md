@@ -201,6 +201,7 @@ didemonstrasikan di [Mendefinisikan Struct](ch05-01-defining-structs.md).
 | [Metode](ch05-02-methods.md) | Receiver, `str()`, receiver pointer, chaining |
 | [Struct Tersemat](ch05-03-embedded-structs.md) | Promosi field dan metode, benturan nama |
 | [Modifier Akses](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, batas modul |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Kesalahan umum
 

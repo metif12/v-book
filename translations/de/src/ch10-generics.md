@@ -9,6 +9,7 @@ V löst Generics zur Kompilierzeit auf. Für jeden Typ, den Sie verwenden, erzeu
 - [Generische Funktionen](ch10-01-generic-functions.md)
 - [Generische Structs](ch10-02-generic-structs.md)
 - [Typparameter](ch10-03-type-parameters.md)
+- [Generics und Comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## Tiefer gehen
 

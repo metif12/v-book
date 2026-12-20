@@ -314,4 +314,4 @@ right
 
 ## अगला
 
-[अध्याय 7: मॉड्यूल और पैकेज](ch07-modules-and-packages.md)
+[Structs, Enums और Match](ch06-04-by-example-structs-and-enums.md)

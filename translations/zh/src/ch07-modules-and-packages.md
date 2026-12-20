@@ -115,4 +115,4 @@ v install PACKAGE
 
 ## 下一步
 
-[模块系统](ch07-01-module-system.md)
+[第 8 章：集合](ch08-collections.md)

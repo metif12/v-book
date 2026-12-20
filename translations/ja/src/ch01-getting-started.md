@@ -7,6 +7,7 @@
 - [インストール](ch01-01-installation.md) - ソースからVをビルドし、PATHに通し、更新する。
 - [Hello, World!](ch01-02-hello-world.md) - 最初のプログラムと、その中の各単語の意味。
 - [Hello, V!](ch01-03-hello-v.md) - 変数と文字列補間。
+- [Hello World](ch01-04-by-example-hello-world.md)
 
 ## 必要なコマンド
 

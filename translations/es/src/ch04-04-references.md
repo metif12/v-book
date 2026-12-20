@@ -151,8 +151,8 @@ V no tiene anotaciones de tiempos de vida al estilo de Rust; comprueba lo que pu
 ## Profundizando
 
 - La dirección de una local es una dirección de stack. `&x` se permite en código seguro, pero guardarla más allá de la vida de la variable no es seguro.
-- La aritmética de punteros (`p + 1`) solo está disponible dentro de `unsafe` - consulta [Capítulo 17: Características Avanzadas](ch17-advanced-features.md).
-- La interoperabilidad con C pasa punteros crudos (`voidptr`) a través de la frontera; las reglas para mantenerlos vivos están en [Interoperabilidad con C](ch16-c-interop.md).
+- La aritmética de punteros (`p + 1`) solo está disponible dentro de `unsafe` - consulta [Capítulo 12: Características Avanzadas](ch12-advanced-features.md).
+- La interoperabilidad con C pasa punteros crudos (`voidptr`) a través de la frontera; las reglas para mantenerlos vivos están en [Interoperabilidad con C](ch15-c-interop.md).
 
 ## Errores comunes
 
@@ -183,4 +183,4 @@ V no tiene anotaciones de tiempos de vida al estilo de Rust; comprueba lo que pu
 
 ## Siguiente
 
-[Capítulo 5: Structs](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

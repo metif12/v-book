@@ -237,4 +237,4 @@ fn main() {
 
 ## अगला
 
-[अपेंडिक्स D: स्टैंडर्ड लाइब्रेरी ओवरव्यू](appendix-d-stdlib-overview.md)
+[अपेंडिक्स F: अनुवाद](appendix-f-translations.md)

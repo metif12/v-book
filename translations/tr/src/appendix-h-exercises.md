@@ -234,7 +234,7 @@ V
 
 `pop` `?T` döndürür, yani boş bir yığın `none`'dır - ve çağrı yerindeki `or` bloğu bunun ne anlama geldiğine karar verir.
 
-**11. Derleme zamanında alan adları.** `$for` kullanarak bir struct'ın alan adlarını döndüren generic bir fonksiyon yazın. *(Bölüm 17)*
+**11. Derleme zamanında alan adları.** `$for` kullanarak bir struct'ın alan adlarını döndüren generic bir fonksiyon yazın. *(Bölüm 12)*
 
 ```v
 struct User {
@@ -290,7 +290,7 @@ total 21
 
 ## Tam bir program
 
-**8. Komut satırı kelime sayacı.** Bir dosya adı alan, içindeki satırları, kelimeleri ve karakterleri sayan ve bir tablo yazdıran bir araç yazın. Eksik bir dosyayı paniklemeden ele almalıdır. *(Bölüm 12 ve 20)*
+**8. Komut satırı kelime sayacı.** Bir dosya adı alan, içindeki satırları, kelimeleri ve karakterleri sayan ve bir tablo yazdıran bir araç yazın. Eksik bir dosyayı paniklemeden ele almalıdır. *(Bölüm 22 ve 20)*
 
 ```v
 import os

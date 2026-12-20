@@ -133,4 +133,4 @@ Begitulah tipe kustom mencetak dirinya dengan rapi - lihat
 
 ## Berikutnya
 
-[Bab 2: Membangun Proyek](ch02-building-a-project.md)
+[Hello World](ch01-04-by-example-hello-world.md)

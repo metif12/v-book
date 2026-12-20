@@ -203,4 +203,4 @@ false
 
 ## Weiter
 
-[Kapitel 4: Ownership und Speicher](ch04-ownership-and-memory.md)
+[Variablen und Typen](ch03-06-by-example-variables-and-types.md)

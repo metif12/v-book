@@ -161,4 +161,4 @@ fn main() {
 
 ## Sonraki
 
-[Bölüm 6: Enum'lar ve Toplam Tipler](ch06-enums-and-sum-types.md)
+[Arayüzler](ch05-05-interfaces.md)

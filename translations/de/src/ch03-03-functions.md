@@ -179,7 +179,7 @@ fn main() {
 49
 ```
 
-Anonyme Funktionen, geschrieben mit `fn (...) { ... }`, werden ausführlicher in [Funktionale Merkmale](ch13-functional-features.md) behandelt.
+Anonyme Funktionen, geschrieben mit `fn (...) { ... }`, werden ausführlicher in [Funktionale Merkmale](ch11-functional-features.md) behandelt.
 
 ## Rekursion
 
@@ -221,7 +221,7 @@ Das ist das Thema von [Fehlerbehandlung](ch09-error-handling.md).
 
 - Funktionen haben keine Standardwerte für Parameter, und V kennt keine Überladung: Jeder Name wird einmal deklariert.
 - Alles, was innerhalb einer Funktion deklariert wird, ist lokal zu ihr; nichts entweicht außer über den Rückgabewert (oder ein `mut`-Argument).
-- `@[inline]` bittet den Compiler, eine kleine Funktion zu inlinen - ein Hinweis für heiße Pfade, behandelt in [Performance](ch22-performance-and-benchmarking.md).
+- `@[inline]` bittet den Compiler, eine kleine Funktion zu inlinen - ein Hinweis für heiße Pfade, behandelt in [Performance](ch19-performance-and-benchmarking.md).
 
 ## Häufige Fehler
 

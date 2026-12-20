@@ -234,7 +234,7 @@ V
 
 `pop` gibt `?T` zurück, ein leerer Stack ist also `none` - und der `or`-Block am Aufrufort entscheidet, was das bedeutet.
 
-**11. Feldnamen zur Kompilierzeit.** Schreiben Sie eine generische Funktion, die die Namen der Felder eines Structs zurückgibt, mit `$for`. *(Kapitel 17)*
+**11. Feldnamen zur Kompilierzeit.** Schreiben Sie eine generische Funktion, die die Namen der Felder eines Structs zurückgibt, mit `$for`. *(Kapitel 12)*
 
 ```v
 struct User {
@@ -290,7 +290,7 @@ total 21
 
 ## Ein ganzes Programm
 
-**8. Der Wortzähler für die Kommandozeile.** Schreiben Sie ein Werkzeug, das einen Dateinamen nimmt, die Zeilen, Wörter und Zeichen darin zählt und eine Tabelle ausgibt. Es muss eine fehlende Datei ohne Panic behandeln. *(Kapitel 12 und 20)*
+**8. Der Wortzähler für die Kommandozeile.** Schreiben Sie ein Werkzeug, das einen Dateinamen nimmt, die Zeilen, Wörter und Zeichen darin zählt und eine Tabelle ausgibt. Es muss eine fehlende Datei ohne Panic behandeln. *(Kapitel 22 und 20)*
 
 ```v
 import os

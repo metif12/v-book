@@ -76,4 +76,4 @@ Ogni modulo sotto `vlib/` segue le stesse regole che insegna questo libro: una d
 
 ## Avanti
 
-[Appendice H: Esercizi](appendix-h-exercises.md)
+[Appendix H: Exercises](appendix-h-exercises.md)

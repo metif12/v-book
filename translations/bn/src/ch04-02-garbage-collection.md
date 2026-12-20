@@ -45,7 +45,7 @@ v -gc none main.v
 ফিরিয়ে নেয়।
 
 যা হারাবেন: রেফারেন্স সাইকেল লিক করে, আর দীর্ঘকাল চলা প্রোগ্রাম `unsafe { ptr.free() }` দিয়ে ম্যানুয়ালি না মুক্ত করলে
-সীমাহীনভাবে বাড়ে ([মেমোরি ম্যানেজমেন্ট](ch18-memory-management.md) দেখুন)।
+সীমাহীনভাবে বাড়ে ([মেমোরি ম্যানেজমেন্ট](ch04-ownership-and-memory.md) দেখুন)।
 
 ## -prealloc
 
@@ -113,6 +113,92 @@ fn main() {
 1. একই প্রোগ্রাম ডিফল্ট GC দিয়ে আর `-gc none` দিয়ে বিল্ড করুন, আর `v -stats run` আউটপুট তুলনা করুন।
 2. সার্ভার কেন `-prealloc` দিয়ে বানানো উচিত নয় তা ব্যাখ্যা করুন।
 3. `-race` কেন `-gc none`-এর সাথে কাজ করতে অস্বীকার করে?
+
+## ডিফল্ট গার্বেজ কালেক্টর
+
+ডিফল্টভাবে V একটি গার্বেজ কালেক্টর নিয়ে আসে: যেখানে আর কিছু পয়েন্ট করে না এমন হিপ মেমোরি আপনার হয়ে ফিরিয়ে নেওয়া হয়। স্বাভাবিকভাবে বরাদ্দ করুন আর কখনো `free` কল করবেন না:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+ডিফল্ট কালেক্টর হল Boehm-Demers-Weiser কালেক্টর (`-gc boehm`)। এটি যা প্রোগ্রাম এখনো পৌঁছাতে পারে তা ট্রেস করে বাকিটা ফিরিয়ে নেয়: যেখানে কিছু পয়েন্ট করে না সেই মেমোরি মুক্ত হয়, আর যা এখনো পৌঁছানো যায় তা রাখা হয়, যদিও কঠোরভাবে প্রয়োজনের চেয়ে একটু বেশি সময় রাখা হয়।
+
+কালেক্টরকে জিজ্ঞাসা করতে পারেন সে কী করছে। `gc_heap_usage()` একটি `GCHeapUsage` struct দেয় আর `gc_memory_use()` ব্যবহৃত বাইট দেয়:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+একই প্রোগ্রাম `-gc none` দিয়ে কম্পাইল করলে তিনবার `false` প্রিন্ট করে: কালেক্টর ছাড়া জানানোর কিছু নেই।
+
+## Arena allocation: `-prealloc`
+
+`-prealloc` বড় arena থেকে বরাদ্দ করে আর সেগুলো একসাথে মুক্ত করে। এটি স্বল্পস্থায়ী, সিঙ্গেল-থ্রেডেড, ব্যাচ-ধরনের প্রোগ্রামের জন্য - `-gc none`-এর মতো একই জায়গা, ম্যানুয়াল free ছাড়া:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` প্রিন্ট করে `arena allocation`। `$if prealloc` শর্ত লাইব্রেরি কোডকে মোডের সাথে খাপ খাইতে দেয়।
+
+প্রোগ্রামের ভিতরে স্কোপড arena-র জন্য `arena` module import করুন। থ্রেডে arena push করা থাকলে সেই থ্রেডের বরাদ্দ সেখান থেকেই আসে আর একসাথে মুক্তি পায়:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`reset()` তার মেমোরি পুনরায় ব্যবহারের আগে `clone()` প্রতিটি ফলাফল arena থেকে বাইরে কপি করে। `-gc none` দিয়ে বানানো দীর্ঘকাল চলা প্রোগ্রামে arena মেমোরি সীমিত রাখে।
 
 ## পরবর্তী
 

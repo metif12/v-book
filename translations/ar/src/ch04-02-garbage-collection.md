@@ -49,7 +49,7 @@ v -gc none main.v
 
 ما تخسره: حلقة مرجعية تتسرب، وبرنامج طويل العمر ينمو
 بلا حد ما لم يحرر يدوياً بـ `unsafe { ptr.free() }` (راجع
-[إدارة الذاكرة](ch18-memory-management.md)).
+[إدارة الذاكرة](ch04-ownership-and-memory.md)).
 
 ## -prealloc
 
@@ -117,6 +117,105 @@ fn main() {
 1. ابنِ البرنامج نفسه بالجامع الافتراضي و بـ `-gc none`، وقارن مخرجات `v -stats run`.
 2. اشرح لماذا لا يجب بناء خادم بـ `-prealloc`.
 3. لماذا يرفض `-race` العمل مع `-gc none`؟
+
+## جامع القمامة الافتراضي
+
+افتراضياً تأتي V بجامع قمامة: ذاكرة الكومة التي لم يعد شيء يشير إليها
+تُستعاد نيابةً عنك. تخصص عادةً ولا تستدعي `free` أبداً:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+الجامع الافتراضي هو جامع Boehm-Demers-Weiser (`-gc boehm`). يتتبع
+ما يظل البرنامج قادراً على الوصول إليه ويستعيد الباقي: الذاكرة التي
+لا يشير إليها شيء تُحرَّر، والذاكرة التي ما زال يمكن الوصول إليها تُبقى، حتى
+لو أُبقيت أطول قليلاً مما يلزم بدقة.
+
+يمكنك سؤال الجامع عما يفعله. `gc_heap_usage()` تعيد
+struct `GCHeapUsage` و`gc_memory_use()` تعيد البايتات المستخدمة:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+البرنامج نفسه مُصرَّفاً بـ `-gc none` يطبع `false` ثلاث مرات: بلا
+جامع لا يوجد ما يُبلَّغ عنه.
+
+## تخصيص الساحة (Arena): `-prealloc`
+
+`-prealloc` يخصص من ساحات كبيرة ويحررها دفعة واحدة. إنه موجّه
+للبرامج قصيرة العمر، أحادية الخيط، الدفعية - المجال نفسه الذي يخدمه
+`-gc none`، دون التحريرات اليدوية:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` يطبع `arena allocation`. شرط `$if prealloc`
+يتيح لكود المكتبة التكيف مع الوضع.
+
+للساحات المحدودة النطاق داخل برنامج، استورد وحدة `arena`. ما دامت ساحة
+مدفوعة على خيط، فإن تخصيصات ذلك الخيط تأتي منها وتُحرَّر
+معاً:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()` ينسخ كل نتيجة خارج الساحة قبل أن يعيد `reset()` استخدام
+ذاكرتها. الساحات تبقي الذاكرة محدودة في البرامج طويلة العمر المبنية بـ
+`-gc none`.
 
 ## التالي
 

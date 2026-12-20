@@ -51,7 +51,7 @@ kembali semuanya saat keluar.
 
 Yang Anda lepaskan: siklus referensi bocor, dan program berumur panjang bertumbuh
 tanpa batas kecuali ia membebaskan secara manual dengan `unsafe { ptr.free() }` (lihat
-[Manajemen Memori](ch18-memory-management.md)).
+[Manajemen Memori](ch04-ownership-and-memory.md)).
 
 ## -prealloc
 
@@ -120,6 +120,92 @@ yang Anda jalankan di bawah GC.
 1. Bangun program yang sama dengan GC default dan dengan `-gc none`, lalu bandingkan output `v -stats run`.
 2. Jelaskan mengapa server tidak sebaiknya dibangun dengan `-prealloc`.
 3. Mengapa `-race` menolak bekerja dengan `-gc none`?
+
+## Garbage collector default
+
+Secara default V menyertakan garbage collector: memori heap yang tidak lagi ditunjuk apa pun direbut kembali untuk Anda. Anda mengalokasi seperti biasa dan tidak pernah memanggil `free`:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+Collector default adalah Boehm-Demers-Weiser (`-gc boehm`). Ia menelusuri apa yang masih bisa dijangkau program dan merebut sisanya: memori yang tidak ditunjuk apa pun dibebaskan, dan memori yang masih bisa dijangkau dipertahankan, meskipun sedikit lebih lama dari yang sebenarnya perlu.
+
+Anda bisa menanyakan apa yang sedang dilakukan collector. `gc_heap_usage()` mengembalikan struct `GCHeapUsage` dan `gc_memory_use()` mengembalikan byte yang terpakai:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+Program yang sama yang dikompilasi dengan `-gc none` mencetak `false` tiga kali: tanpa collector tidak ada yang bisa dilaporkan.
+
+## Alokasi arena: `-prealloc`
+
+`-prealloc` mengalokasikan dari arena besar dan membebaskannya sekaligus. Ia ditujukan untuk program berumur pendek, single-threaded, bergaya batch - ceruk yang sama dengan `-gc none`, tanpa free manual:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` mencetak `arena allocation`. Kondisi `$if prealloc` memungkinkan kode library menyesuaikan diri dengan mode tersebut.
+
+Untuk arena berscope di dalam program, import modul `arena`. Selama sebuah arena di-push pada thread, alokasi thread itu diambil darinya dan dilepas bersama:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()` menyalin setiap hasil keluar dari arena sebelum `reset()` memakai ulang memorinya. Arena menjaga memori tetap terbatas dalam program berumur panjang yang dibangun dengan `-gc none`.
 
 ## Berikutnya
 

@@ -9,6 +9,8 @@ Este é o núcleo da linguagem: os conceitos que todo programa V usa. Cada seç�
 - [Funções](ch03-03-functions.md) - parâmetros, valores de retorno, variádicos, funções como valores.
 - [Comentários](ch03-04-comments.md) - comentários de linha e de bloco.
 - [Fluxo de Controle](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Variáveis e Tipos](ch03-06-by-example-variables-and-types.md)
+- [Fluxo de Controle](ch03-07-by-example-flow-of-control.md)
 
 ## Uma amostra
 

@@ -235,4 +235,4 @@ Hello builder
 
 ## 次へ
 
-[第9章：エラー処理](ch09-error-handling.md)
+[コレクション](ch08-04-by-example-collections.md)

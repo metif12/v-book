@@ -65,6 +65,32 @@ fn main() {
 1. 예제를 `-autofree`를 켜고 끄고 각각 빌드해 보고, 둘 다 같은 결과를 출력하는지 관찰해 보세요.
 2. autofree가 두 곳에 저장된 배열을 따라갈 수 없는 이유를 설명해 보세요.
 
+## Autofree
+
+`-autofree`는 값의 수명이 끝나는 곳에 컴파일러가 `free` 호출을 삽입하므로, 컬렉터에 도달하는 객체가 줄어듭니다:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+컴파일러는 죽었다고 증명할 수 있는 것을 해제하고 나머지는 GC에 맡기므로, autofree는 컬렉터를 없애는 스위치가 아니라 보완재입니다. 여전히 개발 진행 중(work-in-progress)으로 표시되어 있고, 기본 컬렉터가 안전한 선택으로 남습니다. `-manualfree`는 삽입된 해제를 끕니다. 빌드 단위로, 또는 `@[manualfree]`로 함수 단위로.
+
 ## 다음
 
 [참조](ch04-04-references.md)

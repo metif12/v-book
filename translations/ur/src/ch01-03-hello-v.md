@@ -132,4 +132,4 @@ point: (1, 2)
 
 ## اگلا
 
-[باب ۲: پروجیکٹ بنانا](ch02-building-a-project.md)
+[ہیلو، ورلڈ!](ch01-04-by-example-hello-world.md)

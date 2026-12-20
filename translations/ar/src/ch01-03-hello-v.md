@@ -131,4 +131,4 @@ point: (1, 2)
 
 ## التالي
 
-[الفصل 2: بناء مشروع](ch02-building-a-project.md)
+[مرحباً، عالم!](ch01-04-by-example-hello-world.md)

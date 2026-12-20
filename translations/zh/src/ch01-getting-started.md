@@ -7,6 +7,7 @@
 - [安装](ch01-01-installation.md) - 从源码构建 V，把它放到 PATH 上，并更新它。
 - [Hello, World!](ch01-02-hello-world.md) - 第一个程序，以及其中每个词的含义。
 - [Hello, V!](ch01-03-hello-v.md) - 变量与字符串插值。
+- [Hello World](ch01-04-by-example-hello-world.md)
 
 ## 你需要的命令
 

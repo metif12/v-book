@@ -212,4 +212,4 @@ false
 
 ## التالي
 
-[الفصل 4: الملكية والذاكرة](ch04-ownership-and-memory.md)
+[المتغيرات والأنواع](ch03-06-by-example-variables-and-types.md)

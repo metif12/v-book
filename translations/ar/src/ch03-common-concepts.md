@@ -9,6 +9,8 @@
 - [الدوال](ch03-03-functions.md) - المعاملات، والقيم المعادة، والمعاملات المتغيرة العدد (variadics)، والدوال كقيم.
 - [التعليقات](ch03-04-comments.md) - تعليقات السطر والكتلة.
 - [التحكم في التدفق](ch03-05-control-flow.md) - `if`، و`for`، و`match`.
+- [المتغيرات والأنواع](ch03-06-by-example-variables-and-types.md)
+- [التحكم في التدفق](ch03-07-by-example-flow-of-control.md)
 
 ## لمحة
 

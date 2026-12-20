@@ -58,6 +58,32 @@ El compilador solo puede liberar lo que puede seguir. El código que comparte un
 1. Compila el ejemplo con y sin `-autofree` y observa que ambos imprimen el mismo resultado.
 2. Explica por qué autofree no puede seguir un array guardado en dos lugares.
 
+## Autofree
+
+`-autofree` hace que el compilador inserte llamadas a `free` donde termina la vida de un valor, así menos objetos llegan al recolector:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+El compilador libera lo que puede probar que está muerto y deja el resto al GC, así que autofree no es un interruptor que elimina el recolector - es un complemento. Sigue marcado como trabajo en curso; el recolector por defecto sigue siendo la elección segura. `-manualfree` desactiva las liberaciones insertadas, por compilación o por función con `@[manualfree]`.
+
 ## Siguiente
 
 [Referencias](ch04-04-references.md)

@@ -2,12 +2,13 @@
 
 Jedes Programm verwaltet Speicher: Es erzeugt Werte, verwendet sie und muss sie irgendwann loslassen. Sprachen unterscheiden sich darin, wer für den letzten Schritt verantwortlich ist. Vs Antwort ist standardmäßig sicher - ein Garbage Collector - mit expliziten Wegen, die Kontrolle zu übernehmen, wenn Sie sie brauchen.
 
-Dieses Kapitel baut das mentale Modell auf. Die vier Abschnitte gehen tiefer:
+Dieses Kapitel baut das mentale Modell auf. Die fünf Abschnitte gehen tiefer:
 
 - [Stack und Heap](ch04-01-stack-and-heap.md) - wo Werte leben.
 - [Garbage Collection](ch04-02-garbage-collection.md) - die Standardrichtlinie zum Freigeben von Speicher.
 - [Autofree](ch04-03-autofree.md) - Freigeben ohne Collector.
 - [Referenzen](ch04-04-references.md) - wie Werte geteilt und geändert werden.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## Das Modell in einem Bild
 

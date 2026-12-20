@@ -234,4 +234,4 @@ fn main() {
 
 ## بعدی
 
-[پیوست D: نمای کلی کتابخانه استاندارد](appendix-d-stdlib-overview.md)
+[پیوست F: ترجمه‌ها](appendix-f-translations.md)

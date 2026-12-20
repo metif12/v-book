@@ -14,6 +14,7 @@ V جنرکس کو کمپائل ٹائم پر حل کرتا ہے۔ آپ کی اس
 - [جنرک فنکشنز](ch10-01-generic-functions.md)
 - [جنرک اسٹرکٹس](ch10-02-generic-structs.md)
 - [ٹائپ پیرامیٹرز](ch10-03-type-parameters.md)
+- [جنرکس اور کمپ ٹائم](ch10-04-by-example-generics-and-comptime.md)
 
 ## گہرا جائزہ
 

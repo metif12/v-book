@@ -151,8 +151,8 @@ V hat keine Lifetime-Annotationen im Rust-Stil; es prüft, was es zur Kompilierz
 ## Tiefer gehen
 
 - Die Adresse eines Lokals ist eine Stack-Adresse. `&x` ist in sicherem Code erlaubt, aber sie über die Lebensdauer der Variable hinaus zu speichern ist nicht sicher.
-- Pointer-Arithmetik (`p + 1`) ist nur innerhalb von `unsafe` verfügbar - siehe [Kapitel 17: Fortgeschrittene Merkmale](ch17-advanced-features.md).
-- C-Interop reicht rohe Pointer (`voidptr`) über die Grenze; die Regeln, sie am Leben zu halten, stehen in [C-Interop](ch16-c-interop.md).
+- Pointer-Arithmetik (`p + 1`) ist nur innerhalb von `unsafe` verfügbar - siehe [Kapitel 12: Fortgeschrittene Merkmale](ch12-advanced-features.md).
+- C-Interop reicht rohe Pointer (`voidptr`) über die Grenze; die Regeln, sie am Leben zu halten, stehen in [C-Interop](ch15-c-interop.md).
 
 ## Häufige Fehler
 
@@ -183,4 +183,4 @@ V hat keine Lifetime-Annotationen im Rust-Stil; es prüft, was es zur Kompilierz
 
 ## Weiter
 
-[Kapitel 5: Structs](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

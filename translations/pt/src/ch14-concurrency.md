@@ -20,6 +20,7 @@ se um programa concorrente é correto ou só sortudo.
 - [Estado compartilhado e locks](ch14-03-shared-state-and-locks.md)
 - [Atômicos e select](ch14-04-atomics-and-select.md)
 - [Concorrência estruturada](ch14-05-structured-concurrency.md)
+- [Concorrência](ch14-06-by-example-concurrency.md)
 
 ## Aprofundando
 
@@ -347,4 +348,4 @@ build padrão.
 
 ## Próximo
 
-[Capítulo 15: Framework Web Veb](ch15-veb-web-framework.md)
+[Capítulo 15: Interop com C](ch15-c-interop.md)

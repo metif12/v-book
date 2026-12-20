@@ -7,7 +7,7 @@ Um programa é mais que um arquivo. Um projeto V tem um layout de pastas, um man
 - [Estrutura do Projeto](ch02-01-project-structure.md) - pastas, módulos e o ponto de entrada.
 - [v.mod](ch02-02-vmod.md) - o manifesto do projeto e suas dependências.
 - [Formatação com v fmt](ch02-03-formatting.md) - um único estilo canônico, escrito pela ferramenta.
-- [Testes com v test](ch02-04-testing.md) - testes que rodam com um comando.
+- [Testes com v test](ch16-testing.md) - testes que rodam com um comando.
 
 ## Uma amostra
 

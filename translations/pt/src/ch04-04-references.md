@@ -162,9 +162,9 @@ tempo de compilação, e o resto é sua responsabilidade.
 - O endereço de um local é um endereço de stack. `&x` é permitido em código seguro, mas
   guardá-lo além da vida da variável não é seguro.
 - Aritmética de ponteiros (`p + 1`) só está disponível dentro de `unsafe` - veja
-  [Capítulo 17: Recursos Avançados](ch17-advanced-features.md).
+  [Capítulo 12: Recursos Avançados](ch12-advanced-features.md).
 - A interop com C passa ponteiros crus (`voidptr`) pela fronteira; as regras para
-  mantê-los vivos estão em [Interop com C](ch16-c-interop.md).
+  mantê-los vivos estão em [Interop com C](ch15-c-interop.md).
 
 ## Erros comuns
 
@@ -195,4 +195,4 @@ tempo de compilação, e o resto é sua responsabilidade.
 
 ## Próximo
 
-[Capítulo 5: Structs](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

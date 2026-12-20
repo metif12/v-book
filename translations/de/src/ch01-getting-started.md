@@ -7,6 +7,7 @@ Dieses Kapitel bringt V auf Ihren Rechner und führt Ihre ersten Programme aus. 
 - [Installation](ch01-01-installation.md) - V aus dem Quellcode bauen, auf den PATH legen, aktualisieren.
 - [Hallo, Welt!](ch01-02-hello-world.md) - das erste Programm und was jedes Wort darin bedeutet.
 - [Hallo, V!](ch01-03-hello-v.md) - Variablen und String-Interpolation.
+- [Hallo, Welt](ch01-04-by-example-hello-world.md)
 
 ## Die Befehle, die Sie brauchen werden
 

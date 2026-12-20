@@ -16,6 +16,7 @@
 - [共有状態とロック](ch14-03-shared-state-and-locks.md)
 - [アトミック操作と select](ch14-04-atomics-and-select.md)
 - [構造化並行性](ch14-05-structured-concurrency.md)
+- [並行性](ch14-06-by-example-concurrency.md)
 
 ## さらに深く
 
@@ -313,4 +314,4 @@ v -race run main.v
 
 ## 次へ
 
-[第15章：Veb Webフレームワーク](ch15-veb-web-framework.md)
+[第15章：C相互運用](ch15-c-interop.md)

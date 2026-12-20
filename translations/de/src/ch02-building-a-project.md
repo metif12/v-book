@@ -7,7 +7,7 @@ Ein Programm ist mehr als eine Datei. Ein V-Projekt hat ein Ordnerlayout, ein Ma
 - [Projektstruktur](ch02-01-project-structure.md) - Ordner, Module und der Einstiegspunkt.
 - [v.mod](ch02-02-vmod.md) - das Projektmanifest und seine Abhängigkeiten.
 - [Formatieren mit v fmt](ch02-03-formatting.md) - ein kanonischer Stil, geschrieben vom Werkzeug.
-- [Testen mit v test](ch02-04-testing.md) - Tests, die mit einem Befehl laufen.
+- [Testen mit v test](ch16-testing.md) - Tests, die mit einem Befehl laufen.
 
 ## Ein Vorgeschmack
 

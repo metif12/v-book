@@ -85,7 +85,7 @@ default tracing GC for convenience, `-autofree` to let the compiler insert
 frees (still experimental), `-gc none` for manual control, `-prealloc` for
 arenas, and optional `-ownership` checking for Rust-like move checking. The
 reason is that a CLI tool, a web server and a kernel have different needs.
-Chapter 18 covers each mode.
+Chapter 4 covers each mode.
 
 ### A small language with one style
 
@@ -109,7 +109,7 @@ it as the only compiler and removed the 0.5.2 compatibility fallback and the
 V ships its formatter, test runner, documentation generator, profiler,
 package manager and language server (VLS, written in V). The 0.5 series added
 tooling for coding agents: the compiler speaks the Model Context Protocol
-(`v mcp`), and it ships agent skills (`v skills`). Chapter 19 covers both.
+(`v mcp`), and it ships agent skills (`v skills`). Chapter 17 covers both.
 
 ## The people
 

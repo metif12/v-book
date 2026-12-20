@@ -119,6 +119,7 @@ enum پر match اسی طرح جانچا *نہیں* جاتا: کوئی ویری�
 | [enums](ch06-01-enums.md) | ویریئنٹس، قدریں، `from`، فلیگز، بنیادی ٹائپس |
 | [سم ٹائپس](ch06-02-sum-types.md) | ٹائپس کے اتحاد، `is`، `as`، میتھڈز، جامعیت |
 | [پیٹرن میچنگ](ch06-03-pattern-matching.md) | `match` کی شکلیں، رینجز، آپشنز، `match true` سے گارڈز |
+| [structs، enums اور match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## عام غلطیاں
 

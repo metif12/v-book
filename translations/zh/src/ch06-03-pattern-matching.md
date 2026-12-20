@@ -315,4 +315,4 @@ right
 
 ## 下一步
 
-[第 7 章：模块与包](ch07-modules-and-packages.md)
+[结构体、枚举与 match](ch06-04-by-example-structs-and-enums.md)

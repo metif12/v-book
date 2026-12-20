@@ -207,6 +207,7 @@ fn main() {
 | [Методы](ch05-02-methods.md) | Приёмники, `str()`, приёмники-указатели, цепочки |
 | [Встроенные структуры](ch05-03-embedded-structs.md) | Продвижение полей и методов, конфликты имён |
 | [Модификаторы доступа](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, границы модулей |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Частые ошибки
 

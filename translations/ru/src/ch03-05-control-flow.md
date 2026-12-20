@@ -212,4 +212,4 @@ false
 
 ## Далее
 
-[Глава 4: Владение и память](ch04-ownership-and-memory.md)
+[Переменные и типы](ch03-06-by-example-variables-and-types.md)

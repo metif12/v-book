@@ -212,4 +212,4 @@ false
 
 ## Sonraki
 
-[Bölüm 4: Sahiplik ve Bellek](ch04-ownership-and-memory.md)
+[Değişkenler ve Tipler](ch03-06-by-example-variables-and-types.md)

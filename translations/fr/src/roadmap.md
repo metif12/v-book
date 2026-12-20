@@ -26,9 +26,9 @@ Stage 2 — Data and errors
   ?T for a value that may not exist, !T for one that can fail | ch09-error-handling
   Stack, heap and the GC modes | ch04-ownership-and-memory
 Stage 3 — Build something a stranger can use
-  Tests first: _test.v and assert | ch11-testing
-  Ship a command-line tool | ch12-io-project
-  Closures, map, filter and sort with a comparator | ch13-functional-features
+  Tests first: _test.v and assert | ch16-testing
+  Ship a command-line tool | ch22-io-project
+  Closures, map, filter and sort with a comparator | ch11-functional-features
 ```
 
 
@@ -38,29 +38,29 @@ Les étapes ci-dessus sont communes à tout programme V. Ce que vous construisez
 
 ```tracks
 Web and APIs | Services, APIs and data-backed apps
-  Routes, JSON, templates, middleware, static files | ch15-veb-web-framework
-  Store data in SQL with the ORM | ch23-orm
-  A whole web application | ch20-final-project
-  Deploy it | ch21-cross-compilation-and-deployment
+  Routes, JSON, templates, middleware, static files | ch20-veb-web-framework
+  Store data in SQL with the ORM | ch21-orm
+  A whole web application | ch23-final-project
+  Deploy it | ch18-cross-compilation-and-deployment
 CLI tools and automation | Small programs that do one job well
-  The toolchain: v -check, v clean, v doctor | ch19-tooling
-  Cross-compile and ship one binary | ch21-cross-compilation-and-deployment
-  Generics and comptime | ch17-advanced-features
+  The toolchain: v -check, v clean, v doctor | ch17-tooling
+  Cross-compile and ship one binary | ch18-cross-compilation-and-deployment
+  Generics and comptime | ch12-advanced-features
 Systems and performance | Memory, C and speed
-  Call C, and let C call you | ch16-c-interop
-  GC modes, autofree and what a profile says | ch18-memory-management
+  Call C, and let C call you | ch15-c-interop
+  GC modes, autofree and what a profile says | ch04-ownership-and-memory
   Goroutines, channels and shared state | ch14-concurrency
-  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
+  Measure: stopwatches and v -profile | ch19-performance-and-benchmarking
 Games and graphics | The real-time loop, from first window to 60 fps
-  Build the loop, draw, collide and keep entities | ch25-game-development
+  Build the loop, draw, collide and keep entities | ch24-game-development
   Goroutines, channels and shared state | ch14-concurrency
-  Measure: stopwatches and v -profile | ch22-performance-and-benchmarking
-  Call C, and let C call you | ch16-c-interop
+  Measure: stopwatches and v -profile | ch19-performance-and-benchmarking
+  Call C, and let C call you | ch15-c-interop
 Compilers and metaprogramming | Generics, comptime and correctness
   Generics | ch10-generics
-  Comptime, reflection and the AST | ch17-advanced-features
-  What the compiler checks, and what it cannot prove | ch24-formal-verification
-  The toolchain: v -check, v clean, v doctor | ch19-tooling
+  Comptime, reflection and the AST | ch12-advanced-features
+  What the compiler checks, and what it cannot prove | ch13-formal-verification
+  The toolchain: v -check, v clean, v doctor | ch17-tooling
 ```
 
 ## Projets, par ordre de difficulté

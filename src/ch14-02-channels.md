@@ -83,3 +83,42 @@ not_ready
 success
 7
 ```
+
+## A worker pool
+
+Two goroutines reading from one channel form a worker pool: each job goes to
+whichever worker is free, and the results come back on a second channel. When
+the jobs channel closes, the `or { break }` receive ends both workers:
+
+```v
+fn worker(jobs chan int, results chan int) {
+	for {
+		job := <-jobs or { break }
+		results <- job * job
+	}
+}
+
+fn main() {
+	jobs := chan int{cap: 4}
+	results := chan int{cap: 4}
+	for _ in 0 .. 2 {
+		go worker(jobs, results)
+	}
+	for j in 0 .. 4 {
+		jobs <- j
+	}
+	jobs.close()
+	mut squares := []int{}
+	for _ in 0 .. 4 {
+		squares << <-results
+	}
+	squares.sort()
+	println(squares)
+}
+```
+```output
+[0, 1, 4, 9]
+```
+
+Which worker handles which job varies between runs, so the results are sorted
+before printing. The count is what is fixed: every job is handled exactly once.

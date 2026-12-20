@@ -171,7 +171,7 @@ Call it as `User.new(...)`. It may share its name with an instance method (`User
   arguments ([Functions](ch03-03-functions.md)).
 - Interface method sets are made of methods, so a type "implements" an
   interface by having the right methods (see
-  [Advanced Features](ch17-advanced-features.md)).
+  [Advanced Features](ch12-advanced-features.md)).
 
 ## Common mistakes
 

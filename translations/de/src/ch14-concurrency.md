@@ -16,6 +16,7 @@ Dieses Kapitel beginnt mit den einfachen Formen und endet mit den Details, die e
 - [Gemeinsamer Zustand und Locks](ch14-03-shared-state-and-locks.md)
 - [Atomics und select](ch14-04-atomics-and-select.md)
 - [Strukturierte Nebenläufigkeit](ch14-05-structured-concurrency.md)
+- [Nebenläufigkeit](ch14-06-by-example-concurrency.md)
 
 ## Tiefer gehen
 
@@ -313,4 +314,4 @@ Race-Builds melden widersprüchliche Zugriffe mit Stack-Traces. Sie sind langsam
 
 ## Weiter
 
-[Kapitel 15: Veb Web Framework](ch15-veb-web-framework.md)
+[Kapitel 15: C-Interop](ch15-c-interop.md)

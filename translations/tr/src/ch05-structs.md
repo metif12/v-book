@@ -207,6 +207,7 @@ atlanabilir), `@[noinit]` (tip modülünün dışında kurulamaz) ve `@[packed]`
 | [Metotlar](ch05-02-methods.md) | Alıcılar, `str()`, pointer alıcıları, zincirleme |
 | [Gömülü Struct'lar](ch05-03-embedded-structs.md) | Alan ve metot yükseltme, ad çakışmaları |
 | [Erişim Belirleyiciler](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, modül sınırları |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Yaygın hatalar
 

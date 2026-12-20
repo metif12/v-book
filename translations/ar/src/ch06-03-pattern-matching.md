@@ -316,4 +316,4 @@ right
 
 ## التالي
 
-[الفصل 7: الوحدات والحزم](ch07-modules-and-packages.md)
+[Structs وEnums والمطابقة](ch06-04-by-example-structs-and-enums.md)

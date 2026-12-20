@@ -9,6 +9,7 @@ V résout les génériques à la compilation. Pour chaque type que vous utilisez
 - [Fonctions génériques](ch10-01-generic-functions.md)
 - [Structs génériques](ch10-02-generic-structs.md)
 - [Paramètres de type](ch10-03-type-parameters.md)
+- [Génériques et code à la compilation](ch10-04-by-example-generics-and-comptime.md)
 
 ## Pour aller plus loin
 

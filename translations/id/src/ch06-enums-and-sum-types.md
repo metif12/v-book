@@ -120,6 +120,7 @@ diingat; ia didemonstrasikan di
 | [Enum](ch06-01-enums.md) | Varian, nilai, `from`, flag, tipe dasar |
 | [Tipe Sum](ch06-02-sum-types.md) | Gabungan tipe, `is`, `as`, metode, kelengkapan |
 | [Pattern Matching](ch06-03-pattern-matching.md) | Bentuk `match`, range, option, guard melalui `match true` |
+| [Struct, Enum dan Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Kesalahan umum
 

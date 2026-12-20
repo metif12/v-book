@@ -7,7 +7,7 @@
 - [项目结构](ch02-01-project-structure.md) - 文件夹、模块和入口点。
 - [v.mod](ch02-02-vmod.md) - 项目清单及其依赖。
 - [使用 v fmt 格式化](ch02-03-formatting.md) - 由工具写出的唯一规范风格。
-- [使用 v test 测试](ch02-04-testing.md) - 一条命令即可运行的测试。
+- [使用 v test 测试](ch16-testing.md) - 一条命令即可运行的测试。
 
 ## 先尝一口
 

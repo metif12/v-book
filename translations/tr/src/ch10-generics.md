@@ -10,6 +10,7 @@ V generics'i derleme zamanında çözer. Kullandığınız her tip için derleyi
 - [Generic fonksiyonlar](ch10-01-generic-functions.md)
 - [Generic struct'lar](ch10-02-generic-structs.md)
 - [Tip parametreleri](ch10-03-type-parameters.md)
+- [Generics ve Comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## Derinlemesine
 

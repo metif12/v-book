@@ -212,4 +212,4 @@ false
 
 ## Próximo
 
-[Capítulo 4: Posse e Memória](ch04-ownership-and-memory.md)
+[Variáveis e Tipos](ch03-06-by-example-variables-and-types.md)

@@ -150,7 +150,7 @@ Vec{
   fungsi `mut` ([Fungsi](ch03-03-functions.md)).
 - Himpunan metode interface terdiri dari metode, jadi sebuah tipe
   "mengimplementasikan" interface dengan memiliki metode yang tepat (lihat
-  [Fitur Lanjutan](ch17-advanced-features.md)).
+  [Fitur Lanjutan](ch12-advanced-features.md)).
 
 ## Kesalahan umum
 

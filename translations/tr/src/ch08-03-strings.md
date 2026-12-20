@@ -251,4 +251,4 @@ Hello builder
 
 ## Sonraki
 
-[Bölüm 9: Hata Yönetimi](ch09-error-handling.md)
+[Koleksiyonlar](ch08-04-by-example-collections.md)

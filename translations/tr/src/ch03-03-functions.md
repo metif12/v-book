@@ -191,7 +191,7 @@ fn main() {
 ```
 
 `fn (...) { ... }` ile yazılan anonim fonksiyonlar daha derinlemesine
-[Fonksiyonel Özellikler](ch13-functional-features.md) içinde ele alınır.
+[Fonksiyonel Özellikler](ch11-functional-features.md) içinde ele alınır.
 
 ## Özyineleme
 
@@ -237,7 +237,7 @@ Bu, [Hata Yönetimi](ch09-error-handling.md)'nin konusudur.
 - Bir fonksiyonun içinde bildirilen her şey ona özgüdür; dönüş değeri (ya da `mut`
   argüman) dışında hiçbir şey dışarı sızmaz.
 - `@[inline]` derleyiciden küçük bir fonksiyonu satır içine almasını ister - sıcak
-  yollar için bir ipucu, [Performans](ch22-performance-and-benchmarking.md) içinde ele alınır.
+  yollar için bir ipucu, [Performans](ch19-performance-and-benchmarking.md) içinde ele alınır.
 
 ## Yaygın hatalar
 

@@ -316,4 +316,4 @@ right
 
 ## Próximo
 
-[Capítulo 7: Módulos e Pacotes](ch07-modules-and-packages.md)
+[Structs, Enums e Match](ch06-04-by-example-structs-and-enums.md)

@@ -226,4 +226,4 @@ Hello builder
 
 ## Suivant
 
-[Chapitre 9 : Gestion des erreurs](ch09-error-handling.md)
+[Collections](ch08-04-by-example-collections.md)

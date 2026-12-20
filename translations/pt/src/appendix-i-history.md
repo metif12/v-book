@@ -48,7 +48,7 @@ Variáveis, structs e argumentos de função são imutáveis a menos que marcado
 
 ### Gerenciamento de memória como um espectro
 
-Em vez de escolher um único modelo de memória, V permite que você se mova ao longo de um espectro: o GC de rastreamento padrão pela conveniência, `-autofree` para deixar o compilador inserir frees (ainda experimental), `-gc none` para controle manual, `-prealloc` para arenas, e a verificação opcional `-ownership` para checagem de move no estilo Rust. A razão é que uma ferramenta CLI, um servidor web e um kernel têm necessidades diferentes. O Capítulo 18 cobre cada modo.
+Em vez de escolher um único modelo de memória, V permite que você se mova ao longo de um espectro: o GC de rastreamento padrão pela conveniência, `-autofree` para deixar o compilador inserir frees (ainda experimental), `-gc none` para controle manual, `-prealloc` para arenas, e a verificação opcional `-ownership` para checagem de move no estilo Rust. A razão é que uma ferramenta CLI, um servidor web e um kernel têm necessidades diferentes. O Capítulo 4 cobre cada modo.
 
 ### Uma linguagem pequena com um único estilo
 
@@ -60,7 +60,7 @@ A maior decisão recente foi reescrever o front end e o checker do compilador co
 
 ### Ferramentas como parte da linguagem
 
-V distribui seu formatador, executor de testes, gerador de documentação, profiler, gerenciador de pacotes e servidor de linguagem (VLS, escrito em V). A série 0.5 adicionou ferramental para agentes de código: o compilador fala o Model Context Protocol (`v mcp`), e distribui skills de agente (`v skills`). O Capítulo 19 cobre ambos.
+V distribui seu formatador, executor de testes, gerador de documentação, profiler, gerenciador de pacotes e servidor de linguagem (VLS, escrito em V). A série 0.5 adicionou ferramental para agentes de código: o compilador fala o Model Context Protocol (`v mcp`), e distribui skills de agente (`v skills`). O Capítulo 17 cobre ambos.
 
 ## As pessoas
 

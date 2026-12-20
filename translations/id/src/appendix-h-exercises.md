@@ -234,7 +234,7 @@ V
 
 `pop` mengembalikan `?T`, jadi stack kosong adalah `none` - dan blok `or` di titik pemanggilan memutuskan artinya.
 
-**11. Field names at compile time.** Tulis fungsi generik yang mengembalikan nama field sebuah struct, memakai `$for`. *(Bab 17)*
+**11. Field names at compile time.** Tulis fungsi generik yang mengembalikan nama field sebuah struct, memakai `$for`. *(Bab 12)*
 
 ```v
 struct User {
@@ -290,7 +290,7 @@ total 21
 
 ## A whole program
 
-**8. The command-line word counter.** Tulis alat yang menerima nama file, menghitung baris, kata dan karakter di dalamnya, lalu mencetak tabel. Ia harus menangani file yang tidak ada tanpa panic. *(Bab 12 dan 20)*
+**8. The command-line word counter.** Tulis alat yang menerima nama file, menghitung baris, kata dan karakter di dalamnya, lalu mencetak tabel. Ia harus menangani file yang tidak ada tanpa panic. *(Bab 22 dan 20)*
 
 ```v
 import os

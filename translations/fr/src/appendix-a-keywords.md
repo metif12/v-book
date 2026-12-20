@@ -64,7 +64,7 @@ Ces 48 mots sont réservés par le compilateur V - vous ne pouvez pas les utilis
 
 ## Pas des mots-clés : les formes `$`
 
-Les constructions comptime commencent par `$` et ne sont pas des mots réservés : `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Elles sont documentées dans [Chapitre 17 : Fonctionnalités avancées](ch17-advanced-features.md).
+Les constructions comptime commencent par `$` et ne sont pas des mots réservés : `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Elles sont documentées dans [Chapitre 12 : Fonctionnalités avancées](ch12-advanced-features.md).
 
 ## Suivant
 

@@ -70,6 +70,7 @@ Los strings son texto UTF-8 inmutable. `.len` cuenta bytes, indexar devuelve byt
 | [Arrays](ch08-01-arrays.md) | `[]T`, `[N]T` | Secuencias ordenadas, stacks, buffers |
 | [Maps](ch08-02-maps.md) | `map[K]V` | Búsqueda por clave, conteo, agrupación |
 | [Strings](ch08-03-strings.md) | `string` | Texto, análisis, construcción de salida |
+| [Colecciones](ch08-04-by-example-collections.md) | |
 
 ## Profundizando
 
@@ -113,4 +114,4 @@ Los strings son texto UTF-8 inmutable. `.len` cuenta bytes, indexar devuelve byt
 
 ## Siguiente
 
-[Arrays](ch08-01-arrays.md)
+[Capítulo 9: Manejo de Errores](ch09-error-handling.md)

@@ -162,4 +162,4 @@ fn main() {
 
 ## التالي
 
-[الفصل 6: Enums وأنواع الجمع](ch06-enums-and-sum-types.md)
+[الواجهات](ch05-05-interfaces.md)

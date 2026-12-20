@@ -237,4 +237,4 @@ fn main() {
 
 ## Berikutnya
 
-[Lampiran D: Ikhtisar Standard Library](appendix-d-stdlib-overview.md)
+[Lampiran F: Terjemahan](appendix-f-translations.md)

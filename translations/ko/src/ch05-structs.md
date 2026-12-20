@@ -205,6 +205,7 @@ struct 선언은 리터럴이 만들어지는 방식이나 타입이 배치되�
 | [메서드](ch05-02-methods.md) | 리시버, `str()`, 포인터 리시버, 체이닝 |
 | [임베디드 Struct](ch05-03-embedded-structs.md) | 필드와 메서드 승격, 이름 충돌 |
 | [접근 제어자](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, 모듈 경계 |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## 흔한 실수
 

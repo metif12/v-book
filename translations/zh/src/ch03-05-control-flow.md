@@ -211,4 +211,4 @@ false
 
 ## 下一步
 
-[第 4 章：所有权与内存](ch04-ownership-and-memory.md)
+[变量与类型](ch03-06-by-example-variables-and-types.md)

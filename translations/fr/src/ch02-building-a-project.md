@@ -7,7 +7,7 @@ Un programme, c'est plus qu'un fichier. Un projet V a une arborescence de dossie
 - [Structure du projet](ch02-01-project-structure.md) - dossiers, modules et point d'entrée.
 - [v.mod](ch02-02-vmod.md) - le manifeste du projet et ses dépendances.
 - [Formatage avec v fmt](ch02-03-formatting.md) - un style canonique unique, écrit par l'outil.
-- [Tests avec v test](ch02-04-testing.md) - des tests qui s'exécutent en une commande.
+- [Tests avec v test](ch16-testing.md) - des tests qui s'exécutent en une commande.
 
 ## Un avant-goût
 

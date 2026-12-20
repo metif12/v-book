@@ -70,6 +70,7 @@ Les chaînes sont du texte UTF-8 immuable. `.len` compte les octets, l'indexatio
 | [Tableaux](ch08-01-arrays.md) | `[]T`, `[N]T` | Séquences ordonnées, piles, tampons |
 | [Maps](ch08-02-maps.md) | `map[K]V` | Recherche par clé, comptage, regroupement |
 | [Chaînes de caractères](ch08-03-strings.md) | `string` | Texte, analyse, construction de sortie |
+| [Collections](ch08-04-by-example-collections.md) | |
 
 ## Pour aller plus loin
 
@@ -113,4 +114,4 @@ Les chaînes sont du texte UTF-8 immuable. `.len` compte les octets, l'indexatio
 
 ## Suivant
 
-[Tableaux](ch08-01-arrays.md)
+[Chapitre 9 : Gestion des erreurs](ch09-error-handling.md)

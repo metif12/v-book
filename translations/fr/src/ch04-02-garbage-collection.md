@@ -38,7 +38,7 @@ v -gc none main.v
 
 Rien n'est collecté. La mémoire reste jusqu'à ce que vous la libériez ou que le processus se termine. Pour un outil qui s'exécute une fois et sort - un compilateur, un convertisseur, un script - c'est souvent un gros gain : pas de parcours, pas de pauses, et le système d'exploitation récupère tout à la sortie.
 
-Ce que vous abandonnez : un cycle de références fuit, et un programme de longue durée grossit sans limite à moins de libérer à la main avec `unsafe { ptr.free() }` (voir [Gestion mémoire](ch18-memory-management.md)).
+Ce que vous abandonnez : un cycle de références fuit, et un programme de longue durée grossit sans limite à moins de libérer à la main avec `unsafe { ptr.free() }` (voir [Gestion mémoire](ch04-ownership-and-memory.md)).
 
 ## -prealloc
 
@@ -97,6 +97,92 @@ fn main() {
 1. Compilez le même programme avec le GC par défaut et avec `-gc none`, et comparez la sortie de `v -stats run`.
 2. Expliquez pourquoi un serveur ne devrait pas être compilé avec `-prealloc`.
 3. Pourquoi `-race` refuse-t-il de fonctionner avec `-gc none` ?
+
+## Le ramasse-miettes par défaut
+
+Par défaut, V embarque un ramasse-miettes : la mémoire du tas vers laquelle plus rien ne pointe est récupérée pour vous. Vous allouez normalement et n'appelez jamais `free` :
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+Le collecteur par défaut est le collecteur Boehm-Demers-Weiser (`-gc boehm`). Il parcourt ce que le programme peut encore atteindre et récupère le reste : la mémoire vers laquelle plus rien ne pointe est libérée, et celle qui est encore atteignable est gardée, même un peu plus longtemps que strictement nécessaire.
+
+Vous pouvez demander au collecteur ce qu'il fait. `gc_heap_usage()` renvoie une struct `GCHeapUsage` et `gc_memory_use()` renvoie les octets utilisés :
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+Le même programme compilé avec `-gc none` affiche `false` trois fois : sans collecteur il n'y a rien à rapporter.
+
+## Allocation par arène : `-prealloc`
+
+`-prealloc` alloue depuis de grandes arènes et les libère en bloc. Il vise les programmes éphémères, mono-thread, de style par lots - le même créneau que `-gc none`, sans les libérations manuelles :
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` affiche `arena allocation`. La condition `$if prealloc` permet au code de bibliothèque de s'adapter au mode.
+
+Pour des arènes à portée limitée dans un programme, importez le module `arena`. Tant qu'une arène est empilée sur un thread, les allocations de ce thread en viennent et sont libérées ensemble :
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+Le `clone()` copie chaque résultat hors de l'arène avant que `reset()` ne réutilise sa mémoire. Les arènes gardent la mémoire bornée dans les programmes de longue durée compilés avec `-gc none`.
 
 ## Suivant
 

@@ -178,6 +178,7 @@ fn main() {
 | [متدها](ch05-02-methods.md) | گیرنده‌ها، `str()`، گیرنده‌های اشاره‌گر، زنجیره‌سازی |
 | [struct های تودرتو](ch05-03-embedded-structs.md) | ارتقای فیلد و متد، تعارض نام |
 | [اصلاح‌کننده‌های دسترسی](ch05-04-access-modifiers.md) | `pub`، `mut`، `pub mut`، مرزهای ماژول |
+| [درون structها](ch05-06-struct-internals.md) | |
 
 ## اشتباهات رایج
 

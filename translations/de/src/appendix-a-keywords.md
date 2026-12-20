@@ -64,7 +64,7 @@ Diese 48 Wörter sind vom V-Compiler reserviert - Sie können sie nicht als Vari
 
 ## Keine Schlüsselwörter: die `$`-Formen
 
-Comptime-Konstrukte beginnen mit `$` und sind keine reservierten Wörter: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Sie sind in [Kapitel 17: Fortgeschrittene Merkmale](ch17-advanced-features.md) dokumentiert.
+Comptime-Konstrukte beginnen mit `$` und sind keine reservierten Wörter: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Sie sind in [Kapitel 12: Fortgeschrittene Merkmale](ch12-advanced-features.md) dokumentiert.
 
 ## Weiter
 

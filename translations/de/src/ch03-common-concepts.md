@@ -9,6 +9,8 @@ Dies ist der Kern der Sprache: die Konzepte, die jedes V-Programm verwendet. Jed
 - [Funktionen](ch03-03-functions.md) - Parameter, Rückgabewerte, Variadics, Funktionen als Werte.
 - [Kommentare](ch03-04-comments.md) - Zeilen- und Blockkommentare.
 - [Kontrollfluss](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Variablen und Typen](ch03-06-by-example-variables-and-types.md)
+- [Kontrollfluss](ch03-07-by-example-flow-of-control.md)
 
 ## Ein Vorgeschmack
 

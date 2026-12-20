@@ -133,4 +133,4 @@ point: (1, 2)
 
 ## Avanti
 
-[Capitolo 2: Costruire un Progetto](ch02-building-a-project.md)
+[Ciao, Mondo](ch01-04-by-example-hello-world.md)

@@ -19,6 +19,7 @@
 - [共享状态与锁](ch14-03-shared-state-and-locks.md)
 - [原子操作与 select](ch14-04-atomics-and-select.md)
 - [结构化并发](ch14-05-structured-concurrency.md)
+- [并发](ch14-06-by-example-concurrency.md)
 
 ## 深入
 
@@ -345,4 +346,4 @@ Windows 上运行 `v -race` 会报告受支持平台的列表。请在 CI 中使
 
 ## 下一步
 
-[第 15 章：Veb Web 框架](ch15-veb-web-framework.md)
+[第 15 章：C 语言互操作](ch15-c-interop.md)

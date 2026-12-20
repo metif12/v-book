@@ -48,7 +48,7 @@ v -gc none main.v
 
 포기하는 것: 참조 순환이 새고, 직접 `unsafe { ptr.free() }`로 해제하지 않으면
 오래 도는 프로그램은 끝없이 자랍니다
-([메모리 관리](ch18-memory-management.md) 참조).
+([메모리 관리](ch04-ownership-and-memory.md) 참조).
 
 ## -prealloc
 
@@ -114,6 +114,92 @@ GC 아래에서 실행하는 프로그램입니다.
 1. 같은 프로그램을 기본 GC와 `-gc none`으로 빌드하고 `v -stats run` 출력을 비교해 보세요.
 2. 서버를 `-prealloc`으로 만들면 안 되는 이유를 설명해 보세요.
 3. `-race`는 왜 `-gc none`과 함께 동작하지 않나요?
+
+## 기본 가비지 컬렉터
+
+기본적으로 V는 가비지 컬렉터를 함께 배포합니다: 더 이상 아무것도 가리키지 않는 힙 메모리가 대신 회수됩니다. 평소처럼 할당하고 `free`를 호출할 일이 없습니다:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+기본 컬렉터는 Boehm-Demers-Weiser 컬렉터(`-gc boehm`)입니다. 프로그램이 여전히 도달할 수 있는 것을 추적하고 나머지를 회수합니다: 아무것도 가리키지 않는 메모리는 해제되고, 여전히 도달 가능한 메모리는 - 엄밀히 필요보다 조금 오래 유지되더라도 - 유지됩니다.
+
+컬렉터에게 무엇을 하는지 물을 수 있습니다. `gc_heap_usage()`는 `GCHeapUsage` struct를 반환하고 `gc_memory_use()`는 사용 중인 바이트를 반환합니다:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+같은 프로그램을 `-gc none`으로 컴파일하면 `false`를 세 번 출력합니다: 컬렉터가 없으면 보고할 것도 없습니다.
+
+## 아레나 할당: `-prealloc`
+
+`-prealloc`은 큰 아레나에서 할당하고 그것들을 한꺼번에 해제합니다. 짧게 사는, 단일 스레드, 배치 스타일 프로그램을 겨냥합니다 - `-gc none`과 같은 틈새이지만 수동 해제가 없습니다:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v`는 `arena allocation`을 출력합니다. `$if prealloc` 조건으로 라이브러리 코드가 모드에 적응할 수 있습니다.
+
+프로그램 안의 스코프 아레나에는 `arena` 모듈을 임포트하세요. 아레나가 스레드에 푸시되어 있는 동안, 그 스레드의 할당은 아레나에서 나오고 함께 해제됩니다:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()`은 `reset()`이 메모리를 재사용하기 전에 각 결과를 아레나 밖으로 복사합니다. 아레나는 `-gc none`으로 빌드한 오래 도는 프로그램에서 메모리를 유계로 유지합니다.
 
 ## 다음
 

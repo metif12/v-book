@@ -64,7 +64,7 @@ Estas 48 palabras están reservadas por el compilador de V - no puedes usarlas c
 
 ## No son palabras clave: las formas `$`
 
-Las construcciones de comptime empiezan con `$` y no son palabras reservadas: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Están documentadas en [Capítulo 17: Características Avanzadas](ch17-advanced-features.md).
+Las construcciones de comptime empiezan con `$` y no son palabras reservadas: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Están documentadas en [Capítulo 12: Características Avanzadas](ch12-advanced-features.md).
 
 ## Siguiente
 

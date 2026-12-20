@@ -7,6 +7,7 @@ This chapter gets V onto your machine and runs your first programs. Nothing here
 - [Installation](ch01-01-installation.md) - build V from source, put it on your PATH, update it.
 - [Hello, World!](ch01-02-hello-world.md) - the first program, and what each word in it means.
 - [Hello, V!](ch01-03-hello-v.md) - variables and string interpolation.
+- [Hello World](ch01-04-by-example-hello-world.md)
 
 ## The commands you will need
 

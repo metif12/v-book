@@ -48,7 +48,7 @@ Değişkenler, struct'lar ve fonksiyon argümanları `mut` olarak işaretlenmedi
 
 ### Bir spektrum olarak bellek yönetimi
 
-Tek bir bellek modeli seçmek yerine V, bir spektrum boyunca ilerlemenize izin verir: kolaylık için varsayılan izleme GC'si, derleyicinin serbest bırakmaları eklemesine izin veren `-autofree` (hâlâ deneysel), elle kontrol için `-gc none`, arena'lar için `-prealloc` ve Rust benzeri taşıma denetimi için isteğe bağlı `-ownership` denetimi. Nedeni, bir CLI aracının, bir web sunucusunun ve bir çekirdeğin farklı ihtiyaçları olmasıdır. Bölüm 18 her modu kapsar.
+Tek bir bellek modeli seçmek yerine V, bir spektrum boyunca ilerlemenize izin verir: kolaylık için varsayılan izleme GC'si, derleyicinin serbest bırakmaları eklemesine izin veren `-autofree` (hâlâ deneysel), elle kontrol için `-gc none`, arena'lar için `-prealloc` ve Rust benzeri taşıma denetimi için isteğe bağlı `-ownership` denetimi. Nedeni, bir CLI aracının, bir web sunucusunun ve bir çekirdeğin farklı ihtiyaçları olmasıdır. Bölüm 4 her modu kapsar.
 
 ### Tek stilli küçük bir dil
 
@@ -60,7 +60,7 @@ Son dönemdeki en büyük karar, derleyicinin ön yüzünü ve denetleyicisini *
 
 ### Dilin parçası olarak araçlar
 
-V; biçimlendiricisini, test çalıştırıcısını, dokümantasyon üreticisini, profil çıkarıcısını, paket yöneticisini ve dil sunucusunu (V ile yazılmış VLS) birlikte getirir. 0.5 serisi kodlama ajanları için araçlar ekledi: derleyici Model Context Protocol konuşur (`v mcp`) ve ajan becerileri içerir (`v skills`). Bölüm 19 ikisini de kapsar.
+V; biçimlendiricisini, test çalıştırıcısını, dokümantasyon üreticisini, profil çıkarıcısını, paket yöneticisini ve dil sunucusunu (V ile yazılmış VLS) birlikte getirir. 0.5 serisi kodlama ajanları için araçlar ekledi: derleyici Model Context Protocol konuşur (`v mcp`) ve ajan becerileri içerir (`v skills`). Bölüm 17 ikisini de kapsar.
 
 ## İnsanlar
 

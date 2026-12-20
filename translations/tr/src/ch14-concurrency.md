@@ -17,6 +17,7 @@ Bu bölüm basit biçimlerle başlar ve bir eşzamanlı programın doğru mu yok
 - [Paylaşılan durum ve kilitler](ch14-03-shared-state-and-locks.md)
 - [Atomikler ve select](ch14-04-atomics-and-select.md)
 - [Yapılandırılmış eşzamanlılık](ch14-05-structured-concurrency.md)
+- [Eşzamanlılık](ch14-06-by-example-concurrency.md)
 
 ## Derinlemesine
 
@@ -320,4 +321,4 @@ Yarış derlemeleri çakışan erişimleri yığın izleriyle bildirir. Daha yav
 
 ## Sonraki
 
-[Bölüm 15: Veb Web Framework](ch15-veb-web-framework.md)
+[Bölüm 15: C Birlikte Çalışma](ch15-c-interop.md)

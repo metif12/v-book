@@ -116,4 +116,4 @@ v install PACKAGE
 
 ## Avanti
 
-[Sistema di Moduli](ch07-01-module-system.md)
+[Capitolo 8: Collezioni](ch08-collections.md)

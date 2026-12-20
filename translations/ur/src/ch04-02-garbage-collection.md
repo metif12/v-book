@@ -49,7 +49,7 @@ v -gc none main.v
 
 کیا آپ کھوتے ہیں: کوئی ریفرنس سائیکل لیک ہو جاتا ہے، اور طویل المدتی پروگرام بے حد
 بڑھتا ہے جب تک کہ وہ `unsafe { ptr.free() }` سے دستی طور پر آزاد نہ کرے (دیکھیں
-[میموری مینجمنٹ](ch18-memory-management.md))۔
+[میموری مینجمنٹ](ch04-ownership-and-memory.md))۔
 
 ## -prealloc
 
@@ -117,6 +117,103 @@ ThreadSanitizer سے چھپا دیتے ہیں۔ جس پروگرام کو آپ ر
 1. ایک ہی پروگرام ڈیفالٹ GC اور `-gc none` کے ساتھ بنائیں، اور `v -stats run` کا آؤٹ پٹ موازنہ کریں۔
 2. سمجھائیں کہ سرور `-prealloc` سے کیوں نہیں بنانا چاہیے۔
 3. `-race`، `-gc none` کے ساتھ کام کرنے سے کیوں انکار کرتا ہے؟
+
+## ڈیفالٹ گاربیج کلکٹر
+
+ڈیفالٹ طور پر V گاربیج کلکٹر دیتا ہے: وہ ہیپ میموری جس کی طرف اب کوئی اشارہ نہیں کرتا،
+آپ کے لیے واپس لے لی جاتی ہے۔ آپ عام طور پر الاکیٹ کرتے ہیں اور کبھی `free` نہیں بلاتے:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+ڈیفالٹ کلکٹر Boehm-Demers-Weiser کلکٹر ہے (`-gc boehm`)۔ یہ
+جس تک پروگرام اب بھی پہنچ سکتا ہے اس کا سراغ لگاتا ہے اور باقی واپس لے لیتا ہے: جس میموری کی طرف
+کچھ اشارہ نہیں وہ آزاد ہو جاتی ہے، اور جو قابلِ رسائی ہے وہ رہتی ہے، چاہے
+ضرورت سے تھوڑی زیادہ دیر رکے۔
+
+آپ کلکٹر سے پوچھ سکتے ہیں کہ وہ کیا کر رہا ہے۔ `gc_heap_usage()` ایک
+`GCHeapUsage` struct واپس کرتا ہے اور `gc_memory_use()` استعمال میں بائٹس:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+یہی پروگرام `-gc none` کے ساتھ کمپائل ہو تو تین بار `false` پرنٹ کرتا ہے: کلکٹر کے بغیر
+رپورٹ کرنے کو کچھ نہیں۔
+
+## ایرینا الاکیشن: `-prealloc`
+
+`-prealloc` بڑی ایریناز سے الاکیٹ کرتا ہے اور انہیں یکدم آزاد کرتا ہے۔ یہ
+قلیل المدتی، سنگل تھریڈ، بیچ انداز پروگراموں کے لیے ہے - وہی جگہ جہاں
+`-gc none`، مگر دستی فریز کے بغیر:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v`، `arena allocation` پرنٹ کرتا ہے۔ `$if prealloc`
+شرط لائبریری کوڈ کو موڈ کے مطابق ڈھلنے دیتی ہے۔
+
+پروگرام کے اندر محدود ایریناز کے لیے `arena` ماڈیول امپورٹ کریں۔ جب کوئی ایرینا تھریڈ پر
+پش ہو، اس تھریڈ کی الاکیشنز اسی سے آتی ہیں اور ایک ساتھ آزاد ہوتی ہیں:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()` ہر نتیجے کو ایرینا سے باہر کاپی کرتا ہے اس سے پہلے کہ `reset()` اس کی
+میموری دوبارہ استعمال کرے۔ `-gc none` کے ساتھ بنے طویل المدتی پروگراموں میں ایریناز میموری کو محدود رکھتی ہیں۔
 
 ## اگلا
 

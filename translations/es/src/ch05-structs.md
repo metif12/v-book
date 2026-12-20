@@ -178,6 +178,7 @@ Las declaraciones de struct también aceptan atributos que cambian cómo se cons
 | [Métodos](ch05-02-methods.md) | Receptores, `str()`, receptores puntero, encadenamiento |
 | [Structs Incrustados](ch05-03-embedded-structs.md) | Promoción de campos y métodos, choques de nombres |
 | [Modificadores de Acceso](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, fronteras de módulos |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Errores comunes
 

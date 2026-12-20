@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-Requiere el modo de propiedad (`v -ownership run main.v`): con la propiedad rastreada, el compilador sabe cuándo cada handle sale de su ámbito y lo suelta. Un `Weak[T]` (`shared.downgrade()`, luego `weak.upgrade()`) puede observar la asignación sin mantenerla viva. El Capítulo 18 cubre el modo de propiedad en sí.
+Requiere el modo de propiedad (`v -ownership run main.v`): con la propiedad rastreada, el compilador sabe cuándo cada handle sale de su ámbito y lo suelta. Un `Weak[T]` (`shared.downgrade()`, luego `weak.upgrade()`) puede observar la asignación sin mantenerla viva. El Capítulo 4 cubre el modo de propiedad en sí.
 
 ## Variables compartidas
 

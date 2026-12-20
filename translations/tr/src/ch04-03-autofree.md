@@ -65,6 +65,32 @@ kısıtlı ortamlar için bir tercih, varsayılan değil, olmasının nedeni bud
 1. Örneği `-autofree` ile ve olmadan derleyin ve ikisinin de aynı sonucu yazdırdığını gözlemleyin.
 2. Autofree'nin iki yerde saklanan bir diziyi neden takip edemeyeceğini açıklayın.
 
+## Autofree
+
+`-autofree` derleyicinin bir değerin ömrünün bittiği yerlere `free` çağrıları eklemesini sağlar, böylece daha az nesne toplayıcıya ulaşır:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+Derleyici ölü olduğunu kanıtlayabildiğini serbest bırakır ve gerisini GC'ye bırakır, yani autofree toplayıcıyı kaldıran bir anahtar değil, bir tamamlayıcıdır. Hâlâ yapım aşamasında olarak işaretlidir; varsayılan toplayıcı güvenli tercih olmaya devam eder. `-manualfree`, eklenen serbest bırakmaları derleme ya da `@[manualfree]` ile fonksiyon başına kapatır.
+
 ## Sonraki
 
 [Referanslar](ch04-04-references.md)

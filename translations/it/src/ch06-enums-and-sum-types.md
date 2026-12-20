@@ -120,6 +120,7 @@ la pena ricordarla; è dimostrata su
 | [Enum](ch06-01-enums.md) | Varianti, valori, `from`, flag, tipi sottostanti |
 | [Tipi Sum](ch06-02-sum-types.md) | Unioni di tipi, `is`, `as`, metodi, esaustività |
 | [Pattern Matching](ch06-03-pattern-matching.md) | Forme di `match`, intervalli, option, guardie via `match true` |
+| [Struct, Enum e Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Errori comuni
 

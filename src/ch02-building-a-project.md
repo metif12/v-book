@@ -7,7 +7,7 @@ A program is more than one file. A V project has a folder layout, a manifest, a 
 - [Project Structure](ch02-01-project-structure.md) - folders, modules and the entry point.
 - [v.mod](ch02-02-vmod.md) - the project manifest and its dependencies.
 - [Formatting with v fmt](ch02-03-formatting.md) - one canonical style, written by the tool.
-- [Testing with v test](ch02-04-testing.md) - tests that run with one command.
+- [Testing with v test](ch16-testing.md) - tests that run with one command.
 
 ## A taste
 

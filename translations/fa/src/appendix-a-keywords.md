@@ -64,7 +64,7 @@
 
 ## کلمات کلیدی نیستند: شکل‌های `$`
 
-ساختارهای comptime با `$` شروع می‌شوند و کلمه رزروشده نیستند: `$if`، `$else`، `$for`، `$d`، `$embed_file`، `$env`، `$tmpl`، `$isreftype`، `$offsetof`. آن‌ها در [فصل ۱۷: ویژگی‌های پیشرفته](ch17-advanced-features.md) مستند شده‌اند.
+ساختارهای comptime با `$` شروع می‌شوند و کلمه رزروشده نیستند: `$if`، `$else`، `$for`، `$d`، `$embed_file`، `$env`، `$tmpl`، `$isreftype`، `$offsetof`. آن‌ها در [فصل ۱۲: ویژگی‌های پیشرفته](ch12-advanced-features.md) مستند شده‌اند.
 
 ## بعدی
 

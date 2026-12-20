@@ -234,4 +234,4 @@ fn main() {
 
 ## 次へ
 
-[付録D：標準ライブラリ概要](appendix-d-stdlib-overview.md)
+[付録F：翻訳](appendix-f-translations.md)

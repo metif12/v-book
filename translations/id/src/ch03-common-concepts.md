@@ -9,6 +9,8 @@ Ini adalah inti bahasanya: konsep yang dipakai setiap program V. Setiap bagian a
 - [Fungsi](ch03-03-functions.md) - parameter, nilai kembalian, variadic, fungsi sebagai nilai.
 - [Komentar](ch03-04-comments.md) - komentar baris dan blok.
 - [Alur Kontrol](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Variabel dan Tipe](ch03-06-by-example-variables-and-types.md)
+- [Alur Kontrol](ch03-07-by-example-flow-of-control.md)
 
 ## Sedikit cicipan
 

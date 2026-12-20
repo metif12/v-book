@@ -9,6 +9,8 @@
 - [فنکشنز](ch03-03-functions.md) — پیرامیٹرز، واپسی قدریں، ویریڈکس، فنکشنز بطور قدر۔
 - [تبصرے](ch03-04-comments.md) — لائن اور بلاک تبصرے۔
 - [کنٹرول فلو](ch03-05-control-flow.md) — `if`، `for`، `match`۔
+- [متغیرات اور اقسام](ch03-06-by-example-variables-and-types.md)
+- [کنٹرول فلو](ch03-07-by-example-flow-of-control.md)
 
 ## ایک نمونہ
 

@@ -128,4 +128,4 @@ point: (1, 2)
 
 ## بعدی
 
-[فصل ۲: ساخت یک پروژه](ch02-building-a-project.md)
+[سلام، دنیا!](ch01-04-by-example-hello-world.md)

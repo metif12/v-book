@@ -257,4 +257,4 @@ petunjuk.
 
 ## Berikutnya
 
-[Bab 9: Penanganan Error](ch09-error-handling.md)
+[Koleksi](ch08-04-by-example-collections.md)

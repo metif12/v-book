@@ -120,6 +120,7 @@ ve hatırlamaya değer;
 | [Enum'lar](ch06-01-enums.md) | Varyantlar, değerler, `from`, bayraklar, temel tipler |
 | [Toplam Tipler](ch06-02-sum-types.md) | Tip birleşimleri, `is`, `as`, metotlar, kapsayıcılık |
 | [Desen Eşleştirme](ch06-03-pattern-matching.md) | `match` biçimleri, aralıklar, option'lar, `match true` ile koşullar |
+| [Struct'lar, Enum'lar ve Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Yaygın hatalar
 

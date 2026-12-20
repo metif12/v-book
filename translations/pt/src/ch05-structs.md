@@ -207,6 +207,7 @@ omitido), `@[noinit]` (o tipo não pode ser construído fora do seu módulo) e
 | [Métodos](ch05-02-methods.md) | Receptores, `str()`, receptores ponteiro, encadeamento |
 | [Structs Embutidas](ch05-03-embedded-structs.md) | Promoção de campos e métodos, conflitos de nomes |
 | [Modificadores de Acesso](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, fronteiras de módulo |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Erros comuns
 

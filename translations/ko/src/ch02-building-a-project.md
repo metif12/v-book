@@ -7,7 +7,7 @@
 - [프로젝트 구조](ch02-01-project-structure.md) - 폴더, 모듈, 진입점.
 - [v.mod](ch02-02-vmod.md) - 프로젝트 매니페스트와 의존성.
 - [v fmt로 포맷팅하기](ch02-03-formatting.md) - 도구가 작성하는 단 하나의 표준 스타일.
-- [v test로 테스트하기](ch02-04-testing.md) - 명령 하나로 실행되는 테스트.
+- [v test로 테스트하기](ch16-testing.md) - 명령 하나로 실행되는 테스트.
 
 ## 맛보기
 

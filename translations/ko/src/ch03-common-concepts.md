@@ -9,6 +9,8 @@
 - [함수](ch03-03-functions.md) - 매개변수, 반환 값, 가변 인자, 값으로서의 함수.
 - [주석](ch03-04-comments.md) - 줄 주석과 블록 주석.
 - [제어 흐름](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [변수와 타입](ch03-06-by-example-variables-and-types.md)
+- [제어 흐름](ch03-07-by-example-flow-of-control.md)
 
 ## 맛보기
 

@@ -163,9 +163,9 @@ V에는 Rust 스타일의 수명 애노테이션이 없습니다. 할 수 있는
 - 지역 변수의 주소는 스택 주소입니다. 안전한 코드에서 `&x`는 허용되지만,
   변수의 수명을 넘겨 저장하는 것은 안전하지 않습니다.
 - 포인터 산술(`p + 1`)은 `unsafe` 안에서만 가능합니다 -
-  [Chapter 17: 고급 기능](ch17-advanced-features.md) 참조.
+  [Chapter 12: 고급 기능](ch12-advanced-features.md) 참조.
 - C 인터롭은 경계를 넘어 원시 포인터(`voidptr`)를 전달합니다; 포인터를 살려
-  두는 규칙은 [C 인터롭](ch16-c-interop.md)에 있습니다.
+  두는 규칙은 [C 인터롭](ch15-c-interop.md)에 있습니다.
 
 ## 흔한 실수
 
@@ -196,4 +196,4 @@ V에는 Rust 스타일의 수명 애노테이션이 없습니다. 할 수 있는
 
 ## 다음
 
-[Chapter 5: Struct](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

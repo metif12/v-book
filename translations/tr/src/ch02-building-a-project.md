@@ -7,7 +7,7 @@ Bir program birden fazla dosyadan fazlasıdır. Bir V projesinin bir klasör dü
 - [Proje Yapısı](ch02-01-project-structure.md) - klasörler, modüller ve giriş noktası.
 - [v.mod](ch02-02-vmod.md) - proje manifesti ve bağımlılıkları.
 - [v fmt ile Biçimlendirme](ch02-03-formatting.md) - araç tarafından yazılan tek kanonik stil.
-- [v test ile Test Etme](ch02-04-testing.md) - tek komutla çalışan testler.
+- [v test ile Test Etme](ch16-testing.md) - tek komutla çalışan testler.
 
 ## Bir tat
 

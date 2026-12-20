@@ -48,7 +48,7 @@ Variabel, struct, dan argumen fungsi bersifat immutable kecuali ditandai `mut`. 
 
 ### Manajemen memori sebagai spektrum
 
-Daripada memilih satu model memori, V membiarkan Anda bergerak di sepanjang spektrum: GC tracing default untuk kemudahan, `-autofree` agar kompiler menyisipkan free (masih eksperimental), `-gc none` untuk kontrol manual, `-prealloc` untuk arena, dan pemeriksaan `-ownership` opsional untuk pemeriksaan move ala Rust. Alasannya adalah alat CLI, server web, dan kernel punya kebutuhan yang berbeda. Bab 18 membahas setiap mode.
+Daripada memilih satu model memori, V membiarkan Anda bergerak di sepanjang spektrum: GC tracing default untuk kemudahan, `-autofree` agar kompiler menyisipkan free (masih eksperimental), `-gc none` untuk kontrol manual, `-prealloc` untuk arena, dan pemeriksaan `-ownership` opsional untuk pemeriksaan move ala Rust. Alasannya adalah alat CLI, server web, dan kernel punya kebutuhan yang berbeda. Bab 4 membahas setiap mode.
 
 ### Bahasa kecil dengan satu gaya
 
@@ -60,7 +60,7 @@ Keputusan besar terbaru adalah menulis ulang front end dan checker kompiler seba
 
 ### Tool sebagai bagian dari bahasa
 
-V menyertakan formatter, test runner, generator dokumentasi, profiler, package manager, dan language server-nya (VLS, ditulis dalam V). Seri 0.5 menambahkan tooling untuk agen coding: kompiler berbicara Model Context Protocol (`v mcp`), dan menyertakan agent skill (`v skills`). Bab 19 membahas keduanya.
+V menyertakan formatter, test runner, generator dokumentasi, profiler, package manager, dan language server-nya (VLS, ditulis dalam V). Seri 0.5 menambahkan tooling untuk agen coding: kompiler berbicara Model Context Protocol (`v mcp`), dan menyertakan agent skill (`v skills`). Bab 17 membahas keduanya.
 
 ## Orang-orangnya
 

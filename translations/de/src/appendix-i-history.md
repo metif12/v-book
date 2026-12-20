@@ -92,7 +92,7 @@ der standardmäßige Tracing-GC für Bequemlichkeit, `-autofree`, damit der
 Compiler Freigaben einfügt (noch experimentell), `-gc none` für manuelle
 Kontrolle, `-prealloc` für Arenas und die optionale `-ownership`-Prüfung für
 Rust-ähnliche Move-Prüfung. Der Grund ist, dass ein CLI-Werkzeug, ein
-Webserver und ein Kernel unterschiedliche Bedürfnisse haben. Kapitel 18
+Webserver und ein Kernel unterschiedliche Bedürfnisse haben. Kapitel 4
 behandelt jeden Modus.
 
 ### Eine kleine Sprache mit einem Stil
@@ -119,7 +119,7 @@ V liefert seinen Formatter, Test-Runner, Dokumentationsgenerator, Profiler,
 Paketmanager und Language Server (VLS, in V geschrieben) mit. Die 0.5-Serie
 fügte Werkzeuge für Coding-Agenten hinzu: Der Compiler spricht das Model
 Context Protocol (`v mcp`) und liefert Agent Skills mit (`v skills`).
-Kapitel 19 behandelt beides.
+Kapitel 17 behandelt beides.
 
 ## Die Menschen
 

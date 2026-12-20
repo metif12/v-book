@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-이것은 소유권 모드(`v -ownership run main.v`)를 필요로 합니다: 소유권이 추적되면 컴파일러는 각 핸들이 언제 스코프를 벗어나 드롭되는지 압니다. `Weak[T]`(`shared.downgrade()` 후 `weak.upgrade()`)는 할당을 살려 두지 않고도 관찰할 수 있습니다. Chapter 18에서 소유권 모드 자체를 다룹니다.
+이것은 소유권 모드(`v -ownership run main.v`)를 필요로 합니다: 소유권이 추적되면 컴파일러는 각 핸들이 언제 스코프를 벗어나 드롭되는지 압니다. `Weak[T]`(`shared.downgrade()` 후 `weak.upgrade()`)는 할당을 살려 두지 않고도 관찰할 수 있습니다. Chapter 4에서 소유권 모드 자체를 다룹니다.
 
 ## 공유 변수
 

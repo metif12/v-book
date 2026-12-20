@@ -128,4 +128,4 @@ point: (1, 2)
 
 ## 次へ
 
-[第2章：プロジェクトの構築](ch02-building-a-project.md)
+[Hello World](ch01-04-by-example-hello-world.md)

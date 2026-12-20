@@ -203,4 +203,4 @@ false
 
 ## 次へ
 
-[第4章：所有権とメモリ](ch04-ownership-and-memory.md)
+[変数と型](ch03-06-by-example-variables-and-types.md)

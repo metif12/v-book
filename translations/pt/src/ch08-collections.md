@@ -78,6 +78,7 @@ e métodos retornam novas strings em vez de mudar a original. Veja
 | [Arrays](ch08-01-arrays.md) | `[]T`, `[N]T` | Sequências ordenadas, pilhas, buffers |
 | [Maps](ch08-02-maps.md) | `map[K]V` | Consulta por chave, contagem, agrupamento |
 | [Strings](ch08-03-strings.md) | `string` | Texto, parsing, construção de saída |
+| [Coleções](ch08-04-by-example-collections.md) | |
 
 ## Aprofundando
 
@@ -129,4 +130,4 @@ e métodos retornam novas strings em vez de mudar a original. Veja
 
 ## Próximo
 
-[Arrays](ch08-01-arrays.md)
+[Capítulo 9: Tratamento de Erros](ch09-error-handling.md)

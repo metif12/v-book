@@ -7,6 +7,7 @@ Questo capitolo porta V sulla tua macchina ed esegue i tuoi primi programmi. Nie
 - [Installazione](ch01-01-installation.md) - compilare V dai sorgenti, metterlo nel PATH, aggiornarlo.
 - [Ciao, Mondo!](ch01-02-hello-world.md) - il primo programma, e cosa significa ogni parola al suo interno.
 - [Ciao, V!](ch01-03-hello-v.md) - variabili e interpolazione di stringhe.
+- [Ciao, Mondo](ch01-04-by-example-hello-world.md)
 
 ## I comandi che ti serviranno
 

@@ -162,4 +162,4 @@ fn main() {
 
 ## Avanti
 
-[Capitolo 6: Enum e Tipi Sum](ch06-enums-and-sum-types.md)
+[Interface](ch05-05-interfaces.md)

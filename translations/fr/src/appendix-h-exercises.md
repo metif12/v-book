@@ -234,7 +234,7 @@ V
 
 `pop` renvoie `?T`, donc une pile vide est `none` - et le bloc `or` au site d'appel décide ce que cela signifie.
 
-**11. Noms de champs à la compilation.** Écrivez une fonction générique qui renvoie les noms des champs d'une struct, avec `$for`. *(Chapitre 17)*
+**11. Noms de champs à la compilation.** Écrivez une fonction générique qui renvoie les noms des champs d'une struct, avec `$for`. *(Chapitre 12)*
 
 ```v
 struct User {

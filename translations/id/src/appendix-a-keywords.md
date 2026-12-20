@@ -64,7 +64,7 @@
 
 ## Bukan kata kunci: bentuk `$`
 
-Konstruk comptime diawali `$` dan bukan kata yang dicadangkan: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Semuanya didokumentasikan di [Bab 17: Fitur Lanjutan](ch17-advanced-features.md).
+Konstruk comptime diawali `$` dan bukan kata yang dicadangkan: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. Semuanya didokumentasikan di [Bab 12: Fitur Lanjutan](ch12-advanced-features.md).
 
 ## Berikutnya
 

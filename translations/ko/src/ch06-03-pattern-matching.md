@@ -312,4 +312,4 @@ right
 
 ## 다음
 
-[Chapter 7: 모듈과 패키지](ch07-modules-and-packages.md)
+[Struct, Enum과 Match](ch06-04-by-example-structs-and-enums.md)

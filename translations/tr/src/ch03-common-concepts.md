@@ -9,6 +9,8 @@ Burası dilin çekirdeği: her V programının kullandığı kavramlar. Her böl
 - [Fonksiyonlar](ch03-03-functions.md) - parametreler, dönüş değerleri, variadic'ler, değer olarak fonksiyonlar.
 - [Yorumlar](ch03-04-comments.md) - satır ve blok yorumları.
 - [Kontrol Akışı](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Değişkenler ve Tipler](ch03-06-by-example-variables-and-types.md)
+- [Kontrol Akışı](ch03-07-by-example-flow-of-control.md)
 
 ## Bir tat
 

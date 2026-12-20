@@ -257,4 +257,4 @@ só uma dica.
 
 ## Próximo
 
-[Capítulo 9: Tratamento de Erros](ch09-error-handling.md)
+[Coleções](ch08-04-by-example-collections.md)

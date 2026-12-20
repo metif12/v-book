@@ -63,7 +63,7 @@ em vez de puristas:
 
 - **Gerenciamento de memória é uma escolha.** O padrão é um GC de rastreamento, mas
   `-autofree`, `-gc none`, `-prealloc` e a checagem opcional `-ownership` permitem
-  que você se mova pelo espectro da conveniência ao controle (Capítulo 18).
+  que você se mova pelo espectro da conveniência ao controle (Capítulo 4).
 - **C é um recurso.** V compila para C e conversa com C sem cerimônia, então
   reutiliza décadas de toolchains e bibliotecas em vez de escondê-las.
 - **Pragmatismo em vez de pureza.** Recursos entram quando estão prontos, e o
@@ -85,7 +85,7 @@ Os objetivos declarados do projeto, em resumo:
   base de código possa ser entregue em todo lugar.
 - **Ferramentas incluídas**: formatador, executor de testes, documentação, profiler,
   gerenciador de pacotes, e agora as ferramentas de agente do
-  [Capítulo 19](ch19-tooling.md).
+  [Capítulo 17](ch17-tooling.md).
 
 O projeto acompanha o que falta antes da 1.0 em seu
 [roadmap](https://github.com/vlang/v/blob/master/ROADMAP.md), e as notas de release

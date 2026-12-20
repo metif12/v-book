@@ -7,7 +7,7 @@ Un programa es más que un archivo. Un proyecto V tiene una estructura de carpet
 - [Estructura del Proyecto](ch02-01-project-structure.md) - carpetas, módulos y el punto de entrada.
 - [v.mod](ch02-02-vmod.md) - el manifiesto del proyecto y sus dependencias.
 - [Formateo con v fmt](ch02-03-formatting.md) - un estilo canónico, escrito por la herramienta.
-- [Pruebas con v test](ch02-04-testing.md) - pruebas que se ejecutan con un solo comando.
+- [Pruebas con v test](ch16-testing.md) - pruebas que se ejecutan con un solo comando.
 
 ## Una probada
 

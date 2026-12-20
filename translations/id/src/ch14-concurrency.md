@@ -16,6 +16,7 @@ Bab ini dimulai dengan bentuk-bentuk sederhana dan berakhir dengan detail yang m
 - [State bersama dan lock](ch14-03-shared-state-and-locks.md)
 - [Atomik dan select](ch14-04-atomics-and-select.md)
 - [Konkurensi terstruktur](ch14-05-structured-concurrency.md)
+- [Konkurensi](ch14-06-by-example-concurrency.md)
 
 ## Menyelam lebih dalam
 
@@ -313,4 +314,4 @@ Build race melaporkan akses yang bertentangan beserta stack trace-nya. Mereka le
 
 ## Berikutnya
 
-[Bab 15: Web Framework Veb](ch15-veb-web-framework.md)
+[Bab 15: C Interop](ch15-c-interop.md)

@@ -7,7 +7,7 @@ Un programma è più di un file. Un progetto V ha una struttura di cartelle, un 
 - [Struttura del Progetto](ch02-01-project-structure.md) - cartelle, moduli e il punto di ingresso.
 - [v.mod](ch02-02-vmod.md) - il manifest del progetto e le sue dipendenze.
 - [Formattazione con v fmt](ch02-03-formatting.md) - un unico stile canonico, scritto dallo strumento.
-- [Test con v test](ch02-04-testing.md) - test che girano con un solo comando.
+- [Test con v test](ch16-testing.md) - test che girano con un solo comando.
 
 ## Un assaggio
 

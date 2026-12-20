@@ -7,6 +7,7 @@ Bab ini memasang V di mesin Anda dan menjalankan program pertama Anda. Tidak ada
 - [Instalasi](ch01-01-installation.md) - membangun V dari sumber, menaruhnya di PATH, memperbaruinya.
 - [Hello, World!](ch01-02-hello-world.md) - program pertama, dan arti setiap kata di dalamnya.
 - [Hello, V!](ch01-03-hello-v.md) - variabel dan interpolasi string.
+- [Hello World](ch01-04-by-example-hello-world.md)
 
 ## Perintah yang akan Anda butuhkan
 

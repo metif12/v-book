@@ -150,7 +150,7 @@ Vec{
   ([함수](ch03-03-functions.md)).
 - 인터페이스 메서드 집합은 메서드로 이루어지므로, 타입은 올바른 메서드를
   가지면 인터페이스를 "구현"합니다
-  ([고급 기능](ch17-advanced-features.md) 참조).
+  ([고급 기능](ch12-advanced-features.md) 참조).
 
 ## 흔한 실수
 

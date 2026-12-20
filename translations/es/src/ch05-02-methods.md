@@ -137,7 +137,7 @@ Vec{
 
 - Los métodos viven en el espacio de nombres del tipo: `Point.str` y `Vec.str` no chocan, pero no puedes sobrecargar un nombre en el mismo tipo con distintos tipos de parámetro.
 - Un receptor `mut` se pasa por referencia - la misma regla que los argumentos de función `mut` ([Funciones](ch03-03-functions.md)).
-- Los conjuntos de métodos de una interfaz están hechos de métodos, así que un tipo "implementa" una interfaz teniendo los métodos correctos (consulta [Características Avanzadas](ch17-advanced-features.md)).
+- Los conjuntos de métodos de una interfaz están hechos de métodos, así que un tipo "implementa" una interfaz teniendo los métodos correctos (consulta [Características Avanzadas](ch12-advanced-features.md)).
 
 ## Errores comunes
 

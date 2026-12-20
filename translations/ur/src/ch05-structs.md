@@ -204,6 +204,7 @@ struct اعلانات ایسے ایٹریبیوٹس بھی قبول کرتے ہ�
 | [میتھڈز](ch05-02-methods.md) | ریسیورز، `str()`، پوائنٹر ریسیورز، چیننگ |
 | [ایمبیڈڈ structs](ch05-03-embedded-structs.md) | فیلڈ اور میتھڈ پروموشن، ناموں کا ٹکراؤ |
 | [رسائی کی تعدیل کار](ch05-04-access-modifiers.md) | `pub`، `mut`، `pub mut`، ماڈیول کی سرحدیں |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## عام غلطیاں
 
@@ -223,4 +224,4 @@ struct اعلانات ایسے ایٹریبیوٹس بھی قبول کرتے ہ�
 
 ## اگلا
 
-[باب ۶: Enums اور سم ٹائپس](ch06-enums-and-sum-types.md)
+[باب ۶: enums اور سم ٹائپس](ch06-enums-and-sum-types.md)

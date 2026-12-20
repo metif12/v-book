@@ -75,4 +75,4 @@ V के पास अभी औपचारिक भाषा स्पेस�
 
 ## अगला
 
-[अपेंडिक्स H: एक्सरसाइज़](appendix-h-exercises.md)
+[Appendix H: Exercises](appendix-h-exercises.md)

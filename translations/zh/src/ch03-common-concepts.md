@@ -9,6 +9,8 @@
 - [函数](ch03-03-functions.md) - 参数、返回值、可变参数、函数作为值。
 - [注释](ch03-04-comments.md) - 行注释和块注释。
 - [控制流](ch03-05-control-flow.md) - `if`、`for`、`match`。
+- [变量与类型](ch03-06-by-example-variables-and-types.md)
+- [控制流](ch03-07-by-example-flow-of-control.md)
 
 ## 先尝一口
 

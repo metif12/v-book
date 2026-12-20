@@ -234,4 +234,4 @@ fn main() {
 
 ## Siguiente
 
-[Apéndice D: Descripción General de la Biblioteca Estándar](appendix-d-stdlib-overview.md)
+[Apéndice F: Traducciones](appendix-f-translations.md)

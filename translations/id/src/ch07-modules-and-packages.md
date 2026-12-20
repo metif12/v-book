@@ -116,4 +116,4 @@ v install PACKAGE
 
 ## Berikutnya
 
-[Sistem Modul](ch07-01-module-system.md)
+[Bab 8: Koleksi](ch08-collections.md)

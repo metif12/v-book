@@ -64,7 +64,7 @@
 
 ## キーワードではないもの：`$`の形
 
-コンパイル時の構文は`$`で始まり、予約語ではありません：`$if`、`$else`、`$for`、`$d`、`$embed_file`、`$env`、`$tmpl`、`$isreftype`、`$offsetof`。それらは[第17章：高度な機能](ch17-advanced-features.md)でドキュメント化されています。
+コンパイル時の構文は`$`で始まり、予約語ではありません：`$if`、`$else`、`$for`、`$d`、`$embed_file`、`$env`、`$tmpl`、`$isreftype`、`$offsetof`。それらは[第12章：高度な機能](ch12-advanced-features.md)でドキュメント化されています。
 
 ## 次へ
 

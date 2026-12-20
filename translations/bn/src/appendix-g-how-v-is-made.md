@@ -74,4 +74,4 @@ V-এর এখনো আনুষ্ঠানিক ভাষা স্পে�
 
 ## পরবর্তী
 
-[অতিরিক্ত H: অনুশীলনী](appendix-h-exercises.md)
+[Appendix H: Exercises](appendix-h-exercises.md)

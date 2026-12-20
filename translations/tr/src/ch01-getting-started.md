@@ -7,6 +7,7 @@ Bu bölüm V'yi makinenize kurar ve ilk programlarınızı çalıştırır. Bura
 - [Kurulum](ch01-01-installation.md) - V'yi kaynaktan derleyin, PATH'e ekleyin, güncelleyin.
 - [Merhaba, Dünya!](ch01-02-hello-world.md) - ilk program ve içindeki her kelimenin anlamı.
 - [Merhaba, V!](ch01-03-hello-v.md) - değişkenler ve string enterpolasyonu.
+- [Merhaba Dünya](ch01-04-by-example-hello-world.md)
 
 ## İhtiyaç duyacağınız komutlar
 

@@ -332,4 +332,4 @@ sum type-এর উপর match-এর বিপরীতে enum-এর উপ�
 
 ## পরবর্তী
 
-[Sum type](ch06-02-sum-types.md)
+[sum type](ch06-02-sum-types.md)

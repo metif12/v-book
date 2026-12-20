@@ -14,6 +14,7 @@ V 在编译期解析泛型。对于你使用的每个类型，编译器
 - [泛型函数](ch10-01-generic-functions.md)
 - [泛型结构体](ch10-02-generic-structs.md)
 - [类型参数](ch10-03-type-parameters.md)
+- [泛型与编译期](ch10-04-by-example-generics-and-comptime.md)
 
 ## 深入
 

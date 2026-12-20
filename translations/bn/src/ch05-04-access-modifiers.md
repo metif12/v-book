@@ -162,4 +162,4 @@ fn main() {
 
 ## পরবর্তী
 
-[অধ্যায় 6: Enum এবং sum type](ch06-enums-and-sum-types.md)
+[ইন্টারফেস](ch05-05-interfaces.md)

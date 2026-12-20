@@ -128,7 +128,7 @@ fn main() {
 It requires ownership mode (`v -ownership run main.v`): with ownership tracked,
 the compiler knows when each handle leaves scope and drops it. A `Weak[T]`
 (`shared.downgrade()`, then `weak.upgrade()`) can observe the allocation without
-keeping it alive. Chapter 18 covers ownership mode itself.
+keeping it alive. Chapter 4 covers ownership mode itself.
 
 ## Shared variables
 

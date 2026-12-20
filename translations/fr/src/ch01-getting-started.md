@@ -7,6 +7,7 @@ Ce chapitre installe V sur votre machine et exécute vos premiers programmes. Ri
 - [Installation](ch01-01-installation.md) - compiler V depuis les sources, le mettre sur votre PATH, le mettre à jour.
 - [Bonjour, le Monde !](ch01-02-hello-world.md) - le premier programme, et ce que chaque mot signifie.
 - [Bonjour, V !](ch01-03-hello-v.md) - variables et interpolation de chaînes.
+- [Bonjour le monde](ch01-04-by-example-hello-world.md)
 
 ## Les commandes dont vous aurez besoin
 

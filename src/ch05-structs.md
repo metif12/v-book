@@ -207,6 +207,7 @@ omitted), `@[noinit]` (the type cannot be constructed outside its module) and
 | [Methods](ch05-02-methods.md) | Receivers, `str()`, pointer receivers, chaining |
 | [Embedded Structs](ch05-03-embedded-structs.md) | Field and method promotion, name clashes |
 | [Access Modifiers](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, module boundaries |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Common mistakes
 

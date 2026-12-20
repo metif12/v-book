@@ -234,7 +234,7 @@ V
 
 `pop` returns `?T`, so an empty stack is `none` - and the `or` block at the call site decides what that means.
 
-**11. Field names at compile time.** Write a generic function that returns the names of a struct's fields, using `$for`. *(Chapter 17)*
+**11. Field names at compile time.** Write a generic function that returns the names of a struct's fields, using `$for`. *(Chapter 12)*
 
 ```v
 struct User {

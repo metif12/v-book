@@ -71,7 +71,7 @@ Entscheidungen sind pragmatisch statt puristisch:
 - **Speicherverwaltung ist eine Wahl.** Der Standard ist ein Tracing-GC, aber
   `-autofree`, `-gc none`, `-prealloc` und die optionale `-ownership`-Prüfung
   lassen Sie auf dem Spektrum von Bequemlichkeit zu Kontrolle wandern
-  (Kapitel 18).
+  (Kapitel 4).
 - **C ist ein Merkmal.** V kompiliert zu C und spricht ohne Zeremonie mit C,
   sodass es jahrzehntelange Toolchains und Bibliotheken wiederverwendet, statt
   sie zu verstecken.
@@ -95,7 +95,7 @@ Die erklärten Ziele des Projekts, kurz:
   eine Codebasis überall ausgeliefert werden kann.
 - **Werkzeuge inklusive**: Formatter, Test-Runner, Dokumentation, Profiler,
   Paketmanager und jetzt die Agent-Werkzeuge in
-  [Kapitel 19](ch19-tooling.md).
+  [Kapitel 17](ch17-tooling.md).
 
 Das Projekt verfolgt, was vor 1.0 noch bleibt, in seiner
 [Roadmap](https://github.com/vlang/v/blob/master/ROADMAP.md), und die

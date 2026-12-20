@@ -137,7 +137,7 @@ Vec{
 
 - Les méthodes vivent dans l'espace de noms du type : `Point.str` et `Vec.str` n'entrent pas en conflit, mais vous ne pouvez pas surcharger un nom sur le même type avec des types de paramètres différents.
 - Un récepteur `mut` est passé par référence - la même règle que les arguments de fonction `mut` ([Fonctions](ch03-03-functions.md)).
-- Les ensembles de méthodes d'une interface sont faits de méthodes, donc un type « implémente » une interface en ayant les bonnes méthodes (voir [Fonctionnalités avancées](ch17-advanced-features.md)).
+- Les ensembles de méthodes d'une interface sont faits de méthodes, donc un type « implémente » une interface en ayant les bonnes méthodes (voir [Fonctionnalités avancées](ch12-advanced-features.md)).
 
 ## Erreurs courantes
 

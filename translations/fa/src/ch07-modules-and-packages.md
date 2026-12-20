@@ -100,4 +100,4 @@ v install PACKAGE
 
 ## بعدی
 
-[سیستم ماژول](ch07-01-module-system.md)
+[فصل ۸: مجموعه‌ها](ch08-collections.md)

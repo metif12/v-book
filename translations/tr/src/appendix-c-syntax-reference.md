@@ -237,4 +237,4 @@ fn main() {
 
 ## Sonraki
 
-[Ek D: Standart Kütüphane Genel Bakış](appendix-d-stdlib-overview.md)
+[Ek F: Çeviriler](appendix-f-translations.md)

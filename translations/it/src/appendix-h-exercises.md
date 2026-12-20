@@ -234,7 +234,7 @@ V
 
 `pop` restituisce `?T`, quindi uno stack vuoto è `none` - e il blocco `or` al punto di chiamata decide cosa significa.
 
-**11. Nomi dei campi a tempo di compilazione.** Scrivi una funzione generica che restituisce i nomi dei campi di una struct, usando `$for`. *(Capitolo 17)*
+**11. Nomi dei campi a tempo di compilazione.** Scrivi una funzione generica che restituisce i nomi dei campi di una struct, usando `$for`. *(Capitolo 12)*
 
 ```v
 struct User {

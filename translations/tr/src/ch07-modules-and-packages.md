@@ -117,4 +117,4 @@ v install PACKAGE
 
 ## Sonraki
 
-[Modül Sistemi](ch07-01-module-system.md)
+[Bölüm 8: Koleksiyonlar](ch08-collections.md)

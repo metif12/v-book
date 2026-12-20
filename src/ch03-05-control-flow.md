@@ -245,4 +245,4 @@ Prefer a loop, or a labelled `break`/`continue` to leave a nested loop. V keeps 
 
 ## Next
 
-[Chapter 4: Ownership and Memory](ch04-ownership-and-memory.md)
+[Variables and Types](ch03-06-by-example-variables-and-types.md)

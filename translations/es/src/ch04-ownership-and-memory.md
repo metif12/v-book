@@ -2,12 +2,13 @@
 
 Todo programa gestiona memoria: crea valores, los usa, y tarde o temprano debe soltarlos. Los lenguajes difieren en quién es responsable de ese último paso. La respuesta de V es segura por defecto - un recolector de basura - con formas explícitas de tomar el control cuando lo necesitas.
 
-Este capítulo construye el modelo mental. Las cuatro secciones profundizan:
+Este capítulo construye el modelo mental. Las cinco secciones profundizan:
 
 - [Stack y Heap](ch04-01-stack-and-heap.md) - dónde viven los valores.
 - [Recolección de Basura](ch04-02-garbage-collection.md) - la política por defecto para liberar memoria.
 - [Autofree](ch04-03-autofree.md) - liberar sin recolector.
 - [Referencias](ch04-04-references.md) - cómo se comparten y cambian los valores.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## El modelo en una imagen
 

@@ -78,6 +78,7 @@ dan metode mengembalikan string baru alih-alih mengubah yang asli. Lihat
 | [Array](ch08-01-arrays.md) | `[]T`, `[N]T` | Urutan terurut, stack, buffer |
 | [Map](ch08-02-maps.md) | `map[K]V` | Pencarian berdasarkan key, menghitung, mengelompokkan |
 | [String](ch08-03-strings.md) | `string` | Teks, parsing, membangun output |
+| [Koleksi](ch08-04-by-example-collections.md) | |
 
 ## Menyelam lebih dalam
 
@@ -129,4 +130,4 @@ dan metode mengembalikan string baru alih-alih mengubah yang asli. Lihat
 
 ## Berikutnya
 
-[Array](ch08-01-arrays.md)
+[Bab 9: Penanganan Error](ch09-error-handling.md)

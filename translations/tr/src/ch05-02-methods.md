@@ -147,7 +147,7 @@ Vec{
   kural ([Fonksiyonlar](ch03-03-functions.md)).
 - Interface metot kümeleri metotlardan oluşur, bu yüzden bir tip doğru metotlara
   sahip olarak bir interface'i "uygular" (bkz.
-  [Gelişmiş Özellikler](ch17-advanced-features.md)).
+  [Gelişmiş Özellikler](ch12-advanced-features.md)).
 
 ## Yaygın hatalar
 

@@ -120,6 +120,7 @@ remembering; it is demonstrated on
 | [Enums](ch06-01-enums.md) | Variants, values, `from`, flags, underlying types |
 | [Sum Types](ch06-02-sum-types.md) | Unions of types, `is`, `as`, methods, exhaustiveness |
 | [Pattern Matching](ch06-03-pattern-matching.md) | `match` forms, ranges, options, guards via `match true` |
+| [Structs, Enums and Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Common mistakes
 

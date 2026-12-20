@@ -40,7 +40,7 @@ La mantenibilidad es el objetivo al que sirven los otros tres: código fácil de
 
 Una filosofía también es lo que un lenguaje se niega a hacer. Las decisiones de V son pragmáticas más que puristas:
 
-- **La gestión de memoria es una elección.** La opción por defecto es un GC de rastreo, pero `-autofree`, `-gc none`, `-prealloc` y la comprobación opcional `-ownership` te permiten moverte por el espectro de la comodidad al control (Capítulo 18).
+- **La gestión de memoria es una elección.** La opción por defecto es un GC de rastreo, pero `-autofree`, `-gc none`, `-prealloc` y la comprobación opcional `-ownership` te permiten moverte por el espectro de la comodidad al control (Capítulo 4).
 - **C es una característica.** V compila a C y habla con C sin ceremonia, así reutiliza décadas de toolchains y bibliotecas en lugar de esconderlas.
 - **Pragmatismo por encima de la pureza.** Las características llegan cuando están listas, y el proyecto lo dice en lugar de pretender lo contrario. V es pre-1.0: el lenguaje todavía cambia, y el compilador siempre es la autoridad final.
 - **Compatibilidad con un propósito.** La serie V 0.5 mantuvo funcionando programas viejos donde pudo mientras el compilador V3 se volvía el predeterminado, y eliminó viejas grafías solo cuando existía un reemplazo establecido.
@@ -53,7 +53,7 @@ Los objetivos declarados del proyecto, en resumen:
 - **Compilación rápida** y **programas rápidos** sin un runtime pesado.
 - **Seguridad por defecto**, con una válvula de escape (`unsafe`) cuando la máquina lo exija.
 - **Interoperabilidad con C** y **compilación cruzada** como características de primera clase, para que un solo código base pueda distribuirse en todas partes.
-- **Herramientas incluidas**: formateador, ejecutor de pruebas, documentación, perfilador, gestor de paquetes, y ahora las herramientas para agentes del [Capítulo 19](ch19-tooling.md).
+- **Herramientas incluidas**: formateador, ejecutor de pruebas, documentación, perfilador, gestor de paquetes, y ahora las herramientas para agentes del [Capítulo 17](ch17-tooling.md).
 
 El proyecto rastrea lo que falta antes de 1.0 en su [hoja de ruta](https://github.com/vlang/v/blob/master/ROADMAP.md), y las notas de release están en [vlang.io](https://vlang.io).
 

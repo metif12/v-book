@@ -5,12 +5,13 @@ precisa deixá-los ir. Linguagens diferem em quem é responsável por esse últi
 A resposta de V é segura por padrão - um coletor de lixo - com formas explícitas de
 assumir o controle quando você precisa.
 
-Este capítulo constrói o modelo mental. As quatro seções vão mais fundo:
+Este capítulo constrói o modelo mental. As cinco seções vão mais fundo:
 
 - [Stack e Heap](ch04-01-stack-and-heap.md) - onde os valores vivem.
 - [Coleta de Lixo](ch04-02-garbage-collection.md) - a política padrão para liberar memória.
 - [Autofree](ch04-03-autofree.md) - liberar sem um coletor.
 - [Referências](ch04-04-references.md) - como valores são compartilhados e alterados.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## O modelo em uma imagem
 

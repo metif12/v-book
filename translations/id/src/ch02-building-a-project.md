@@ -7,7 +7,7 @@ Sebuah program lebih dari sekadar satu file. Proyek V memiliki tata letak folder
 - [Struktur Proyek](ch02-01-project-structure.md) - folder, modul dan titik masuk.
 - [v.mod](ch02-02-vmod.md) - manifest proyek dan dependensinya.
 - [Memformat dengan v fmt](ch02-03-formatting.md) - satu gaya kanonik, ditulis oleh alatnya.
-- [Menguji dengan v test](ch02-04-testing.md) - test yang berjalan dengan satu perintah.
+- [Menguji dengan v test](ch16-testing.md) - test yang berjalan dengan satu perintah.
 
 ## Sedikit cicipan
 

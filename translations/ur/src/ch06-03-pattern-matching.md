@@ -316,4 +316,4 @@ right
 
 ## اگلا
 
-[باب ۷: ماڈیولز اور پیکجز](ch07-modules-and-packages.md)
+[structs، enums اور match](ch06-04-by-example-structs-and-enums.md)

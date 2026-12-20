@@ -20,6 +20,7 @@ whether a concurrent program is correct or just lucky.
 - [Shared State and Locks](ch14-03-shared-state-and-locks.md)
 - [Atomics and select](ch14-04-atomics-and-select.md)
 - [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Concurrency](ch14-06-by-example-concurrency.md)
 
 ## Going deeper
 
@@ -348,4 +349,4 @@ default build.
 
 ## Next
 
-[Chapter 15: Veb Web Framework](ch15-veb-web-framework.md)
+[Chapter 15: C Interop](ch15-c-interop.md)

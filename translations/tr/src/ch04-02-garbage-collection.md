@@ -49,7 +49,7 @@ bu genellikle büyük bir kazançtır: izleme yok, duraklama yok ve işletim sis
 
 Vazgeçtiğiniz şey: bir referans döngüsü sızar ve uzun süre çalışan bir program,
 `unsafe { ptr.free() }` ile elle serbest bırakmadıkça sınırsız büyür (bkz.
-[Bellek Yönetimi](ch18-memory-management.md)).
+[Bellek Yönetimi](ch04-ownership-and-memory.md)).
 
 ## -prealloc
 
@@ -117,6 +117,92 @@ ThreadSanitizer'dan saklar. Yarış testi yapmak istediğiniz bir program, GC al
 1. Aynı programı varsayılan GC ile ve `-gc none` ile derleyin, `v -stats run` çıktısını karşılaştırın.
 2. Bir sunucunun neden `-prealloc` ile derlenmemesi gerektiğini açıklayın.
 3. `-race` neden `-gc none` ile çalışmayı reddeder?
+
+## Varsayılan çöp toplayıcı
+
+Varsayılan olarak V bir çöp toplayıcıyla gelir: artık hiçbir şeyin işaret etmediği heap belleği sizin için geri kazanılır. Normal şekilde ayırır ve asla `free` çağırmazsınız:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+Varsayılan toplayıcı Boehm-Demers-Weiser toplayıcısıdır (`-gc boehm`). Programın hâlâ ulaşabildiği şeyi izler ve gerisini geri kazanır: hiçbir şeyin işaret etmediği bellek serbest bırakılır ve hâlâ erişilebilir olan bellek, kesinlikle gerekenden biraz daha uzun süre tutulsa bile korunur.
+
+Toplayıcıya ne yaptığını sorabilirsiniz. `gc_heap_usage()` bir `GCHeapUsage` struct'ı döndürür ve `gc_memory_use()` kullanımdaki baytları döndürür:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+`-gc none` ile derlenen aynı program üç kez `false` yazdırır: toplayıcı olmadan bildirilecek bir şey yoktur.
+
+## Arena ayırma: `-prealloc`
+
+`-prealloc` büyük arenalardan ayırır ve onları toplu olarak serbest bırakır. Kısa ömürlü, tek iş parçacıklı, toplu tarzı programlara yöneliktir - `-gc none` ile aynı niş, ama elle serbest bırakmalar olmadan:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` `arena allocation` yazdırır. `$if prealloc` koşulu kütüphane kodunun moda uyum sağlamasına izin verir.
+
+Bir programın içinde kapsamlı arenalar için `arena` modülünü import edin. Bir arena bir iş parçacığında itili olduğu sürece, o iş parçacığının ayırmaları ondan gelir ve birlikte serbest bırakılır:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()` her sonucu, `reset()` belleğini yeniden kullanmadan önce arenadan dışarı kopyalar. Arenalar `-gc none` ile derlenen uzun ömürlü programlarda belleği sınırlı tutar.
 
 ## Sonraki
 

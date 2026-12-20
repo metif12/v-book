@@ -20,6 +20,7 @@ V اس کے لیے تین اوزار دیتا ہے:
 - [مشترکہ حالت اور لاک](ch14-03-shared-state-and-locks.md)
 - [اٹامکس اور select](ch14-04-atomics-and-select.md)
 - [اسٹرکچرڈ کنکرنسی](ch14-05-structured-concurrency.md)
+- [ہم آہنگی](ch14-06-by-example-concurrency.md)
 
 ## گہرا جائزہ
 
@@ -338,4 +339,4 @@ v -race run main.v
 
 ## اگلا
 
-[باب ۱۵: Veb ویب فریم ورک](ch15-veb-web-framework.md)
+[باب ۱۵: C انٹراپ](ch15-c-interop.md)

@@ -64,7 +64,7 @@
 
 ## 不是关键字：`$` 形式
 
-编译期构造以 `$` 开头，不是保留字：`$if`、`$else`、`$for`、`$d`、`$embed_file`、`$env`、`$tmpl`、`$isreftype`、`$offsetof`。它们在[第 17 章：高级特性](ch17-advanced-features.md)中有文档。
+编译期构造以 `$` 开头，不是保留字：`$if`、`$else`、`$for`、`$d`、`$embed_file`、`$env`、`$tmpl`、`$isreftype`、`$offsetof`。它们在[第 12 章：高级特性](ch12-advanced-features.md)中有文档。
 
 ## 下一步
 

@@ -74,4 +74,4 @@ Jedes Modul unter `vlib/` folgt denselben Regeln, die dieses Buch lehrt: Ein Ver
 
 ## Weiter
 
-[Anhang H: Übungen](appendix-h-exercises.md)
+[Appendix H: Exercises](appendix-h-exercises.md)

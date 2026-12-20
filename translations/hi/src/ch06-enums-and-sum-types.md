@@ -119,6 +119,7 @@ match उसी तरह *नहीं* जाँचा जाता: कोई
 | [Enums](ch06-01-enums.md) | वेरिएंट्स, वैल्यूज़, `from`, फ़्लैग, अंडरलाइंग टाइप्स |
 | [Sum Types](ch06-02-sum-types.md) | टाइप्स के यूनियन, `is`, `as`, मेथड्स, एक्सहॉस्टिवनेस |
 | [पैटर्न मैचिंग](ch06-03-pattern-matching.md) | `match` के रूप, रेंज, optionals, `match true` से गार्ड्स |
+| [Structs, Enums और Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## आम गलतियाँ
 

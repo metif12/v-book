@@ -150,7 +150,7 @@ Vec{
   `mut` ([Funções](ch03-03-functions.md)).
 - Conjuntos de métodos de interface são feitos de métodos, então um tipo "implementa" uma
   interface por ter os métodos certos (veja
-  [Recursos Avançados](ch17-advanced-features.md)).
+  [Recursos Avançados](ch12-advanced-features.md)).
 
 ## Erros comuns
 

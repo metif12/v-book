@@ -213,4 +213,4 @@ false
 
 ## 다음
 
-[Chapter 4: 소유권과 메모리](ch04-ownership-and-memory.md)
+[변수와 타입](ch03-06-by-example-variables-and-types.md)

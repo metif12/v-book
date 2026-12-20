@@ -53,7 +53,7 @@ Les objectifs déclarés du projet, en bref :
 - **Une compilation rapide** et **des programmes rapides** sans runtime lourd.
 - **La sûreté par défaut**, avec une porte de sortie (`unsafe`) quand la machine l'exige.
 - **L'interop C** et la **compilation croisée** comme fonctionnalités de première classe, pour qu'une seule base de code puisse être livrée partout.
-- **Des outils inclus** : formateur, lanceur de tests, documentation, profileur, gestionnaire de paquets, et désormais l'outillage d'agent du [chapitre 19](ch19-tooling.md).
+- **Des outils inclus** : formateur, lanceur de tests, documentation, profileur, gestionnaire de paquets, et désormais l'outillage d'agent du [chapitre 19](ch17-tooling.md).
 
 Le projet suit ce qui reste avant la 1.0 dans sa [feuille de route](https://github.com/vlang/v/blob/master/ROADMAP.md), et les notes de version sont sur [vlang.io](https://vlang.io).
 

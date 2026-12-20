@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-Es erfordert den Ownership-Modus (`v -ownership run main.v`): Mit verfolgtem Ownership weiß der Compiler, wann jeder Handle den Gültigkeitsbereich verlässt, und gibt ihn dann frei. Ein `Weak[T]` (`shared.downgrade()`, dann `weak.upgrade()`) kann die Allokation beobachten, ohne sie am Leben zu halten. Kapitel 18 behandelt den Ownership-Modus selbst.
+Es erfordert den Ownership-Modus (`v -ownership run main.v`): Mit verfolgtem Ownership weiß der Compiler, wann jeder Handle den Gültigkeitsbereich verlässt, und gibt ihn dann frei. Ein `Weak[T]` (`shared.downgrade()`, dann `weak.upgrade()`) kann die Allokation beobachten, ohne sie am Leben zu halten. Kapitel 4 behandelt den Ownership-Modus selbst.
 
 ## Shared-Variablen
 

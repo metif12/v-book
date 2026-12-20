@@ -77,6 +77,7 @@ HELLO, WORLD!
 | [数组](ch08-01-arrays.md) | `[]T`、`[N]T` | 有序序列、栈、缓冲区 |
 | [映射](ch08-02-maps.md) | `map[K]V` | 按键查找、计数、分组 |
 | [字符串](ch08-03-strings.md) | `string` | 文本、解析、构建输出 |
+| [集合](ch08-04-by-example-collections.md) | |
 
 ## 深入
 
@@ -126,4 +127,4 @@ HELLO, WORLD!
 
 ## 下一步
 
-[数组](ch08-01-arrays.md)
+[第 9 章：错误处理](ch09-error-handling.md)

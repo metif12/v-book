@@ -153,4 +153,4 @@ fn main() {
 
 ## بعدی
 
-[فصل ۶: enum ها و انواع جمع](ch06-enums-and-sum-types.md)
+[اینترفیس‌ها](ch05-05-interfaces.md)

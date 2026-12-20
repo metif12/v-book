@@ -65,7 +65,7 @@ bersifat pragmatis, bukan puristis:
 
 - **Manajemen memori adalah pilihan.** Default-nya adalah GC tracing, tetapi
   `-autofree`, `-gc none`, `-prealloc` dan pemeriksaan `-ownership` opsional
-  memungkinkan Anda bergerak di spektrum dari kemudahan ke kendali (Bab 18).
+  memungkinkan Anda bergerak di spektrum dari kemudahan ke kendali (Bab 4).
 - **C adalah fitur.** V mengompilasi ke C dan berbicara dengan C tanpa seremoni,
   jadi ia memakai kembali toolchain dan library berumur puluhan tahun alih-alih
   menyembunyikannya.
@@ -88,7 +88,7 @@ Tujuan proyek yang dinyatakan, secara singkat:
 - **C interop** dan **kompilasi silang** sebagai fitur kelas satu, sehingga
   satu basis kode bisa dikirim ke mana saja.
 - **Tool sudah termasuk**: formatter, test runner, dokumentasi, profiler,
-  package manager, dan kini tooling agen di [Bab 19](ch19-tooling.md).
+  package manager, dan kini tooling agen di [Bab 17](ch17-tooling.md).
 
 Proyek ini melacak apa yang tersisa sebelum 1.0 di
 [roadmap](https://github.com/vlang/v/blob/master/ROADMAP.md)-nya, dan catatan

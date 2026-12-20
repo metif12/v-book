@@ -178,6 +178,7 @@ Les déclarations de struct acceptent aussi des attributs qui changent la façon
 | [Méthodes](ch05-02-methods.md) | Récepteurs, `str()`, récepteurs pointeur, chaînage |
 | [Structs imbriquées](ch05-03-embedded-structs.md) | Promotion des champs et méthodes, conflits de noms |
 | [Modificateurs d'accès](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, frontières de modules |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Erreurs courantes
 

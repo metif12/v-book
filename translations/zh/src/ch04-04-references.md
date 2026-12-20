@@ -162,9 +162,9 @@ V 没有 Rust 风格的生命周期标注；它在编译期检查能检查的部
 - 局部变量的地址是栈地址。`&x` 在安全代码中是允许的，但
   把它存到变量的生命周期之外并不安全。
 - 指针算术（`p + 1`）只能在 `unsafe` 中使用——见
-  [第 17 章：高级特性](ch17-advanced-features.md)。
+  [第 12 章：高级特性](ch12-advanced-features.md)。
 - C 互操作会在边界上传递裸指针（`voidptr`）；让它们保持
-  存活的规则在 [C 互操作](ch16-c-interop.md)中。
+  存活的规则在 [C 互操作](ch15-c-interop.md)中。
 
 ## 常见错误
 
@@ -195,4 +195,4 @@ V 没有 Rust 风格的生命周期标注；它在编译期检查能检查的部
 
 ## 下一步
 
-[第 5 章：结构体](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

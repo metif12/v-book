@@ -5,12 +5,13 @@ deve lasciarli andare. I linguaggi differiscono su chi è responsabile di quest'
 La risposta di V è sicura per impostazione predefinita - un garbage collector - con modi espliciti
 di prendere il controllo quando ti serve.
 
-Questo capitolo costruisce il modello mentale. Le quattro sezioni vanno più a fondo:
+Questo capitolo costruisce il modello mentale. Le cinque sezioni vanno più a fondo:
 
 - [Stack e Heap](ch04-01-stack-and-heap.md) - dove vivono i valori.
 - [Garbage Collection](ch04-02-garbage-collection.md) - la politica predefinita per liberare memoria.
 - [Autofree](ch04-03-autofree.md) - liberare senza un collector.
 - [Riferimenti](ch04-04-references.md) - come i valori vengono condivisi e cambiati.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## Il modello in un'immagine
 

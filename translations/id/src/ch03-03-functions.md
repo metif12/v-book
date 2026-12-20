@@ -192,7 +192,7 @@ fn main() {
 ```
 
 Fungsi anonim yang ditulis dengan `fn (...) { ... }` dibahas lebih dalam
-di [Fitur Fungsional](ch13-functional-features.md).
+di [Fitur Fungsional](ch11-functional-features.md).
 
 ## Rekursi
 
@@ -238,7 +238,7 @@ Itu adalah topik [Penanganan Error](ch09-error-handling.md).
 - Semua yang dideklarasikan di dalam fungsi bersifat lokal baginya; tidak ada yang
   bocor keluar kecuali melalui nilai kembalian (atau argumen `mut`).
 - `@[inline]` meminta kompiler meng-inline fungsi kecil - petunjuk untuk
-  hot path, dibahas di [Performance](ch22-performance-and-benchmarking.md).
+  hot path, dibahas di [Performance](ch19-performance-and-benchmarking.md).
 
 ## Kesalahan umum
 

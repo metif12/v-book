@@ -205,6 +205,7 @@ C ইন্টরপের জন্য)। প্রতিটির প্র�
 | [মেথড](ch05-02-methods.md) | Receiver, `str()`, pointer receiver, চেইনিং |
 | [এমবেডেড struct](ch05-03-embedded-structs.md) | ফিল্ড ও মেথড প্রোমোশন, নামের সংঘাত |
 | [অ্যাক্সেস মডিফায়ার](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, module সীমানা |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## সাধারণ ভুল
 
@@ -224,4 +225,4 @@ C ইন্টরপের জন্য)। প্রতিটির প্র�
 
 ## পরবর্তী
 
-[অধ্যায় 6: Enum এবং sum type](ch06-enums-and-sum-types.md)
+[অধ্যায় 6: enum এবং sum type](ch06-enums-and-sum-types.md)

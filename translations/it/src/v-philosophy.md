@@ -85,7 +85,7 @@ Gli obiettivi dichiarati del progetto, in breve:
   codebase può essere distribuito ovunque.
 - **Strumenti inclusi**: formatter, test runner, documentazione, profiler, package
   manager, e ora il tooling per agenti del
-  [capitolo 19](ch19-tooling.md).
+  [capitolo 19](ch17-tooling.md).
 
 Il progetto traccia ciò che resta prima della 1.0 nella sua
 [roadmap](https://github.com/vlang/v/blob/master/ROADMAP.md), e le note di rilascio

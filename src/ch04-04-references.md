@@ -162,9 +162,9 @@ compile time, and the rest is your responsibility.
 - The address of a local is a stack address. `&x` is allowed in safe code, but
   storing it beyond the variable's life is not safe.
 - Pointer arithmetic (`p + 1`) is only available inside `unsafe` - see
-  [Chapter 17: Advanced Features](ch17-advanced-features.md).
+  [Chapter 12: Advanced Features](ch12-advanced-features.md).
 - C interop passes raw pointers (`voidptr`) across the boundary; the rules for
-  keeping them alive are in [C Interop](ch16-c-interop.md).
+  keeping them alive are in [C Interop](ch15-c-interop.md).
 
 ## Common mistakes
 
@@ -195,4 +195,4 @@ compile time, and the rest is your responsibility.
 
 ## Next
 
-[Chapter 5: Structs](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

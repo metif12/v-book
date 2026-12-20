@@ -9,6 +9,7 @@ V ژنریک‌ها را در زمان کامپایل حل می‌کند. برا
 - [توابع generic](ch10-01-generic-functions.md)
 - [ساختارهای generic](ch10-02-generic-structs.md)
 - [پارامترهای type](ch10-03-type-parameters.md)
+- [ژنریک‌ها و comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## عمیق‌تر
 

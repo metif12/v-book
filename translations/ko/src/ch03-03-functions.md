@@ -188,7 +188,7 @@ fn main() {
 ```
 
 `fn (...) { ... }`로 쓰는 익명 함수는
-[함수형 기능](ch13-functional-features.md)에서 더 깊이 다룹니다.
+[함수형 기능](ch11-functional-features.md)에서 더 깊이 다룹니다.
 
 ## 재귀
 
@@ -234,7 +234,7 @@ fn parse_port(s string) !int {
 - 함수 안에서 선언된 모든 것은 그 함수에 지역적입니다: 반환 값(또는 `mut`
   인자)을 통하지 않고는 아무것도 밖으로 새지 않습니다.
 - `@[inline]`은 작은 함수를 인라인하라고 컴파일러에 요청합니다 - 핫 경로를
-  위한 힌트이며, [성능](ch22-performance-and-benchmarking.md)에서 다룹니다.
+  위한 힌트이며, [성능](ch19-performance-and-benchmarking.md)에서 다룹니다.
 
 ## 흔한 실수
 

@@ -120,6 +120,7 @@ sum type-এর উপর match প্রতিটি ভ্যারিয়�
 | [Enum](ch06-01-enums.md) | ভ্যারিয়েন্ট, মান, `from`, ফ্ল্যাগ, অন্তর্নিহিত টাইপ |
 | [sum type](ch06-02-sum-types.md) | টাইপের union, `is`, `as`, মেথড, exhaustiveness |
 | [প্যাটার্ন ম্যাচিং](ch06-03-pattern-matching.md) | `match` রূপ, রেঞ্জ, option, `match true` দিয়ে guard |
+| [struct, enum এবং match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## সাধারণ ভুল
 
@@ -139,4 +140,4 @@ sum type-এর উপর match প্রতিটি ভ্যারিয়�
 
 ## পরবর্তী
 
-[অধ্যায় 7: Module এবং প্যাকেজ](ch07-modules-and-packages.md)
+[অধ্যায় 7: module এবং প্যাকেজ](ch07-modules-and-packages.md)

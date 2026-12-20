@@ -293,4 +293,4 @@ right
 
 ## Weiter
 
-[Kapitel 7: Module und Pakete](ch07-modules-and-packages.md)
+[Structs, Enums und Match](ch06-04-by-example-structs-and-enums.md)

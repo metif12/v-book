@@ -212,4 +212,4 @@ false
 
 ## Berikutnya
 
-[Bab 4: Kepemilikan dan Memori](ch04-ownership-and-memory.md)
+[Variabel dan Tipe](ch03-06-by-example-variables-and-types.md)

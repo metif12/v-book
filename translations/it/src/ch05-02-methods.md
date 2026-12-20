@@ -150,7 +150,7 @@ Vec{
   `mut` delle funzioni ([Funzioni](ch03-03-functions.md)).
 - I set di metodi delle interfacce sono fatti di metodi, quindi un tipo "implementa" un'
   interfaccia avendo i metodi giusti (vedi
-  [Funzionalità Avanzate](ch17-advanced-features.md)).
+  [Funzionalità Avanzate](ch12-advanced-features.md)).
 
 ## Errori comuni
 

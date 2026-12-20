@@ -206,6 +206,7 @@ fn main() {
 | [الدوال المرتبطة (Methods)](ch05-02-methods.md) | المستقبلات، و`str()`، ومستقبلات المؤشر، والتسلسل |
 | [Structs المضمنة](ch05-03-embedded-structs.md) | رفع الحقول والدوال، وتعارض الأسماء |
 | [محددات الوصول](ch05-04-access-modifiers.md) | `pub`، و`mut`، و`pub mut`، وحدود الوحدات |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## أخطاء شائعة
 

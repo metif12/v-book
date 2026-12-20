@@ -153,4 +153,4 @@ fn main() {
 
 ## Weiter
 
-[Kapitel 6: Enums und Sum Types](ch06-enums-and-sum-types.md)
+[Interfaces](ch05-05-interfaces.md)

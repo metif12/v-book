@@ -49,7 +49,7 @@ tudo na saída.
 
 O que você abre mão: um ciclo de referência vaza, e um programa de longa duração cresce
 sem limite a menos que libere manualmente com `unsafe { ptr.free() }` (veja
-[Gerenciamento de Memória](ch18-memory-management.md)).
+[Gerenciamento de Memória](ch04-ownership-and-memory.md)).
 
 ## -prealloc
 
@@ -118,6 +118,105 @@ que você roda sob o GC.
 1. Compile o mesmo programa com o GC padrão e com `-gc none`, e compare a saída de `v -stats run`.
 2. Explique por que um servidor não deve ser compilado com `-prealloc`.
 3. Por que `-race` se recusa a funcionar com `-gc none`?
+
+## O coletor de lixo padrão
+
+Por padrão V traz um coletor de lixo: memória de heap para a qual nada mais aponta
+é recuperada para você. Você aloca normalmente e nunca chama `free`:
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+O coletor padrão é o Boehm-Demers-Weiser (`-gc boehm`). Ele
+rastreia o que o programa ainda consegue alcançar e recupera o resto: memória que
+nada aponta é liberada, e memória que ainda é alcançável é mantida, mesmo
+que seja mantida um pouco mais do que estritamente necessário.
+
+Você pode perguntar ao coletor o que ele está fazendo. `gc_heap_usage()` retorna uma
+struct `GCHeapUsage` e `gc_memory_use()` retorna os bytes em uso:
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+O mesmo programa compilado com `-gc none` imprime `false` três vezes: sem um
+coletor não há nada para reportar.
+
+## Alocação em arena: `-prealloc`
+
+`-prealloc` aloca de grandes arenas e as libera em massa. É voltado a
+programas de vida curta, single-threaded e estilo lote - o mesmo nicho que
+`-gc none`, sem as liberações manuais:
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v` imprime `arena allocation`. A condição `$if prealloc`
+deixa código de biblioteca se adaptar ao modo.
+
+Para arenas com escopo dentro de um programa, importe o módulo `arena`. Enquanto uma arena é
+empilhada em uma thread, as alocações dessa thread vêm dela e são liberadas
+juntas:
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+O `clone()` copia cada resultado para fora da arena antes de `reset()` reutilizar sua
+memória. Arenas mantêm a memória limitada em programas de longa duração compilados com
+`-gc none`.
 
 ## Próximo
 

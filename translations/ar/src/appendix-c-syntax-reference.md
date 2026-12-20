@@ -237,4 +237,4 @@ fn main() {
 
 ## التالي
 
-[الملحق D: نظرة عامة على المكتبة القياسية](appendix-d-stdlib-overview.md)
+[الملحق F: الترجمات](appendix-f-translations.md)

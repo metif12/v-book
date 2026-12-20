@@ -9,6 +9,8 @@
 - [توابع](ch03-03-functions.md) - پارامترها، مقادیر بازگشتی، variadic ها، توابع به عنوان مقدار.
 - [کامنت‌ها](ch03-04-comments.md) - کامنت‌های خطی و بلوکی.
 - [کنترل جریان](ch03-05-control-flow.md) - `if`، `for`، `match`.
+- [متغیرها و انواع](ch03-06-by-example-variables-and-types.md)
+- [کنترل جریان](ch03-07-by-example-flow-of-control.md)
 
 ## یک پیش‌نمایش
 

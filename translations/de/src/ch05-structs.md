@@ -178,6 +178,7 @@ Struct-Deklarationen akzeptieren außerdem Attribute, die ändern, wie Literale 
 | [Methoden](ch05-02-methods.md) | Receiver, `str()`, Pointer-Receiver, Verkettung |
 | [Eingebettete Structs](ch05-03-embedded-structs.md) | Feld- und Methoden-Promotion, Namenskonflikte |
 | [Zugriffsmodifikatoren](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, Modulgrenzen |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Häufige Fehler
 

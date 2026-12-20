@@ -178,6 +178,7 @@ structの宣言は、リテラルがどう構築されるか、型がどう配�
 | [メソッド](ch05-02-methods.md) | レシーバ、`str()`、ポインタレシーバ、チェーン |
 | [埋め込みstruct](ch05-03-embedded-structs.md) | フィールドとメソッドの昇格、名前の衝突 |
 | [アクセス修飾子](ch05-04-access-modifiers.md) | `pub`、`mut`、`pub mut`、モジュール境界 |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## よくある間違い
 

@@ -162,4 +162,4 @@ fn main() {
 
 ## اگلا
 
-[باب ۶: Enums اور سم ٹائپس](ch06-enums-and-sum-types.md)
+[انٹرفیس](ch05-05-interfaces.md)

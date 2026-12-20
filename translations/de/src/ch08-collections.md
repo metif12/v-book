@@ -70,6 +70,7 @@ Strings sind unveränderlicher UTF-8-Text. `.len` zählt Bytes, Indizierung lief
 | [Arrays](ch08-01-arrays.md) | `[]T`, `[N]T` | Geordnete Sequenzen, Stacks, Puffer |
 | [Maps](ch08-02-maps.md) | `map[K]V` | Nachschlagen nach Schlüssel, Zählen, Gruppieren |
 | [Strings](ch08-03-strings.md) | `string` | Text, Parsen, Ausgabe bauen |
+| [Collections](ch08-04-by-example-collections.md) | |
 
 ## Tiefer gehen
 
@@ -113,4 +114,4 @@ Strings sind unveränderlicher UTF-8-Text. `.len` zählt Bytes, Indizierung lief
 
 ## Weiter
 
-[Arrays](ch08-01-arrays.md)
+[Kapitel 9: Fehlerbehandlung](ch09-error-handling.md)

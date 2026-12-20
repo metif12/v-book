@@ -133,4 +133,4 @@ point: (1, 2)
 
 ## Далее
 
-[Глава 2: Создание проекта](ch02-building-a-project.md)
+[Привет, мир!](ch01-04-by-example-hello-world.md)

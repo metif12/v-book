@@ -120,6 +120,7 @@ sum type에 대한 match는 모든 변형을 다뤄야 하고, 아니면 컴파�
 | [Enum](ch06-01-enums.md) | 변형, 값, `from`, 플래그, 기반 타입 |
 | [Sum Type](ch06-02-sum-types.md) | 타입의 합집합, `is`, `as`, 메서드, 빠짐없음 |
 | [패턴 매칭](ch06-03-pattern-matching.md) | `match` 형태, 범위, 옵션, `match true`를 통한 가드 |
+| [Struct, Enum과 Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## 흔한 실수
 

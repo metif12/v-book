@@ -58,6 +58,32 @@ Der Compiler kann nur freigeben, was er verfolgen kann. Code, der einen Wert auf
 1. Bauen Sie das Beispiel mit und ohne `-autofree` und beobachten Sie, dass beide dasselbe Ergebnis ausgeben.
 2. Erklären Sie, warum Autofree einem Array nicht folgen kann, das an zwei Stellen gespeichert ist.
 
+## Autofree
+
+`-autofree` lässt den Compiler `free`-Aufrufe dort einfügen, wo die Lebensdauer eines Werts endet, sodass weniger Objekte je den Collector erreichen:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+Der Compiler gibt frei, was er als tot beweisen kann, und überlässt den Rest dem GC, Autofree ist also kein Schalter, der den Collector entfernt - es ist eine Ergänzung. Es ist weiterhin als Work-in-Progress markiert; der Standard-Collector bleibt die sichere Wahl. `-manualfree` schaltet die eingefügten Frees ab, pro Build oder pro Funktion mit `@[manualfree]`.
+
 ## Weiter
 
 [Referenzen](ch04-04-references.md)

@@ -314,4 +314,4 @@ right
 
 ## Sonraki
 
-[Bölüm 7: Modüller ve Paketler](ch07-modules-and-packages.md)
+[Struct'lar, Enum'lar ve Match](ch06-04-by-example-structs-and-enums.md)

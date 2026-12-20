@@ -296,4 +296,4 @@ right
 
 ## بعدی
 
-[فصل ۷: ماژول‌ها و بسته‌ها](ch07-modules-and-packages.md)
+[struct ها، enum ها و match](ch06-04-by-example-structs-and-enums.md)

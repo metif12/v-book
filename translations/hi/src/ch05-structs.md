@@ -203,6 +203,7 @@ Struct डिक्लेरेशन्स ऐसे एट्रिब्य�
 | [मेथड्स](ch05-02-methods.md) | रिसीवर, `str()`, पॉइंटर रिसीवर, चेनिंग |
 | [एम्बेडेड Structs](ch05-03-embedded-structs.md) | फ़ील्ड और मेथड प्रमोशन, नाम टकराव |
 | [एक्सेस मॉडिफायर](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, मॉड्यूल सीमाएँ |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## आम गलतियाँ
 

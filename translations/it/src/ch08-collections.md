@@ -78,6 +78,7 @@ e i metodi restituiscono nuove stringhe invece di cambiare l'originale. Vedi
 | [Array](ch08-01-arrays.md) | `[]T`, `[N]T` | Sequenze ordinate, stack, buffer |
 | [Mappe](ch08-02-maps.md) | `map[K]V` | Ricerca per chiave, conteggio, raggruppamento |
 | [Stringhe](ch08-03-strings.md) | `string` | Testo, parsing, costruzione di output |
+| [Collezioni](ch08-04-by-example-collections.md) | |
 
 ## Approfondimento
 
@@ -129,4 +130,4 @@ e i metodi restituiscono nuove stringhe invece di cambiare l'originale. Vedi
 
 ## Avanti
 
-[Array](ch08-01-arrays.md)
+[Capitolo 9: Gestione degli Errori](ch09-error-handling.md)

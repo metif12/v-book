@@ -16,6 +16,7 @@
 - [공유 상태와 잠금](ch14-03-shared-state-and-locks.md)
 - [원자 연산과 select](ch14-04-atomics-and-select.md)
 - [구조적 동시성](ch14-05-structured-concurrency.md)
+- [동시성](ch14-06-by-example-concurrency.md)
 
 ## 더 깊이 들어가기
 
@@ -313,4 +314,4 @@ v -race run main.v
 
 ## 다음
 
-[Chapter 15: Veb 웹 프레임워크](ch15-veb-web-framework.md)
+[Chapter 15: C 인터롭](ch15-c-interop.md)

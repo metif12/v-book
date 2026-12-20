@@ -128,7 +128,7 @@ fn main() {
 Ele requer o modo de posse (`v -ownership run main.v`): com a posse rastreada,
 o compilador sabe quando cada handle sai de escopo e o descarta. Um `Weak[T]`
 (`shared.downgrade()`, depois `weak.upgrade()`) pode observar a alocação sem
-mantê-la viva. O Capítulo 18 cobre o próprio modo de posse.
+mantê-la viva. O Capítulo 4 cobre o próprio modo de posse.
 
 ## Variáveis compartilhadas
 

@@ -59,6 +59,32 @@ fn main() {
 1. 例を`-autofree`ありとなしでビルドし、どちらも同じ結果を表示することを観察してください。
 2. autofreeが2か所に保存された配列を追えない理由を説明してください。
 
+## Autofree
+
+`-autofree`は値の寿命が終わる場所にコンパイラが`free`呼び出しを挿入するので、コレクタに届くオブジェクトが減ります：
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+コンパイラは死んでいると証明できるものを解放し、残りはGCに任せるので、autofreeはコレクタを取り除くスイッチではなく補完です。まだwork-in-progressとされており、デフォルトのコレクタが安全な選択のままです。`-manualfree`は挿入される解放を、ビルド単位で、または`@[manualfree]`で関数単位で切ります。
+
 ## 次へ
 
 [参照](ch04-04-references.md)

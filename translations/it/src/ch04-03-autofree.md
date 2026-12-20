@@ -65,6 +65,37 @@ scelta per ambienti vincolati, non il default.
 1. Compila l'esempio con e senza `-autofree` e osserva che entrambi stampano lo stesso risultato.
 2. Spiega perché autofree non riesce a seguire un array memorizzato in due posti.
 
+## Autofree
+
+`-autofree` fa inserire al compilatore le chiamate a `free` dove finisce la vita di
+un valore, così meno oggetti raggiungono mai il collector:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+Il compilatore libera ciò che può dimostrare morto e lascia il resto al GC, quindi
+autofree non è un interruttore che elimina il collector - è un complemento. È
+ancora marcato work-in-progress; il collector predefinito resta la scelta sicura.
+`-manualfree` disattiva le free inserite, per build o per funzione con
+`@[manualfree]`.
+
 ## Avanti
 
 [Riferimenti](ch04-04-references.md)

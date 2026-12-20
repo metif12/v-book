@@ -203,4 +203,4 @@ false
 
 ## بعدی
 
-[فصل ۴: مالکیت و حافظه](ch04-ownership-and-memory.md)
+[متغیرها و انواع](ch03-06-by-example-variables-and-types.md)

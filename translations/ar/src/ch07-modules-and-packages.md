@@ -116,4 +116,4 @@ v install PACKAGE
 
 ## التالي
 
-[نظام الوحدات](ch07-01-module-system.md)
+[الفصل 8: المجموعات](ch08-collections.md)

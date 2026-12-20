@@ -305,4 +305,4 @@ deprecated, use `r(n)!`")। option কলে `!` কম্পাইল এর�
 
 ## পরবর্তী
 
-[Result টাইপ](ch09-02-result-type.md)
+[result টাইপ](ch09-02-result-type.md)

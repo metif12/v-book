@@ -38,7 +38,7 @@ v -gc none main.v
 
 何も回収されません。メモリはあなたが解放するかプロセスが終了するまで残ります。一度動いて終わるツール - コンパイラ、変換器、スクリプト - では、これはしばしば大きな利益です：トレースもポーズもなく、終了時にOSがすべて回収します。
 
-手放すもの：参照サイクルはリークし、長時間動くプログラムは`unsafe { ptr.free() }`で手動解放しない限り無限に成長します（[メモリ管理](ch18-memory-management.md)を参照）。
+手放すもの：参照サイクルはリークし、長時間動くプログラムは`unsafe { ptr.free() }`で手動解放しない限り無限に成長します（[メモリ管理](ch04-ownership-and-memory.md)を参照）。
 
 ## -prealloc
 
@@ -97,6 +97,92 @@ fn main() {
 1. 同じプログラムをデフォルトのGCと`-gc none`でビルドし、`v -stats run`の出力を比較してください。
 2. サーバーを`-prealloc`でビルドすべきでない理由を説明してください。
 3. `-race`はなぜ`-gc none`では動かないのでしょうか？
+
+## デフォルトのガベージコレクタ
+
+デフォルトでVはガベージコレクタを同梱します：もう何も指していないヒープのメモリがあなたの代わりに回収されます。普通に割り当て、`free`は決して呼びません：
+
+```v
+fn main() {
+    mut names := []string{}
+    for i in 0 .. 100 {
+        names << 'name ${i}'
+    }
+    println(names.len)
+}
+```
+```output
+100
+```
+
+デフォルトのコレクタはBoehm-Demers-Weiserコレクタ（`-gc boehm`）です。プログラムがまだ到達できるものをトレースし、残りを回収します：何も指していないメモリは解放され、まだ到達可能なメモリは - 厳密に必要なより少し長く保持されても - 保持されます。
+
+コレクタに何をしているか尋ねられます。`gc_heap_usage()`は`GCHeapUsage` structを返し、`gc_memory_use()`は使用中のバイト数を返します：
+
+```v
+fn main() {
+    mut data := []int{len: 1000, init: 1}
+    data << 2
+    usage := gc_heap_usage()
+    println(usage.heap_size > 0)
+    println(usage.total_bytes > 0)
+    println(gc_memory_use() > 0)
+    gc_collect()
+    println(data.len)
+}
+```
+```output
+true
+true
+true
+1001
+```
+
+同じプログラムを`-gc none`でコンパイルすると`false`を3回表示します：コレクタがなければ報告するものはありません。
+
+## アリーナ割り当て：`-prealloc`
+
+`-prealloc`は大きなアリーナから割り当て、まとめて解放します。短命でシングルスレッドのバッチ的なプログラム - `-gc none`と同じニッチを、手動の解放なしで - 狙っています：
+
+```v
+fn main() {
+    $if prealloc {
+        println('arena allocation')
+    } $else {
+        println('default allocation')
+    }
+}
+```
+```output
+default allocation
+```
+
+`v -prealloc run main.v`は`arena allocation`と表示します。`$if prealloc`の条件でライブラリのコードがモードに適応できます。
+
+プログラム内のスコープ付きアリーナには`arena`モジュールをインポートします。アリーナがスレッドに積まれている間、そのスレッドの割り当てはそこから来てまとめて解放されます：
+
+```v
+import arena
+
+fn main() {
+    mut a := arena.new()
+    mut results := []string{}
+    for i in 0 .. 3 {
+        a.push()
+        s := 'iteration ${i}: ' + 'x'.repeat(i)
+        a.pop()
+        results << s.clone()
+        a.reset()
+    }
+    a.free()
+    println(results)
+}
+```
+```output
+['iteration 0: ', 'iteration 1: x', 'iteration 2: xx']
+```
+
+`clone()`は`reset()`がメモリを再利用する前に、各結果をアリーナの外へコピーします。アリーナは`-gc none`でビルドした長時間動くプログラムのメモリを抑えておきます。
 
 ## 次へ
 

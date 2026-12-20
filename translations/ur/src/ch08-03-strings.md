@@ -252,4 +252,4 @@ Hello builder
 
 ## اگلا
 
-[باب ۹: خرابی کی عاملہ کاری](ch09-error-handling.md)
+[کلکشنز](ch08-04-by-example-collections.md)

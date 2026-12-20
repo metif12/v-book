@@ -191,7 +191,7 @@ fn main() {
 ```
 
 用 `fn (...) { ... }` 书写的匿名函数在
-[函数式特性](ch13-functional-features.md)中有更深入的讲解。
+[函数式特性](ch11-functional-features.md)中有更深入的讲解。
 
 ## 递归
 
@@ -237,7 +237,7 @@ fn parse_port(s string) !int {
 - 函数内部声明的一切都是它的局部内容；除了通过返回值（或
   `mut` 参数），没有任何东西会泄漏出去。
 - `@[inline]` 请求编译器内联一个小函数——用于
-  热路径的提示，在[性能](ch22-performance-and-benchmarking.md)中讲解。
+  热路径的提示，在[性能](ch19-performance-and-benchmarking.md)中讲解。
 
 ## 常见错误
 

@@ -212,4 +212,4 @@ false
 
 ## পরবর্তী
 
-[অধ্যায় 4: ওনারশিপ এবং মেমোরি](ch04-ownership-and-memory.md)
+[ভেরিয়েবল এবং টাইপ](ch03-06-by-example-variables-and-types.md)

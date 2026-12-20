@@ -120,6 +120,7 @@ no value
 | [枚举](ch06-01-enums.md) | 变体、值、`from`、标志、底层类型 |
 | [和类型](ch06-02-sum-types.md) | 类型联合、`is`、`as`、方法、穷尽性 |
 | [模式匹配](ch06-03-pattern-matching.md) | `match` 形式、区间、可选值、通过 `match true` 实现守卫 |
+| [结构体、枚举与 match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## 常见错误
 

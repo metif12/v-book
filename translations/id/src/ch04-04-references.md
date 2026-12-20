@@ -163,9 +163,9 @@ saat kompilasi, dan sisanya adalah tanggung jawab Anda.
 - Alamat variabel lokal adalah alamat stack. `&x` diizinkan di kode aman, tetapi
   menyimpannya melebihi masa hidup variabelnya tidak aman.
 - Aritmetika pointer (`p + 1`) hanya tersedia di dalam `unsafe` - lihat
-  [Bab 17: Fitur Lanjutan](ch17-advanced-features.md).
+  [Bab 12: Fitur Lanjutan](ch12-advanced-features.md).
 - C interop meneruskan pointer mentah (`voidptr`) melintasi batas; aturan untuk
-  menjaganya tetap hidup ada di [Interop C](ch16-c-interop.md).
+  menjaganya tetap hidup ada di [Interop C](ch15-c-interop.md).
 
 ## Kesalahan umum
 
@@ -196,4 +196,4 @@ saat kompilasi, dan sisanya adalah tanggung jawab Anda.
 
 ## Berikutnya
 
-[Bab 5: Struct](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

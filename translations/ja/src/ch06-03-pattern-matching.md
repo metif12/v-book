@@ -297,4 +297,4 @@ right
 
 ## 次へ
 
-[第7章：モジュールとパッケージ](ch07-modules-and-packages.md)
+[struct、enum、match](ch06-04-by-example-structs-and-enums.md)

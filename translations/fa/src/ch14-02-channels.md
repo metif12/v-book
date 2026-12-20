@@ -75,3 +75,39 @@ not_ready
 success
 7
 ```
+
+## استخر کارگر
+
+دو goroutine که از یک کانال می‌خوانند یک worker pool می‌سازند: هر کار به هر کارگری که آزاد باشد می‌رسد و نتایج از کانال دوم برمی‌گردند. وقتی کانال کارها بسته شود، دریافت با `or { break }` هر دو کارگر را تمام می‌کند:
+
+```v
+fn worker(jobs chan int, results chan int) {
+	for {
+		job := <-jobs or { break }
+		results <- job * job
+	}
+}
+
+fn main() {
+	jobs := chan int{cap: 4}
+	results := chan int{cap: 4}
+	for _ in 0 .. 2 {
+		go worker(jobs, results)
+	}
+	for j in 0 .. 4 {
+		jobs <- j
+	}
+	jobs.close()
+	mut squares := []int{}
+	for _ in 0 .. 4 {
+		squares << <-results
+	}
+	squares.sort()
+	println(squares)
+}
+```
+```output
+[0, 1, 4, 9]
+```
+
+اینکه کدام کارگر کدام کار را انجام دهد بین اجراها فرق می‌کند، برای همین نتایج قبل از چاپ مرتب می‌شوند. آنچه ثابت است تعداد است: هر کار دقیقاً یک بار انجام می‌شود.

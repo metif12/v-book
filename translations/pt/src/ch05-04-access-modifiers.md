@@ -162,4 +162,4 @@ fn main() {
 
 ## Próximo
 
-[Capítulo 6: Enums e Tipos Soma](ch06-enums-and-sum-types.md)
+[Interfaces](ch05-05-interfaces.md)

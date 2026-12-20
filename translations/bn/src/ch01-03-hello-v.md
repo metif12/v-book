@@ -133,4 +133,4 @@ point: (1, 2)
 
 ## পরবর্তী
 
-[অধ্যায় 2: প্রজেক্ট তৈরি](ch02-building-a-project.md)
+[হ্যালো, ওয়ার্ল্ড!](ch01-04-by-example-hello-world.md)

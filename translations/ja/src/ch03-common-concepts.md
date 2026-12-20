@@ -9,6 +9,8 @@
 - [関数](ch03-03-functions.md) - パラメータ、戻り値、可変長引数、値としての関数。
 - [コメント](ch03-04-comments.md) - 行コメントとブロックコメント。
 - [制御フロー](ch03-05-control-flow.md) - `if`、`for`、`match`。
+- [変数と型](ch03-06-by-example-variables-and-types.md)
+- [制御フロー](ch03-07-by-example-flow-of-control.md)
 
 ## 味見
 

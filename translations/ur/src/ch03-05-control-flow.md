@@ -212,4 +212,4 @@ false
 
 ## اگلا
 
-[باب ۴: ملکیت اور میموری](ch04-ownership-and-memory.md)
+[متغیرات اور اقسام](ch03-06-by-example-variables-and-types.md)

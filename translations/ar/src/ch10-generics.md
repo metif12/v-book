@@ -14,6 +14,7 @@
 - [الدوال العامة](ch10-01-generic-functions.md)
 - [الهياكل العامة](ch10-02-generic-structs.md)
 - [معلمات النوع](ch10-03-type-parameters.md)
+- [التعميمات ووقت التصريف](ch10-04-by-example-generics-and-comptime.md)
 
 ## التعمق أكثر
 

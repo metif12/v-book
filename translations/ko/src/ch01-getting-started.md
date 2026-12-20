@@ -7,6 +7,7 @@
 - [설치](ch01-01-installation.md) - 소스에서 V를 빌드하고, PATH에 넣고, 업데이트하기.
 - [Hello, World!](ch01-02-hello-world.md) - 첫 프로그램, 그리고 그 안의 각 단어가 의미하는 것.
 - [Hello, V!](ch01-03-hello-v.md) - 변수와 문자열 보간.
+- [Hello World](ch01-04-by-example-hello-world.md)
 
 ## 필요한 명령어
 

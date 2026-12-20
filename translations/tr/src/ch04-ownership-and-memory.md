@@ -5,12 +5,13 @@ onları bırakması gerekir. Diller bu son adımdan kimin sorumlu olduğu konusu
 farklılaşır. V'nin yanıtı varsayılan olarak güvenlidir - bir çöp toplayıcı - ve
 ihtiyaç duyduğunuzda kontrolü ele almanın açık yollarını sunar.
 
-Bu bölüm zihinsel modeli kurar. Dört kısım daha derine iner:
+Bu bölüm zihinsel modeli kurar. Beş kısım daha derine iner:
 
 - [Yığın ve Heap](ch04-01-stack-and-heap.md) - değerler nerede yaşar.
 - [Çöp Toplama](ch04-02-garbage-collection.md) - belleği serbest bırakmak için varsayılan politika.
 - [Autofree](ch04-03-autofree.md) - toplayıcı olmadan serbest bırakma.
 - [Referanslar](ch04-04-references.md) - değerler nasıl paylaşılır ve değiştirilir.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## Tek resimde model
 

@@ -65,6 +65,37 @@ choice for constrained environments, not the default.
 1. Build the example with and without `-autofree` and observe that both print the same result.
 2. Explain why autofree cannot follow an array stored in two places.
 
+## Autofree
+
+`-autofree` has the compiler insert `free` calls where a value's lifetime
+ends, so fewer objects ever reach the collector:
+
+```v
+fn build(n int) []int {
+    mut data := []int{}
+    for i in 0 .. n {
+        data << i
+    }
+    return data
+}
+
+fn main() {
+    result := build(4)
+    println(result)
+}
+
+// v -autofree main.v
+```
+```output
+[0, 1, 2, 3]
+```
+
+The compiler frees what it can prove is dead and leaves the rest to the GC, so
+autofree is not a switch that removes the collector - it is a complement. It is
+still marked work-in-progress; the default collector remains the safe choice.
+`-manualfree` turns the inserted frees off, per build or per function with
+`@[manualfree]`.
+
 ## Next
 
 [References](ch04-04-references.md)

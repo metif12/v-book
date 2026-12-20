@@ -5,12 +5,13 @@ harus melepaskannya. Bahasa-bahasa berbeda dalam siapa yang bertanggung jawab
 atas langkah terakhir itu. Jawaban V adalah aman secara default - sebuah garbage
 collector - dengan cara eksplisit untuk mengambil kendali saat Anda butuh.
 
-Bab ini membangun model mentalnya. Keempat bagiannya menyelam lebih dalam:
+Bab ini membangun model mentalnya. Kelima bagiannya menyelam lebih dalam:
 
 - [Stack dan Heap](ch04-01-stack-and-heap.md) - di mana nilai berada.
 - [Garbage Collection](ch04-02-garbage-collection.md) - kebijakan default untuk membebaskan memori.
 - [Autofree](ch04-03-autofree.md) - membebaskan tanpa collector.
 - [Referensi](ch04-04-references.md) - bagaimana nilai dibagi dan diubah.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## Modelnya dalam satu gambaran
 

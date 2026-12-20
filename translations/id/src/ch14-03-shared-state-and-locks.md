@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-Ia memerlukan ownership mode (`v -ownership run main.v`): dengan ownership dilacak, kompiler tahu kapan setiap handle keluar dari scope dan di-drop. Sebuah `Weak[T]` (`shared.downgrade()`, lalu `weak.upgrade()`) bisa mengamati alokasi tanpa menjaganya tetap hidup. Bab 18 membahas ownership mode itu sendiri.
+Ia memerlukan ownership mode (`v -ownership run main.v`): dengan ownership dilacak, kompiler tahu kapan setiap handle keluar dari scope dan di-drop. Sebuah `Weak[T]` (`shared.downgrade()`, lalu `weak.upgrade()`) bisa mengamati alokasi tanpa menjaganya tetap hidup. Bab 4 membahas ownership mode itu sendiri.
 
 ## Variabel shared
 

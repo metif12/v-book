@@ -128,4 +128,4 @@ Así es como los tipos personalizados se imprimen bonito - consulta [Métodos](c
 
 ## Siguiente
 
-[Capítulo 2: Construyendo un Proyecto](ch02-building-a-project.md)
+[Hola, Mundo](ch01-04-by-example-hello-world.md)

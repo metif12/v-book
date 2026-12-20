@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-এর জন্য ownership মোড দরকার (`v -ownership run main.v`): ownership ট্র্যাক থাকলে কম্পাইলার জানে প্রতিটি handle কখন স্কোপ ছাড়ে আর তা ছেড়ে দেয়। একটি `Weak[T]` (`shared.downgrade()`, তারপর `weak.upgrade()`) অ্যালোকেশনটি সচল না রেখেও তা পর্যবেক্ষণ করতে পারে। অধ্যায় 18 নিজেই ownership মোড কভার করে।
+এর জন্য ownership মোড দরকার (`v -ownership run main.v`): ownership ট্র্যাক থাকলে কম্পাইলার জানে প্রতিটি handle কখন স্কোপ ছাড়ে আর তা ছেড়ে দেয়। একটি `Weak[T]` (`shared.downgrade()`, তারপর `weak.upgrade()`) অ্যালোকেশনটি সচল না রেখেও তা পর্যবেক্ষণ করতে পারে। অধ্যায় 4 নিজেই ownership মোড কভার করে।
 
 ## Shared ভেরিয়েবল
 

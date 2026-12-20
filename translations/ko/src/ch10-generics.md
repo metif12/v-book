@@ -9,6 +9,7 @@ V는 제네릭을 컴파일 시점에 해석합니다. 사용하는 타입마다
 - [제네릭 함수](ch10-01-generic-functions.md)
 - [제네릭 구조체](ch10-02-generic-structs.md)
 - [타입 매개변수](ch10-03-type-parameters.md)
+- [제네릭과 컴프타임](ch10-04-by-example-generics-and-comptime.md)
 
 ## 더 깊이 들어가기
 

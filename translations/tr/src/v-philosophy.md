@@ -40,7 +40,7 @@ Bakımı kolaylık, diğer üçünün hizmet ettiği hedeftir: yıllar sonra de�
 
 Bir felsefe aynı zamanda bir dilin yapmayı reddettikleridir. V'nin seçimleri saflıktan çok pragmatiktir:
 
-- **Bellek yönetimi bir seçimdir.** Varsayılan bir izleme GC'sidir, ama `-autofree`, `-gc none`, `-prealloc` ve isteğe bağlı `-ownership` denetimi kolaylıktan kontrole doğru spektrumda ilerlemenizi sağlar (Bölüm 18).
+- **Bellek yönetimi bir seçimdir.** Varsayılan bir izleme GC'sidir, ama `-autofree`, `-gc none`, `-prealloc` ve isteğe bağlı `-ownership` denetimi kolaylıktan kontrole doğru spektrumda ilerlemenizi sağlar (Bölüm 4).
 - **C bir özelliktir.** V C'ye derler ve C ile törensiz konuşur, böylece onlarca yıllık araç zincirlerini ve kütüphaneleri saklamak yerine yeniden kullanır.
 - **Saflıktan çok pragmatizm.** Özellikler hazır olduklarında gelir ve proje bunu aksini iddia etmek yerine söyler. V 1.0 öncesidir: dil hâlâ değişir ve son yetkili her zaman derleyicidir.
 - **Amacı olan uyumluluk.** V 0.5 serisi, V3 derleyicisi varsayılan olurken eski programları mümkün olduğunca çalışır tuttu ve eski yazımları yalnızca bir yerine geçen yerleştiğinde kaldırdı.
@@ -53,7 +53,7 @@ Projenin belirtilen hedefleri, kısaca:
 - Ağır bir çalışma zamanı olmadan **hızlı derleme** ve **hızlı programlar**.
 - **Varsayılan olarak güvenlik**, makine gerektirdiğinde bir kaçış kapısıyla (`unsafe`).
 - **C birlikte çalışma** ve **çapraz derleme** birinci sınıf özellikler olarak, böylece tek bir kod tabanı her yere gönderilebilir.
-- **Araçlar dahil**: biçimlendirici, test çalıştırıcı, dokümantasyon, profil çıkarıcı, paket yöneticisi ve artık [Bölüm 19](ch19-tooling.md)'daki ajan araçları.
+- **Araçlar dahil**: biçimlendirici, test çalıştırıcı, dokümantasyon, profil çıkarıcı, paket yöneticisi ve artık [Bölüm 17](ch17-tooling.md)'daki ajan araçları.
 
 Proje 1.0'dan önce kalanları [yol haritasında](https://github.com/vlang/v/blob/master/ROADMAP.md) takip eder ve sürüm notları [vlang.io](https://vlang.io) adresindedir.
 

@@ -207,6 +207,7 @@ omesso), `@[noinit]` (il tipo non può essere costruito fuori dal suo modulo) e
 | [Metodi](ch05-02-methods.md) | Receiver, `str()`, receiver puntatore, concatenazione |
 | [Struct Incorporate](ch05-03-embedded-structs.md) | Promozione di campi e metodi, conflitti di nomi |
 | [Modificatori di Accesso](ch05-04-access-modifiers.md) | `pub`, `mut`, `pub mut`, confini tra moduli |
+| [Struct Internals](ch05-06-struct-internals.md) | |
 
 ## Errori comuni
 

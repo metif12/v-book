@@ -9,6 +9,7 @@ V কম্পাইল টাইমে জেনেরিক্স রিজল
 - [জেনেরিক ফাংশন](ch10-01-generic-functions.md)
 - [জেনেরিক স্ট্রাক্ট](ch10-02-generic-structs.md)
 - [টাইপ প্যারামিটার](ch10-03-type-parameters.md)
+- [জেনেরিক্স এবং কম্পটাইম](ch10-04-by-example-generics-and-comptime.md)
 
 ## আরও গভীরে
 

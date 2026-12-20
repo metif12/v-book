@@ -74,4 +74,4 @@ Ein Ein-Datei-Programm (`v run main.v`) braucht keine. Ein Projekt mit Importen 
 
 ## Weiter
 
-[Formatieren mit v fmt](ch02-03-formatting.md)
+[Formatierung mit v fmt](ch02-03-formatting.md)

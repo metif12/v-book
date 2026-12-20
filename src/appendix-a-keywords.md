@@ -64,7 +64,7 @@ These 48 words are reserved by the V compiler - you cannot use them as variable,
 
 ## Not keywords: the `$` forms
 
-Comptime constructs start with `$` and are not reserved words: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. They are documented in [Chapter 17: Advanced Features](ch17-advanced-features.md).
+Comptime constructs start with `$` and are not reserved words: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. They are documented in [Chapter 12: Advanced Features](ch12-advanced-features.md).
 
 ## Next
 

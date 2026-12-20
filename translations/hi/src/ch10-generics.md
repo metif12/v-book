@@ -14,6 +14,7 @@ V जेनरिक्स को कंपाइल टाइम पर हल 
 - [जेनेरिक फ़ंक्शन](ch10-01-generic-functions.md)
 - [जेनेरिक struct](ch10-02-generic-structs.md)
 - [टाइप पैरामीटर](ch10-03-type-parameters.md)
+- [जेनरिक्स और कंपाइल-टाइम](ch10-04-by-example-generics-and-comptime.md)
 
 ## गहराई में जाना
 

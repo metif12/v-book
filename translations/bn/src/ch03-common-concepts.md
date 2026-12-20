@@ -9,6 +9,8 @@
 - [ফাংশন](ch03-03-functions.md) - প্যারামিটার, রিটার্ন ভ্যালু, ভ্যারিয়াডিক, মান হিসেবে ফাংশন।
 - [কমেন্ট](ch03-04-comments.md) - লাইন ও ব্লক কমেন্ট।
 - [কন্ট্রোল ফ্লো](ch03-05-control-flow.md) - `if`, `for`, `match`।
+- [ভেরিয়েবল এবং টাইপ](ch03-06-by-example-variables-and-types.md)
+- [কন্ট্রোল ফ্লো](ch03-07-by-example-flow-of-control.md)
 
 ## একটু আভাস
 

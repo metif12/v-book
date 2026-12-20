@@ -191,7 +191,7 @@ fn main() {
 ```
 
 Le funzioni anonime scritte con `fn (...) { ... }` sono coperte più a fondo
-in [Funzionalità Funzionali](ch13-functional-features.md).
+in [Funzionalità Funzionali](ch11-functional-features.md).
 
 ## Ricorsione
 
@@ -237,7 +237,7 @@ Questo è l'argomento di [Gestione degli Errori](ch09-error-handling.md).
 - Tutto ciò che è dichiarato dentro una funzione è locale ad essa; nulla esce
   se non attraverso il valore di ritorno (o un argomento `mut`).
 - `@[inline]` chiede al compilatore di inlineare una funzione piccola - un suggerimento per
-  i percorsi caldi, coperto in [Prestazioni](ch22-performance-and-benchmarking.md).
+  i percorsi caldi, coperto in [Prestazioni](ch19-performance-and-benchmarking.md).
 
 ## Errori comuni
 

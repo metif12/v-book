@@ -315,4 +315,4 @@ right
 
 ## Berikutnya
 
-[Bab 7: Modul dan Paket](ch07-modules-and-packages.md)
+[Struct, Enum dan Match](ch06-04-by-example-structs-and-enums.md)

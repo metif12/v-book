@@ -132,4 +132,4 @@ point: (1, 2)
 
 ## अगला
 
-[अध्याय 2: प्रोजेक्ट बनाना](ch02-building-a-project.md)
+[Hello World](ch01-04-by-example-hello-world.md)

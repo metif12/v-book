@@ -109,7 +109,7 @@ v-book/
 │   ├── ch00-introduction.md
 │   ├── ch01-getting-started.md
 │   ├── ...
-│   ├── ch22-performance-and-benchmarking.md
+│   ├── ch20-performance-and-benchmarking.md
 │   └── appendix-h-exercises.md
 ├── listings/               # V code examples
 │   ├── ch01-hello-world/

@@ -133,4 +133,4 @@ point: (1, 2)
 
 ## Sonraki
 
-[Bölüm 2: Proje Oluşturma](ch02-building-a-project.md)
+[Merhaba Dünya](ch01-04-by-example-hello-world.md)

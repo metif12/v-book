@@ -20,6 +20,7 @@ V даёт для этого три инструмента:
 - [Общее состояние и блокировки](ch14-03-shared-state-and-locks.md)
 - [Атомарные операции и select](ch14-04-atomics-and-select.md)
 - [Структурированная конкурентность](ch14-05-structured-concurrency.md)
+- [Конкурентность](ch14-06-by-example-concurrency.md)
 
 ## Глубже
 
@@ -348,4 +349,4 @@ Windows выводит список поддерживаемых платфор�
 
 ## Далее
 
-[Глава 15: Веб-фреймворк Veb](ch15-veb-web-framework.md)
+[Глава 15: Интероперабельность с C](ch15-c-interop.md)

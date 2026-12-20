@@ -256,4 +256,4 @@ Hello builder
 
 ## Далее
 
-[Глава 9: Обработка ошибок](ch09-error-handling.md)
+[Коллекции](ch08-04-by-example-collections.md)

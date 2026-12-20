@@ -116,4 +116,4 @@ v install PACKAGE
 
 ## 다음
 
-[모듈 시스템](ch07-01-module-system.md)
+[Chapter 8: 컬렉션](ch08-collections.md)

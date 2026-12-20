@@ -9,6 +9,8 @@ This is the language core: the concepts every V program uses. Each section is a 
 - [Functions](ch03-03-functions.md) - parameters, return values, variadics, functions as values.
 - [Comments](ch03-04-comments.md) - line and block comments.
 - [Control Flow](ch03-05-control-flow.md) - `if`, `for`, `match`.
+- [Variables and Types](ch03-06-by-example-variables-and-types.md)
+- [Flow of Control](ch03-07-by-example-flow-of-control.md)
 
 ## A taste
 

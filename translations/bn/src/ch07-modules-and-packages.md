@@ -113,4 +113,4 @@ v install PACKAGE
 
 ## পরবর্তী
 
-[module সিস্টেম](ch07-01-module-system.md)
+[অধ্যায় 8: কালেকশন](ch08-collections.md)

@@ -179,7 +179,7 @@ fn main() {
 49
 ```
 
-Les fonctions anonymes écrites avec `fn (...) { ... }` sont approfondies dans [Fonctionnalités fonctionnelles](ch13-functional-features.md).
+Les fonctions anonymes écrites avec `fn (...) { ... }` sont approfondies dans [Fonctionnalités fonctionnelles](ch11-functional-features.md).
 
 ## Récursion
 
@@ -221,7 +221,7 @@ C'est le sujet de [Gestion des erreurs](ch09-error-handling.md).
 
 - Les fonctions n'ont pas de valeur de paramètre par défaut et V n'a pas de surcharge : chaque nom est déclaré une fois.
 - Tout ce qui est déclaré dans une fonction lui est local ; rien ne fuit, sauf par la valeur de retour (ou un argument `mut`).
-- `@[inline]` demande au compilateur d'inliner une petite fonction - une indication pour les chemins chauds, couverte dans [Performance](ch22-performance-and-benchmarking.md).
+- `@[inline]` demande au compilateur d'inliner une petite fonction - une indication pour les chemins chauds, couverte dans [Performance](ch19-performance-and-benchmarking.md).
 
 ## Erreurs courantes
 

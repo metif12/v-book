@@ -162,9 +162,9 @@ compilazione, e il resto è responsabilità tua.
 - L'indirizzo di una locale è un indirizzo di stack. `&x` è permesso nel codice safe, ma
   memorizzarlo oltre la vita della variabile non è safe.
 - L'aritmetica dei puntatori (`p + 1`) è disponibile solo dentro `unsafe` - vedi
-  [Capitolo 17: Funzionalità Avanzate](ch17-advanced-features.md).
+  [Capitolo 12: Funzionalità Avanzate](ch12-advanced-features.md).
 - L'interop con C passa puntatori grezzi (`voidptr`) attraverso il confine; le regole per
-  tenerli vivi sono in [Interop con C](ch16-c-interop.md).
+  tenerli vivi sono in [Interop con C](ch15-c-interop.md).
 
 ## Errori comuni
 
@@ -195,4 +195,4 @@ compilazione, e il resto è responsabilità tua.
 
 ## Avanti
 
-[Capitolo 5: Struct](ch05-structs.md)
+[Memory Internals](ch04-05-memory-internals.md)

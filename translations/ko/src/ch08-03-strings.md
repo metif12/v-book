@@ -254,4 +254,4 @@ Hello builder
 
 ## 다음
 
-[Chapter 9: 에러 처리](ch09-error-handling.md)
+[컬렉션](ch08-04-by-example-collections.md)

@@ -116,4 +116,4 @@ v install PACKAGE
 
 ## اگلا
 
-[ماڈیول سسٹم](ch07-01-module-system.md)
+[باب ۸: کلکشنز](ch08-collections.md)

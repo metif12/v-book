@@ -102,6 +102,7 @@ Ein Match auf einem Sum Type muss jede Variante abdecken, sonst lehnt der Compil
 | [Enums](ch06-01-enums.md) | Varianten, Werte, `from`, Flags, zugrunde liegende Typen |
 | [Sum Types](ch06-02-sum-types.md) | Vereinigungen von Typen, `is`, `as`, Methoden, Vollständigkeit |
 | [Pattern Matching](ch06-03-pattern-matching.md) | `match`-Formen, Bereiche, Options, Guards über `match true` |
+| [Structs, Enums und Match](ch06-04-by-example-structs-and-enums.md) | |
 
 ## Häufige Fehler
 

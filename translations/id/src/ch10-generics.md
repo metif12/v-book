@@ -14,6 +14,7 @@ menghasilkan versi konkret dari kodenya - output C sebuah program yang memanggil
 - [Fungsi generik](ch10-01-generic-functions.md)
 - [Struct generik](ch10-02-generic-structs.md)
 - [Parameter tipe](ch10-03-type-parameters.md)
+- [Generics dan Comptime](ch10-04-by-example-generics-and-comptime.md)
 
 ## Menyelam lebih dalam
 

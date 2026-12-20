@@ -2,12 +2,13 @@
 
 Chaque programme gère de la mémoire : il crée des valeurs, les utilise, et doit finalement les laisser partir. Les langages diffèrent sur qui est responsable de cette dernière étape. La réponse de V est sûre par défaut - un ramasse-miettes - avec des moyens explicites de reprendre le contrôle quand vous en avez besoin.
 
-Ce chapitre construit le modèle mental. Les quatre sections vont plus loin :
+Ce chapitre construit le modèle mental. Les cinq sections vont plus loin :
 
 - [Pile et tas](ch04-01-stack-and-heap.md) - où vivent les valeurs.
 - [Ramasse-miettes](ch04-02-garbage-collection.md) - la politique par défaut de libération de la mémoire.
 - [Autofree](ch04-03-autofree.md) - libérer sans collecteur.
 - [Références](ch04-04-references.md) - comment les valeurs sont partagées et modifiées.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## Le modèle en une image
 

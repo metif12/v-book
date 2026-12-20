@@ -78,6 +78,7 @@ ve metotlar orijinali değiştirmek yerine yeni string'ler döndürür. Bkz.
 | [Diziler](ch08-01-arrays.md) | `[]T`, `[N]T` | Sıralı diziler, yığınlar, tamponlar |
 | [Map'ler](ch08-02-maps.md) | `map[K]V` | Anahtarla arama, sayma, gruplama |
 | [String'ler](ch08-03-strings.md) | `string` | Metin, ayrıştırma, çıktı oluşturma |
+| [Koleksiyonlar](ch08-04-by-example-collections.md) | |
 
 ## Derinlemesine
 
@@ -128,4 +129,4 @@ ve metotlar orijinali değiştirmek yerine yeni string'ler döndürür. Bkz.
 
 ## Sonraki
 
-[Diziler](ch08-01-arrays.md)
+[Bölüm 9: Hata Yönetimi](ch09-error-handling.md)

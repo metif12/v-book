@@ -16,6 +16,7 @@ Ce chapitre commence par les formes simples et finit par les détails qui décid
 - [État partagé et verrous](ch14-03-shared-state-and-locks.md)
 - [Atomiques et select](ch14-04-atomics-and-select.md)
 - [Concurrence structurée](ch14-05-structured-concurrency.md)
+- [Concurrence](ch14-06-by-example-concurrency.md)
 
 ## Pour aller plus loin
 
@@ -313,4 +314,4 @@ Les compilations avec détection de courses rapportent les accès conflictuels a
 
 ## Suivant
 
-[Chapitre 15 : Framework Web Veb](ch15-veb-web-framework.md)
+[Chapitre 15 : Interop C](ch15-c-interop.md)

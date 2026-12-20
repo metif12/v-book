@@ -64,7 +64,7 @@
 
 ## कीवर्ड नहीं: `$` वाले रूप
 
-Comptime निर्माण `$` से शुरू होते हैं और आरक्षित शब्द नहीं हैं: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. इनका वर्णन [अध्याय 17: एडवांस्ड फ़ीचर्स](ch17-advanced-features.md) में है।
+Comptime निर्माण `$` से शुरू होते हैं और आरक्षित शब्द नहीं हैं: `$if`, `$else`, `$for`, `$d`, `$embed_file`, `$env`, `$tmpl`, `$isreftype`, `$offsetof`. इनका वर्णन [अध्याय 12: एडवांस्ड फ़ीचर्स](ch12-advanced-features.md) में है।
 
 ## अगला
 

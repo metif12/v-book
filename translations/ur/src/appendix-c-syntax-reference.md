@@ -237,4 +237,4 @@ fn main() {
 
 ## اگلا
 
-[ضمیمہ D: معیاری لائبریری کا جائزہ](appendix-d-stdlib-overview.md)
+[ضمیمہ F: ترجمے](appendix-f-translations.md)

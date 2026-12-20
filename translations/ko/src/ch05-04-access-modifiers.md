@@ -162,4 +162,4 @@ fn main() {
 
 ## 다음
 
-[Chapter 6: Enum과 Sum Type](ch06-enums-and-sum-types.md)
+[인터페이스](ch05-05-interfaces.md)

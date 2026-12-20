@@ -5,12 +5,13 @@
 V 的答案是默认安全——垃圾回收器——同时提供显式方式，
 在需要时接管控制。
 
-本章建立心智模型。四个小节会讲得更深：
+本章建立心智模型。五个小节会讲得更深：
 
 - [栈与堆](ch04-01-stack-and-heap.md) - 值住在哪里。
 - [垃圾回收](ch04-02-garbage-collection.md) - 释放内存的默认策略。
 - [自动释放](ch04-03-autofree.md) - 不用回收器就释放内存。
 - [引用](ch04-04-references.md) - 值如何被共享和修改。
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## 一张图看懂模型
 

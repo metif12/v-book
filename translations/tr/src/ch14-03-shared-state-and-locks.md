@@ -118,7 +118,7 @@ fn main() {
 }
 ```
 
-Sahiplik modunu (`v -ownership run main.v`) gerektirir: sahiplik izlendiğinde derleyici her tutamacın kapsamdan ne zaman çıkıp düşeceğini bilir. Bir `Weak[T]` (`shared.downgrade()`, ardından `weak.upgrade()`) ayırmayı canlı tutmadan gözlemleyebilir. Bölüm 18 sahiplik modunun kendisini kapsar.
+Sahiplik modunu (`v -ownership run main.v`) gerektirir: sahiplik izlendiğinde derleyici her tutamacın kapsamdan ne zaman çıkıp düşeceğini bilir. Bir `Weak[T]` (`shared.downgrade()`, ardından `weak.upgrade()`) ayırmayı canlı tutmadan gözlemleyebilir. Bölüm 4 sahiplik modunun kendisini kapsar.
 
 ## Paylaşılan değişkenler
 

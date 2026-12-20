@@ -70,6 +70,7 @@ HELLO, WORLD!
 | [配列](ch08-01-arrays.md) | `[]T`、`[N]T` | 順序付きの列、スタック、バッファ |
 | [マップ](ch08-02-maps.md) | `map[K]V` | キーによる検索、数え上げ、グループ化 |
 | [文字列](ch08-03-strings.md) | `string` | テキスト、パース、出力の組み立て |
+| [コレクション](ch08-04-by-example-collections.md) | |
 
 ## さらに深く
 
@@ -118,4 +119,4 @@ HELLO, WORLD!
 
 ## 次へ
 
-[配列](ch08-01-arrays.md)
+[第9章：エラー処理](ch09-error-handling.md)

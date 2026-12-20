@@ -20,6 +20,7 @@ V इसके लिए तीन औज़ार देता है:
 - [साझा स्टेट और लॉक](ch14-03-shared-state-and-locks.md)
 - [एटॉमिक्स और select](ch14-04-atomics-and-select.md)
 - [स्ट्रक्चर्ड कॉन्करेंसी](ch14-05-structured-concurrency.md)
+- [कॉनकरेंसी](ch14-06-by-example-concurrency.md)
 
 ## गहराई में जाना
 
@@ -344,4 +345,4 @@ v -race run main.v
 
 ## अगला
 
-[अध्याय 15: Veb वेब फ्रेमवर्क](ch15-veb-web-framework.md)
+[अध्याय 15: C इंटरॉप](ch15-c-interop.md)

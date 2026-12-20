@@ -237,4 +237,4 @@ fn main() {
 
 ## 下一步
 
-[附录 D：标准库概览](appendix-d-stdlib-overview.md)
+[附录 F：翻译](appendix-f-translations.md)

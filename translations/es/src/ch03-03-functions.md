@@ -179,7 +179,7 @@ fn main() {
 49
 ```
 
-Las funciones anónimas escritas con `fn (...) { ... }` se cubren con más profundidad en [Características Funcionales](ch13-functional-features.md).
+Las funciones anónimas escritas con `fn (...) { ... }` se cubren con más profundidad en [Características Funcionales](ch11-functional-features.md).
 
 ## Recursión
 
@@ -221,7 +221,7 @@ Ese es el tema de [Manejo de Errores](ch09-error-handling.md).
 
 - Las funciones no tienen valores de parámetro por defecto y V no tiene sobrecarga: cada nombre se declara una vez.
 - Todo lo declarado dentro de una función es local a ella; nada escapa excepto por el valor de retorno (o un argumento `mut`).
-- `@[inline]` pide al compilador que incruste una función pequeña - una pista para rutas calientes, cubierta en [Rendimiento](ch22-performance-and-benchmarking.md).
+- `@[inline]` pide al compilador que incruste una función pequeña - una pista para rutas calientes, cubierta en [Rendimiento](ch19-performance-and-benchmarking.md).
 
 ## Errores comunes
 

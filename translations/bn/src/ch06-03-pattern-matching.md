@@ -315,4 +315,4 @@ right
 
 ## পরবর্তী
 
-[অধ্যায় 7: Module এবং প্যাকেজ](ch07-modules-and-packages.md)
+[struct, enum এবং match](ch06-04-by-example-structs-and-enums.md)

@@ -137,7 +137,7 @@ Vec{
 
 - Methoden leben im Namensraum des Typs: `Point.str` und `Vec.str` kollidieren nicht, aber Sie können einen Namen auf demselben Typ nicht mit verschiedenen Parametertypen überladen.
 - Ein `mut`-Receiver wird per Referenz übergeben - dieselbe Regel wie bei `mut`-Funktionsargumenten ([Funktionen](ch03-03-functions.md)).
-- Interface-Methodensätze bestehen aus Methoden, daher „implementiert" ein Typ ein Interface, indem er die richtigen Methoden hat (siehe [Fortgeschrittene Merkmale](ch17-advanced-features.md)).
+- Interface-Methodensätze bestehen aus Methoden, daher „implementiert" ein Typ ein Interface, indem er die richtigen Methoden hat (siehe [Fortgeschrittene Merkmale](ch12-advanced-features.md)).
 
 ## Häufige Fehler
 

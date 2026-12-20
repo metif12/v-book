@@ -5,12 +5,13 @@ must let them go. Languages differ in who is responsible for that last step.
 V's answer is safe by default - a garbage collector - with explicit ways to
 take control when you need it.
 
-This chapter builds the mental model. The four sections go deeper:
+This chapter builds the mental model. The five sections go deeper:
 
 - [Stack and Heap](ch04-01-stack-and-heap.md) - where values live.
 - [Garbage Collection](ch04-02-garbage-collection.md) - the default policy for freeing memory.
 - [Autofree](ch04-03-autofree.md) - freeing without a collector.
 - [References](ch04-04-references.md) - how values are shared and changed.
+- [Memory Internals](ch04-05-memory-internals.md) - layout, attributes and the collector reference.
 
 ## The model in one picture
 

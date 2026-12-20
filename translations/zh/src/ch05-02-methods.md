@@ -149,7 +149,7 @@ Vec{
   相同的规则（[函数](ch03-03-functions.md)）。
 - 接口的方法集由方法组成，所以一个类型通过拥有正确的方法来“实现”
   接口（见
-  [高级特性](ch17-advanced-features.md)）。
+  [高级特性](ch12-advanced-features.md)）。
 
 ## 常见错误
 

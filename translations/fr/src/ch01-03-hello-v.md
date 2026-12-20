@@ -130,4 +130,4 @@ C'est ainsi que les types personnalisés s'affichent joliment - voir
 
 ## Suivant
 
-[Chapitre 2 : Créer un projet](ch02-building-a-project.md)
+[Bonjour le monde](ch01-04-by-example-hello-world.md)

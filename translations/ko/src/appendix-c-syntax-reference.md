@@ -237,4 +237,4 @@ fn main() {
 
 ## 다음
 
-[부록 D: 표준 라이브러리 개요](appendix-d-stdlib-overview.md)
+[부록 F: 번역](appendix-f-translations.md)

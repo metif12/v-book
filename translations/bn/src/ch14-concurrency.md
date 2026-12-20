@@ -18,6 +18,7 @@ V এর জন্য তিনটি হাতিয়ার দেয়:
 - [শেয়ার্ড স্টেট ও লক](ch14-03-shared-state-and-locks.md)
 - [অ্যাটমিক ও select](ch14-04-atomics-and-select.md)
 - [স্ট্রাকচার্ড কনকারেন্সি](ch14-05-structured-concurrency.md)
+- [কনকারেন্সি](ch14-06-by-example-concurrency.md)
 
 ## আরও গভীরে
 
@@ -320,4 +321,4 @@ v -race run main.v
 
 ## পরবর্তী
 
-[অধ্যায় 15: Veb ওয়েব ফ্রেমওয়ার্ক](ch15-veb-web-framework.md)
+[অধ্যায় 15: C ইন্টরপ](ch15-c-interop.md)

@@ -9,6 +9,8 @@
 - [फ़ंक्शन](ch03-03-functions.md) - पैरामीटर्स, रिटर्न वैल्यूज़, वेरिएडिक्स, वैल्यू के रूप में फ़ंक्शन।
 - [कमेंट्स](ch03-04-comments.md) - लाइन और ब्लॉक कमेंट्स।
 - [कंट्रोल फ़्लो](ch03-05-control-flow.md) - `if`, `for`, `match`।
+- [वेरिएबल और टाइप्स](ch03-06-by-example-variables-and-types.md)
+- [कंट्रोल फ़्लो](ch03-07-by-example-flow-of-control.md)
 
 ## एक झलक
 

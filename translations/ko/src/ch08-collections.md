@@ -78,6 +78,7 @@ HELLO, WORLD!
 | [배열](ch08-01-arrays.md) | `[]T`, `[N]T` | 순서 있는 시퀀스, 스택, 버퍼 |
 | [맵](ch08-02-maps.md) | `map[K]V` | 키로 조회, 세기, 그룹짓기 |
 | [문자열](ch08-03-strings.md) | `string` | 텍스트, 파싱, 출력 만들기 |
+| [컬렉션](ch08-04-by-example-collections.md) | |
 
 ## 더 깊이 들어가기
 
@@ -129,4 +130,4 @@ HELLO, WORLD!
 
 ## 다음
 
-[배열](ch08-01-arrays.md)
+[Chapter 9: 에러 처리](ch09-error-handling.md)
