@@ -127,23 +127,22 @@
 <footer class="page-footer">
 <div class="footer-col footer-about">
 <span class="footer-brand">@page.site_name</span>
-<span>@page.license</span>
+<span class="footer-note">@page.ui_footer_note</span>
+<span class="footer-built">@page.ui_built @page.built_at</span>
+@if page.commit_hash != ''
+<a class="footer-commit" href="@page.repo_url/commit/@page.commit_hash" target="_blank" rel="noopener" title="@page.commit_hash"><code>@page.commit_hash</code></a>
+@end
 </div>
 <div class="footer-col">
 <p class="footer-heading">@page.ui_v_language</p>
 <a href="https://vlang.io" target="_blank" rel="noopener">vlang.io</a>
 <a href="https://docs.vlang.io" target="_blank" rel="noopener">@page.ui_docs</a>
 <a href="https://github.com/vlang/v" target="_blank" rel="noopener">GitHub</a>
-</div>
-<div class="footer-col">
-<p class="footer-heading">@page.ui_this_book</p>
+<p class="footer-heading footer-heading-sub">@page.ui_this_book</p>
 <a href="@page.repo_url" target="_blank" rel="noopener">metif12/v-book</a>
 </div>
-<div class="footer-col footer-meta">
-<span class="footer-built">@page.ui_built @page.built_at</span>
-@if page.commit_hash != ''
-<span class="footer-commit">@page.ui_commit <code>@page.commit_hash</code></span>
-@end
+<div class="footer-meta-row">
+<span>@page.license</span>
 </div>
 </footer>
 </div>

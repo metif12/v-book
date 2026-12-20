@@ -10,5 +10,7 @@
   "next": "Weiter",
   "no_results": "Keine Treffer",
   "result_count": "Treffer",
-  "result_count_many": "Treffer"
+  "result_count_many": "Treffer",
+  "footer_note": "Ein praktischer, beispielorientierter Leitfaden für die Programmiersprache V.",
+  "license": "Veröffentlicht unter der MIT-Lizenz"
 }

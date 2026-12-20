@@ -274,12 +274,13 @@ mut:
 	mark_unread       string
 	read_progress     string
 	copied            string
+	footer_note       string
+	license           string
 	share             string
 	link_copied       string
 	v_language        string
 	documentation     string
 	this_book         string
-	commit            string
 }
 
 // ui_en is the English chrome copy, and the fallback for every other language.
@@ -323,12 +324,13 @@ fn ui_en() Ui {
 		mark_unread:       'Mark unread'
 		read_progress:     '{done} of {total} read'
 		copied:            'Copied'
+		footer_note:       'A practical, example-first guide to the V programming language.'
+		license:           'Released under the MIT license'
 		share:             'Share'
 		link_copied:       'Link copied'
 		v_language:        'The V language'
 		documentation:     'Documentation'
 		this_book:         'This book'
-		commit:            'Commit'
 	}
 }
 
@@ -389,12 +391,13 @@ fn ui_for(locale Locale) Ui {
 			'mark_unread' { ui.mark_unread = value }
 			'read_progress' { ui.read_progress = value }
 			'copied' { ui.copied = value }
+			'footer_note' { ui.footer_note = value }
+			'license' { ui.license = value }
 			'share' { ui.share = value }
 			'link_copied' { ui.link_copied = value }
 			'v_language' { ui.v_language = value }
 			'documentation' { ui.documentation = value }
 			'this_book' { ui.this_book = value }
-			'commit' { ui.commit = value }
 			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
@@ -433,10 +436,10 @@ struct PageData {
 	ui_source             string
 	ui_edit               string
 	ui_share              string
+	ui_footer_note        string
 	ui_v_language         string
 	ui_docs               string
 	ui_this_book          string
-	ui_commit             string
 	commit_hash           string
 	ui_roadmap            string
 	ui_install            string
@@ -560,7 +563,7 @@ pub fn render_page(opts PageOpts) string {
 		site_tagline:          escape_text(site_tagline)
 		repo_url:              escape_attr(repo_url)
 		repo_label:            escape_text(repo_url.replace('https://', ''))
-		license:               escape_text(opts.license_src)
+		license:               escape_text(ui.license)
 		edit_url:              escape_attr(opts.edit_url)
 		canonical:             escape_attr(canonical_url(locale, opts.page_href))
 		og_image:              escape_attr(site_origin + base_path + 'og-image.png')
@@ -580,7 +583,6 @@ pub fn render_page(opts PageOpts) string {
 		ui_v_language:         escape_text(ui.v_language)
 		ui_docs:               escape_text(ui.documentation)
 		ui_this_book:          escape_text(ui.this_book)
-		ui_commit:             escape_text(ui.commit)
 		commit_hash:           escape_text(opts.commit)
 		ui_roadmap:            escape_attr(ui.roadmap)
 		ui_install:            escape_attr(ui.install_app)
@@ -602,6 +604,7 @@ pub fn render_page(opts PageOpts) string {
 		ui_skip:               escape_text(ui.skip_to_content)
 		ui_last_edited:        escape_text(ui.last_edited)
 		ui_built:              escape_text(ui.built)
+		ui_footer_note:        escape_text(ui.footer_note)
 		ui_json:               ui_script(ui)
 		built_at:              escape_text(opts.built_at)
 		edit_date:             escape_text(opts.edit_date)
@@ -633,7 +636,6 @@ pub struct PageOpts {
 	next_text   string
 	counter     string
 	edit_url    string
-	license_src string = 'Released under the MIT license'
 	page_href   string
 	headings    []PageHeading = []
 	built_at    string
