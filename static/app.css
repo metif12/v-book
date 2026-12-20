@@ -1046,13 +1046,13 @@ mark {
 
 /* Pager and footer ---------------------------------------------------- */
 
-/* The page's actions sit above the text: the last edit date, the share
-   button and the edit link. */
+/* The page's actions sit at the top of the card: the last edit date, the
+   share button and the edit link, both icon-only. */
 .edit-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 8px;
   margin: 0 0 6px;
 }
 
@@ -1064,14 +1064,20 @@ mark {
 .edit-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-muted);
   font-size: 13px;
 }
 .edit-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* Inside the prose card, the link keeps the button look, not the prose
+   underline. */
+.prose .edit-link { font-weight: 400; text-decoration: none; }
 
 /* The share button reuses the edit link's pill, but it is a button. */
 .share-link {
