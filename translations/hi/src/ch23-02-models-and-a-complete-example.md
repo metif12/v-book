@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# मॉडल और एक पूरा उदाहरण
 
 हर फ़ील्ड एक कॉलम है, और struct का नाम टेबल का नाम है:
 

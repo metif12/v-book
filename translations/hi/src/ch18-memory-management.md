@@ -5,10 +5,10 @@
 स्थितियों के लिए है जहाँ आपको कोई और चुनाव चाहिए।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [स्टैक, हीप और कलेक्टर](ch18-01-stack-heap-and-the-collector.md)
+- [मेमोरी रणनीतियाँ](ch18-02-memory-strategies.md)
 
 ## गहराई में जाना
 

@@ -1,4 +1,4 @@
-# Generic Functions
+# Generic fonksiyonlar
 
 Bir generic fonksiyon tip parametrelerini köşeli parantez içinde bildirir:
 

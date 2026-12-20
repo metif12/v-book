@@ -1,4 +1,4 @@
-# Compile-time Conditions
+# Condiciones en tiempo de compilación
 
 `$if` es un `if` que el compilador evalúa y elimina. La rama falsa no se compila en absoluto, así que incluso puede contener código que solo existe en otra plataforma.
 

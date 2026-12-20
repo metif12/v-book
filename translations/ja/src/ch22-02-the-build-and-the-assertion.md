@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# ビルドとアサーション
 
 単一の最大の利益はふつうリリースビルドです：
 

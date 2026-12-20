@@ -1,4 +1,4 @@
-# The cross Target
+# La cible cross
 
 `-os cross` demande du C portable au lieu d'un binaire :
 

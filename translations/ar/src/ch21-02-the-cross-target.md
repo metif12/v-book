@@ -1,4 +1,4 @@
-# The cross Target
+# الهدف cross
 
 `-os cross` يطلب C محمولة بدلاً من ملف تنفيذي:
 

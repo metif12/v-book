@@ -11,12 +11,12 @@ compilatore (e ai lettori) che il file è specifico del backend, e permette a
 `-Wimpure-v` di segnalare interop che è sfuggita nel codice ordinario.
 
 
-## In this chapter
+## In questo capitolo
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [Chiamare C](ch16-01-calling-c.md)
+- [Callback](ch16-02-callbacks.md)
+- [Chiamare V da C](ch16-03-calling-v-from-c.md)
+- [Assembly inline](ch16-04-inline-assembly.md)
 
 ## Approfondimento
 

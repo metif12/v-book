@@ -11,13 +11,13 @@
 (`v no_run`), потому что сервер блокируется до остановки.
 
 
-## In this chapter
+## В этой главе
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [Первое приложение](ch15-01-a-first-app.md)
+- [Запросы и ответы](ch15-02-requests-and-responses.md)
+- [Middleware и статические файлы](ch15-03-middleware-and-static-files.md)
+- [Шаблоны](ch15-04-templates.md)
+- [Внедрение зависимостей](ch15-05-dependency-injection.md)
 
 ## Глубже
 

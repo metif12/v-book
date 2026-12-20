@@ -5,12 +5,12 @@ V compila a C, y eso hace la interoperabilidad con C inusualmente directa: inclu
 Mantén las llamadas `C.` en archivos llamados `foo.c.v` cuando puedas: el sufijo le dice al compilador (y a los lectores) que el archivo es específico del backend, y permite que `-Wimpure-v` señale la interoperabilidad que se escapó a código ordinario.
 
 
-## In this chapter
+## En este capítulo
 
-- [Calling C](ch16-01-calling-c.md)
+- [Llamar a C](ch16-01-calling-c.md)
 - [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [Llamar a V desde C](ch16-03-calling-v-from-c.md)
+- [Ensamblador en línea](ch16-04-inline-assembly.md)
 
 ## Profundizando
 

@@ -5,12 +5,12 @@ V compile vers C, ce qui rend l'interop C étonnamment directe : vous incluez un
 Gardez les appels `C.` dans des fichiers nommés `foo.c.v` quand vous pouvez : le suffixe indique au compilateur (et aux lecteurs) que le fichier est spécifique au backend, et permet à `-Wimpure-v` de signaler l'interop qui s'est échappée dans du code ordinaire.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Calling C](ch16-01-calling-c.md)
+- [Appeler C](ch16-01-calling-c.md)
 - [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [Appeler V depuis C](ch16-03-calling-v-from-c.md)
+- [Assembleur en ligne](ch16-04-inline-assembly.md)
 
 ## Pour aller plus loin
 

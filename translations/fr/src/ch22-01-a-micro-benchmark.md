@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Un micro-benchmark
 
 Un chronomètre, une boucle, et assez d'itérations pour que le bruit du minuteur disparaisse :
 

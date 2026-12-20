@@ -10,13 +10,13 @@
 отсутствует, и завершается с ненулевым кодом, когда что-то упало. Каждая часть показана как
 завершённая программа, так что каждую можно запустить по ходу чтения.
 
-## In this chapter
+## В этой главе
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Проект](ch12-01-the-project.md)
+- [Чтение ввода](ch12-02-reading-input.md)
+- [Подсчёт и несколько файлов](ch12-03-counting-and-multiple-files.md)
+- [Флаги и готовый инструмент](ch12-04-flags-and-the-complete-tool.md)
+- [Тестирование инструмента](ch12-05-testing-the-tool.md)
 
 ## Глубже
 

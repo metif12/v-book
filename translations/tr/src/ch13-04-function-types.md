@@ -1,4 +1,4 @@
-# Function Types
+# Fonksiyon tipleri
 
 - Dizilerde `reduce` yoktur - bir döngü ya da kendi yardımcınızı kullanın.
 - Yakalama listesi zorunludur: bir dış değişkeni listelemeden kullanmak derleme hatasıdır.

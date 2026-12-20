@@ -1,4 +1,4 @@
-# The Database Layer
+# Veritabanı katmanı
 
 V ORM'u struct'ları tablolara dönüştürür. `@[primary; sql: serial]`, `id`'yi otomatik artan bir birincil anahtar yapar:
 

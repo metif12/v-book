@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Metodi degli array e ordinamento
 
 Gli array accettano funzioni, il che copre la maggior parte di ciò che altrimenti scriveresti come ciclo:
 

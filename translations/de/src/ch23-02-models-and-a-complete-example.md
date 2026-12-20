@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# Modelle und ein vollständiges Beispiel
 
 Jedes Feld ist eine Spalte, und der Struct-Name ist der Tabellenname:
 

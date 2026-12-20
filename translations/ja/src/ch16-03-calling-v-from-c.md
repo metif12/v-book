@@ -1,4 +1,4 @@
-# Calling V from C
+# C から V を呼ぶ
 
 Cに見せたい関数を`@[export: 'name']`で印します：
 

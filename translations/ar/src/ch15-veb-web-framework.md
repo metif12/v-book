@@ -11,13 +11,13 @@ struct، والمسار دالة مرتبطة بسمة. كل شيء
 (`v no_run`)، لأن الخادم يحجب حتى إيقافه.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [أول تطبيق](ch15-01-a-first-app.md)
+- [الطلبات والاستجابات](ch15-02-requests-and-responses.md)
+- [الوسيط والملفات الثابتة](ch15-03-middleware-and-static-files.md)
+- [القوالب](ch15-04-templates.md)
+- [حقن التبعيات](ch15-05-dependency-injection.md)
 
 ## التعمق أكثر
 

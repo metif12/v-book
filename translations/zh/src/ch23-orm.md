@@ -6,11 +6,11 @@
 
 ORM 处于 **alpha 状态**：它能用，但要做好它会变化的准备。
 
-## In this chapter
+## 本章内容
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [快速上手](ch23-01-getting-started.md)
+- [模型与完整示例](ch23-02-models-and-a-complete-example.md)
+- [读取结果与查询](ch23-03-reading-results-and-queries.md)
 
 ## 深入
 

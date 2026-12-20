@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# File di test ed esecuzione
 
 Un file di test di solito dichiara lo stesso modulo del codice che testa, così può
 chiamare funzioni private:

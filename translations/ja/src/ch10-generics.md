@@ -4,11 +4,11 @@
 
 Vはコンパイル時にジェネリクスを解決します。使う型ごとにコンパイラはコードの具体的な版を生成します - `max[int]`と`max[f64]`を呼ぶプログラムのC出力には、型ごとに1つ、2つの別々の関数が含まれます。
 
-## In this chapter
+## この章の内容
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [ジェネリック関数](ch10-01-generic-functions.md)
+- [ジェネリック構造体](ch10-02-generic-structs.md)
+- [型パラメータ](ch10-03-type-parameters.md)
 
 ## さらに深く
 

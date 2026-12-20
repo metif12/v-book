@@ -4,11 +4,11 @@
 
 V는 제네릭을 컴파일 시점에 해석합니다. 사용하는 타입마다 컴파일러는 코드의 구체 버전을 만들어 냅니다 - `max[int]`와 `max[f64]`를 호출하는 프로그램의 C 출력에는 타입별로 하나씩, 두 개의 별도 함수가 들어 있습니다.
 
-## In this chapter
+## 이 장의 내용
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [제네릭 함수](ch10-01-generic-functions.md)
+- [제네릭 구조체](ch10-02-generic-structs.md)
+- [타입 매개변수](ch10-03-type-parameters.md)
 
 ## 더 깊이 들어가기
 

@@ -9,11 +9,11 @@ V جنرکس کو کمپائل ٹائم پر حل کرتا ہے۔ آپ کی اس
 کوڈ کا ایک ٹھوس ورژن بناتا ہے — وہ پروگرام جو `max[int]` اور `max[f64]` بلاتا ہے
 اس کا C آؤٹ پٹ دو الگ فنکشن رکھتا ہے، ہر ٹائپ کے لیے ایک۔
 
-## In this chapter
+## اس باب میں
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [جنرک فنکشنز](ch10-01-generic-functions.md)
+- [جنرک اسٹرکٹس](ch10-02-generic-structs.md)
+- [ٹائپ پیرامیٹرز](ch10-03-type-parameters.md)
 
 ## گہرا جائزہ
 

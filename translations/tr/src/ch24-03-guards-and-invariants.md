@@ -1,4 +1,4 @@
-# Guards and Invariants
+# Guard'lar ve değişmezler
 
 `$if` derleme sırasında çalışır ve `$compile_error` ihlal edilen bir koşulu derleme hatasına çevirir - generic kod üzerinde basit bir sözleşme biçimi:
 

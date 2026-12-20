@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Micro-benchmark
 
 Stopwatch, loop, dan iterasi cukup banyak agar noise timer hilang:
 

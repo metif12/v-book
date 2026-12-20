@@ -1,4 +1,4 @@
-# The cross Target
+# cross hedefi
 
 `-os cross` bir ikili dosya yerine taşınabilir C ister:
 

@@ -3,12 +3,12 @@
 `v` कमांड सिर्फ़ कंपाइलर नहीं, एक टूलचेन है। यह अध्याय उन कमांडों को कवर करता है जिन तक आप असल में पहुँचेंगे, हर एक क्या करता है, और क्या प्रिंट करता है।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [रोज़मर्रा के कमांड](ch19-01-everyday-commands.md)
+- [डीबगिंग और स्क्रिप्ट](ch19-02-debugging-and-scripts.md)
+- [एक्सप्रेशन डंप करना](ch19-03-dumping-an-expression.md)
+- [GPU शेडर](ch19-04-gpu-shaders.md)
 
 ## गहराई में जाना
 

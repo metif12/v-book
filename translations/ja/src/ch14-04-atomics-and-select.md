@@ -1,4 +1,4 @@
-# Atomics and select
+# アトミック操作と select
 
 1つの整数やポインタには、ロックは必要以上に重いです。`sync.stdatomic`はgoroutine間で安全なアトミック操作を提供します：
 

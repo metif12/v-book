@@ -1,4 +1,4 @@
-# Project Setup
+# 项目搭建
 
 ```bash
 mkdir myapp

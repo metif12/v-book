@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# Código específico de plataforma
 
 `$if` es en tiempo de compilación: solo la rama correspondiente se emite para el objetivo.
 

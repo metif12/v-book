@@ -1,4 +1,4 @@
-# Generic Functions
+# Fungsi generik
 
 Fungsi generik mendeklarasikan parameter tipenya di kurung siku:
 

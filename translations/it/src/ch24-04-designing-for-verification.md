@@ -1,4 +1,4 @@
-# Designing for Verification
+# Progettare per la verifica
 
 - **Rendi irrappresentabili gli stati illegali.** Preferisci un tipo sum a una struct piena
   di flag che possono contraddirsi.

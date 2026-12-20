@@ -1,4 +1,4 @@
-# The Idea
+# Idenya
 
 Testing menunjukkan bahwa sebuah properti berlaku untuk kasus-kasus yang Anda coba. Formal verification menunjukkan bahwa properti itu berlaku untuk **setiap** eksekusi, dengan menalar program sebagai objek matematis. Bahan-bahannya biasanya spesifikasi (precondition, postcondition, invarian), model semantik program, dan alat yang membuktikan spesifikasi itu terpenuhi - type checker, model checker, SMT solver atau proof assistant.
 

@@ -1,4 +1,4 @@
-# Functions as Values
+# 値としての関数
 
 関数の型はそのシグネチャのように書きます - `fn (int) int`は「`int`を取り`int`を返す関数」です：
 

@@ -1,4 +1,4 @@
-# Debugging and Scripts
+# Debug e script
 
 V ships a small debugger. Put `$dbg` where you want to stop, run the program, and a REPL opens with the scope ready:
 

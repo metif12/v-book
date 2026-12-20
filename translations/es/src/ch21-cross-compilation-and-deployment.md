@@ -5,11 +5,11 @@ Un lenguaje compilado vale su costo al final del pipeline: un comando produce un
 La idea única detrás de todo esto: V genera C para el *objetivo*, y un toolchain de C lo enlaza. `-os` y `-arch` eligen el objetivo; si obtienes un ejecutable depende de si hay un enlazador coincidente disponible.
 
 
-## In this chapter
+## En este capítulo
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Compilar para un objetivo](ch21-01-building-for-a-target.md)
+- [El objetivo cross](ch21-02-the-cross-target.md)
+- [Código específico de plataforma](ch21-03-platform-specific-code.md)
 
 ## Profundizando
 

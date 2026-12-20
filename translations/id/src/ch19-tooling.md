@@ -3,12 +3,12 @@
 Perintah `v` adalah toolchain, bukan sekadar kompiler. Bab ini membahas perintah yang benar-benar akan Anda pakai, apa yang dilakukan masing-masing, dan apa yang dicetaknya.
 
 
-## In this chapter
+## Di bab ini
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Perintah sehari-hari](ch19-01-everyday-commands.md)
+- [Debug dan skrip](ch19-02-debugging-and-scripts.md)
+- [Dump sebuah ekspresi](ch19-03-dumping-an-expression.md)
+- [Shader GPU](ch19-04-gpu-shaders.md)
 
 ## Menyelam lebih dalam
 

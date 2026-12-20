@@ -9,13 +9,13 @@ Die meisten Programme verbringen ihre Zeit mit Warten: auf eine Festplatte, eine
 Dieses Kapitel beginnt mit den einfachen Formen und endet mit den Details, die entscheiden, ob ein nebenläufiges Programm korrekt ist oder nur Glück hat.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
+- [Aufgaben starten](ch14-01-starting-tasks.md)
 - [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Gemeinsamer Zustand und Locks](ch14-03-shared-state-and-locks.md)
+- [Atomics und select](ch14-04-atomics-and-select.md)
+- [Strukturierte Nebenläufigkeit](ch14-05-structured-concurrency.md)
 
 ## Tiefer gehen
 

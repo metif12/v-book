@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# Build dan assertion
 
 Kemenangan terbesar tunggal biasanya build rilis:
 

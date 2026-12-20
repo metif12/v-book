@@ -1,4 +1,4 @@
-# Writing a Test
+# Escrever um teste
 
 Um teste vive em um arquivo cujo nome termina em `_test.v`, em uma função cujo nome
 começa com `test_`:

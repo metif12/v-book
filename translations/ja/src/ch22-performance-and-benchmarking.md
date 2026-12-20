@@ -5,10 +5,10 @@
 2つのルールが全体を通ります。第一に、速くなったプログラムも同じ答えを計算しなければならない - ここにあるすべてのベンチマークはアサーションを保ちます。第二に、1回の実行の数値はノイズです：時間はマシン、ビルド、そして天候で変わるので、この本は特定の高速化を約束せず、あなた自身のものを見つける方法だけを約束します。
 
 
-## In this chapter
+## この章の内容
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [マイクロベンチマーク](ch22-01-a-micro-benchmark.md)
+- [ビルドとアサーション](ch22-02-the-build-and-the-assertion.md)
 
 ## さらに深く
 

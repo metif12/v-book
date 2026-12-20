@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# Ler resultados e consultas
 
 - `select from Customer` retorna `[]Customer` - um array tipado que você pode percorrer.
 - `select count from Customer` retorna um `int`.

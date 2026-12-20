@@ -1,4 +1,4 @@
-# A First App
+# Aplikasi pertama
 
 ```v no_run
 import veb

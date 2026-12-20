@@ -3,10 +3,10 @@
 Jeder Wert in einem Programm lebt irgendwo: im Stack-Frame einer Funktion oder auf dem Heap, wo er den Frame überleben kann, der ihn erzeugt hat. Wer den Heap-Speicher danach freigibt - ein Garbage Collector, der Compiler oder Sie - ist die Wahl, um die es in diesem Kapitel geht. Vs Standardantwort funktioniert für fast jedes Programm; der Rest dieses Kapitels ist für die Fälle, in denen Sie eine andere brauchen.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Stack, Heap und der Collector](ch18-01-stack-heap-and-the-collector.md)
+- [Speicherstrategien](ch18-02-memory-strategies.md)
 
 ## Tiefer gehen
 

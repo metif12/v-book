@@ -5,11 +5,11 @@
 ここにあるすべての背後にある1つの考え：Vは*ターゲット*のためにCを生成し、Cのツールチェーンがそれをリンクします。`-os`と`-arch`がターゲットを選び、実行ファイルが得られるかどうかは、合うリンカがあるかどうかによります。
 
 
-## In this chapter
+## この章の内容
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [ターゲット向けビルド](ch21-01-building-for-a-target.md)
+- [cross ターゲット](ch21-02-the-cross-target.md)
+- [プラットフォーム固有のコード](ch21-03-platform-specific-code.md)
 
 ## さらに深く
 

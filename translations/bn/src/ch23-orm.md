@@ -4,11 +4,11 @@
 
 ORM **alpha অবস্থায়** আছে: এটি কাজ করে, কিন্তু বদলাবে বলে ধরে নিন।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [শুরু করা](ch23-01-getting-started.md)
+- [মডেল ও একটি সম্পূর্ণ উদাহরণ](ch23-02-models-and-a-complete-example.md)
+- [ফলাফল পড়া ও কোয়েরি](ch23-03-reading-results-and-queries.md)
 
 ## আরও গভীরে
 

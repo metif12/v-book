@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Pile, tas et ramasse-miettes
 
 Les scalaires locaux et les petites structs vivent sur la pile. Ils sont bon marché : en allouer un revient à déplacer le pointeur de pile, et le libérer se fait automatiquement au retour de la fonction.
 

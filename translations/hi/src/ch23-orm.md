@@ -6,11 +6,11 @@ mapping) आता है जो आपको V में ही क्वेर
 
 ORM **alpha स्थिति** में है: यह काम करता है, लेकिन मानें कि यह बदलेगा।
 
-## In this chapter
+## इस अध्याय में
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [शुरुआत](ch23-01-getting-started.md)
+- [मॉडल और एक पूरा उदाहरण](ch23-02-models-and-a-complete-example.md)
+- [परिणाम पढ़ना और क्वेरी](ch23-03-reading-results-and-queries.md)
 
 ## गहराई में जाना
 

@@ -1,4 +1,4 @@
-# Channels
+# 通道
 
 channel 是 goroutine 之间的带类型管道。发送把 `<-` 放在左边，
 接收把它放在右边：

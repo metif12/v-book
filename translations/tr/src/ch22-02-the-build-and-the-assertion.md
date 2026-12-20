@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# Derleme ve doğrulama
 
 Tek en büyük kazanç genellikle sürüm derlemesidir:
 

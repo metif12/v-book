@@ -1,4 +1,4 @@
-# Atomics and select
+# العمليات الذرية و select
 
 لعدد صحيح أو مؤشر واحد، القفل أثقل من اللازم. `sync.stdatomic`
 يوفر عمليات ذرية آمنة عبر goroutines:

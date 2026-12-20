@@ -4,10 +4,10 @@ Framework test V sudah bawaan: file `_test.v`, fungsi yang diawali
 `test_`, dan satu perintah. Tidak ada test runner yang perlu dipasang, tidak ada
 library assertion yang perlu dipilih, dan tidak ada test double yang perlu dirangkai.
 
-## In this chapter
+## Di bab ini
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Menulis tes](ch11-01-writing-a-test.md)
+- [File tes dan menjalankan tes](ch11-02-test-files-and-running-tests.md)
 
 ## Menyelam lebih dalam
 

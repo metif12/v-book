@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Ein Mikro-Benchmark
 
 Eine Stoppuhr, eine Schleife und genug Iterationen, dass das Rauschen des Timers verschwindet:
 

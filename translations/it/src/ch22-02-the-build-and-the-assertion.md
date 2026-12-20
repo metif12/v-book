@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# La build e l'assert
 
 Il guadagno singolo più grande è di solito la build di release:
 

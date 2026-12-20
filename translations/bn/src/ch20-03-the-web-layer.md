@@ -1,4 +1,4 @@
-# The Web Layer
+# ওয়েব লেয়ার
 
 Veb আছে [অধ্যায় 15](ch15-veb-web-framework.md)-এ; সংক্ষেপে `veb.Context` এমবেড করা `Context` struct, ভাগ করা অবস্থা ধরে রাখা `App` struct, আর রাউট attribute সহ মেথড:
 

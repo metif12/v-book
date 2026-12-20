@@ -1,11 +1,11 @@
 # अध्याय 24: फ़ॉर्मल वेरिफ़िकेशन और V
 
-## In this chapter
+## इस अध्याय में
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [विचार](ch24-01-the-idea.md)
+- [टाइप्स और एक्सहॉस्टिवनेस](ch24-02-types-and-exhaustiveness.md)
+- [गार्ड्स और इनवेरिएंट](ch24-03-guards-and-invariants.md)
+- [वेरिफ़िकेशन के लिए डिज़ाइन](ch24-04-designing-for-verification.md)
 
 ## रेफरेंस
 

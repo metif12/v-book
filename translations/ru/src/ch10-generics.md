@@ -9,11 +9,11 @@ V разрешает дженерики во время компиляции. Д
 производит конкретную версию кода - C-вывод программы, вызывающей
 `max[int]` и `max[f64]`, содержит две отдельные функции, по одной на тип.
 
-## In this chapter
+## В этой главе
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Обобщённые функции](ch10-01-generic-functions.md)
+- [Обобщённые структуры](ch10-02-generic-structs.md)
+- [Параметры типа](ch10-03-type-parameters.md)
 
 ## Глубже
 

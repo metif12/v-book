@@ -1,4 +1,4 @@
-# Functions as Values
+# 값으로서의 함수
 
 함수 타입은 시그니처처럼 씁니다 - `fn (int) int`는 "`int`를 받아 `int`를 반환하는 함수"입니다:
 

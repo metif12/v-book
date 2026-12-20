@@ -1,4 +1,4 @@
-# Testing the Tool
+# Menguji alatnya
 
 `assert` adalah seluruh framework testing untuk fungsi kecil:
 

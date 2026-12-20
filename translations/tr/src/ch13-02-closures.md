@@ -1,4 +1,4 @@
-# Closures
+# Closure'lar
 
 Bir closure, dışarıdaki değişkenleri kullanan bir fonksiyondur. V bunların `fn`'den sonra köşeli parantez içinde listelenmesini ister:
 

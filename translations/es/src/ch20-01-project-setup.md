@@ -1,4 +1,4 @@
-# Project Setup
+# Preparación del proyecto
 
 ```bash
 mkdir myapp

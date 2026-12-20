@@ -9,11 +9,11 @@
 اس پر منحصر ہے کہ مطابق لنکر دستیاب ہو۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [کسی ٹارگٹ کے لیے بلڈ](ch21-01-building-for-a-target.md)
+- [cross ٹارگٹ](ch21-02-the-cross-target.md)
+- [پلیٹ فارم مخصوص کوڈ](ch21-03-platform-specific-code.md)
 
 ## گہرا جائزہ
 

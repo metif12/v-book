@@ -13,13 +13,13 @@ V اس کے لیے تین اوزار دیتا ہے:
 درست ہے یا صرف خوش قسمت۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [کام شروع کرنا](ch14-01-starting-tasks.md)
+- [چینلز](ch14-02-channels.md)
+- [مشترکہ حالت اور لاک](ch14-03-shared-state-and-locks.md)
+- [اٹامکس اور select](ch14-04-atomics-and-select.md)
+- [اسٹرکچرڈ کنکرنسی](ch14-05-structured-concurrency.md)
 
 ## گہرا جائزہ
 

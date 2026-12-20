@@ -6,9 +6,9 @@
 ## در این فصل
 
 - [فرمان‌های روزمره](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [دیباگ و اسکریپت‌ها](ch19-02-debugging-and-scripts.md)
+- [dump یک عبارت](ch19-03-dumping-an-expression.md)
+- [shaderهای GPU](ch19-04-gpu-shaders.md)
 
 ## عمیق‌تر
 

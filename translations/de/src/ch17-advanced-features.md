@@ -3,11 +3,11 @@
 Das meiste von V ist gewöhnlicher Code: Werte, Funktionen, Kontrollfluss. Dieses Kapitel handelt von der Schicht darüber - den Teilen der Sprache, die laufen, während das Programm noch kompiliert wird. Attribute sagen dem Compiler etwas über eine Deklaration, `$if` und `$for` entscheiden, was das Programm enthalten wird, und Operatorüberladung und Reflexion zur Kompilierzeit lassen einen Typ sich selbst beschreiben. Gut eingesetzt entfernen sie Duplikation und kosten zur Laufzeit nichts.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Attribute](ch17-01-attributes.md)
+- [Compile-time-Bedingungen](ch17-02-compile-time-conditions.md)
+- [Compile-time-Schleifen](ch17-03-compile-time-loops.md)
 
 ## Tiefer gehen
 

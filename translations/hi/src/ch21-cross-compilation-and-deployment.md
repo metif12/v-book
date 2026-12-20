@@ -5,11 +5,11 @@
 यहाँ सब कुछ जिस एक विचार पर टिका है: V *टार्गेट* के लिए C बनाता है, और एक C टूलचेन उसे लिंक करता है। `-os` और `-arch` टार्गेट चुनते हैं; एक्ज़ीक्यूटेबल मिलेगा या नहीं यह इस पर है कि मिलता-जुलता लिंकर उपलब्ध है या नहीं।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [किसी टारगेट के लिए बिल्ड](ch21-01-building-for-a-target.md)
+- [cross टारगेट](ch21-02-the-cross-target.md)
+- [प्लेटफ़ॉर्म-विशिष्ट कोड](ch21-03-platform-specific-code.md)
 
 ## गहराई में जाना
 

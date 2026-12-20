@@ -4,10 +4,10 @@ V का टेस्ट फ़्रेमवर्क बिल्ट-इन �
 कमांड। इंस्टॉल करने के लिए कोई टेस्ट रनर नहीं, चुनने के लिए कोई असर्शन
 लाइब्रेरी नहीं, और जोड़ने के लिए कोई टेस्ट डबल्स नहीं।
 
-## In this chapter
+## इस अध्याय में
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [एक टेस्ट लिखना](ch11-01-writing-a-test.md)
+- [टेस्ट फ़ाइलें और टेस्ट चलाना](ch11-02-test-files-and-running-tests.md)
 
 ## गहराई में जाना
 

@@ -1,4 +1,4 @@
-# Requests and Responses
+# Richieste e risposte
 
 Un attributo può nominare uno o più metodi. Una route senza attributo di metodo
 risponde solo alle richieste `GET`:

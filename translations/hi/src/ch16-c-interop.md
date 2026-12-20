@@ -10,12 +10,12 @@ V C में कंपाइल होता है, और इसीलिए 
 चिह्नित करने देता है।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C को कॉल करना](ch16-01-calling-c.md)
+- [कॉलबैक](ch16-02-callbacks.md)
+- [C से V को कॉल करना](ch16-03-calling-v-from-c.md)
+- [इनलाइन असेंबली](ch16-04-inline-assembly.md)
 
 ## गहराई में जाना
 

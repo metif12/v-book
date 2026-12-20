@@ -1,4 +1,4 @@
-# Templates
+# Şablonlar
 
 V şablonları yorumlanmaz, derlenir. `$tmpl` dosyayı derleme zamanında okur ve koda dönüştürür, yani bozuk bir şablon bir derleyici hatasıdır:
 

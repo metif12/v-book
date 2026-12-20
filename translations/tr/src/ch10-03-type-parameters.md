@@ -1,4 +1,4 @@
-# Type Parameters
+# Tip parametreleri
 
 V'de kısıt sözdizimi yoktur: `fn sum[T: int]` bir sözdizimi hatasıdır. Bunun yerine `T`, onu örneklediğiniz tiplerin desteklediği her şeyi yapabilir:
 

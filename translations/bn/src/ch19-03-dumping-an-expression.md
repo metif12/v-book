@@ -1,4 +1,4 @@
-# Dumping an Expression
+# এক্সপ্রেশন ডাম্প করা
 
 `dump(expr)` prints the source location, the expression and its value, and returns the value, so it can wrap anything:
 

@@ -9,11 +9,11 @@ V me-resolusi generics saat kompilasi. Untuk setiap tipe yang Anda pakai, kompil
 menghasilkan versi konkret dari kodenya - output C sebuah program yang memanggil
 `max[int]` dan `max[f64]` berisi dua fungsi terpisah, satu per tipe.
 
-## In this chapter
+## Di bab ini
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Fungsi generik](ch10-01-generic-functions.md)
+- [Struct generik](ch10-02-generic-structs.md)
+- [Parameter tipe](ch10-03-type-parameters.md)
 
 ## Menyelam lebih dalam
 

@@ -1,4 +1,4 @@
-# Putting Them Together
+# Zusammensetzen
 
 Die `App` besitzt das Datenbank-Handle, sodass jeder Handler es verwenden kann:
 

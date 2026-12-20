@@ -1,4 +1,4 @@
-# Requests and Responses
+# Request dan response
 
 Atribut bisa menyebut satu atau beberapa metode. Route tanpa atribut metode hanya menjawab request `GET`:
 

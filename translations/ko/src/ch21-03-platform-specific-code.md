@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# 플랫폼별 코드
 
 `$if`는 컴파일 시점입니다: 타깃에 맞는 분기만 출력됩니다.
 

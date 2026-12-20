@@ -1,4 +1,4 @@
-# The Database Layer
+# طبقة قاعدة البيانات
 
 ORM الخاص بـ V يحوّل الـ structs إلى جداول. `@[primary; sql: serial]` يجعل `id`
 مفتاحاً أساسياً يتزايد تلقائياً:

@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# Sonuçları okumak ve sorgular
 
 - `select from Customer` `[]Customer` döndürür - döngüye sokabileceğiniz tipli bir dizi.
 - `select count from Customer` bir `int` döndürür.

@@ -1,4 +1,4 @@
-# Function Types
+# Funktionstypen
 
 - Es gibt kein `reduce` auf Arrays - verwenden Sie eine Schleife oder einen eigenen Helfer.
 - Die Erfassungsliste ist Pflicht: eine äußere Variable zu verwenden, ohne sie aufzuführen, ist ein Kompilierfehler.

@@ -1,4 +1,4 @@
-# Channels
+# Channel
 
 Channel adalah pipa bertipe antar goroutine. Mengirim memakai `<-` di kiri, menerima memakainya di kanan:
 

@@ -1,4 +1,4 @@
-# Getting Started
+# はじめに
 
 - 複数のSQLデータベースのための1つの構文 - 現在はSQLite、MySQL、Postgres。
 - Vで書かれ、コンパイラにチェックされるクエリ。

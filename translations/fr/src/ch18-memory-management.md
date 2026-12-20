@@ -3,10 +3,10 @@
 Chaque valeur d'un programme vit quelque part : dans la frame de pile d'une fonction, ou sur le tas où elle peut survivre à la frame qui l'a créée. Qui libère ensuite la mémoire du tas - un ramasse-miettes, le compilateur, ou vous - est le choix dont traite ce chapitre. La réponse par défaut de V convient à presque tous les programmes ; le reste de ce chapitre est pour les cas où il vous en faut une autre.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Pile, tas et ramasse-miettes](ch18-01-stack-heap-and-the-collector.md)
+- [Stratégies mémoire](ch18-02-memory-strategies.md)
 
 ## Pour aller plus loin
 

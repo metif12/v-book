@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware et fichiers statiques
 
 Le middleware s'exécute autour de chaque route (ou de routes choisies). Imbriquez `veb.Middleware[Context]` dans l'application, écrivez une fonction qui prend votre contexte et renvoie `bool`, et enregistrez-la :
 

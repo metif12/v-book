@@ -1,4 +1,4 @@
-# Attributes
+# Attribute'lar
 
 Bir nitelik, doğrudan bir bildirimin önüne `@[...]` içinde yazılan bir derleyici talimatıdır. Yalnızca o bildirime uygulanır ve birkaçı `;` ile birleştirilebilir.
 

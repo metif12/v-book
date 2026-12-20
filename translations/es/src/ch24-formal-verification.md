@@ -1,11 +1,11 @@
 # Capítulo 24: Verificación Formal y V
 
-## In this chapter
+## En este capítulo
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [La idea](ch24-01-the-idea.md)
+- [Tipos y exhaustividad](ch24-02-types-and-exhaustiveness.md)
+- [Guardas e invariantes](ch24-03-guards-and-invariants.md)
+- [Diseñar para verificación](ch24-04-designing-for-verification.md)
 
 ## Referencia
 

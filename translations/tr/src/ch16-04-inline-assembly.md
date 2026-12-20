@@ -1,4 +1,4 @@
-# Inline Assembly
+# Satır içi assembly
 
 For the rare routine V cannot express, V has `asm` blocks:
 

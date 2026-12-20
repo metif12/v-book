@@ -4,12 +4,12 @@
 الأوامر التي ستمتد إليها فعلاً، وما يفعله كل واحد، وما يطبعه.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [الأوامر اليومية](ch19-01-everyday-commands.md)
+- [التصحيح والاسكربتات](ch19-02-debugging-and-scripts.md)
+- [طباعة تعبير (dump)](ch19-03-dumping-an-expression.md)
+- [Shaders على GPU](ch19-04-gpu-shaders.md)
 
 ## التعمق أكثر
 

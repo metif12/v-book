@@ -4,11 +4,11 @@
 
 V কম্পাইল টাইমে জেনেরিক্স রিজলভ করে। আপনি যে প্রতিটি টাইপ ব্যবহার করেন তার জন্য কম্পাইলার কোডের একটি কংক্রিট সংস্করণ তৈরি করে - `max[int]` আর `max[f64]` কল করা প্রোগ্রামের C আউটপুটে দুটি আলাদা ফাংশন থাকে, প্রতি টাইপে একটি।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [জেনেরিক ফাংশন](ch10-01-generic-functions.md)
+- [জেনেরিক স্ট্রাক্ট](ch10-02-generic-structs.md)
+- [টাইপ প্যারামিটার](ch10-03-type-parameters.md)
 
 ## আরও গভীরে
 

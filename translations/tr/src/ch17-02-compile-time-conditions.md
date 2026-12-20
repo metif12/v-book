@@ -1,4 +1,4 @@
-# Compile-time Conditions
+# Derleme zamanı koşulları
 
 `$if`, derleyicinin değerlendirip kaldırdığı bir `if`'tir. Yanlış olan dal hiç derlenmez, bu yüzden yalnızca başka bir platformda var olan kodu bile içerebilir.
 

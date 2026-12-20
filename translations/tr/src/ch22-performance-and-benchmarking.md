@@ -5,10 +5,10 @@
 İçinden iki kural geçer. Birincisi, daha hızlı bir program hâlâ aynı yanıtı hesaplamalıdır - buradaki her benchmark kendi assert'ini korur. İkincisi, tek bir çalıştırmadan gelen sayı gürültüdür: süreler makineye, derlemeye ve havaya göre değişir, bu yüzden kitap size asla belirli bir hızlanma vaat etmez, yalnızca kendinizinkini bulmanın bir yolunu sunar.
 
 
-## In this chapter
+## Bu bölümde
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Bir mikro benchmark](ch22-01-a-micro-benchmark.md)
+- [Derleme ve doğrulama](ch22-02-the-build-and-the-assertion.md)
 
 ## Derinlemesine
 

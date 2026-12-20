@@ -1,4 +1,4 @@
-# Mapping Field Names
+# Feldnamen zuordnen
 
 A V field and a JSON key rarely agree exactly. Attributes describe the mapping on the field:
 

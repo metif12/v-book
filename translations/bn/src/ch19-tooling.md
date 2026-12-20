@@ -3,12 +3,12 @@
 `v` কমান্ড শুধু কম্পাইলার নয়, একটি টুলচেইন। এই অধ্যায়ে সেই কমান্ডগুলো যা আসলে ব্যবহার করবেন, প্রতিটি কী করে, আর কী প্রিন্ট করে।
 
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [প্রতিদিনের কমান্ড](ch19-01-everyday-commands.md)
+- [ডিবাগিং ও স্ক্রিপ্ট](ch19-02-debugging-and-scripts.md)
+- [এক্সপ্রেশন ডাম্প করা](ch19-03-dumping-an-expression.md)
+- [GPU শেডার](ch19-04-gpu-shaders.md)
 
 ## আরও গভীরে
 

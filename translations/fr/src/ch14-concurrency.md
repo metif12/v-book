@@ -9,13 +9,13 @@ La plupart des programmes passent leur temps à attendre : un disque, une répon
 Ce chapitre commence par les formes simples et finit par les détails qui décident si un programme concurrent est correct ou seulement chanceux.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Lancer des tâches](ch14-01-starting-tasks.md)
+- [Canaux](ch14-02-channels.md)
+- [État partagé et verrous](ch14-03-shared-state-and-locks.md)
+- [Atomiques et select](ch14-04-atomics-and-select.md)
+- [Concurrence structurée](ch14-05-structured-concurrency.md)
 
 ## Pour aller plus loin
 

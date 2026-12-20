@@ -1,4 +1,4 @@
-# Putting Them Together
+# Menggabungkan semuanya
 
 `App` memiliki handle database, jadi setiap handler bisa memakainya:
 

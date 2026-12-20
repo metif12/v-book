@@ -4,13 +4,13 @@ Bir komut satırı aracı, gerçek bir programın en küçük kullanışlı biç
 
 Bitmiş araç dosyalardaki ya da standart girdideki satırları, kelimeleri ve karakterleri sayar, `-l`, `-w` ve `-c` bayraklarını kabul eder, bir dosya eksik olduğunda devam eder ve bir şey başarısız olduğunda sıfırdan farklı çıkar. Her parça tam bir program olarak gösterilir, böylece okurken her birini çalıştırabilirsiniz.
 
-## In this chapter
+## Bu bölümde
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Proje](ch12-01-the-project.md)
+- [Girdiyi okumak](ch12-02-reading-input.md)
+- [Sayma ve birden çok dosya](ch12-03-counting-and-multiple-files.md)
+- [Flag'ler ve tam araç](ch12-04-flags-and-the-complete-tool.md)
+- [Aracı test etmek](ch12-05-testing-the-tool.md)
 
 ## Derinlemesine
 

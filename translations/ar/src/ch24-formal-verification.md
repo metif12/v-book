@@ -1,11 +1,11 @@
 # الفصل 24: التحقق الشكلي و V
 
-## In this chapter
+## في هذا الفصل
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [الفكرة](ch24-01-the-idea.md)
+- [الأنواع والشمولية](ch24-02-types-and-exhaustiveness.md)
+- [الشروط الحراسة والثوابت](ch24-03-guards-and-invariants.md)
+- [التصميم للتحقق](ch24-04-designing-for-verification.md)
 
 ## مرجع
 

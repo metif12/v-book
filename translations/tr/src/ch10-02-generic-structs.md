@@ -1,4 +1,4 @@
-# Generic Structs
+# Generic struct'lar
 
 Bir struct da tip parametreleri taşıyabilir ve metotlar onları tekrarlar:
 

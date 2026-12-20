@@ -1,4 +1,4 @@
-# The Web Layer
+# Il livello web
 
 Veb è coperto nel [Capitolo 15](ch15-veb-web-framework.md); la versione breve
 è una struct `Context` che incorpora `veb.Context`, una struct `App` che contiene lo

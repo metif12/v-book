@@ -1,4 +1,4 @@
-# Guards and Invariants
+# Gardes et invariants
 
 `$if` s'exécute pendant la compilation, et `$compile_error` transforme une condition violée en échec de compilation - une forme simple de contrat sur du code générique :
 

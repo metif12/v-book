@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# 타입과 완전성
 
 enum과 `match`를 함께 쓰면 빠진 경우가 컴파일 에러가 됩니다:
 

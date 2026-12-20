@@ -8,11 +8,11 @@
 они убирают дублирование и ничего не стоят во время выполнения.
 
 
-## In this chapter
+## В этой главе
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Атрибуты](ch17-01-attributes.md)
+- [Условия времени компиляции](ch17-02-compile-time-conditions.md)
+- [Циклы времени компиляции](ch17-03-compile-time-loops.md)
 
 ## Глубже
 

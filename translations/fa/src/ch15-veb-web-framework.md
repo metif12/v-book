@@ -11,7 +11,7 @@
 - [درخواست‌ها و پاسخ‌ها](ch15-02-requests-and-responses.md)
 - [middleware و فایل‌های static](ch15-03-middleware-and-static-files.md)
 - [templateها](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [تزریق وابستگی](ch15-05-dependency-injection.md)
 
 ## عمیق‌تر
 

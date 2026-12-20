@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# 读取结果与查询
 
 - `select from Customer` 返回 `[]Customer`——一个可以循环的带类型数组。
 - `select count from Customer` 返回 `int`。

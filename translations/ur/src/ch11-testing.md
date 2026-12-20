@@ -4,10 +4,10 @@ V کا ٹیسٹ فریم ورک بلٹ اِن ہے: ایک `_test.v` فائل، 
 اور ایک کمانڈ۔ کوئی ٹیسٹ رنر انسٹال کرنے کی ضرورت نہیں، کوئی اثبات لائبریری چننی نہیں،
 اور کوئی ٹیسٹ ڈبلز جوڑنے نہیں۔
 
-## In this chapter
+## اس باب میں
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [ٹیسٹ لکھنا](ch11-01-writing-a-test.md)
+- [ٹیسٹ فائلیں اور ٹیسٹ چلانا](ch11-02-test-files-and-running-tests.md)
 
 ## گہرا جائزہ
 

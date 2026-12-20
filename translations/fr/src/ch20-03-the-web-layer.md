@@ -1,4 +1,4 @@
-# The Web Layer
+# La couche web
 
 Veb est couvert au [Chapitre 15](ch15-veb-web-framework.md) ; la version courte est une struct `Context` qui imbrique `veb.Context`, une struct `App` qui porte l'état partagé, et des méthodes annotées d'attributs de route :
 

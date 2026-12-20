@@ -4,13 +4,13 @@
 
 শেষ হওয়া টুলটি ফাইল বা স্ট্যান্ডার্ড ইনপুটে লাইন, শব্দ আর অক্ষর গোনে, `-l`, `-w` আর `-c` ফ্ল্যাগ নেয়, একটি ফাইল অনুপস্থিত হলেও চলতে থাকে, আর কিছু ব্যর্থ হলে non-zero দিয়ে বেরিয়ে যায়। প্রতিটি টুকরো সম্পূর্ণ প্রোগ্রাম হিসেবে দেখানো, তাই পড়ার সাথে সাথে প্রতিটি চালাতে পারেন।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [প্রজেক্ট](ch12-01-the-project.md)
+- [ইনপুট পড়া](ch12-02-reading-input.md)
+- [গণনা ও একাধিক ফাইল](ch12-03-counting-and-multiple-files.md)
+- [ফ্ল্যাগ ও সম্পূর্ণ টুল](ch12-04-flags-and-the-complete-tool.md)
+- [টুলটি টেস্ট করা](ch12-05-testing-the-tool.md)
 
 ## আরও গভীরে
 

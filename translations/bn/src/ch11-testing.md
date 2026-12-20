@@ -2,10 +2,10 @@
 
 V-এর টেস্ট ফ্রেমওয়ার্ক আগেই আছে: একটি `_test.v` ফাইল, `test_` দিয়ে শুরু হওয়া ফাংশন, আর একটি কমান্ড। ইনস্টল করার টেস্ট রানার নেই, বেছে নেওয়ার assertion লাইব্রেরি নেই, তার দেওয়ার test double নেই।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [একটি টেস্ট লেখা](ch11-01-writing-a-test.md)
+- [টেস্ট ফাইল ও টেস্ট চালানো](ch11-02-test-files-and-running-tests.md)
 
 ## আরও গভীরে
 

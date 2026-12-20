@@ -1,4 +1,4 @@
-# Calling V from C
+# C에서 V 호출하기
 
 C가 보아야 할 함수를 `@[export: 'name']`으로 표시하세요:
 

@@ -1,4 +1,4 @@
-# A First App
+# Первое приложение
 
 ```v no_run
 import veb

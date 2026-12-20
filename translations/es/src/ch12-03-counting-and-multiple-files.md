@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Contar y varios archivos
 
 La versión ingenua está mal de dos formas interesantes. `split('\n')` cuenta una línea extra para un archivo que termina en salto de línea, y `split(' ')` trata cada secuencia de dos espacios como una palabra vacía:
 

@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# 미들웨어와 정적 파일
 
 미들웨어는 모든 라우트 주위에서(또는 선택한 라우트 주위에서) 실행됩니다. 앱에 `veb.Middleware[Context]`를 임베드하고, 컨텍스트를 받아 `bool`을 반환하는 함수를 작성한 뒤 등록하세요:
 

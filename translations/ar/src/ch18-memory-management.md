@@ -7,10 +7,10 @@
 برنامج؛ وبقية الفصل للحالات التي تحتاج فيها إجابة أخرى.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [المكدس والكومة ومجمع القمامة](ch18-01-stack-heap-and-the-collector.md)
+- [استراتيجيات الذاكرة](ch18-02-memory-strategies.md)
 
 ## التعمق أكثر
 

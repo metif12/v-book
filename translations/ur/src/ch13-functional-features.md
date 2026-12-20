@@ -4,12 +4,12 @@ V فنکشنل زبان نہیں، لیکن وہ حصے ادھار لیتا ہے
 انہیں دوسرے فنکشنز کو دیا جا سکتا ہے، اور وہ ان متغیرات کو ساتھ لے جا سکتے ہیں
 جن کے اسکوپ میں وہ لکھے گئے۔
 
-## In this chapter
+## اس باب میں
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [فنکشنز بطور ویلیو](ch13-01-functions-as-values.md)
+- [کلوزرز](ch13-02-closures.md)
+- [ایرے میتھڈز اور ترتیب](ch13-03-array-methods-and-sorting.md)
+- [فنکشن ٹائپس](ch13-04-function-types.md)
 
 ## عام غلطیاں
 

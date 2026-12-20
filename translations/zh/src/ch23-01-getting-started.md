@@ -1,4 +1,4 @@
-# Getting Started
+# 快速上手
 
 - 一套语法支持多种 SQL 数据库——目前是 SQLite、MySQL 和 Postgres。
 - 用 V 编写、由编译器检查的查询。

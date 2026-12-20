@@ -11,12 +11,12 @@ La app tiene cuatro rutas:
 
 La base de datos es un solo archivo, `app.db`, creado en la primera ejecución.
 
-## In this chapter
+## En este capítulo
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Preparación del proyecto](ch20-01-project-setup.md)
+- [La capa de base de datos](ch20-02-the-database-layer.md)
+- [La capa web](ch20-03-the-web-layer.md)
+- [Unirlo todo](ch20-04-putting-them-together.md)
 
 ## Profundizando
 

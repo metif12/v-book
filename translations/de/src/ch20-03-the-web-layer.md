@@ -1,4 +1,4 @@
-# The Web Layer
+# Die Web-Schicht
 
 Veb wird in [Kapitel 15](ch15-veb-web-framework.md) behandelt; die Kurzfassung ist ein `Context`-Struct, das `veb.Context` einbettet, ein `App`-Struct, das geteilten Zustand hält, und Methoden mit Routen-Attributen:
 

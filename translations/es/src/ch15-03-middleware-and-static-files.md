@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware y archivos estáticos
 
 El middleware se ejecuta alrededor de cada ruta (o de rutas seleccionadas). Incrusta `veb.Middleware[Context]` en la app, escribe una función que reciba tu contexto y devuelva `bool`, y regístrala:
 

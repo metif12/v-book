@@ -1,4 +1,4 @@
-# Dumping an Expression
+# Despejar uma expressão
 
 `dump(expr)` prints the source location, the expression and its value, and returns the value, so it can wrap anything:
 

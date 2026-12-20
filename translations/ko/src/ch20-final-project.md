@@ -12,12 +12,12 @@
 
 데이터베이스는 단일 파일 `app.db`이고 첫 실행 때 만들어집니다.
 
-## In this chapter
+## 이 장의 내용
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [프로젝트 설정](ch20-01-project-setup.md)
+- [데이터베이스 계층](ch20-02-the-database-layer.md)
+- [웹 계층](ch20-03-the-web-layer.md)
+- [모두 합치기](ch20-04-putting-them-together.md)
 
 ## 더 깊이 들어가기
 

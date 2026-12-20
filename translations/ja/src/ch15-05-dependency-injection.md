@@ -1,4 +1,4 @@
-# Dependency Injection
+# 依存性の注入
 
 The `di` module is a small service container: register types, and fields tagged `@[inject]` are wired when a service is resolved.
 

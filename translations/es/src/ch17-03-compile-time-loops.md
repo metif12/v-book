@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Bucles en tiempo de compilación
 
 `$for` desenrolla su cuerpo una vez por elemento de una fuente que el compilador conoce. Dos fuentes cotidianas son los segmentos de un string en tiempo de compilación y los valores de un enum:
 

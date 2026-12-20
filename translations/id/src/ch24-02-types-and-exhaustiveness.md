@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# Tipe dan kelengkapan
 
 Enum plus `match` menjadikan kasus yang hilang compile error:
 

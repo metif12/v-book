@@ -1,4 +1,4 @@
-# The Database Layer
+# 데이터베이스 계층
 
 V ORM은 struct를 테이블로 바꿉니다. `@[primary; sql: serial]`은 `id`를 자동 증가 기본 키로 만듭니다:
 

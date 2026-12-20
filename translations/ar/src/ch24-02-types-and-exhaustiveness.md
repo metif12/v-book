@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# الأنواع والشمولية
 
 enum مع `match` يجعل الحالة الناقصة خطأ تصريف:
 

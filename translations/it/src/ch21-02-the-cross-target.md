@@ -1,4 +1,4 @@
-# The cross Target
+# Il target cross
 
 `-os cross` chiede C portabile invece di un binario:
 

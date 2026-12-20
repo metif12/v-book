@@ -1,4 +1,4 @@
-# Putting Them Together
+# Hepsini birleştirmek
 
 `App` veritabanı tutamacına sahiptir, böylece her işleyici onu kullanabilir:
 

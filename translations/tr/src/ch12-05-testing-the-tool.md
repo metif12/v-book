@@ -1,4 +1,4 @@
-# Testing the Tool
+# Aracı test etmek
 
 Küçük bir fonksiyon için `assert` tüm test çerçevesidir:
 

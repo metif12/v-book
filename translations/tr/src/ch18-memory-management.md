@@ -3,10 +3,10 @@
 Bir programdaki her değer bir yerde yaşar: bir fonksiyonun yığın çerçevesinde ya da onu oluşturan çerçeveden daha uzun yaşayabileceği heap'te. Heap belleğini sonra kimin serbest bırakacağı - bir çöp toplayıcı, derleyici ya da siz - bu bölümün konusudur. V'nin varsayılan yanıtı neredeyse her program için çalışır; bu bölümün geri kalanı başka bir yanıta ihtiyaç duyduğunuz durumlar içindir.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Stack, heap ve toplayıcı](ch18-01-stack-heap-and-the-collector.md)
+- [Bellek stratejileri](ch18-02-memory-strategies.md)
 
 ## Derinlemesine
 

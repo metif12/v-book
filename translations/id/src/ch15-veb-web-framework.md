@@ -5,13 +5,13 @@
 Contoh di halaman ini yang memulai server dikompilasi tetapi tidak dijalankan (`v no_run`), karena server memblokir sampai dihentikan.
 
 
-## In this chapter
+## Di bab ini
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [Aplikasi pertama](ch15-01-a-first-app.md)
+- [Request dan response](ch15-02-requests-and-responses.md)
+- [Middleware dan file statis](ch15-03-middleware-and-static-files.md)
+- [Template](ch15-04-templates.md)
+- [Dependency injection](ch15-05-dependency-injection.md)
 
 ## Menyelam lebih dalam
 

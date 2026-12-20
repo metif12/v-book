@@ -1,4 +1,4 @@
-# Closures
+# Closure
 
 Closure adalah fungsi yang memakai variabel dari luar. V mengharuskan variabel itu didaftarkan di kurung siku setelah `fn`:
 

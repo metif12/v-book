@@ -1,4 +1,4 @@
-# Structured Concurrency
+# स्ट्रक्चर्ड कॉन्करेंसी
 
 `spawn` starts one task. `sync.with_task_group` runs a group and joins every task before returning, keeping results in submission order regardless of completion order:
 

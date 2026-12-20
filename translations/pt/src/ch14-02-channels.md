@@ -1,4 +1,4 @@
-# Channels
+# Canais
 
 Um canal é um tubo tipado entre goroutines. Enviar usa `<-` à esquerda,
 receber usa à direita:

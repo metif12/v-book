@@ -1,4 +1,4 @@
-# Function Types
+# Tipi di funzione
 
 - Non c'è `reduce` sugli array - usa un ciclo o un tuo helper.
 - La lista di cattura è obbligatoria: usare una variabile esterna senza elencarla è un errore di compilazione.

@@ -4,12 +4,12 @@ V não é uma linguagem funcional, mas empresta as partes que tornam o código
 mais curto: funções são valores, podem ser passadas para outras funções, e podem
 carregar variáveis do escopo onde foram escritas.
 
-## In this chapter
+## Neste capítulo
 
-- [Functions as Values](ch13-01-functions-as-values.md)
+- [Funções como valores](ch13-01-functions-as-values.md)
 - [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Métodos de array e ordenação](ch13-03-array-methods-and-sorting.md)
+- [Tipos de função](ch13-04-function-types.md)
 
 ## Erros comuns
 

@@ -4,12 +4,12 @@
 命令、每个命令做什么，以及它打印什么。
 
 
-## In this chapter
+## 本章内容
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [日常命令](ch19-01-everyday-commands.md)
+- [调试与脚本](ch19-02-debugging-and-scripts.md)
+- [转储表达式](ch19-03-dumping-an-expression.md)
+- [GPU 着色器](ch19-04-gpu-shaders.md)
 
 ## 深入
 

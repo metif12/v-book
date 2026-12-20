@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flags y la herramienta completa
 
 Las herramientas reales leen opciones además de rutas. Un `match` sobre cada argumento basta para una herramienta pequeña:
 

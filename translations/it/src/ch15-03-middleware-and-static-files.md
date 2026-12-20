@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware e file statici
 
 Il middleware gira attorno a ogni route (o attorno a route selezionate). Incorpora
 `veb.Middleware[Context]` nell'app, scrivi una funzione che prende il tuo context

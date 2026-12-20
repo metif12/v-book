@@ -1,4 +1,4 @@
-# Starting Tasks
+# Avviare i task
 
 Metti `go` davanti a una chiamata di funzione e la chiamata gira in modo concorrente con il
 resto del programma:

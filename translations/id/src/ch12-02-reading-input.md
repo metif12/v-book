@@ -1,4 +1,4 @@
-# Reading Input
+# Membaca input
 
 ### Langkah 1: baca argumen
 

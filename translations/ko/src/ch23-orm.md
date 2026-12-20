@@ -4,11 +4,11 @@
 
 ORM은 **알파 상태**입니다: 동작하지만, 바뀔 것을 각오하세요.
 
-## In this chapter
+## 이 장의 내용
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [시작하기](ch23-01-getting-started.md)
+- [모델과 완전한 예제](ch23-02-models-and-a-complete-example.md)
+- [결과 읽기와 쿼리](ch23-03-reading-results-and-queries.md)
 
 ## 더 깊이 들어가기
 

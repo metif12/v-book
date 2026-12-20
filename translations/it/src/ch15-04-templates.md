@@ -1,4 +1,4 @@
-# Templates
+# Template
 
 I template di V sono compilati, non interpretati. `$tmpl` legge il file a tempo di
 compilazione e lo trasforma in codice, quindi un template rotto è un errore del compilatore:

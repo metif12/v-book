@@ -1,4 +1,4 @@
-# Type Parameters
+# Parameter tipe
 
 V tidak punya sintaks constraint: `fn sum[T: int]` adalah syntax error. Sebagai gantinya,
 `T` bisa melakukan apa pun yang didukung tipe yang Anda pakai untuk menginstansiasinya:

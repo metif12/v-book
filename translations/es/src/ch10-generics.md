@@ -4,11 +4,11 @@ Los genéricos te permiten escribir código que funciona con cualquier tipo. Un 
 
 V resuelve los genéricos en tiempo de compilación. Para cada tipo que usas, el compilador produce una versión concreta del código - la salida en C de un programa que llama `max[int]` y `max[f64]` contiene dos funciones separadas, una por tipo.
 
-## In this chapter
+## En este capítulo
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Funciones genéricas](ch10-01-generic-functions.md)
+- [Structs genéricos](ch10-02-generic-structs.md)
+- [Parámetros de tipo](ch10-03-type-parameters.md)
 
 ## Profundizando
 

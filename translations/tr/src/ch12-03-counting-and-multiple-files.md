@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Sayma ve birden çok dosya
 
 Naif sürüm iki ilginç şekilde yanlıştır. `split('\n')` satır sonuyla biten bir dosya için bir fazla satır sayar ve `split(' ')` iki boşluğun her dizisini boş bir kelime sayar:
 

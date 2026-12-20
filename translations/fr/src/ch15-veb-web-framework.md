@@ -5,13 +5,13 @@
 Les exemples de cette page qui démarrent un serveur sont compilés mais pas exécutés (`v no_run`), parce qu'un serveur bloque jusqu'à ce qu'on l'arrête.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
+- [Une première app](ch15-01-a-first-app.md)
+- [Requêtes et réponses](ch15-02-requests-and-responses.md)
+- [Middleware et fichiers statiques](ch15-03-middleware-and-static-files.md)
 - [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [Injection de dépendances](ch15-05-dependency-injection.md)
 
 ## Pour aller plus loin
 

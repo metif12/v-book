@@ -1,4 +1,4 @@
-# Designing for Verification
+# Concevoir pour la vérification
 
 - **Rendez les états illégaux irreprésentables.** Préférez un type somme à une struct pleine de drapeaux qui peuvent se contredire.
 - **Validez à la frontière, puis faites confiance au type.** Analysez l'entrée une fois vers des types qui ne peuvent pas être faux.

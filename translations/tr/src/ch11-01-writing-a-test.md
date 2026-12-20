@@ -1,4 +1,4 @@
-# Writing a Test
+# Test yazmak
 
 Bir test, adı `_test.v` ile biten bir dosyada, adı `test_` ile başlayan bir fonksiyonda yaşar:
 

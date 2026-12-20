@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# Typen und Vollständigkeit
 
 Ein Enum plus `match` macht aus einem fehlenden Fall einen Kompilierfehler:
 

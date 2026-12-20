@@ -1,4 +1,4 @@
-# Functions as Values
+# Funciones como valores
 
 Un tipo función se escribe como su firma - `fn (int) int` es "una función que toma un `int` y devuelve un `int`":
 

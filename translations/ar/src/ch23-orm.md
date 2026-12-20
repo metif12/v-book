@@ -6,11 +6,11 @@ mapping) يتيح كتابة الاستعلامات بـ V نفسها.
 
 الـ ORM في **حالة alpha**: يعمل، لكن توقّع أن يتغير.
 
-## In this chapter
+## في هذا الفصل
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [البدء](ch23-01-getting-started.md)
+- [النماذج ومثال كامل](ch23-02-models-and-a-complete-example.md)
+- [قراءة النتائج والاستعلامات](ch23-03-reading-results-and-queries.md)
 
 ## التعمق أكثر
 

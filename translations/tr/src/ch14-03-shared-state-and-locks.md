@@ -1,4 +1,4 @@
-# Shared State and Locks
+# Paylaşılan durum ve kilitler
 
 Aynı değişkene koordinasyonsuz yazan iki goroutine bir veri yarışı üretir: sonuç zamanlamaya bağlıdır. Bir `sync.Mutex`, değere dokunan kod kesitinin aynı anda tek bir goroutine için çalışmasını sağlar:
 

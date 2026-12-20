@@ -1,4 +1,4 @@
-# The Database Layer
+# डेटाबेस लेयर
 
 V ORM structs को टेबल्स में बदल देता है। `@[primary; sql: serial]` `id` को
 ऑटो-इंक्रीमेंटिंग प्राइमरी की बनाता है:

@@ -5,13 +5,13 @@
 এই পৃষ্ঠার যে উদাহরণগুলো সার্ভার চালু করে সেগুলো কম্পাইল হয় কিন্তু রান হয় না (`v no_run`), কারণ সার্ভার থামানো পর্যন্ত ব্লক করে।
 
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [প্রথম অ্যাপ](ch15-01-a-first-app.md)
+- [রিকোয়েস্ট ও রেসপন্স](ch15-02-requests-and-responses.md)
+- [মিডলওয়্যার ও স্ট্যাটিক ফাইল](ch15-03-middleware-and-static-files.md)
+- [টেমপ্লেট](ch15-04-templates.md)
+- [ডিপেন্ডেন্সি ইনজেকশন](ch15-05-dependency-injection.md)
 
 ## আরও গভীরে
 

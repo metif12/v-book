@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# A compilação e a asserção
 
 O maior ganho único geralmente é o build de release:
 

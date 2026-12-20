@@ -5,10 +5,10 @@ Optimisez ce que vous avez mesuré, et arrêtez quand la mesure dit que vous pou
 Deux règles le traversent. D'abord, un programme plus rapide doit toujours calculer la même réponse - chaque benchmark ici garde son assertion. Ensuite, un chiffre d'une seule exécution est du bruit : les temps varient avec la machine, la compilation et la météo, donc le livre ne vous promet jamais un gain précis, seulement un moyen de trouver le vôtre.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Un micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [La compilation et l'assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Pour aller plus loin
 

@@ -4,13 +4,13 @@
 
 完成したツールはファイルや標準入力の行数、単語数、文字数を数え、`-l`、`-w`、`-c`フラグを受け付け、あるファイルが無くても続行し、何かが失敗したら非ゼロで終了します。各部分は完全なプログラムとして示すので、読みながらそれぞれを実行できます。
 
-## In this chapter
+## この章の内容
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [プロジェクト](ch12-01-the-project.md)
+- [入力を読む](ch12-02-reading-input.md)
+- [数える・複数ファイル](ch12-03-counting-and-multiple-files.md)
+- [フラグと完成版ツール](ch12-04-flags-and-the-complete-tool.md)
+- [ツールをテストする](ch12-05-testing-the-tool.md)
 
 ## さらに深く
 

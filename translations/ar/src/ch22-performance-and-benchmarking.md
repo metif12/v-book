@@ -10,10 +10,10 @@
 بل بطريقة تجد سرعتك أنت.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [قياس أداء مصغر](ch22-01-a-micro-benchmark.md)
+- [البناء والتحقق](ch22-02-the-build-and-the-assertion.md)
 
 ## التعمق أكثر
 

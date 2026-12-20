@@ -4,10 +4,10 @@
 `test_`, и одна команда. Не нужно устанавливать запуск тестов, выбирать библиотеку
 утверждений или связывать тестовые двойники.
 
-## In this chapter
+## В этой главе
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Как написать тест](ch11-01-writing-a-test.md)
+- [Тестовые файлы и запуск тестов](ch11-02-test-files-and-running-tests.md)
 
 ## Глубже
 

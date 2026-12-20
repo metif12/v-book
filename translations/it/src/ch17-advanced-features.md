@@ -8,11 +8,11 @@ degli operatori e la reflection a tempo di compilazione lasciano che un tipo si 
 rimuovono duplicazione e non costano nulla a runtime.
 
 
-## In this chapter
+## In questo capitolo
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Attributi](ch17-01-attributes.md)
+- [Condizioni in fase di compilazione](ch17-02-compile-time-conditions.md)
+- [Cicli in fase di compilazione](ch17-03-compile-time-loops.md)
 
 ## Approfondimento
 

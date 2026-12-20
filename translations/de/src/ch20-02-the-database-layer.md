@@ -1,4 +1,4 @@
-# The Database Layer
+# Die Datenbank-Schicht
 
 Das V-ORM verwandelt Structs in Tabellen. `@[primary; sql: serial]` macht `id` zu einem automatisch hochzählenden Primärschlüssel:
 

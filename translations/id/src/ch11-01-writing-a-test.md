@@ -1,4 +1,4 @@
-# Writing a Test
+# Menulis tes
 
 Test berada di file yang namanya berakhiran `_test.v`, di fungsi yang namanya
 diawali `test_`:

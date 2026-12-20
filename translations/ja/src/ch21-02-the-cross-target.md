@@ -1,4 +1,4 @@
-# The cross Target
+# cross ターゲット
 
 `-os cross`はバイナリではなく移植可能なCを求めます：
 

@@ -1,4 +1,4 @@
-# The Database Layer
+# La couche base de données
 
 L'ORM de V transforme les structs en tables. `@[primary; sql: serial]` fait de `id` une clé primaire auto-incrémentée :
 

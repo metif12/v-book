@@ -1,4 +1,4 @@
-# Memory Strategies
+# Bellek stratejileri
 
 `-gc none` toplayıcıyı tamamen devre dışı bırakır. Bellek, siz serbest bırakana ya da süreç çıkana kadar ayrılmış kalır:
 

@@ -1,4 +1,4 @@
-# Building for a Target
+# Für ein Ziel bauen
 
 Ohne Flags schreibt `v file.v` eine ausführbare Datei neben die Quelle, und `-o` sagt, wohin:
 

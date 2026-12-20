@@ -10,11 +10,11 @@ L'unica idea dietro tutto qui: V genera C per il *target*, e una toolchain C lo 
 disponibile un linker corrispondente.
 
 
-## In this chapter
+## In questo capitolo
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Compilare per un target](ch21-01-building-for-a-target.md)
+- [Il target cross](ch21-02-the-cross-target.md)
+- [Codice specifico della piattaforma](ch21-03-platform-specific-code.md)
 
 ## Approfondimento
 

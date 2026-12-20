@@ -1,4 +1,4 @@
-# Type Parameters
+# Parâmetros de tipo
 
 V não tem sintaxe de restrição: `fn sum[T: int]` é um erro de sintaxe. Em vez disso, `T`
 pode fazer o que os tipos com que você o instancia suportarem:

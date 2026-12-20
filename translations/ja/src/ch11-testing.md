@@ -2,10 +2,10 @@
 
 Vのテストフレームワークは組み込みです：`_test.v`ファイル、`test_`で始まる関数、そして1つのコマンド。インストールするテストランナーも、選ぶアサーションライブラリも、配線するテストダブルもありません。
 
-## In this chapter
+## この章の内容
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [テストを書く](ch11-01-writing-a-test.md)
+- [テストファイルと実行](ch11-02-test-files-and-running-tests.md)
 
 ## さらに深く
 

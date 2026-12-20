@@ -10,13 +10,13 @@
 Bu bölüm basit biçimlerle başlar ve bir eşzamanlı programın doğru mu yoksa sadece şanslı mı olduğuna karar veren ayrıntılarla biter.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Görevleri başlatmak](ch14-01-starting-tasks.md)
+- [Kanallar](ch14-02-channels.md)
+- [Paylaşılan durum ve kilitler](ch14-03-shared-state-and-locks.md)
+- [Atomikler ve select](ch14-04-atomics-and-select.md)
+- [Yapılandırılmış eşzamanlılık](ch14-05-structured-concurrency.md)
 
 ## Derinlemesine
 

@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# 平台特定代码
 
 `$if` 是编译期的：只为目标发出匹配的分支。
 

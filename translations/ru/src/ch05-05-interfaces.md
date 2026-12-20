@@ -1,4 +1,4 @@
-# Interfaces
+# Интерфейсы
 
 An interface names the fields and methods a type must have to be used in its place. V has no `implements` boilerplate: a type satisfies an interface by having the matching fields and methods, and the compiler checks it where the value is used.
 

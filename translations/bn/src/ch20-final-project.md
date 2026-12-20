@@ -11,12 +11,12 @@
 
 ডেটাবেস একক ফাইল, `app.db`, প্রথম রানে তৈরি হয়।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [প্রজেক্ট সেটআপ](ch20-01-project-setup.md)
+- [ডেটাবেস লেয়ার](ch20-02-the-database-layer.md)
+- [ওয়েব লেয়ার](ch20-03-the-web-layer.md)
+- [একসাথে জোড়া](ch20-04-putting-them-together.md)
 
 ## আরও গভীরে
 

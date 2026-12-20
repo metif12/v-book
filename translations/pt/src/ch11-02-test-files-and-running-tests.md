@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# Arquivos de teste e execução
 
 Um arquivo de teste geralmente declara o mesmo módulo que o código que testa, então ele pode
 chamar funções privadas:

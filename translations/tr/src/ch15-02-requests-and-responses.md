@@ -1,4 +1,4 @@
-# Requests and Responses
+# İstekler ve yanıtlar
 
 Bir nitelik bir ya da daha fazla metot adlandırabilir. Metot niteliği olmayan bir
 rota yalnızca `GET` isteklerine yanıt verir:

@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Laços de compilação
 
 `$for` desenrola seu corpo uma vez por item de uma fonte que o compilador conhece. Duas
 fontes cotidianas são os segmentos de uma string de tempo de compilação e os valores de um

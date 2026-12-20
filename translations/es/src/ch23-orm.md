@@ -4,11 +4,11 @@ La mayoría de los programas tarde o temprano guardan algo: un usuario, un pedid
 
 El ORM está en **estado alpha**: funciona, pero espera que cambie.
 
-## In this chapter
+## En este capítulo
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [Primeros pasos](ch23-01-getting-started.md)
+- [Modelos y un ejemplo completo](ch23-02-models-and-a-complete-example.md)
+- [Leer resultados y consultas](ch23-03-reading-results-and-queries.md)
 
 ## Profundizando
 

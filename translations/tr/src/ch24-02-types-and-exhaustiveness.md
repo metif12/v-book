@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# Tipler ve kapsayıcılık
 
 Bir enum artı `match`, eksik bir durumu derleme hatası yapar:
 

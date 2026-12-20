@@ -2,12 +2,12 @@
 
 V fonksiyonel bir dil değildir, ama kodu kısaltan parçaları ödünç alır: fonksiyonlar değerdir, başka fonksiyonlara geçirilebilir ve yazıldıkları kapsamdaki değişkenleri taşıyabilirler.
 
-## In this chapter
+## Bu bölümde
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Değer olarak fonksiyonlar](ch13-01-functions-as-values.md)
+- [Closure'lar](ch13-02-closures.md)
+- [Dizi metotları ve sıralama](ch13-03-array-methods-and-sorting.md)
+- [Fonksiyon tipleri](ch13-04-function-types.md)
 
 ## Yaygın hatalar
 

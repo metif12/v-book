@@ -1,4 +1,4 @@
-# Getting Started
+# Erste Schritte
 
 - Eine Syntax für mehrere SQL-Datenbanken - heute SQLite, MySQL und Postgres.
 - In V geschriebene Abfragen, vom Compiler geprüft.

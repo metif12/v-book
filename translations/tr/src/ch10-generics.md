@@ -5,11 +5,11 @@ Generics herhangi bir tiple çalışan kod yazmanıza izin verir. Bir tip parame
 
 V generics'i derleme zamanında çözer. Kullandığınız her tip için derleyici kodun somut bir sürümünü üretir - `max[int]` ve `max[f64]` çağıran bir programın C çıktısı, tip başına bir tane olmak üzere iki ayrı fonksiyon içerir.
 
-## In this chapter
+## Bu bölümde
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Generic fonksiyonlar](ch10-01-generic-functions.md)
+- [Generic struct'lar](ch10-02-generic-structs.md)
+- [Tip parametreleri](ch10-03-type-parameters.md)
 
 ## Derinlemesine
 

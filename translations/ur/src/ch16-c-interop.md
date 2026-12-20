@@ -10,12 +10,12 @@ V C میں کمپائل ہوتا ہے، اور یہی C انٹراپ کو غیر
 کہ فائل بیک اینڈ سے مخصوص ہے، اور `-Wimpure-v` کو عام کوڈ میں گھس آئے انٹراپ کو نشان زد کرنے دیتا ہے۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C کو کال کرنا](ch16-01-calling-c.md)
+- [کال بیکس](ch16-02-callbacks.md)
+- [C سے V کو کال کرنا](ch16-03-calling-v-from-c.md)
+- [ان لائن اسمبلی](ch16-04-inline-assembly.md)
 
 ## گہرا جائزہ
 

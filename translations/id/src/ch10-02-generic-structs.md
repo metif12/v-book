@@ -1,4 +1,4 @@
-# Generic Structs
+# Struct generik
 
 Struct juga bisa membawa parameter tipe, dan metodenya mengulanginya:
 

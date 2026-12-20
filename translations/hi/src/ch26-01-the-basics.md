@@ -1,4 +1,4 @@
-# The Basics
+# मूल बातें
 
 Decoding turns a JSON string into a V value, and the target type is the generic argument:
 

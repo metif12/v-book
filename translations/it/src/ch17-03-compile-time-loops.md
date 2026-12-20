@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Cicli in fase di compilazione
 
 `$for` svolge il suo corpo una volta per ogni elemento di una fonte che il compilatore conosce. Due
 fonti quotidiane sono i segmenti di una stringa a tempo di compilazione e i valori di un

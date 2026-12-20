@@ -15,12 +15,12 @@
 
 База данных - один файл, `app.db`, создаваемый при первом запуске.
 
-## In this chapter
+## В этой главе
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Настройка проекта](ch20-01-project-setup.md)
+- [Слой базы данных](ch20-02-the-database-layer.md)
+- [Веб-слой](ch20-03-the-web-layer.md)
+- [Собираем вместе](ch20-04-putting-them-together.md)
 
 ## Глубже
 

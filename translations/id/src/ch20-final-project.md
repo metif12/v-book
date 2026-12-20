@@ -11,12 +11,12 @@ Aplikasinya punya empat route:
 
 Database-nya satu file, `app.db`, dibuat saat run pertama.
 
-## In this chapter
+## Di bab ini
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Setup proyek](ch20-01-project-setup.md)
+- [Lapisan database](ch20-02-the-database-layer.md)
+- [Lapisan web](ch20-03-the-web-layer.md)
+- [Menggabungkan semuanya](ch20-04-putting-them-together.md)
 
 ## Menyelam lebih dalam
 

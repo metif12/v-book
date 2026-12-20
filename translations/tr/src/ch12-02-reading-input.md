@@ -1,4 +1,4 @@
-# Reading Input
+# Girdiyi okumak
 
 ### Adım 1: argümanları okuma
 

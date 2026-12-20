@@ -3,12 +3,12 @@
 Der Befehl `v` ist eine Toolchain, nicht nur ein Compiler. Dieses Kapitel behandelt die Befehle, nach denen Sie tatsächlich greifen werden, was jeder tut und was er ausgibt.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Alltagsbefehle](ch19-01-everyday-commands.md)
+- [Debuggen und Skripte](ch19-02-debugging-and-scripts.md)
+- [Einen Ausdruck dumpen](ch19-03-dumping-an-expression.md)
+- [GPU-Shader](ch19-04-gpu-shaders.md)
 
 ## Tiefer gehen
 

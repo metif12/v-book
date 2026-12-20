@@ -1,11 +1,11 @@
 # Bölüm 24: Formal Doğrulama ve V
 
-## In this chapter
+## Bu bölümde
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [Fikir](ch24-01-the-idea.md)
+- [Tipler ve kapsayıcılık](ch24-02-types-and-exhaustiveness.md)
+- [Guard'lar ve değişmezler](ch24-03-guards-and-invariants.md)
+- [Doğrulama için tasarlamak](ch24-04-designing-for-verification.md)
 
 ## Başvuru
 

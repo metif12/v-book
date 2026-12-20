@@ -3,12 +3,12 @@
 `v` komutu yalnızca bir derleyici değil, bir araç zinciridir. Bu bölüm gerçekten başvuracağınız komutları, her birinin ne yaptığını ve ne yazdırdığını kapsar.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Günlük komutlar](ch19-01-everyday-commands.md)
+- [Hata ayıklama ve script'ler](ch19-02-debugging-and-scripts.md)
+- [Bir ifadeyi dump etmek](ch19-03-dumping-an-expression.md)
+- [GPU shader'ları](ch19-04-gpu-shaders.md)
 
 ## Derinlemesine
 

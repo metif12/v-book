@@ -4,11 +4,11 @@ Generics lassen Sie Code schreiben, der mit jedem Typ funktioniert. Ein Typparam
 
 V löst Generics zur Kompilierzeit auf. Für jeden Typ, den Sie verwenden, erzeugt der Compiler eine konkrete Version des Codes - die C-Ausgabe eines Programms, das `max[int]` und `max[f64]` aufruft, enthält zwei getrennte Funktionen, eine pro Typ.
 
-## In this chapter
+## In diesem Kapitel
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Generische Funktionen](ch10-01-generic-functions.md)
+- [Generische Structs](ch10-02-generic-structs.md)
+- [Typparameter](ch10-03-type-parameters.md)
 
 ## Tiefer gehen
 

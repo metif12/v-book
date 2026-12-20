@@ -4,13 +4,13 @@
 
 완성된 도구는 파일이나 표준 입력에서 줄, 단어, 문자를 세고, `-l`, `-w`, `-c` 플래그를 받으며, 파일 하나가 없어도 계속 진행하고, 무언가 실패했으면 0이 아닌 코드로 종료합니다. 모든 조각은 완전한 프로그램으로 제시되므로, 읽으면서 각각을 실행해 볼 수 있습니다.
 
-## In this chapter
+## 이 장의 내용
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [프로젝트](ch12-01-the-project.md)
+- [입력 읽기](ch12-02-reading-input.md)
+- [세기와 여러 파일](ch12-03-counting-and-multiple-files.md)
+- [플래그와 완성된 도구](ch12-04-flags-and-the-complete-tool.md)
+- [도구 테스트하기](ch12-05-testing-the-tool.md)
 
 ## 더 깊이 들어가기
 

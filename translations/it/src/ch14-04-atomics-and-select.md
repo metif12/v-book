@@ -1,4 +1,4 @@
-# Atomics and select
+# Atomici e select
 
 Per un singolo intero o puntatore, un lock è più pesante del necessario. `sync.stdatomic`
 fornisce operazioni atomiche sicure tra goroutine:

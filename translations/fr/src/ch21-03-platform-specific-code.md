@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# Code spécifique à la plateforme
 
 `$if` est à la compilation : seule la branche correspondante est émise pour la cible.
 

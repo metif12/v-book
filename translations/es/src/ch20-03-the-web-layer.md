@@ -1,4 +1,4 @@
-# The Web Layer
+# La capa web
 
 Veb se cubre en el [Capítulo 15](ch15-veb-web-framework.md); la versión corta es un struct `Context` que incrusta `veb.Context`, un struct `App` que guarda estado compartido, y métodos anotados con atributos de ruta:
 

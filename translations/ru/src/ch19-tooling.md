@@ -5,12 +5,12 @@
 и что печатает.
 
 
-## In this chapter
+## В этой главе
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Повседневные команды](ch19-01-everyday-commands.md)
+- [Отладка и скрипты](ch19-02-debugging-and-scripts.md)
+- [Дамп выражения](ch19-03-dumping-an-expression.md)
+- [Шейдеры GPU](ch19-04-gpu-shaders.md)
 
 ## Глубже
 

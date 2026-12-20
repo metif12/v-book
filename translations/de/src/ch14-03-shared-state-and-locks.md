@@ -1,4 +1,4 @@
-# Shared State and Locks
+# Gemeinsamer Zustand und Locks
 
 Zwei Goroutines, die dieselbe Variable ohne Koordination schreiben, erzeugen eine Data Race: Das Ergebnis hängt vom Timing ab. Ein `sync.Mutex` lässt den Codeabschnitt, der den Wert anfasst, für jeweils eine Goroutine laufen:
 

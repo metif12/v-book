@@ -5,13 +5,13 @@
 このページでサーバーを起動する例は、サーバーが止められるまでブロックするので、コンパイルされますが実行されません（`v no_run`）。
 
 
-## In this chapter
+## この章の内容
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [最初のアプリ](ch15-01-a-first-app.md)
+- [リクエストとレスポンス](ch15-02-requests-and-responses.md)
+- [ミドルウェアと静的ファイル](ch15-03-middleware-and-static-files.md)
+- [テンプレート](ch15-04-templates.md)
+- [依存性の注入](ch15-05-dependency-injection.md)
 
 ## さらに深く
 

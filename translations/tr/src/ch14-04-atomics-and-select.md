@@ -1,4 +1,4 @@
-# Atomics and select
+# Atomikler ve select
 
 Tek bir tamsayı ya da pointer için bir kilit gereğinden ağırdır. `sync.stdatomic` goroutine'ler arasında güvenli atomik işlemler sağlar:
 

@@ -10,13 +10,13 @@
 并在有失败时以非零码退出。每一部分都作为完整程序展示，
 所以你可以在阅读时逐个运行。
 
-## In this chapter
+## 本章内容
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [项目](ch12-01-the-project.md)
+- [读取输入](ch12-02-reading-input.md)
+- [计数与多文件](ch12-03-counting-and-multiple-files.md)
+- [标志与完整工具](ch12-04-flags-and-the-complete-tool.md)
+- [测试工具](ch12-05-testing-the-tool.md)
 
 ## 深入
 

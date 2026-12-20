@@ -1,4 +1,4 @@
-# Function Types
+# Types de fonction
 
 - Il n'y a pas de `reduce` sur les tableaux - utilisez une boucle ou votre propre auxiliaire.
 - La liste de capture est obligatoire : utiliser une variable externe sans la lister est une erreur de compilation.

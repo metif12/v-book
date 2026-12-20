@@ -1,4 +1,4 @@
-# Getting Started
+# Primeiros passos
 
 - Uma sintaxe para vários bancos SQL - SQLite, MySQL e Postgres hoje.
 - Consultas escritas em V, verificadas pelo compilador.

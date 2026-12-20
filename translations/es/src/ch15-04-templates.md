@@ -1,4 +1,4 @@
-# Templates
+# Plantillas
 
 Las plantillas de V se compilan, no se interpretan. `$tmpl` lee el archivo en tiempo de compilación y lo convierte en código, así que una plantilla rota es un error del compilador:
 

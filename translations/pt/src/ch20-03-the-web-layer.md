@@ -1,4 +1,4 @@
-# The Web Layer
+# A camada web
 
 Veb é coberto no [Capítulo 15](ch15-veb-web-framework.md); a versão curta
 é uma struct `Context` embutindo `veb.Context`, uma struct `App` guardando estado

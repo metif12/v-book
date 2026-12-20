@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Stack, heap e il collector
 
 Gli scalari locali e le struct piccole vivono sullo stack. Costano poco: allocarne uno è
 spostare il puntatore dello stack, e liberarlo avviene automaticamente quando la

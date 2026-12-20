@@ -1,4 +1,4 @@
-# The Idea
+# L'idée
 
 Les tests montrent qu'une propriété tient pour les cas essayés. La vérification formelle montre qu'elle tient pour **chaque** exécution, en raisonnant sur le programme comme objet mathématique. Les ingrédients habituels sont une spécification (préconditions, postconditions, invariants), un modèle de la sémantique du programme, et un outil qui prouve que la spécification découle - un vérificateur de types, un model checker, un solveur SMT ou un assistant de preuve.
 

@@ -1,4 +1,4 @@
-# The cross Target
+# cross 目标
 
 `-os cross` 要求可移植的 C，而不是二进制文件：
 

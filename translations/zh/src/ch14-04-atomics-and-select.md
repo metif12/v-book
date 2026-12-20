@@ -1,4 +1,4 @@
-# Atomics and select
+# 原子操作与 select
 
 对于一个整数或指针，锁比必要的更重。`sync.stdatomic`
 提供跨 goroutine 安全的原子操作：

@@ -4,12 +4,12 @@ V non è un linguaggio funzionale, ma prende in prestito le parti che rendono il
 più corto: le funzioni sono valori, possono essere passate ad altre funzioni, e
 possono portare con sé variabili dallo scope in cui sono state scritte.
 
-## In this chapter
+## In questo capitolo
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Funzioni come valori](ch13-01-functions-as-values.md)
+- [Closure](ch13-02-closures.md)
+- [Metodi degli array e ordinamento](ch13-03-array-methods-and-sorting.md)
+- [Tipi di funzione](ch13-04-function-types.md)
 
 ## Errori comuni
 

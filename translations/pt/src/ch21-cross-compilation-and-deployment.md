@@ -10,11 +10,11 @@ o linka. `-os` e `-arch` escolhem o alvo; se você obtém um
 executável depende de haver um linker correspondente disponível.
 
 
-## In this chapter
+## Neste capítulo
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Compilar para um alvo](ch21-01-building-for-a-target.md)
+- [O alvo cross](ch21-02-the-cross-target.md)
+- [Código específico de plataforma](ch21-03-platform-specific-code.md)
 
 ## Aprofundando
 

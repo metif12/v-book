@@ -1,4 +1,4 @@
-# Atomics and select
+# 원자 연산과 select
 
 정수나 포인터 하나에는 잠금이 과합니다. `sync.stdatomic`은 고루틴 사이에서 안전한 아토믹 연산을 제공합니다:
 

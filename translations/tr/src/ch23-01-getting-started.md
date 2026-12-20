@@ -1,4 +1,4 @@
-# Getting Started
+# Başlarken
 
 - Birkaç SQL veritabanı için tek sözdizimi - bugün SQLite, MySQL ve Postgres.
 - V ile yazılmış, derleyici tarafından kontrol edilen sorgular.

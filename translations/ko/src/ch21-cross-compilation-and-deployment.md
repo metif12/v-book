@@ -5,11 +5,11 @@
 여기 있는 모든 것 뒤의 한 가지 아이디어: V는 *타깃*을 위한 C를 생성하고, C 툴체인이 그것을 링크합니다. `-os`와 `-arch`가 타깃을 고릅니다; 실행 파일을 얻을지는 맞는 링커가 있는지에 달려 있습니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [대상 타깃으로 빌드하기](ch21-01-building-for-a-target.md)
+- [cross 타깃](ch21-02-the-cross-target.md)
+- [플랫폼별 코드](ch21-03-platform-specific-code.md)
 
 ## 더 깊이 들어가기
 

@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# Membaca hasil dan query
 
 - `select from Customer` mengembalikan `[]Customer` - array bertipe yang bisa Anda loop.
 - `select count from Customer` mengembalikan `int`.

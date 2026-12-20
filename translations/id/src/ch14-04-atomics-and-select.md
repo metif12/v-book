@@ -1,4 +1,4 @@
-# Atomics and select
+# Atomik dan select
 
 Untuk satu integer atau pointer, lock lebih berat dari yang diperlukan. `sync.stdatomic` menyediakan operasi atomik yang aman antar goroutine:
 

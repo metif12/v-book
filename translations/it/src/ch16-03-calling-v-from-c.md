@@ -1,4 +1,4 @@
-# Calling V from C
+# Chiamare V da C
 
 Marca le funzioni che il C deve vedere con `@[export: 'name']`:
 

@@ -1,4 +1,4 @@
-# Reading Input
+# Leggere l'input
 
 ### Passo 1: leggere gli argomenti
 

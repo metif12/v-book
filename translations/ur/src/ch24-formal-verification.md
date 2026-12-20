@@ -1,11 +1,11 @@
 # باب ۲۴: رسمی تصدیق اور V
 
-## In this chapter
+## اس باب میں
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [خیال](ch24-01-the-idea.md)
+- [ٹائپس اور ایکسہاسٹو نیس](ch24-02-types-and-exhaustiveness.md)
+- [گارڈز اور انویریئنٹس](ch24-03-guards-and-invariants.md)
+- [تصدیق کے لیے ڈیزائن](ch24-04-designing-for-verification.md)
 
 ## حوالہ
 

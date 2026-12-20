@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flags e a ferramenta completa
 
 Ferramentas reais leem opções além de caminhos. Um `match` sobre cada argumento é
 suficiente para uma ferramenta pequena:

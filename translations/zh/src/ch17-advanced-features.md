@@ -7,11 +7,11 @@ V 的大部分内容是普通代码：值、函数、控制流。本章讲
 它们能消除重复，且运行时不花任何代价。
 
 
-## In this chapter
+## 本章内容
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [属性](ch17-01-attributes.md)
+- [编译期条件](ch17-02-compile-time-conditions.md)
+- [编译期循环](ch17-03-compile-time-loops.md)
 
 ## 深入
 

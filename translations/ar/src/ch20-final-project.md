@@ -15,12 +15,12 @@
 
 قاعدة البيانات ملف واحد، `app.db`، يُنشأ عند أول تشغيل.
 
-## In this chapter
+## في هذا الفصل
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [إعداد المشروع](ch20-01-project-setup.md)
+- [طبقة قاعدة البيانات](ch20-02-the-database-layer.md)
+- [طبقة الويب](ch20-03-the-web-layer.md)
+- [تجميعها معاً](ch20-04-putting-them-together.md)
 
 ## التعمق أكثر
 

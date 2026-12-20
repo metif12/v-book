@@ -11,12 +11,12 @@ L'application a quatre routes :
 
 La base de données est un fichier unique, `app.db`, créé au premier lancement.
 
-## In this chapter
+## Dans ce chapitre
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Mise en place du projet](ch20-01-project-setup.md)
+- [La couche base de données](ch20-02-the-database-layer.md)
+- [La couche web](ch20-03-the-web-layer.md)
+- [Tout assembler](ch20-04-putting-them-together.md)
 
 ## Pour aller plus loin
 

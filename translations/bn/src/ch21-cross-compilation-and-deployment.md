@@ -5,11 +5,11 @@
 এখানকার সবকিছুর পেছনের এক ধারণা: V *টার্গেটের* জন্য C উৎপন্ন করে, আর একটি C টুলচেইন তা লিংক করে। `-os` আর `-arch` টার্গেট বেছে নেয়; এক্সিকিউটেবল পাবেন কি না তা নির্ভর করে মিলতে যাওয়া লিংকার আছে কি না।
 
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [একটি টার্গেটের জন্য বিল্ড](ch21-01-building-for-a-target.md)
+- [cross টার্গেট](ch21-02-the-cross-target.md)
+- [প্ল্যাটফর্ম-নির্দিষ্ট কোড](ch21-03-platform-specific-code.md)
 
 ## আরও গভীরে
 

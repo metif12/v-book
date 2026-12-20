@@ -1,4 +1,4 @@
-# Channels
+# Kanallar
 
 Bir kanal goroutine'ler arasında tipli bir borudur. Gönderme solda `<-` kullanır, alma sağda:
 

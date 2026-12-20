@@ -1,4 +1,4 @@
-# The Database Layer
+# ডেটাবেস লেয়ার
 
 V ORM struct-কে টেবিলে বদলায়। `@[primary; sql: serial]` `id`-কে স্বয়ংক্রিয়ভাবে বাড়া primary key বানায়:
 

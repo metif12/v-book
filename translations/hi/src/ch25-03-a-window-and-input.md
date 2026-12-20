@@ -1,4 +1,4 @@
-# A Window and Input
+# विंडो और इनपुट
 
 `gg.start` takes a config, opens a window and calls your functions. `frame_fn`
 runs once per frame, between `ctx.begin()` and `ctx.end()`, which bracket every

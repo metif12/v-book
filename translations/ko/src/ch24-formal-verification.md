@@ -1,11 +1,11 @@
 # Chapter 24: 형식 검증과 V
 
-## In this chapter
+## 이 장의 내용
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [아이디어](ch24-01-the-idea.md)
+- [타입과 완전성](ch24-02-types-and-exhaustiveness.md)
+- [가드와 불변식](ch24-03-guards-and-invariants.md)
+- [검증을 위한 설계](ch24-04-designing-for-verification.md)
 
 ## 레퍼런스
 

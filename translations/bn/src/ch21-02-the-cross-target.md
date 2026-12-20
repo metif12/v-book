@@ -1,4 +1,4 @@
-# The cross Target
+# cross টার্গেট
 
 `-os cross` বাইনারির বদলে পোর্টেবল C চায়:
 

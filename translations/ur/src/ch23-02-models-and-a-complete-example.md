@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# ماڈل اور ایک مکمل مثال
 
 ہر فیلڈ ایک کالم ہے، اور struct کا نام جدول کا نام:
 

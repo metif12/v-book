@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Un micro-benchmark
 
 Un cronómetro, un bucle, y suficientes iteraciones para que el ruido del temporizador desaparezca:
 

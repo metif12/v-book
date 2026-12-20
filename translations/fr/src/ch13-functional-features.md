@@ -2,12 +2,12 @@
 
 V n'est pas un langage fonctionnel, mais il emprunte les pièces qui rendent le code plus court : les fonctions sont des valeurs, elles peuvent être passées à d'autres fonctions, et elles peuvent porter des variables de la portée où elles ont été écrites.
 
-## In this chapter
+## Dans ce chapitre
 
-- [Functions as Values](ch13-01-functions-as-values.md)
+- [Fonctions comme valeurs](ch13-01-functions-as-values.md)
 - [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Méthodes de tableau et tri](ch13-03-array-methods-and-sorting.md)
+- [Types de fonction](ch13-04-function-types.md)
 
 ## Erreurs courantes
 

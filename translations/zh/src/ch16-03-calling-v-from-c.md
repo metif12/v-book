@@ -1,4 +1,4 @@
-# Calling V from C
+# 从 C 调用 V
 
 用 `@[export: 'name']` 标记 C 应该看到的函数：
 

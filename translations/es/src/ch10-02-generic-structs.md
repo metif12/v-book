@@ -1,4 +1,4 @@
-# Generic Structs
+# Structs genéricos
 
 Un struct también puede llevar parámetros de tipo, y los métodos los repiten:
 

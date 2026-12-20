@@ -5,12 +5,12 @@ V C-তে কম্পাইল হয়, আর তা C ইন্টরপ�
 পারলে `C.` কলগুলো `foo.c.v` নামের ফাইলে রাখুন: প্রত্যয়টি কম্পাইলারকে (আর পাঠককে) বলে ফাইলটি backend-নির্দিষ্ট, আর `-Wimpure-v` সাধারণ কোডে পালিয়ে আসা ইন্টরপ চিহ্নিত করে।
 
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C কল করা](ch16-01-calling-c.md)
+- [কলব্যাক](ch16-02-callbacks.md)
+- [C থেকে V কল করা](ch16-03-calling-v-from-c.md)
+- [ইনলাইন অ্যাসেম্বলি](ch16-04-inline-assembly.md)
 
 ## আরও গভীরে
 

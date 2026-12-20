@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# Der Build und die Assertion
 
 Der größte einzelne Gewinn ist meist der Release-Build:
 

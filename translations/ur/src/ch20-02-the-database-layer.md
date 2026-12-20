@@ -1,4 +1,4 @@
-# The Database Layer
+# ڈیٹا بیس لیئر
 
 V کا ORM structs کو جدولوں میں بدلتا ہے۔ `@[primary; sql: serial]` `id` کو
 خود بڑھنے والی پرائمری کلید بناتا ہے:

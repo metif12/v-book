@@ -5,10 +5,10 @@ Optimieren Sie, was Sie gemessen haben, und hören Sie auf, wenn die Messung sag
 Zwei Regeln ziehen sich durch. Erstens: Ein schnelleres Programm muss noch dieselbe Antwort berechnen - jeder Benchmark hier behält seine Assertion. Zweitens: Eine Zahl aus einem Lauf ist Rauschen: Zeiten variieren mit der Maschine, dem Build und dem Wetter, das Buch verspricht Ihnen also nie eine bestimmte Beschleunigung, nur einen Weg, Ihre eigene zu finden.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Ein Mikro-Benchmark](ch22-01-a-micro-benchmark.md)
+- [Der Build und die Assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Tiefer gehen
 

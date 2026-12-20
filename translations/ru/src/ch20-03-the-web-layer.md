@@ -1,4 +1,4 @@
-# The Web Layer
+# Веб-слой
 
 Veb разобран в [главе 15](ch15-veb-web-framework.md); коротко: структура `Context`,
 встраивающая `veb.Context`, структура `App`, держащая общее

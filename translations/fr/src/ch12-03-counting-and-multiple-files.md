@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Compter et plusieurs fichiers
 
 La version naïve est fausse de deux façons intéressantes. `split('\n')` compte une ligne de trop pour un fichier qui finit par un retour à la ligne, et `split(' ')` traite chaque suite de deux espaces comme un mot vide :
 

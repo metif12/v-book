@@ -5,10 +5,10 @@ Optimalkan yang sudah Anda ukur, dan berhenti ketika pengukuran mengatakan Anda 
 Dua aturan mengalir di sepanjang bab ini. Pertama, program yang lebih cepat tetap harus menghitung jawaban yang sama - setiap benchmark di sini mempertahankan assertion-nya. Kedua, angka dari satu run adalah noise: waktu bervariasi menurut mesin, build dan cuaca, jadi buku ini tidak pernah menjanjikan percepatan spesifik, hanya cara menemukannya sendiri.
 
 
-## In this chapter
+## Di bab ini
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [Build dan assertion](ch22-02-the-build-and-the-assertion.md)
 
 ## Menyelam lebih dalam
 

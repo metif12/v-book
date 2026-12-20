@@ -4,11 +4,11 @@ Les génériques vous permettent d'écrire du code qui fonctionne avec n'importe
 
 V résout les génériques à la compilation. Pour chaque type que vous utilisez, le compilateur produit une version concrète du code - la sortie C d'un programme qui appelle `max[int]` et `max[f64]` contient deux fonctions distinctes, une par type.
 
-## In this chapter
+## Dans ce chapitre
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Fonctions génériques](ch10-01-generic-functions.md)
+- [Structs génériques](ch10-02-generic-structs.md)
+- [Paramètres de type](ch10-03-type-parameters.md)
 
 ## Pour aller plus loin
 

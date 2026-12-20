@@ -5,11 +5,11 @@ Un langage compilé vaut son coût en bout de chaîne : une commande produit un 
 L'idée unique derrière tout cela : V génère du C pour la *cible*, et une chaîne d'outils C l'édite en liens. `-os` et `-arch` choisissent la cible ; obtenir un exécutable dépend de la disponibilité d'un éditeur de liens correspondant.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Compiler pour une cible](ch21-01-building-for-a-target.md)
+- [La cible cross](ch21-02-the-cross-target.md)
+- [Code spécifique à la plateforme](ch21-03-platform-specific-code.md)
 
 ## Pour aller plus loin
 

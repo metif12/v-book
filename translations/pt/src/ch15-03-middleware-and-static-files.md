@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware e arquivos estáticos
 
 Middleware roda em volta de toda rota (ou de rotas selecionadas). Embute
 `veb.Middleware[Context]` no app, escreva uma função que recebe seu contexto

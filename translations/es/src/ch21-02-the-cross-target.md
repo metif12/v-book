@@ -1,4 +1,4 @@
-# The cross Target
+# El objetivo cross
 
 `-os cross` pide C portable en lugar de un binario:
 

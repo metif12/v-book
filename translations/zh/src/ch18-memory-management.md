@@ -7,10 +7,10 @@ V 的默认答案适用于几乎所有程序；本章其余部分讲你需要
 另一个答案的情形。
 
 
-## In this chapter
+## 本章内容
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [栈、堆与垃圾回收器](ch18-01-stack-heap-and-the-collector.md)
+- [内存策略](ch18-02-memory-strategies.md)
 
 ## 深入
 

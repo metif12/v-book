@@ -10,10 +10,10 @@ execução é ruído: tempos variam com a máquina, o build e o clima, então o
 livro nunca promete a você um ganho específico, só uma forma de encontrar o seu.
 
 
-## In this chapter
+## Neste capítulo
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Um micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [A compilação e a asserção](ch22-02-the-build-and-the-assertion.md)
 
 ## Aprofundando
 

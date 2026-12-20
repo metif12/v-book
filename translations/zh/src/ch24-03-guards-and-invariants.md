@@ -1,4 +1,4 @@
-# Guards and Invariants
+# 守卫与不变量
 
 `$if` 在编译时运行，`$compile_error` 把被违反的条件
 变成构建失败——这是泛型代码上一种简单的契约形式：

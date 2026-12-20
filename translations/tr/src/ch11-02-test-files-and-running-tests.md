@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# Test dosyaları ve testleri çalıştırma
 
 Bir test dosyası genellikle test ettiği kodla aynı modülü bildirir, böylece özel fonksiyonları çağırabilir:
 

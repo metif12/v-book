@@ -1,4 +1,4 @@
-# Function Types
+# Tipos de função
 
 - Não há `reduce` em arrays - use um laço ou seu próprio helper.
 - A lista de captura é obrigatória: usar uma variável externa sem listá-la é um erro de compilação.

@@ -1,4 +1,4 @@
-# Requests and Responses
+# Requisições e respostas
 
 Um atributo pode nomear um ou mais métodos. Uma rota sem atributo de método
 responde só a requisições `GET`:

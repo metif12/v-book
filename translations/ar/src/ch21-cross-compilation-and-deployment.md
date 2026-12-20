@@ -8,11 +8,11 @@
 ملف تنفيذي يعتمد على وجود رابط مطابق.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [البناء لهدف محدد](ch21-01-building-for-a-target.md)
+- [الهدف cross](ch21-02-the-cross-target.md)
+- [كود خاص بالمنصة](ch21-03-platform-specific-code.md)
 
 ## التعمق أكثر
 

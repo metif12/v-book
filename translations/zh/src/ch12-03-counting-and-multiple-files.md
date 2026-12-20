@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# 计数与多文件
 
 朴素版本在两个有意思的地方出错。对一个以换行结尾的文件，
 `split('\n')` 会多算一行，而 `split(' ')` 会把每段连续两个空格

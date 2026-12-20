@@ -1,4 +1,4 @@
-# The Web Layer
+# 웹 계층
 
 Veb는 [Chapter 15](ch15-veb-web-framework.md)에서 다룹니다; 짧게 말하면 `veb.Context`를 임베드한 `Context` struct, 공유 상태를 담은 `App` struct, 그리고 라우트 어트리뷰트가 달린 메서드입니다:
 

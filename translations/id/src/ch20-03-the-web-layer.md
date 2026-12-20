@@ -1,4 +1,4 @@
-# The Web Layer
+# Lapisan web
 
 Veb dibahas di [Bab 15](ch15-veb-web-framework.md); versi singkatnya: struct `Context` yang menyematkan `veb.Context`, struct `App` yang menyimpan state bersama, dan metode yang dianotasi atribut route:
 

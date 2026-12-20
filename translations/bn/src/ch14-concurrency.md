@@ -11,13 +11,13 @@ V এর জন্য তিনটি হাতিয়ার দেয়:
 এই অধ্যায় সহজ রূপ দিয়ে শুরু হয় আর শেষ হয় সেই খুঁটিনাটিতে যা ঠিক করে একটি কনকারেন্ট প্রোগ্রাম সঠিক নাকি শুধু ভাগ্যবান।
 
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [টাস্ক শুরু করা](ch14-01-starting-tasks.md)
+- [চ্যানেল](ch14-02-channels.md)
+- [শেয়ার্ড স্টেট ও লক](ch14-03-shared-state-and-locks.md)
+- [অ্যাটমিক ও select](ch14-04-atomics-and-select.md)
+- [স্ট্রাকচার্ড কনকারেন্সি](ch14-05-structured-concurrency.md)
 
 ## আরও গভীরে
 

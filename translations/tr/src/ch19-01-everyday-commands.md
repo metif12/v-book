@@ -1,4 +1,4 @@
-# Everyday Commands
+# Günlük komutlar
 
 V kaynak kodunu biçimlendirir. `v fmt` biçimlendirilmiş kaynağı standart çıktıya yazar, yani dosyayı değiştiren şey `-w`'dir:
 

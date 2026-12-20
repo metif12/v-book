@@ -1,4 +1,4 @@
-# Memory Strategies
+# Strategie di memoria
 
 `-gc none` disabilita del tutto il collector. La memoria resta allocata finché non la
 liberi o il processo esce:

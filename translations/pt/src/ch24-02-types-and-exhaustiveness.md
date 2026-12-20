@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# Tipos e exaustividade
 
 Um enum mais `match` faz um caso faltante virar erro de compilação:
 

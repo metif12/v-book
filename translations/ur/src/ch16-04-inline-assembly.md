@@ -1,4 +1,4 @@
-# Inline Assembly
+# ان لائن اسمبلی
 
 For the rare routine V cannot express, V has `asm` blocks:
 

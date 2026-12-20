@@ -14,12 +14,12 @@
 
 डेटाबेस एक अकेली फ़ाइल है, `app.db`, जो पहली बार चलने पर बनती है।
 
-## In this chapter
+## इस अध्याय में
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [प्रोजेक्ट सेटअप](ch20-01-project-setup.md)
+- [डेटाबेस लेयर](ch20-02-the-database-layer.md)
+- [वेब लेयर](ch20-03-the-web-layer.md)
+- [सब जोड़ना](ch20-04-putting-them-together.md)
 
 ## गहराई में जाना
 

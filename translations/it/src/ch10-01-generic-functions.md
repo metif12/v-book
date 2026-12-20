@@ -1,4 +1,4 @@
-# Generic Functions
+# Funzioni generiche
 
 Una funzione generica dichiara i suoi parametri di tipo tra parentesi quadre:
 

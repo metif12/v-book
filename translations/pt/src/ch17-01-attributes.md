@@ -1,4 +1,4 @@
-# Attributes
+# Atributos
 
 Um atributo é uma instrução de compilador escrita em `@[...]` diretamente antes de uma
 declaração. Ele se aplica só àquela declaração, e vários podem ser combinados

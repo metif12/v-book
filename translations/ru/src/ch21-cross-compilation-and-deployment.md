@@ -10,11 +10,11 @@
 файл, зависит от того, доступен ли подходящий линкер.
 
 
-## In this chapter
+## В этой главе
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Сборка под цель](ch21-01-building-for-a-target.md)
+- [Цель cross](ch21-02-the-cross-target.md)
+- [Платформозависимый код](ch21-03-platform-specific-code.md)
 
 ## Глубже
 

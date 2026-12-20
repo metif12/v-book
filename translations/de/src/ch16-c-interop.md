@@ -5,12 +5,12 @@ V kompiliert zu C, was C-Interop ungewöhnlich direkt macht: Sie binden einen C-
 Halten Sie `C.`-Aufrufe nach Möglichkeit in Dateien namens `foo.c.v`: Das Suffix sagt dem Compiler (und Lesern), dass die Datei backend-spezifisch ist, und lässt `-Wimpure-v` Interop melden, die in gewöhnlichen Code entwischt ist.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Calling C](ch16-01-calling-c.md)
+- [C aufrufen](ch16-01-calling-c.md)
 - [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [V aus C aufrufen](ch16-03-calling-v-from-c.md)
+- [Inline-Assembly](ch16-04-inline-assembly.md)
 
 ## Tiefer gehen
 

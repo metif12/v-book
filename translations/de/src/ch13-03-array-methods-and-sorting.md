@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Array-Methoden und Sortieren
 
 Arrays akzeptieren Funktionen, was das meiste abdeckt, das Sie sonst als Schleife schreiben würden:
 

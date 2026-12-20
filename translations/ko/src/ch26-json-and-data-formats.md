@@ -1,12 +1,12 @@
-# Chapter 26: JSON and Data Formats
+# 26장: JSON과 데이터 형식
 
 Almost every program that talks to the outside world meets JSON: an API response, a config file, a package manifest, a log line. V ships `json2`, a pure V encoder and decoder built on compile-time reflection - it reads your struct's fields while compiling, so decoding costs nothing at run time.
 
-## In this chapter
+## 이 장의 내용
 
-- [The Basics](ch26-01-the-basics.md)
-- [Mapping Field Names](ch26-02-mapping-field-names.md)
-- [Decoding a File](ch26-03-decoding-a-file.md)
+- [기본](ch26-01-the-basics.md)
+- [필드 이름 매핑](ch26-02-mapping-field-names.md)
+- [파일 디코딩하기](ch26-03-decoding-a-file.md)
 - [Protocol Buffers](ch26-04-protocol-buffers.md)
 
 ## Going deeper

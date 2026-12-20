@@ -1,4 +1,4 @@
-# Atomics and select
+# অ্যাটমিক ও select
 
 একটি ইন্টিজার বা pointer-এর জন্য লক প্রয়োজনের চেয়ে ভারী। `sync.stdatomic` goroutine জুড়ে নিরাপদ atomic অপারেশন দেয়:
 

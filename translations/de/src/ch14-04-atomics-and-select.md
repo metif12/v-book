@@ -1,4 +1,4 @@
-# Atomics and select
+# Atomics und select
 
 Für eine einzelne Ganzzahl oder einen Pointer ist ein Lock schwerer als nötig. `sync.stdatomic` bietet atomare Operationen, die über Goroutines hinweg sicher sind:
 

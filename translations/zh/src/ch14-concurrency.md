@@ -12,13 +12,13 @@
 侥幸的细节结束。
 
 
-## In this chapter
+## 本章内容
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [启动任务](ch14-01-starting-tasks.md)
+- [通道](ch14-02-channels.md)
+- [共享状态与锁](ch14-03-shared-state-and-locks.md)
+- [原子操作与 select](ch14-04-atomics-and-select.md)
+- [结构化并发](ch14-05-structured-concurrency.md)
 
 ## 深入
 

@@ -1,4 +1,4 @@
-# The Web Layer
+# Web 層
 
 Vebは[第15章](ch15-veb-web-framework.md)で扱っています。短く言えば、`veb.Context`を埋め込む`Context` struct、共有状態を持つ`App` struct、そしてルート属性で注釈したメソッドです：
 

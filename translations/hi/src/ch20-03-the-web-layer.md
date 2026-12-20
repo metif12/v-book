@@ -1,4 +1,4 @@
-# The Web Layer
+# वेब लेयर
 
 Veb [अध्याय 15](ch15-veb-web-framework.md) में कवर है; छोटा संस्करण है
 `veb.Context` एम्बेड करने वाला `Context` struct, साझा स्थिति रखने वाला `App` struct,

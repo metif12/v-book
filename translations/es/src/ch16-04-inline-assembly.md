@@ -1,4 +1,4 @@
-# Inline Assembly
+# Ensamblador en línea
 
 For the rare routine V cannot express, V has `asm` blocks:
 

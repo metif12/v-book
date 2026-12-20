@@ -5,12 +5,12 @@ V는 C로 컴파일되므로 C 인터롭이 유난히 직접적입니다: C 헤�
 가능하면 `C.` 호출을 `foo.c.v` 이름의 파일에 두세요: 접미사는 그 파일이 백엔드 전용임을 컴파일러(와 독자)에게 알리고, `-Wimpure-v`가 일반 코드로 새어 나온 인터롭을 표시하게 해 줍니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C 호출하기](ch16-01-calling-c.md)
+- [콜백](ch16-02-callbacks.md)
+- [C에서 V 호출하기](ch16-03-calling-v-from-c.md)
+- [인라인 어셈블리](ch16-04-inline-assembly.md)
 
 ## 더 깊이 들어가기
 

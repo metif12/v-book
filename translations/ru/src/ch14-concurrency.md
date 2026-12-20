@@ -13,13 +13,13 @@ V даёт для этого три инструмента:
 корректна ли конкурентная программа или просто удачлива.
 
 
-## In this chapter
+## В этой главе
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Запуск задач](ch14-01-starting-tasks.md)
+- [Каналы](ch14-02-channels.md)
+- [Общее состояние и блокировки](ch14-03-shared-state-and-locks.md)
+- [Атомарные операции и select](ch14-04-atomics-and-select.md)
+- [Структурированная конкурентность](ch14-05-structured-concurrency.md)
 
 ## Глубже
 

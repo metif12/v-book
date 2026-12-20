@@ -11,12 +11,12 @@
 `-Wimpure-v` الإشارة إلى تفاعل تسرب إلى الكود العادي.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [استدعاء C](ch16-01-calling-c.md)
+- [الاستدعاءات الراجعة](ch16-02-callbacks.md)
+- [استدعاء V من C](ch16-03-calling-v-from-c.md)
+- [التجميع المضمّن](ch16-04-inline-assembly.md)
 
 ## التعمق أكثر
 

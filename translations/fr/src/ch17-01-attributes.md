@@ -1,4 +1,4 @@
-# Attributes
+# Attributs
 
 Un attribut est une instruction au compilateur écrite en `@[...]` juste avant une déclaration. Il ne s'applique qu'à cette déclaration, et plusieurs peuvent être combinés avec `;`.
 

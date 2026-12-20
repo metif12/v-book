@@ -9,13 +9,13 @@ Sebagian besar program menghabiskan waktunya menunggu: disk, jawaban jaringan, a
 Bab ini dimulai dengan bentuk-bentuk sederhana dan berakhir dengan detail yang menentukan apakah program konkuren itu benar atau hanya beruntung.
 
 
-## In this chapter
+## Di bab ini
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Memulai tugas](ch14-01-starting-tasks.md)
+- [Channel](ch14-02-channels.md)
+- [State bersama dan lock](ch14-03-shared-state-and-locks.md)
+- [Atomik dan select](ch14-04-atomics-and-select.md)
+- [Konkurensi terstruktur](ch14-05-structured-concurrency.md)
 
 ## Menyelam lebih dalam
 

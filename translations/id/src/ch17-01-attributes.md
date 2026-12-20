@@ -1,4 +1,4 @@
-# Attributes
+# Atribut
 
 Atribut adalah instruksi kompiler yang ditulis dalam `@[...]` tepat sebelum sebuah deklarasi. Ia hanya berlaku untuk deklarasi itu, dan beberapa bisa digabung dengan `;`.
 

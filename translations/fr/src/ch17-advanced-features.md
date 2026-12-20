@@ -3,11 +3,11 @@
 La majeure partie de V est du code ordinaire : valeurs, fonctions, flux de contrôle. Ce chapitre porte sur la couche au-dessus - les parties du langage qui s'exécutent pendant que le programme est encore en cours de compilation. Les attributs disent quelque chose au compilateur sur une déclaration, `$if` et `$for` décident de ce que contiendra le programme, et la surcharge d'opérateurs et la réflexion à la compilation permettent à un type de se décrire lui-même. Bien utilisés, ils suppriment la duplication et ne coûtent rien à l'exécution.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Attributs](ch17-01-attributes.md)
+- [Conditions à la compilation](ch17-02-compile-time-conditions.md)
+- [Boucles à la compilation](ch17-03-compile-time-loops.md)
 
 ## Pour aller plus loin
 

@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Derleme zamanı döngüleri
 
 `$for`, gövdesini derleyicinin bildiği bir kaynağın her öğesi için bir kez açar. Günlük iki kaynak, bir derleme zamanı string'inin parçaları ve bir enum'un değerleridir:
 

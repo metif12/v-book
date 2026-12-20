@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# قراءة النتائج والاستعلامات
 
 - `select from Customer` يعيد `[]Customer` - مصفوفة مكتوبة النوع يمكنك المرور عليها.
 - `select count from Customer` يعيد `int`.

@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# 결과 읽기와 쿼리
 
 - `select from Customer`는 `[]Customer`를 반환합니다 - 반복할 수 있는 타입 있는 배열.
 - `select count from Customer`는 `int`를 반환합니다.

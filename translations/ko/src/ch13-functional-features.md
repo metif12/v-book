@@ -2,12 +2,12 @@
 
 V는 함수형 언어가 아니지만, 코드를 짧게 만드는 부분들은 빌려 왔습니다: 함수는 값이고, 다른 함수에 넘길 수 있으며, 자신이 작성된 스코프의 변수를 실을 수 있습니다.
 
-## In this chapter
+## 이 장의 내용
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [값으로서의 함수](ch13-01-functions-as-values.md)
+- [클로저](ch13-02-closures.md)
+- [배열 메서드와 정렬](ch13-03-array-methods-and-sorting.md)
+- [함수 타입](ch13-04-function-types.md)
 
 ## 흔한 실수
 

@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# Lire les résultats et les requêtes
 
 - `select from Customer` renvoie `[]Customer` - un tableau typé que vous pouvez parcourir.
 - `select count from Customer` renvoie un `int`.

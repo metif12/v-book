@@ -4,13 +4,13 @@ Alat command-line adalah bentuk berguna terkecil dari program sungguhan: ia memb
 
 Alat yang selesai menghitung baris, kata dan karakter dalam file atau pada standard input, menerima flag `-l`, `-w` dan `-c`, tetap berjalan ketika satu file tidak ada, dan keluar non-nol ketika ada yang gagal. Setiap bagian ditampilkan sebagai program lengkap, jadi Anda bisa menjalankan masing-masing saat membacanya.
 
-## In this chapter
+## Di bab ini
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Proyeknya](ch12-01-the-project.md)
+- [Membaca input](ch12-02-reading-input.md)
+- [Menghitung dan banyak file](ch12-03-counting-and-multiple-files.md)
+- [Flag dan alat lengkap](ch12-04-flags-and-the-complete-tool.md)
+- [Menguji alatnya](ch12-05-testing-the-tool.md)
 
 ## Menyelam lebih dalam
 

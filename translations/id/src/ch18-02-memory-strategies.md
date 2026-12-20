@@ -1,4 +1,4 @@
-# Memory Strategies
+# Strategi memori
 
 `-gc none` menonaktifkan collector sepenuhnya. Memori tetap dialokasikan sampai Anda membebaskannya atau prosesnya keluar:
 

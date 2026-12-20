@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Métodos de arrays y ordenamiento
 
 Los arrays aceptan funciones, lo que cubre la mayor parte de lo que de otro modo escribirías como un bucle:
 

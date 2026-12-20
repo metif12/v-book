@@ -1,4 +1,4 @@
-# The Web Layer
+# Web katmanı
 
 Veb [Bölüm 15](ch15-veb-web-framework.md) içinde ele alınır; kısa sürümü şudur: `veb.Context` gömen bir `Context` struct'ı, paylaşılan durumu tutan bir `App` struct'ı ve rota nitelikleriyle açıklanmış metotlar:
 

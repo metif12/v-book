@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# 結果の読み取りとクエリ
 
 - `select from Customer`は`[]Customer`を返します - ループできる型付きの配列です。
 - `select count from Customer`は`int`を返します。

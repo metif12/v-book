@@ -1,4 +1,4 @@
-# Compile-time Conditions
+# Kondisi compile-time
 
 `$if` adalah `if` yang dievaluasi dan dihapus oleh kompiler. Cabang yang false tidak dikompilasi sama sekali, jadi ia bahkan boleh berisi kode yang hanya ada di platform lain.
 

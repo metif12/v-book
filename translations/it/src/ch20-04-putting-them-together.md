@@ -1,4 +1,4 @@
-# Putting Them Together
+# Mettere tutto insieme
 
 `App` possiede l'handle del database, così ogni handler può usarlo:
 

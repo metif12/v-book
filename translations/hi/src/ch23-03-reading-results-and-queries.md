@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# परिणाम पढ़ना और क्वेरी
 
 - `select from Customer` `[]Customer` लौटाता है - एक टाइप्ड ऐरे जिस पर आप लूप कर सकते हैं।
 - `select count from Customer` एक `int` लौटाता है।

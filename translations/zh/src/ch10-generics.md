@@ -9,11 +9,11 @@ V 在编译期解析泛型。对于你使用的每个类型，编译器
 都会生成代码的具体版本——一个同时调用
 `max[int]` 和 `max[f64]` 的程序的 C 输出包含两个独立的函数，每个类型一个。
 
-## In this chapter
+## 本章内容
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [泛型函数](ch10-01-generic-functions.md)
+- [泛型结构体](ch10-02-generic-structs.md)
+- [类型参数](ch10-03-type-parameters.md)
 
 ## 深入
 

@@ -2,10 +2,10 @@
 
 El framework de pruebas de V está integrado: un archivo `_test.v`, funciones que empiezan con `test_`, y un comando. No hay un ejecutor de pruebas que instalar, ni una biblioteca de aserciones que elegir, ni dobles de prueba que cablear.
 
-## In this chapter
+## En este capítulo
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Escribir un test](ch11-01-writing-a-test.md)
+- [Archivos de test y ejecutar tests](ch11-02-test-files-and-running-tests.md)
 
 ## Profundizando
 

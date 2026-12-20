@@ -14,12 +14,12 @@
 
 数据库是单个文件 `app.db`，首次运行时创建。
 
-## In this chapter
+## 本章内容
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [项目搭建](ch20-01-project-setup.md)
+- [数据库层](ch20-02-the-database-layer.md)
+- [Web 层](ch20-03-the-web-layer.md)
+- [整合起来](ch20-04-putting-them-together.md)
 
 ## 深入
 

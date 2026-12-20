@@ -1,4 +1,4 @@
-# Sprites and Collision
+# Sprites und Kollision
 
 A sprite is an image drawn at a position, and `gg.Image` is loaded once, in
 `init_fn`, because the context has to exist before it can upload a texture:

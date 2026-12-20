@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Bir mikro benchmark
 
 Bir kronometre, bir döngü ve zamanlayıcının gürültüsünün kaybolacağı kadar yineleme:
 

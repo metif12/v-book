@@ -5,11 +5,11 @@ Derlenmiş bir dil, hattın sonunda karşılığını verir: tek bir komut, kuru
 Buradaki her şeyin arkasındaki tek fikir: V *hedef* için C üretir ve bir C araç zinciri onu bağlar. `-os` ve `-arch` hedefi seçer; bir çalıştırılabilir dosya alıp almayacağınız uygun bir bağlayıcının mevcut olup olmadığına bağlıdır.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Bir hedef için derlemek](ch21-01-building-for-a-target.md)
+- [cross hedefi](ch21-02-the-cross-target.md)
+- [Platforma özgü kod](ch21-03-platform-specific-code.md)
 
 ## Derinlemesine
 

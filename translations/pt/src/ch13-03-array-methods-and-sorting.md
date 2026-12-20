@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Métodos de array e ordenação
 
 Arrays aceitam funções, o que cobre a maior parte do que você escreveria como um laço:
 

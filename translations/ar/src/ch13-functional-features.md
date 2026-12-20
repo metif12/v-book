@@ -4,12 +4,12 @@ V ليست لغة وظيفية، لكنها تستعير الأجزاء التي
 أقصر: الدوال قيم، ويمكن تمريرها إلى دوال أخرى، ويمكنها
 حمل متغيرات من النطاق الذي كُتبت فيه.
 
-## In this chapter
+## في هذا الفصل
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [الدوال كقيم](ch13-01-functions-as-values.md)
+- [الإغلاقات](ch13-02-closures.md)
+- [دوال المصفوفات والترتيب](ch13-03-array-methods-and-sorting.md)
+- [أنواع الدوال](ch13-04-function-types.md)
 
 ## أخطاء شائعة
 

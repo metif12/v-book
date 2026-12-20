@@ -9,11 +9,11 @@
 نسخة ملموسة من الكود - فمخرجات C لبرنامج يستدعي
 `max[int]` و `max[f64]` تحتوي دالتين منفصلتين، واحدة لكل نوع.
 
-## In this chapter
+## في هذا الفصل
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [الدوال العامة](ch10-01-generic-functions.md)
+- [الهياكل العامة](ch10-02-generic-structs.md)
+- [معلمات النوع](ch10-03-type-parameters.md)
 
 ## التعمق أكثر
 

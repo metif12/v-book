@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# Platforma özgü kod
 
 `$if` derleme zamanıdır: hedef için yalnızca eşleşen dal yayılır.
 

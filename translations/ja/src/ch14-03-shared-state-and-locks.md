@@ -1,4 +1,4 @@
-# Shared State and Locks
+# 共有状態とロック
 
 調整なしで同じ変数に書き込む2つのgoroutineはデータレースを生みます：結果はタイミング次第です。`sync.Mutex`は、その値に触れるコードの区間を一度に1つのgoroutineだけが実行するようにします：
 

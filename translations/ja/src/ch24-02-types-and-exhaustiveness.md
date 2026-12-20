@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# 型と網羅性
 
 enumと`match`を組み合わせると、欠けたケースがコンパイルエラーになります：
 

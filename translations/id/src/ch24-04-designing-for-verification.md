@@ -1,4 +1,4 @@
-# Designing for Verification
+# Mendesain untuk verifikasi
 
 - **Buat state ilegal tidak bisa direpresentasikan.** Utamakan tipe sum daripada struct penuh flag yang bisa saling bertentangan.
 - **Validasi di batas, lalu percayai tipenya.** Parse input sekali menjadi tipe yang tidak mungkin salah.

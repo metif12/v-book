@@ -1,4 +1,4 @@
-# Designing for Verification
+# Projetar para verificação
 
 - **Faça estados ilegais inrepresentáveis.** Prefira um tipo soma a uma struct cheia
   de flags que podem se contradizer.

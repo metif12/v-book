@@ -1,4 +1,4 @@
-# Function Types
+# Tipe fungsi
 
 - Tidak ada `reduce` pada array - pakai loop atau helper Anda sendiri.
 - Daftar tangkapan wajib: memakai variabel luar tanpa mendaftarkannya adalah compile error.

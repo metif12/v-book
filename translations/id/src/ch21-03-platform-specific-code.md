@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# Kode khusus platform
 
 `$if` berlaku saat kompilasi: hanya cabang yang cocok yang dihasilkan untuk target.
 

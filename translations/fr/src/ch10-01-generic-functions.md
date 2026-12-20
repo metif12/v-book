@@ -1,4 +1,4 @@
-# Generic Functions
+# Fonctions génériques
 
 Une fonction générique déclare ses paramètres de type entre crochets :
 

@@ -1,4 +1,4 @@
-# Starting Tasks
+# Aufgaben starten
 
 Setzen Sie `go` vor einen Funktionsaufruf, und der Aufruf läuft nebenläufig zum Rest des Programms:
 

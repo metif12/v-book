@@ -1,4 +1,4 @@
-# The cross Target
+# Цель cross
 
 `-os cross` просит переносимый C вместо бинарника:
 

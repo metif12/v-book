@@ -1,4 +1,4 @@
-# The cross Target
+# cross 타깃
 
 `-os cross`는 바이너리 대신 이식 가능한 C를 요청합니다:
 

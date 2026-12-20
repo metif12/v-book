@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Compile-time-Schleifen
 
 `$for` rollt seinen Rumpf einmal pro Element einer Quelle aus, die der Compiler kennt. Zwei Alltagsquellen sind die Segmente eines Kompilierzeit-Strings und die Werte eines Enums:
 

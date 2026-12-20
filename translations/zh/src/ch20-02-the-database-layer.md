@@ -1,4 +1,4 @@
-# The Database Layer
+# 数据库层
 
 V 的 ORM 把结构体变成表。`@[primary; sql: serial]` 让 `id` 成为
 自增主键：

@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Stack, heap ve toplayıcı
 
 Yerel skalerler ve küçük struct'lar yığında yaşar. Ucuzdurlar: birini ayırmak yığın pointer'ını kaydırmaktır ve serbest bırakmak fonksiyon dönünce otomatik olarak olur.
 

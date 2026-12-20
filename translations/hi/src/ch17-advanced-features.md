@@ -7,11 +7,11 @@ V का ज़्यादातर हिस्सा साधारण क�
 वे दोहराव हटा देते हैं और रन टाइम पर कुछ खर्च नहीं करते।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [एट्रिब्यूट](ch17-01-attributes.md)
+- [कंपाइल-टाइम शर्तें](ch17-02-compile-time-conditions.md)
+- [कंपाइल-टाइम लूप](ch17-03-compile-time-loops.md)
 
 ## गहराई में जाना
 

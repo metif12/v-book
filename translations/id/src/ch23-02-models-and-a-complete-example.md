@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# Model dan contoh lengkap
 
 Setiap field adalah kolom, dan nama struct adalah nama tabel:
 

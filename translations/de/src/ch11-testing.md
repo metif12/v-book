@@ -2,10 +2,10 @@
 
 Vs Test-Framework ist eingebaut: eine `_test.v`-Datei, Funktionen, die mit `test_` beginnen, und ein Befehl. Es gibt keinen Test-Runner zu installieren, keine Assertion-Bibliothek auszuwählen und keine Test-Doubles zu verdrahten.
 
-## In this chapter
+## In diesem Kapitel
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Einen Test schreiben](ch11-01-writing-a-test.md)
+- [Testdateien und Tests ausführen](ch11-02-test-files-and-running-tests.md)
 
 ## Tiefer gehen
 

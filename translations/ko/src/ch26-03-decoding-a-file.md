@@ -1,4 +1,4 @@
-# Decoding a File
+# 파일 디코딩하기
 
 A config loader shows the shape of a program that tolerates a missing file and bad JSON:
 

@@ -13,13 +13,13 @@
 ما إذا كان برنامج متزامن صحيحاً أم محظوظاً فقط.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [بدء المهام](ch14-01-starting-tasks.md)
+- [القنوات](ch14-02-channels.md)
+- [الحالة المشتركة والأقفال](ch14-03-shared-state-and-locks.md)
+- [العمليات الذرية و select](ch14-04-atomics-and-select.md)
+- [التزامن المنظم](ch14-05-structured-concurrency.md)
 
 ## التعمق أكثر
 

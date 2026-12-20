@@ -5,10 +5,10 @@
 두 가지 규칙이 장 전체를 관통합니다. 첫째, 더 빠른 프로그램도 같은 답을 계산해야 합니다 - 여기의 모든 벤치마크는 자기 어서션을 유지합니다. 둘째, 한 번의 실행에서 나온 숫자는 잡음입니다: 시간은 기계, 빌드, 날씨에 따라 달라지므로, 이 책은 구체적인 속도 향상을 약속하지 않고 여러분이 직접 찾는 방법만 약속합니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [마이크로 벤치마크](ch22-01-a-micro-benchmark.md)
+- [빌드와 단언](ch22-02-the-build-and-the-assertion.md)
 
 ## 더 깊이 들어가기
 

@@ -1,4 +1,4 @@
-# Everyday Commands
+# Alltagsbefehle
 
 Formatiert V-Quellcode. `v fmt` schreibt den formatierten Quellcode auf die Standardausgabe, `-w` ist also das, was die Datei ändert:
 

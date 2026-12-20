@@ -1,4 +1,4 @@
-# Attributes
+# Attributi
 
 Un attributo è un'istruzione per il compilatore scritta in `@[...]` direttamente prima di una
 dichiarazione. Si applica solo a quella dichiarazione, e diversi possono essere combinati

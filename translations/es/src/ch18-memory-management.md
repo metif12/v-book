@@ -3,10 +3,10 @@
 Todo valor de un programa vive en algún lugar: en el marco de stack de una función, o en el heap donde puede sobrevivir al marco que lo creó. Quién libera después la memoria del heap - un recolector de basura, el compilador, o tú - es la elección de la que trata este capítulo. La respuesta por defecto de V sirve para casi todo programa; el resto de este capítulo es para los casos en que necesitas otra.
 
 
-## In this chapter
+## En este capítulo
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Pila, heap y el recolector](ch18-01-stack-heap-and-the-collector.md)
+- [Estrategias de memoria](ch18-02-memory-strategies.md)
 
 ## Profundizando
 

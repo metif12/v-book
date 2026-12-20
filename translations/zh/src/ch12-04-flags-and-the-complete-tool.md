@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# 标志与完整工具
 
 真正的工具既读取路径，也读取选项。对每个参数做一次 `match`
 对小工具来说就够了：

@@ -1,4 +1,4 @@
-# A Small World
+# ছোট্ট একটি দুনিয়া
 
 A game has many things that share a few components. Keep them in one array and
 run a system over it: the update is a loop over entities, and adding a new kind

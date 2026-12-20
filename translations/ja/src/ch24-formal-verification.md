@@ -1,11 +1,11 @@
 # 第24章：形式検証とV
 
-## In this chapter
+## この章の内容
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [考え方](ch24-01-the-idea.md)
+- [型と網羅性](ch24-02-types-and-exhaustiveness.md)
+- [ガードと不変条件](ch24-03-guards-and-invariants.md)
+- [検証を前提とした設計](ch24-04-designing-for-verification.md)
 
 ## リファレンス
 

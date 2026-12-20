@@ -1,4 +1,4 @@
-# Starting Tasks
+# Iniciar tareas
 
 Pon `go` delante de una llamada a función y la llamada se ejecuta concurrentemente con el resto del programa:
 

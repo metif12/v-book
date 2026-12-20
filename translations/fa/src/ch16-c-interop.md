@@ -10,7 +10,7 @@ V به C کامپایل می‌شود، و این همکاری با C را غی�
 - [فراخوانی C](ch16-01-calling-c.md)
 - [callbackها](ch16-02-callbacks.md)
 - [فراخوانی V از C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [assembly درون‌خطی](ch16-04-inline-assembly.md)
 
 ## عمیق‌تر
 

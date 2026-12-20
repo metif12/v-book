@@ -11,12 +11,12 @@ V 编译为 C，这使得 C 互操作异常直接：包含一个 C
 `-Wimpure-v` 标记逃逸到普通代码中的互操作。
 
 
-## In this chapter
+## 本章内容
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [调用 C](ch16-01-calling-c.md)
+- [回调](ch16-02-callbacks.md)
+- [从 C 调用 V](ch16-03-calling-v-from-c.md)
+- [内联汇编](ch16-04-inline-assembly.md)
 
 ## 深入
 

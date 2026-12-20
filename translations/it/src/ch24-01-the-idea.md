@@ -1,4 +1,4 @@
-# The Idea
+# L'idea
 
 Il testing mostra che una proprietà vale per i casi che hai provato. La verifica
 formale mostra che vale per **ogni** esecuzione, ragionando sul programma come

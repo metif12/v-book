@@ -1,4 +1,4 @@
-# Starting Tasks
+# Memulai tugas
 
 Letakkan `go` di depan pemanggilan fungsi dan pemanggilan itu berjalan bersamaan dengan sisa program:
 

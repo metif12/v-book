@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware dan file statis
 
 Middleware berjalan di sekitar setiap route (atau di sekitar route terpilih). Sematkan `veb.Middleware[Context]` di aplikasi, tulis fungsi yang menerima context Anda dan mengembalikan `bool`, lalu daftarkan:
 

@@ -11,13 +11,13 @@ padrão, aceita as flags `-l`, `-w` e `-c`, continua quando um arquivo
 está ausente, e sai com código não-zero quando algo falhou. Cada peça é mostrada como
 um programa completo, então você pode rodar cada uma enquanto lê.
 
-## In this chapter
+## Neste capítulo
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [O projeto](ch12-01-the-project.md)
+- [Ler a entrada](ch12-02-reading-input.md)
+- [Contar e vários arquivos](ch12-03-counting-and-multiple-files.md)
+- [Flags e a ferramenta completa](ch12-04-flags-and-the-complete-tool.md)
+- [Testar a ferramenta](ch12-05-testing-the-tool.md)
 
 ## Aprofundando
 

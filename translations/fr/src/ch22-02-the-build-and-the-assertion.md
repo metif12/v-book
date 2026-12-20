@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# La compilation et l'assertion
 
 Le plus gros gain est généralement la compilation de release :
 

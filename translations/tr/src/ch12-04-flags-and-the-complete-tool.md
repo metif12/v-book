@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flag'ler ve tam araç
 
 Gerçek araçlar yolların yanı sıra seçenekleri de okur. Her argüman üzerinde bir `match`, küçük bir araç için yeterlidir:
 

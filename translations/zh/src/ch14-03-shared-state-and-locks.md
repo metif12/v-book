@@ -1,4 +1,4 @@
-# Shared State and Locks
+# 共享状态与锁
 
 两个 goroutine 不加协调地写同一个变量，会产生数据
 竞态：结果取决于时序。`sync.Mutex` 让触碰该值的代码段

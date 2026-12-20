@@ -1,4 +1,4 @@
-# Callbacks
+# Callback
 
 Fungsi C yang menerima pointer fungsi menerima fungsi V dengan signature yang cocok. `atexit` adalah contoh terkecil:
 

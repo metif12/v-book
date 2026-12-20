@@ -1,4 +1,4 @@
-# Vectors
+# ভেক্টর
 
 A position, a velocity and a distance are all the same pair of numbers. Give
 them operators and the physics reads like the math:

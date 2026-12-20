@@ -9,11 +9,11 @@ V जेनरिक्स को कंपाइल टाइम पर हल 
 कोड का एक ठोस संस्करण बनाता है - जो प्रोग्राम `max[int]` और `max[f64]` कॉल करता है,
 उसके C आउटपुट में दो अलग फ़ंक्शन होते हैं, हर टाइप के लिए एक।
 
-## In this chapter
+## इस अध्याय में
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [जेनेरिक फ़ंक्शन](ch10-01-generic-functions.md)
+- [जेनेरिक struct](ch10-02-generic-structs.md)
+- [टाइप पैरामीटर](ch10-03-type-parameters.md)
 
 ## गहराई में जाना
 

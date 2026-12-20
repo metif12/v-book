@@ -1,4 +1,4 @@
-# Generic Functions
+# Generische Funktionen
 
 Eine generische Funktion deklariert ihre Typparameter in eckigen Klammern:
 

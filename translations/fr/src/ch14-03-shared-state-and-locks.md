@@ -1,4 +1,4 @@
-# Shared State and Locks
+# État partagé et verrous
 
 Deux goroutines qui écrivent la même variable sans coordination produisent une course de données : le résultat dépend du timing. Un `sync.Mutex` fait que la section de code touchant la valeur s'exécute pour une goroutine à la fois :
 

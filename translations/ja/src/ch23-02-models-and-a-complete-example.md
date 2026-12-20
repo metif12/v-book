@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# モデルと完全な例
 
 各フィールドは列で、structの名前がテーブルの名前です：
 

@@ -1,4 +1,4 @@
-# Getting Started
+# শুরু করা
 
 - কয়েকটি SQL ডেটাবেসের জন্য এক সিনট্যাক্স - আজ SQLite, MySQL আর Postgres।
 - V-তে লেখা query, কম্পাইলার যাচাই করে।

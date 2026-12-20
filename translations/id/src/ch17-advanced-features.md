@@ -3,11 +3,11 @@
 Sebagian besar V adalah kode biasa: nilai, fungsi, alur kontrol. Bab ini membahas lapisan di atasnya - bagian bahasa yang berjalan saat program masih dikompilasi. Atribut memberi tahu kompiler sesuatu tentang sebuah deklarasi, `$if` dan `$for` menentukan apa yang akan terkandung di program, dan operator overloading serta refleksi saat kompilasi memungkinkan sebuah tipe mendeskripsikan dirinya sendiri. Jika dipakai dengan baik, keduanya menghilangkan duplikasi dan tidak memakan biaya saat runtime.
 
 
-## In this chapter
+## Di bab ini
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Atribut](ch17-01-attributes.md)
+- [Kondisi compile-time](ch17-02-compile-time-conditions.md)
+- [Loop compile-time](ch17-03-compile-time-loops.md)
 
 ## Menyelam lebih dalam
 

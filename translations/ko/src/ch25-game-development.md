@@ -2,10 +2,10 @@
 
 This chapter is not translated yet. Use the language menu to read it in English.
 
-## In this chapter
+## 이 장의 내용
 
-- [The Game Loop](ch25-01-the-game-loop.md)
-- [Vectors](ch25-02-vectors.md)
-- [A Window and Input](ch25-03-a-window-and-input.md)
-- [Sprites and Collision](ch25-04-sprites-and-collision.md)
-- [A Small World](ch25-05-a-small-world.md)
+- [게임 루프](ch25-01-the-game-loop.md)
+- [벡터](ch25-02-vectors.md)
+- [창과 입력](ch25-03-a-window-and-input.md)
+- [스프라이트와 충돌](ch25-04-sprites-and-collision.md)
+- [작은 세계](ch25-05-a-small-world.md)

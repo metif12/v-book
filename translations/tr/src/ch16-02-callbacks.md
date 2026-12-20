@@ -1,4 +1,4 @@
-# Callbacks
+# Callback'ler
 
 Fonksiyon pointer'ı alan bir C fonksiyonu, imzası uyan bir V fonksiyonunu kabul eder. En küçük örnek `atexit`'tir:
 

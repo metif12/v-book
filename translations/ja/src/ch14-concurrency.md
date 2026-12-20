@@ -9,13 +9,13 @@
 この章は単純な形から始まり、並行プログラムが正しいのか単に運が良いのかを決める詳細で終わります。
 
 
-## In this chapter
+## この章の内容
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [タスクを開始する](ch14-01-starting-tasks.md)
+- [チャネル](ch14-02-channels.md)
+- [共有状態とロック](ch14-03-shared-state-and-locks.md)
+- [アトミック操作と select](ch14-04-atomics-and-select.md)
+- [構造化並行性](ch14-05-structured-concurrency.md)
 
 ## さらに深く
 

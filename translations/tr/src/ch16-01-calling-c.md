@@ -1,4 +1,4 @@
-# Calling C
+# C çağırmak
 
 ```v
 #flag linux -lm

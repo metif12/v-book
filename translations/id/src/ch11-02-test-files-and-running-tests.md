@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# File tes dan menjalankan tes
 
 File test biasanya mendeklarasikan modul yang sama dengan kode yang diujinya, sehingga bisa
 memanggil fungsi privat:

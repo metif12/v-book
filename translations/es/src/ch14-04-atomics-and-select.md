@@ -1,4 +1,4 @@
-# Atomics and select
+# Atómicos y select
 
 Para un entero o un puntero, un lock es más pesado de lo necesario. `sync.stdatomic` proporciona operaciones atómicas que son seguras entre goroutines:
 

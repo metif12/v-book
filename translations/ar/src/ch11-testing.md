@@ -4,10 +4,10 @@
 `test_`، وأمر واحد. لا مشغّل اختبارات يُثبَّت، ولا مكتبة تأكيدات تختارها،
 ولا بدائل اختبار توصّلها.
 
-## In this chapter
+## في هذا الفصل
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [كتابة اختبار](ch11-01-writing-a-test.md)
+- [ملفات الاختبار وتشغيل الاختبارات](ch11-02-test-files-and-running-tests.md)
 
 ## التعمق أكثر
 

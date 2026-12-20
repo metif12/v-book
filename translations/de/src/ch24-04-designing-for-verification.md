@@ -1,4 +1,4 @@
-# Designing for Verification
+# Für Verifikation entwerfen
 
 - **Machen Sie illegale Zustände nicht darstellbar.** Bevorzugen Sie einen Sum Type gegenüber einem Struct voller Flags, die sich widersprechen können.
 - **Validieren Sie an der Grenze, dann vertrauen Sie dem Typ.** Parsen Sie Eingabe einmal in Typen, die nicht falsch sein können.

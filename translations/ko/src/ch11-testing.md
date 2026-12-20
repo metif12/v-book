@@ -4,10 +4,10 @@ V의 테스트 프레임워크는 기본 내장입니다: `_test.v` 파일, `tes
 함수, 그리고 명령 하나. 설치할 테스트 러너도, 고를 어서션 라이브러리도,
 연결할 테스트 더블도 없습니다.
 
-## In this chapter
+## 이 장의 내용
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [테스트 작성하기](ch11-01-writing-a-test.md)
+- [테스트 파일과 실행](ch11-02-test-files-and-running-tests.md)
 
 ## 더 깊이 들어가기
 

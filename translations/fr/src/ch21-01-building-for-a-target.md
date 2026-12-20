@@ -1,4 +1,4 @@
-# Building for a Target
+# Compiler pour une cible
 
 Sans drapeaux, `v file.v` écrit un exécutable à côté de la source, et `-o` dit où :
 

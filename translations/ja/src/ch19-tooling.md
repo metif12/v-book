@@ -3,12 +3,12 @@
 `v`コマンドは単なるコンパイラではなく、ツールチェーンです。この章は実際に手が伸びるコマンド、それぞれが何をするか、そして何を表示するかを扱います。
 
 
-## In this chapter
+## この章の内容
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [日常コマンド](ch19-01-everyday-commands.md)
+- [デバッグとスクリプト](ch19-02-debugging-and-scripts.md)
+- [式をダンプする](ch19-03-dumping-an-expression.md)
+- [GPU シェーダ](ch19-04-gpu-shaders.md)
 
 ## さらに深く
 

@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# 모델과 완전한 예제
 
 각 필드는 컬럼이고, struct 이름이 테이블 이름입니다:
 

@@ -1,4 +1,4 @@
-# Reading Input
+# Leer la entrada
 
 ### Paso 1: leer los argumentos
 

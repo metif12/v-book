@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# Modelos e um exemplo completo
 
 Cada campo é uma coluna, e o nome da struct é o nome da tabela:
 

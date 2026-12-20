@@ -1,4 +1,4 @@
-# Channels
+# Canali
 
 Un canale è una pipe tipizzata tra goroutine. L'invio usa `<-` a sinistra,
 la ricezione lo usa a destra:

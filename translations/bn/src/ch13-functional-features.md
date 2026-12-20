@@ -4,12 +4,12 @@ V ফাংশনাল ভাষা নয়, কিন্তু কোড ছ
 সেগুলো অন্য ফাংশনে পাঠানো যায়, আর যেখানে লেখা হয়েছিল সেই স্কোপের ভেরিয়েবল
 সাথে বহন করতে পারে।
 
-## In this chapter
+## এই অধ্যায়ে
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [ফাংশনকে মান হিসেবে](ch13-01-functions-as-values.md)
+- [ক্লোজার](ch13-02-closures.md)
+- [অ্যারে মেথড ও সর্টিং](ch13-03-array-methods-and-sorting.md)
+- [ফাংশন টাইপ](ch13-04-function-types.md)
 
 ## সাধারণ ভুল
 

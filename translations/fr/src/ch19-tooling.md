@@ -3,12 +3,12 @@
 La commande `v` est une chaîne d'outils, pas seulement un compilateur. Ce chapitre couvre les commandes que vous utiliserez vraiment, ce que chacune fait, et ce qu'elle affiche.
 
 
-## In this chapter
+## Dans ce chapitre
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Commandes du quotidien](ch19-01-everyday-commands.md)
+- [Débogage et scripts](ch19-02-debugging-and-scripts.md)
+- [Dumper une expression](ch19-03-dumping-an-expression.md)
+- [Shaders GPU](ch19-04-gpu-shaders.md)
 
 ## Pour aller plus loin
 

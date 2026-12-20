@@ -1,4 +1,4 @@
-# The cross Target
+# cross टारगेट
 
 `-os cross` बाइनरी के बजाय पोर्टेबल C मांगता है:
 

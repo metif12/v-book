@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# Fichiers de test et exécution
 
 Un fichier de test déclare généralement le même module que le code testé, pour pouvoir appeler des fonctions privées :
 

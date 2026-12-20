@@ -1,4 +1,4 @@
-# Putting Them Together
+# Tout assembler
 
 `App` possède le descripteur de base de données, donc chaque gestionnaire peut l'utiliser :
 

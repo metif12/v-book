@@ -11,13 +11,13 @@ input, accetta i flag `-l`, `-w` e `-c`, continua quando un file
 manca, ed esce con un codice non zero quando qualcosa è fallito. Ogni pezzo è mostrato come
 programma completo, così puoi eseguire ciascuno mentre leggi.
 
-## In this chapter
+## In questo capitolo
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Il progetto](ch12-01-the-project.md)
+- [Leggere l'input](ch12-02-reading-input.md)
+- [Contare e più file](ch12-03-counting-and-multiple-files.md)
+- [Flag e lo strumento completo](ch12-04-flags-and-the-complete-tool.md)
+- [Testare lo strumento](ch12-05-testing-the-tool.md)
 
 ## Approfondimento
 

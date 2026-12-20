@@ -5,11 +5,11 @@ Bahasa terkompilasi membuktikan nilainya di ujung pipeline: satu perintah mengha
 Satu gagasan di balik semua ini: V menghasilkan C untuk *target*, dan toolchain C menautkannya. `-os` dan `-arch` memilih target; apakah Anda mendapat executable bergantung pada apakah linker yang cocok tersedia.
 
 
-## In this chapter
+## Di bab ini
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Build untuk target](ch21-01-building-for-a-target.md)
+- [Target cross](ch21-02-the-cross-target.md)
+- [Kode khusus platform](ch21-03-platform-specific-code.md)
 
 ## Menyelam lebih dalam
 

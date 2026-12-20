@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Un micro-benchmark
 
 Un cronometro, un ciclo, e abbastanza iterazioni che il rumore del timer sparisca:
 

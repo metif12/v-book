@@ -3,12 +3,12 @@
 `v` 명령은 컴파일러만이 아니라 툴체인입니다. 이 장은 실제로 손이 가는 명령들, 각각이 하는 일, 그리고 무엇을 출력하는지를 다룹니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [일상 명령어](ch19-01-everyday-commands.md)
+- [디버깅과 스크립트](ch19-02-debugging-and-scripts.md)
+- [표현식 덤프하기](ch19-03-dumping-an-expression.md)
+- [GPU 셰이더](ch19-04-gpu-shaders.md)
 
 ## 더 깊이 들어가기
 

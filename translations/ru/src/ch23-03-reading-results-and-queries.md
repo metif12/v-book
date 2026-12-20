@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# Чтение результатов и запросы
 
 - `select from Customer` возвращает `[]Customer` - типизированный массив, по которому можно итерировать.
 - `select count from Customer` возвращает `int`.

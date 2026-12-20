@@ -1,4 +1,4 @@
-# The Build and the Assertion
+# 빌드와 단언
 
 가장 큰 단일 이득은 보통 릴리스 빌드입니다:
 

@@ -3,12 +3,12 @@
 V 不是函数式语言，但它借来了那些让代码更短的特性：
 函数是值，可以传给其他函数，并且可以携带它们被书写时所在作用域中的变量。
 
-## In this chapter
+## 本章内容
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [函数作为值](ch13-01-functions-as-values.md)
+- [闭包](ch13-02-closures.md)
+- [数组方法与排序](ch13-03-array-methods-and-sorting.md)
+- [函数类型](ch13-04-function-types.md)
 
 ## 常见错误
 

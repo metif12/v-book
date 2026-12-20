@@ -10,10 +10,10 @@ esecuzione è rumore: i tempi variano con la macchina, la build e il meteo, quin
 libro non ti promette mai uno speed-up specifico, solo un modo di trovare il tuo.
 
 
-## In this chapter
+## In questo capitolo
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Un micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [La build e l'assert](ch22-02-the-build-and-the-assertion.md)
 
 ## Approfondimento
 

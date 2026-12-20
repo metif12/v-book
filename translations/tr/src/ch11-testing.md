@@ -2,10 +2,10 @@
 
 V'nin test çerçevesi yerleşiktir: bir `_test.v` dosyası, `test_` ile başlayan fonksiyonlar ve tek bir komut. Kurulacak bir test çalıştırıcısı, seçilecek bir assert kütüphanesi ve bağlanacak bir test dublörü yoktur.
 
-## In this chapter
+## Bu bölümde
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Test yazmak](ch11-01-writing-a-test.md)
+- [Test dosyaları ve testleri çalıştırma](ch11-02-test-files-and-running-tests.md)
 
 ## Derinlemesine
 

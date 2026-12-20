@@ -15,12 +15,12 @@ O app tem quatro rotas:
 
 O banco de dados é um único arquivo, `app.db`, criado na primeira execução.
 
-## In this chapter
+## Neste capítulo
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Configuração do projeto](ch20-01-project-setup.md)
+- [A camada de banco de dados](ch20-02-the-database-layer.md)
+- [A camada web](ch20-03-the-web-layer.md)
+- [Juntando tudo](ch20-04-putting-them-together.md)
 
 ## Aprofundando
 

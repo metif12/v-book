@@ -7,10 +7,10 @@ questo capitolo. La risposta predefinita di V funziona per quasi ogni programma;
 resto del capitolo è per i casi in cui te ne serve un'altra.
 
 
-## In this chapter
+## In questo capitolo
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Stack, heap e il collector](ch18-01-stack-heap-and-the-collector.md)
+- [Strategie di memoria](ch18-02-memory-strategies.md)
 
 ## Approfondimento
 

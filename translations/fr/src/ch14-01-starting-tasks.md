@@ -1,4 +1,4 @@
-# Starting Tasks
+# Lancer des tâches
 
 Placez `go` devant un appel de fonction et l'appel s'exécute en concurrence avec le reste du programme :
 

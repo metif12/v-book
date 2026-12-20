@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flag dan alat lengkap
 
 Alat sungguhan membaca opsi selain path. `match` atas setiap argumen cukup untuk alat kecil:
 

@@ -4,11 +4,11 @@ Die meisten Programme speichern irgendwann etwas: einen Benutzer, eine Bestellun
 
 Das ORM ist in einem **Alpha-Zustand**: Es funktioniert, aber rechnen Sie mit Änderungen.
 
-## In this chapter
+## In diesem Kapitel
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [Erste Schritte](ch23-01-getting-started.md)
+- [Modelle und ein vollständiges Beispiel](ch23-02-models-and-a-complete-example.md)
+- [Ergebnisse lesen und Queries](ch23-03-reading-results-and-queries.md)
 
 ## Tiefer gehen
 

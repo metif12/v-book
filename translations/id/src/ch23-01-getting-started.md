@@ -1,4 +1,4 @@
-# Getting Started
+# Memulai
 
 - Satu sintaks untuk beberapa database SQL - SQLite, MySQL dan Postgres saat ini.
 - Query ditulis dalam V, diperiksa kompiler.

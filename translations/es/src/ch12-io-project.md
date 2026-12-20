@@ -4,13 +4,13 @@ Una herramienta de línea de comandos es la forma útil más pequeña de un prog
 
 La herramienta terminada cuenta líneas, palabras y caracteres en archivos o en la entrada estándar, acepta las banderas `-l`, `-w` y `-c`, sigue adelante cuando falta un archivo, y sale con código distinto de cero cuando algo falló. Cada pieza se muestra como un programa completo, así que puedes ejecutar cada una mientras lees.
 
-## In this chapter
+## En este capítulo
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [El proyecto](ch12-01-the-project.md)
+- [Leer la entrada](ch12-02-reading-input.md)
+- [Contar y varios archivos](ch12-03-counting-and-multiple-files.md)
+- [Flags y la herramienta completa](ch12-04-flags-and-the-complete-tool.md)
+- [Probar la herramienta](ch12-05-testing-the-tool.md)
 
 ## Profundizando
 

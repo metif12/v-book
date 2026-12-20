@@ -1,4 +1,4 @@
-# Guards and Invariants
+# Guards und Invarianten
 
 `$if` läuft während des Kompilierens, und `$compile_error` macht aus einer verletzten Bedingung einen Build-Fehler - eine einfache Form eines Vertrags auf generischem Code:
 

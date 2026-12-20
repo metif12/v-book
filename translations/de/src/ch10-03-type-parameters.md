@@ -1,4 +1,4 @@
-# Type Parameters
+# Typparameter
 
 V hat keine Constraint-Syntax: `fn sum[T: int]` ist ein Syntaxfehler. Stattdessen kann `T` alles, was die Typen unterstützen, mit denen Sie es instanziieren:
 

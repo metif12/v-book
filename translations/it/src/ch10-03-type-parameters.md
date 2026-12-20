@@ -1,4 +1,4 @@
-# Type Parameters
+# Parametri di tipo
 
 V non ha sintassi di vincoli: `fn sum[T: int]` è un errore di sintassi. Invece, `T`
 può fare tutto ciò che i tipi con cui lo istanzi supportano:

@@ -8,11 +8,11 @@ e reflexão em tempo de compilação deixam um tipo se descrever. Bem usados,
 eles removem duplicação e não custam nada em tempo de execução.
 
 
-## In this chapter
+## Neste capítulo
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Atributos](ch17-01-attributes.md)
+- [Condições de compilação](ch17-02-compile-time-conditions.md)
+- [Laços de compilação](ch17-03-compile-time-loops.md)
 
 ## Aprofundando
 

@@ -1,4 +1,4 @@
-# Functions as Values
+# Funktionen als Werte
 
 Ein Funktionstyp wird wie seine Signatur geschrieben - `fn (int) int` ist „eine Funktion, die ein `int` nimmt und ein `int` zurückgibt":
 

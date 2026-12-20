@@ -1,4 +1,4 @@
-# Putting Them Together
+# 整合起来
 
 `App` 拥有数据库句柄，所以每个处理函数都能使用它：
 

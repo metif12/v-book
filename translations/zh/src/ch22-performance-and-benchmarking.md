@@ -9,10 +9,10 @@ V 程序、这些数字通常指向什么，以及哪些改动几乎总是值得
 本书从不向你承诺具体的加速比，只给你找到自己那个的方法。
 
 
-## In this chapter
+## 本章内容
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [微基准测试](ch22-01-a-micro-benchmark.md)
+- [构建与断言](ch22-02-the-build-and-the-assertion.md)
 
 ## 深入
 

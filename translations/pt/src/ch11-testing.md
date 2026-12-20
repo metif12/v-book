@@ -4,10 +4,10 @@ O framework de testes de V é embutido: um arquivo `_test.v`, funções que come
 `test_`, e um comando. Não há test runner para instalar, nem biblioteca de asserção
 para escolher, nem test doubles para conectar.
 
-## In this chapter
+## Neste capítulo
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [Escrever um teste](ch11-01-writing-a-test.md)
+- [Arquivos de teste e execução](ch11-02-test-files-and-running-tests.md)
 
 ## Aprofundando
 

@@ -1,4 +1,4 @@
-# Memory Strategies
+# 内存策略
 
 `-gc none` 完全禁用回收器。内存保持分配，直到你
 释放它或进程退出：

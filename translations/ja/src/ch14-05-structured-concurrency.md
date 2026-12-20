@@ -1,4 +1,4 @@
-# Structured Concurrency
+# 構造化並行性
 
 `spawn` starts one task. `sync.with_task_group` runs a group and joins every task before returning, keeping results in submission order regardless of completion order:
 

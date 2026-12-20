@@ -11,13 +11,13 @@ Gli esempi in questa pagina che avviano un server sono compilati ma non eseguiti
 (`v no_run`), perché un server blocca finché non viene fermato.
 
 
-## In this chapter
+## In questo capitolo
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [La prima app](ch15-01-a-first-app.md)
+- [Richieste e risposte](ch15-02-requests-and-responses.md)
+- [Middleware e file statici](ch15-03-middleware-and-static-files.md)
+- [Template](ch15-04-templates.md)
+- [Dependency injection](ch15-05-dependency-injection.md)
 
 ## Approfondimento
 

@@ -1,4 +1,4 @@
-# Calling V from C
+# C'den V çağırmak
 
 C'nin görmesi gereken fonksiyonları `@[export: 'name']` ile işaretleyin:
 

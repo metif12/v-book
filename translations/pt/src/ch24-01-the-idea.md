@@ -1,4 +1,4 @@
-# The Idea
+# A ideia
 
 Testes mostram que uma propriedade vale para os casos que você tentou. Verificação
 formal mostra que ela vale para **toda** execução, raciocinando sobre

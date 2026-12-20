@@ -1,4 +1,4 @@
-# Functions as Values
+# Değer olarak fonksiyonlar
 
 Bir fonksiyon tipi imzası gibi yazılır - `fn (int) int`, "bir `int` alıp bir `int` döndüren fonksiyon" demektir:
 

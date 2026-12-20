@@ -1,4 +1,4 @@
-# The Database Layer
+# Lapisan database
 
 ORM V mengubah struct menjadi tabel. `@[primary; sql: serial]` membuat `id` menjadi primary key yang bertambah otomatis:
 

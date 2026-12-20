@@ -10,10 +10,10 @@
 книга никогда не обещает вам конкретного ускорения, только способ найти своё.
 
 
-## In this chapter
+## В этой главе
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Микробенчмарк](ch22-01-a-micro-benchmark.md)
+- [Сборка и утверждение](ch22-02-the-build-and-the-assertion.md)
 
 ## Глубже
 

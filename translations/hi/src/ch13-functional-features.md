@@ -3,12 +3,12 @@
 V फ़ंक्शनल भाषा नहीं है, लेकिन वह वे हिस्से उधार लेता है जो कोड छोटा बनाते हैं: फ़ंक्शन वैल्यू हैं, उन्हें दूसरे फ़ंक्शनों को दिया जा सकता है, और वे
 उस स्कोप के वेरिएबल्स साथ ले जा सकते हैं जहाँ वे लिखे गए थे।
 
-## In this chapter
+## इस अध्याय में
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [फ़ंक्शन मान के रूप में](ch13-01-functions-as-values.md)
+- [क्लोज़र](ch13-02-closures.md)
+- [ऐरे मेथड्स और सॉर्टिंग](ch13-03-array-methods-and-sorting.md)
+- [फ़ंक्शन टाइप](ch13-04-function-types.md)
 
 ## आम गलतियाँ
 

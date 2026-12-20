@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# ミドルウェアと静的ファイル
 
 ミドルウェアはすべてのルートの周りで（または選んだルートの周りで）走ります。アプリに`veb.Middleware[Context]`を埋め込み、あなたのcontextを受け取り`bool`を返す関数を書き、登録します：
 

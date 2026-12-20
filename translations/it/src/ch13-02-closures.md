@@ -1,4 +1,4 @@
-# Closures
+# Closure
 
 Una closure è una funzione che usa variabili dall'esterno. V richiede che siano
 elencate tra parentesi quadre dopo `fn`:

@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# 数组方法与排序
 
 数组接受函数，这覆盖了你原本要用循环写的大部分内容：
 

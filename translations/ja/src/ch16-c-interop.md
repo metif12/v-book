@@ -5,12 +5,12 @@ VはCにコンパイルされるので、C相互運用は異例に直接的で�
 できるだけ`C.`の呼び出しは`foo.c.v`という名前のファイルに置いてください：接尾辞はコンパイラ（と読者）にそのファイルがバックエンド固有だと伝え、`-Wimpure-v`が普通のコードへ逃げ込んだ相互運用を指摘できるようにします。
 
 
-## In this chapter
+## この章の内容
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C を呼ぶ](ch16-01-calling-c.md)
+- [コールバック](ch16-02-callbacks.md)
+- [C から V を呼ぶ](ch16-03-calling-v-from-c.md)
+- [インラインアセンブリ](ch16-04-inline-assembly.md)
 
 ## さらに深く
 

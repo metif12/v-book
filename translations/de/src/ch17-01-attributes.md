@@ -1,4 +1,4 @@
-# Attributes
+# Attribute
 
 Ein Attribut ist eine Compileranweisung, geschrieben in `@[...]` direkt vor einer Deklaration. Es gilt nur für diese Deklaration, und mehrere lassen sich mit `;` kombinieren.
 

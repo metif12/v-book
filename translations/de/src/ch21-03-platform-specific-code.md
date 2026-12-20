@@ -1,4 +1,4 @@
-# Platform-Specific Code
+# Plattformspezifischer Code
 
 `$if` ist Kompilierzeit: Für das Ziel wird nur der passende Zweig ausgegeben.
 

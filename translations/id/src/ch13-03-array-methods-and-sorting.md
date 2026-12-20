@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Metode array dan pengurutan
 
 Array menerima fungsi, yang mencakup sebagian besar hal yang biasanya Anda tulis sebagai loop:
 

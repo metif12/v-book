@@ -2,12 +2,12 @@
 
 V bukan bahasa fungsional, tetapi ia meminjam bagian-bagian yang membuat kode lebih pendek: fungsi adalah nilai, bisa diteruskan ke fungsi lain, dan bisa membawa variabel dari scope tempat ia ditulis.
 
-## In this chapter
+## Di bab ini
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Fungsi sebagai nilai](ch13-01-functions-as-values.md)
+- [Closure](ch13-02-closures.md)
+- [Metode array dan pengurutan](ch13-03-array-methods-and-sorting.md)
+- [Tipe fungsi](ch13-04-function-types.md)
 
 ## Kesalahan umum
 

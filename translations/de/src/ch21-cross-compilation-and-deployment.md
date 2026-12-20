@@ -5,11 +5,11 @@ Eine kompilierte Sprache lohnt sich am Ende der Pipeline: Ein Befehl erzeugt ein
 Die eine Idee hinter allem hier: V erzeugt C für das *Ziel*, und eine C-Toolchain linkt es. `-os` und `-arch` wählen das Ziel; ob Sie eine ausführbare Datei bekommen, hängt davon ab, ob ein passender Linker verfügbar ist.
 
 
-## In this chapter
+## In diesem Kapitel
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [Für ein Ziel bauen](ch21-01-building-for-a-target.md)
+- [Das cross-Ziel](ch21-02-the-cross-target.md)
+- [Plattformspezifischer Code](ch21-03-platform-specific-code.md)
 
 ## Tiefer gehen
 

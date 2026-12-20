@@ -4,11 +4,11 @@
 
 ORMは**アルファ状態**です：動きますが、変わることを覚悟してください。
 
-## In this chapter
+## この章の内容
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [はじめに](ch23-01-getting-started.md)
+- [モデルと完全な例](ch23-02-models-and-a-complete-example.md)
+- [結果の読み取りとクエリ](ch23-03-reading-results-and-queries.md)
 
 ## さらに深く
 

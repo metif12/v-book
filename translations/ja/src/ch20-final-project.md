@@ -11,12 +11,12 @@
 
 データベースは単一のファイル`app.db`で、初回起動時に作られます。
 
-## In this chapter
+## この章の内容
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [プロジェクトの準備](ch20-01-project-setup.md)
+- [データベース層](ch20-02-the-database-layer.md)
+- [Web 層](ch20-03-the-web-layer.md)
+- [組み合わせる](ch20-04-putting-them-together.md)
 
 ## さらに深く
 

@@ -1,4 +1,4 @@
-# Reading Input
+# Eingaben lesen
 
 ### Schritt 1: die Argumente lesen
 

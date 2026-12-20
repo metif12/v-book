@@ -4,11 +4,11 @@ Sebagian besar program akhirnya menyimpan sesuatu: pengguna, pesanan, catatan. J
 
 ORM ini berstatus **alpha**: ia bekerja, tetapi harapkan perubahannya.
 
-## In this chapter
+## Di bab ini
 
-- [Getting Started](ch23-01-getting-started.md)
-- [Models and a Complete Example](ch23-02-models-and-a-complete-example.md)
-- [Reading Results and Queries](ch23-03-reading-results-and-queries.md)
+- [Memulai](ch23-01-getting-started.md)
+- [Model dan contoh lengkap](ch23-02-models-and-a-complete-example.md)
+- [Membaca hasil dan query](ch23-03-reading-results-and-queries.md)
 
 ## Menyelam lebih dalam
 

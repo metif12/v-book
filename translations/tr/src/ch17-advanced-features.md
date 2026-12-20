@@ -3,11 +3,11 @@
 V'nin çoğu sıradan koddur: değerler, fonksiyonlar, kontrol akışı. Bu bölüm onun üstündeki katmanla ilgilidir - program hâlâ derlenirken çalışan dil parçaları. Nitelikler derleyiciye bir bildirim hakkında bir şey söyler, `$if` ve `$for` programın neyi içereceğine karar verir ve operatör aşırı yükleme ile derleme zamanı reflection bir tipin kendini tanımlamasına izin verir. İyi kullanıldığında tekrarı kaldırırlar ve çalışma zamanında hiçbir maliyeti yoktur.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Attribute'lar](ch17-01-attributes.md)
+- [Derleme zamanı koşulları](ch17-02-compile-time-conditions.md)
+- [Derleme zamanı döngüleri](ch17-03-compile-time-loops.md)
 
 ## Derinlemesine
 

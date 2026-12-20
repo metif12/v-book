@@ -13,12 +13,12 @@ SQLite کی پشت پناہی کے ساتھ۔ یہی وہ پروجیکٹ ہے ج
 
 ڈیٹا بیس ایک ہی فائل ہے، `app.db`، جو پہلی بار چلنے پر بنتی ہے۔
 
-## In this chapter
+## اس باب میں
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [پروجیکٹ سیٹ اپ](ch20-01-project-setup.md)
+- [ڈیٹا بیس لیئر](ch20-02-the-database-layer.md)
+- [ویب لیئر](ch20-03-the-web-layer.md)
+- [سب کو جوڑنا](ch20-04-putting-them-together.md)
 
 ## گہرا جائزہ
 

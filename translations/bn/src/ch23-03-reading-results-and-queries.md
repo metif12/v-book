@@ -1,4 +1,4 @@
-# Reading Results and Queries
+# ফলাফল পড়া ও কোয়েরি
 
 - `select from Customer` ফেরত দেয় `[]Customer` - typed অ্যারে যা লুপ করতে পারেন।
 - `select count from Customer` ফেরত দেয় `int`।

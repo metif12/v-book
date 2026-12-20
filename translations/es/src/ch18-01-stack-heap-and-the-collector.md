@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Pila, heap y el recolector
 
 Los escalares locales y los structs pequeños viven en el stack. Son baratos: asignar uno es mover el puntero del stack, y liberar uno ocurre automáticamente cuando la función retorna.
 

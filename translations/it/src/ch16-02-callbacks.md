@@ -1,4 +1,4 @@
-# Callbacks
+# Callback
 
 Una funzione C che prende un puntatore a funzione accetta una funzione V con firma
 corrispondente. `atexit` è l'esempio più piccolo:

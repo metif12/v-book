@@ -1,4 +1,4 @@
-# The cross Target
+# cross ٹارگٹ
 
 `-os cross` بائنری کے بجائے پورٹیبل C مانگتا ہے:
 

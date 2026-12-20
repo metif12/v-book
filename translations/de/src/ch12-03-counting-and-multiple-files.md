@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Zählen und mehrere Dateien
 
 Die naive Version ist auf zwei interessante Arten falsch. `split('\n')` zählt eine Zeile zu viel für eine Datei, die mit einem Zeilenumbruch endet, und `split(' ')` behandelt jede Folge von zwei Leerzeichen als leeres Wort:
 

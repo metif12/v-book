@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# النماذج ومثال كامل
 
 كل حقل عمود، واسم الـ struct اسم الجدول:
 

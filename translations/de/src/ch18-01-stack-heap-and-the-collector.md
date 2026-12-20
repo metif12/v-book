@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Stack, Heap und der Collector
 
 Lokale Skalare und kleine Structs leben auf dem Stack. Sie sind billig: Eines zu allokieren verschiebt den Stack-Pointer, und eines freizugeben passiert automatisch, wenn die Funktion zurückkehrt.
 

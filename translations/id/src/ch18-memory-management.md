@@ -3,10 +3,10 @@
 Setiap nilai dalam program hidup di suatu tempat: di frame stack sebuah fungsi, atau di heap tempat ia bisa hidup lebih lama dari frame yang membuatnya. Siapa yang membebaskan memori heap setelahnya - garbage collector, kompiler, atau Anda - adalah pilihan yang dibahas bab ini. Jawaban default V bekerja untuk hampir setiap program; sisa bab ini untuk kasus-kasus di mana Anda butuh yang lain.
 
 
-## In this chapter
+## Di bab ini
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Stack, heap, dan collector](ch18-01-stack-heap-and-the-collector.md)
+- [Strategi memori](ch18-02-memory-strategies.md)
 
 ## Menyelam lebih dalam
 

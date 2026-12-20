@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Pilha, heap e o coletor
 
 Escalares locais e structs pequenas vivem na stack. Eles são baratos: alocar
 um é mover o ponteiro de stack, e liberar um acontece automaticamente quando a

@@ -1,4 +1,4 @@
-# Types and Exhaustiveness
+# 类型与穷尽性
 
 枚举加 `match` 让遗漏的情形成为编译错误：
 

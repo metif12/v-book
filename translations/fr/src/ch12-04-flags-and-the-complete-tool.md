@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flags et l'outil complet
 
 Les vrais outils lisent des options autant que des chemins. Un `match` sur chaque argument suffit pour un petit outil :
 

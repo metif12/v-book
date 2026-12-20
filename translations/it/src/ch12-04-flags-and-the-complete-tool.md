@@ -1,4 +1,4 @@
-# Flags and the Complete Tool
+# Flag e lo strumento completo
 
 I veri strumenti leggono opzioni oltre ai percorsi. Un `match` su ogni argomento
 basta per uno strumento piccolo:

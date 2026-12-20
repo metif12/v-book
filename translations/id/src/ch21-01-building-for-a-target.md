@@ -1,4 +1,4 @@
-# Building for a Target
+# Build untuk target
 
 Tanpa flag, `v file.v` menulis executable di samping sumbernya, dan `-o` menentukan di mana:
 

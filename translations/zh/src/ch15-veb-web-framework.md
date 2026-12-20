@@ -11,13 +11,13 @@
 （`v no_run`），因为服务器会阻塞直到被停止。
 
 
-## In this chapter
+## 本章内容
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [第一个应用](ch15-01-a-first-app.md)
+- [请求与响应](ch15-02-requests-and-responses.md)
+- [中间件与静态文件](ch15-03-middleware-and-static-files.md)
+- [模板](ch15-04-templates.md)
+- [依赖注入](ch15-05-dependency-injection.md)
 
 ## 深入
 

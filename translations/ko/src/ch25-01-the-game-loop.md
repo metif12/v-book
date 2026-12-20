@@ -1,4 +1,4 @@
-# The Game Loop
+# 게임 루프
 
 One frame is: poll input, update, draw. The update should not depend on how
 fast the machine draws, because a slow laptop would then run the game in slow

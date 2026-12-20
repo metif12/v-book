@@ -1,4 +1,4 @@
-# Requests and Responses
+# Requests und Responses
 
 Ein Attribut kann eine oder mehrere Methoden nennen. Eine Route ohne Methodenattribut beantwortet nur `GET`-Anfragen:
 

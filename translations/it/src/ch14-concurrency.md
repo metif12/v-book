@@ -13,13 +13,13 @@ Questo capitolo parte dalle forme semplici e finisce con i dettagli che decidono
 se un programma concorrente è corretto o solo fortunato.
 
 
-## In this chapter
+## In questo capitolo
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [Avviare i task](ch14-01-starting-tasks.md)
+- [Canali](ch14-02-channels.md)
+- [Stato condiviso e lock](ch14-03-shared-state-and-locks.md)
+- [Atomici e select](ch14-04-atomics-and-select.md)
+- [Concorrenza strutturata](ch14-05-structured-concurrency.md)
 
 ## Approfondimento
 

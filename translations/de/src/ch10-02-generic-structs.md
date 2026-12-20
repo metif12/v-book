@@ -1,4 +1,4 @@
-# Generic Structs
+# Generische Structs
 
 Ein Struct kann ebenfalls Typparameter tragen, und Methoden wiederholen sie:
 

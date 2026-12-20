@@ -1,4 +1,4 @@
-# Compile-time Conditions
+# Compile-time-Bedingungen
 
 `$if` ist ein `if`, das der Compiler auswertet und entfernt. Der Zweig, der falsch ist, wird gar nicht kompiliert, er darf also sogar Code enthalten, den es nur auf einer anderen Plattform gibt.
 

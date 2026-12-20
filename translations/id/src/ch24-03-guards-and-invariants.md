@@ -1,4 +1,4 @@
-# Guards and Invariants
+# Guard dan invariant
 
 `$if` berjalan saat kompilasi, dan `$compile_error` mengubah kondisi yang dilanggar menjadi kegagalan build - bentuk kontrak sederhana pada kode generik:
 

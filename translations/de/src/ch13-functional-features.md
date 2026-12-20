@@ -2,12 +2,12 @@
 
 V ist keine funktionale Sprache, aber es borgt sich die Teile, die Code kürzer machen: Funktionen sind Werte, sie können an andere Funktionen übergeben werden, und sie können Variablen aus dem Gültigkeitsbereich mitführen, in dem sie geschrieben wurden.
 
-## In this chapter
+## In diesem Kapitel
 
-- [Functions as Values](ch13-01-functions-as-values.md)
+- [Funktionen als Werte](ch13-01-functions-as-values.md)
 - [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Array-Methoden und Sortieren](ch13-03-array-methods-and-sorting.md)
+- [Funktionstypen](ch13-04-function-types.md)
 
 ## Häufige Fehler
 

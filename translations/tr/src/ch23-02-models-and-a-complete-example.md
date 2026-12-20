@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# Modeller ve tam bir örnek
 
 Her alan bir sütundur ve struct adı tablo adıdır:
 

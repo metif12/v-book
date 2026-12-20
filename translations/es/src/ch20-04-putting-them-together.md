@@ -1,4 +1,4 @@
-# Putting Them Together
+# Unirlo todo
 
 El `App` posee el handle de base de datos, así que cada handler puede usarlo:
 

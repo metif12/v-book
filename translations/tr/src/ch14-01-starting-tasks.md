@@ -1,4 +1,4 @@
-# Starting Tasks
+# Görevleri başlatmak
 
 Bir fonksiyon çağrısının önüne `go` koyun ve çağrı programın geri kalanıyla eşzamanlı çalışır:
 

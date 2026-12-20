@@ -3,11 +3,11 @@
 V의 대부분은 평범한 코드입니다: 값, 함수, 제어 흐름. 이 장은 그 위의 층 - 프로그램이 아직 컴파일되는 동안 실행되는 언어의 부분들 - 을 다룹니다. 어트리뷰트는 컴파일러에게 선언에 대한 무언가를 알려 주고, `$if`와 `$for`는 프로그램이 무엇을 담을지 결정하며, 연산자 오버로딩과 컴파일 시점 리플렉션은 타입이 스스로를 설명하게 합니다. 잘 쓰면 중복을 없애고 런타임 비용이 들지 않습니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [어트리뷰트](ch17-01-attributes.md)
+- [컴파일 타임 조건](ch17-02-compile-time-conditions.md)
+- [컴파일 타임 루프](ch17-03-compile-time-loops.md)
 
 ## 더 깊이 들어가기
 

@@ -1,4 +1,4 @@
-# Calling C
+# Appeler C
 
 ```v
 #flag linux -lm

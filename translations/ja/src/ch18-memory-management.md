@@ -3,10 +3,10 @@
 プログラムのすべての値はどこかに住んでいます：関数のスタックフレームの中か、それを生んだフレームより長生きできるヒープの上か。その後でヒープのメモリを誰が解放するか - ガベージコレクタか、コンパイラか、あなたか - がこの章の主題です。Vのデフォルトの答えはほとんどすべてのプログラムに合います。この章の残りは別の答えが必要な場合のためのものです。
 
 
-## In this chapter
+## この章の内容
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [スタック・ヒープ・コレクタ](ch18-01-stack-heap-and-the-collector.md)
+- [メモリ戦略](ch18-02-memory-strategies.md)
 
 ## さらに深く
 

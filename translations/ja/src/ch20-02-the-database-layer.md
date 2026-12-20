@@ -1,4 +1,4 @@
-# The Database Layer
+# データベース層
 
 VのORMはstructをテーブルに変えます。`@[primary; sql: serial]`は`id`を自動インクリメントの主キーにします：
 

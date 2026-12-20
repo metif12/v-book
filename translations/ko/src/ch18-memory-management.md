@@ -3,10 +3,10 @@
 프로그램의 모든 값은 어딘가에 삽니다: 함수의 스택 프레임에, 또는 그것을 만든 프레임보다 오래 살 수 있는 힙에. 그 뒤에 힙 메모리를 누가 해제하는지 - 가비지 컬렉터, 컴파일러, 또는 여러분 - 가 이 장이 다루는 선택입니다. V의 기본 답은 거의 모든 프로그램에 통합니다; 이 장의 나머지는 다른 답이 필요할 때를 위한 것입니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [스택, 힙, 컬렉터](ch18-01-stack-heap-and-the-collector.md)
+- [메모리 전략](ch18-02-memory-strategies.md)
 
 ## 더 깊이 들어가기
 

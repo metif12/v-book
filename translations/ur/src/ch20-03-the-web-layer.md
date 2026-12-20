@@ -1,4 +1,4 @@
-# The Web Layer
+# ویب لیئر
 
 Veb کا احاطہ [باب ۱۵](ch15-veb-web-framework.md) میں ہے؛ مختصر یہ کہ ایک `Context` struct جو `veb.Context` ایمبیڈ کرتا ہے، ایک `App` struct جو مشترکہ
 حالت رکھتا ہے، اور روٹ ایٹریبیوٹس سے نشان زد میتھڈز:

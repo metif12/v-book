@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Loop compile-time
 
 `$for` membentangkan body-nya sekali per item dari sumber yang diketahui kompiler. Dua sumber sehari-hari adalah segmen string saat kompilasi dan nilai enum:
 

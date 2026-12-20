@@ -3,12 +3,12 @@
 `v` کمانڈ ایک ٹول چین ہے، صرف کمپائلر نہیں۔ یہ باب ان کمانڈز کا احاطہ کرتا ہے جن تک آپ واقعی پہنچیں گے، ہر ایک کیا کرتی ہے، اور کیا پرنٹ کرتی ہے۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [روزمرہ کمانڈز](ch19-01-everyday-commands.md)
+- [ڈیبگنگ اور اسکرپٹس](ch19-02-debugging-and-scripts.md)
+- [ایکسپریشن ڈمپ کرنا](ch19-03-dumping-an-expression.md)
+- [GPU شیڈرز](ch19-04-gpu-shaders.md)
 
 ## گہرا جائزہ
 

@@ -5,10 +5,10 @@ Optimiza lo que has medido, y detente cuando la medición diga que puedes detene
 Dos reglas lo atraviesan. Primera, un programa más rápido debe seguir calculando la misma respuesta - cada benchmark aquí conserva su aserción. Segunda, un número de una sola ejecución es ruido: los tiempos varían con la máquina, la compilación y el clima, así que el libro nunca te promete una aceleración específica, solo una forma de encontrar la tuya.
 
 
-## In this chapter
+## En este capítulo
 
-- [A Micro-Benchmark](ch22-01-a-micro-benchmark.md)
-- [The Build and the Assertion](ch22-02-the-build-and-the-assertion.md)
+- [Un micro-benchmark](ch22-01-a-micro-benchmark.md)
+- [La compilación y la aserción](ch22-02-the-build-and-the-assertion.md)
 
 ## Profundizando
 

@@ -4,12 +4,12 @@ V не функциональный язык, но он берёт те част
 функции - это значения, их можно передавать в другие функции, и они
 могут нести переменные из области видимости, где были написаны.
 
-## In this chapter
+## В этой главе
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [Функции как значения](ch13-01-functions-as-values.md)
+- [Замыкания](ch13-02-closures.md)
+- [Методы массивов и сортировка](ch13-03-array-methods-and-sorting.md)
+- [Типы функций](ch13-04-function-types.md)
 
 ## Частые ошибки
 

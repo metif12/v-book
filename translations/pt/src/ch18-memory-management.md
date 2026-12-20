@@ -7,10 +7,10 @@ sobre a qual este capítulo trata. A resposta padrão de V funciona para quase t
 resto deste capítulo é para os casos em que você precisa de outra.
 
 
-## In this chapter
+## Neste capítulo
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Pilha, heap e o coletor](ch18-01-stack-heap-and-the-collector.md)
+- [Estratégias de memória](ch18-02-memory-strategies.md)
 
 ## Aprofundando
 

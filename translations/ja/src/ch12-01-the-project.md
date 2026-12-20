@@ -1,4 +1,4 @@
-# The Project
+# プロジェクト
 
 ```
 wordcount/

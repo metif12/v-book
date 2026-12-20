@@ -1,4 +1,4 @@
-# Reading Input
+# 입력 읽기
 
 ### Step 1: 인자 읽기
 

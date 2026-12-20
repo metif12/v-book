@@ -11,13 +11,13 @@
 واحد غائباً، وتخرج برمز غير صفري عندما يفشل شيء. كل قطعة تُعرض
 كبرنامج كامل، فيمكنك تشغيل كل واحدة أثناء القراءة.
 
-## In this chapter
+## في هذا الفصل
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [المشروع](ch12-01-the-project.md)
+- [قراءة المدخلات](ch12-02-reading-input.md)
+- [العد وعدة ملفات](ch12-03-counting-and-multiple-files.md)
+- [الأعلام والأداة الكاملة](ch12-04-flags-and-the-complete-tool.md)
+- [اختبار الأداة](ch12-05-testing-the-tool.md)
 
 ## التعمق أكثر
 

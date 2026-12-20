@@ -1,4 +1,4 @@
-# Decoding a File
+# فائل ڈی کوڈ کرنا
 
 A config loader shows the shape of a program that tolerates a missing file and bad JSON:
 

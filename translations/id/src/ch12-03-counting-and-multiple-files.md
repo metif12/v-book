@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Menghitung dan banyak file
 
 Versi naif salah dalam dua hal menarik. `split('\n')` menghitung satu baris ekstra untuk file yang diakhiri baris baru, dan `split(' ')` menganggap setiap dua spasi berurutan sebagai kata kosong:
 

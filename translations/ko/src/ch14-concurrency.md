@@ -9,13 +9,13 @@
 이 장은 단순한 형태에서 시작해, 동시적 프로그램이 올바른지 아니면 그저 운이 좋은지를 결정하는 세부 사항으로 끝납니다.
 
 
-## In this chapter
+## 이 장의 내용
 
-- [Starting Tasks](ch14-01-starting-tasks.md)
-- [Channels](ch14-02-channels.md)
-- [Shared State and Locks](ch14-03-shared-state-and-locks.md)
-- [Atomics and select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [작업 시작하기](ch14-01-starting-tasks.md)
+- [채널](ch14-02-channels.md)
+- [공유 상태와 잠금](ch14-03-shared-state-and-locks.md)
+- [원자 연산과 select](ch14-04-atomics-and-select.md)
+- [구조적 동시성](ch14-05-structured-concurrency.md)
 
 ## 더 깊이 들어가기
 

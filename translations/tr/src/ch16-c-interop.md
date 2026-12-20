@@ -5,12 +5,12 @@ V C'ye derlenir ve bu C birlikte çalışmayı olağandışı biçimde doğrudan
 Mümkün olduğunda `C.` çağrılarını `foo.c.v` adlı dosyalarda tutun: sonek derleyiciye (ve okuyuculara) dosyanın arka uca özgü olduğunu söyler ve `-Wimpure-v`'nin sıradan koda kaçmış birlikte çalışmayı işaretlemesini sağlar.
 
 
-## In this chapter
+## Bu bölümde
 
-- [Calling C](ch16-01-calling-c.md)
-- [Callbacks](ch16-02-callbacks.md)
-- [Calling V from C](ch16-03-calling-v-from-c.md)
-- [Inline Assembly](ch16-04-inline-assembly.md)
+- [C çağırmak](ch16-01-calling-c.md)
+- [Callback'ler](ch16-02-callbacks.md)
+- [C'den V çağırmak](ch16-03-calling-v-from-c.md)
+- [Satır içi assembly](ch16-04-inline-assembly.md)
 
 ## Derinlemesine
 

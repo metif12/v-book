@@ -5,13 +5,13 @@
 Bu sayfada sunucu başlatan örnekler derlenir ama çalıştırılmaz (`v no_run`), çünkü bir sunucu durdurulana kadar bloklar.
 
 
-## In this chapter
+## Bu bölümde
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [İlk uygulama](ch15-01-a-first-app.md)
+- [İstekler ve yanıtlar](ch15-02-requests-and-responses.md)
+- [Middleware ve statik dosyalar](ch15-03-middleware-and-static-files.md)
+- [Şablonlar](ch15-04-templates.md)
+- [Bağımlılık enjeksiyonu](ch15-05-dependency-injection.md)
 
 ## Derinlemesine
 

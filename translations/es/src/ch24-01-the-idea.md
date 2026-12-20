@@ -1,4 +1,4 @@
-# The Idea
+# La idea
 
 Las pruebas muestran que una propiedad se cumple para los casos que probaste. La verificación formal muestra que se cumple para **toda** ejecución, razonando sobre el programa como un objeto matemático. Los ingredientes habituales son una especificación (precondiciones, postcondiciones, invariantes), un modelo de la semántica del programa, y una herramienta que demuestra que la especificación se sigue - un comprobador de tipos, un model checker, un solver SMT o un asistente de pruebas.
 

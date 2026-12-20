@@ -4,12 +4,12 @@ O comando `v` é uma toolchain, não só um compilador. Este capítulo cobre os
 comandos que você realmente vai usar, o que cada um faz, e o que ele imprime.
 
 
-## In this chapter
+## Neste capítulo
 
-- [Everyday Commands](ch19-01-everyday-commands.md)
-- [Debugging and Scripts](ch19-02-debugging-and-scripts.md)
-- [Dumping an Expression](ch19-03-dumping-an-expression.md)
-- [GPU Shaders](ch19-04-gpu-shaders.md)
+- [Comandos do dia a dia](ch19-01-everyday-commands.md)
+- [Depuração e scripts](ch19-02-debugging-and-scripts.md)
+- [Despejar uma expressão](ch19-03-dumping-an-expression.md)
+- [Shaders de GPU](ch19-04-gpu-shaders.md)
 
 ## Aprofundando
 

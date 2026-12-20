@@ -4,13 +4,13 @@ Un outil en ligne de commande est la plus petite forme utile d'un vrai programme
 
 L'outil fini compte les lignes, les mots et les caractères dans des fichiers ou sur l'entrée standard, accepte les drapeaux `-l`, `-w` et `-c`, continue quand un fichier manque, et sort avec un code non nul quand quelque chose a échoué. Chaque pièce est montrée comme un programme complet, donc vous pouvez exécuter chacune au fil de la lecture.
 
-## In this chapter
+## Dans ce chapitre
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Le projet](ch12-01-the-project.md)
+- [Lire l'entrée](ch12-02-reading-input.md)
+- [Compter et plusieurs fichiers](ch12-03-counting-and-multiple-files.md)
+- [Flags et l'outil complet](ch12-04-flags-and-the-complete-tool.md)
+- [Tester l'outil](ch12-05-testing-the-tool.md)
 
 ## Pour aller plus loin
 

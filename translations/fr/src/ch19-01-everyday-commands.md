@@ -1,4 +1,4 @@
-# Everyday Commands
+# Commandes du quotidien
 
 Formate le code source V. `v fmt` écrit la source formatée sur la sortie standard, donc c'est `-w` qui modifie le fichier :
 

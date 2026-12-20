@@ -10,13 +10,13 @@
 جب کچھ ناکام ہو تو غیر صفر کے ساتھ ختم ہوتا ہے۔ ہر حصہ مکمل پروگرام کے طور پر دکھایا گیا ہے،
 اس لیے آپ پڑھتے ہوئے ہر ایک چلا سکتے ہیں۔
 
-## In this chapter
+## اس باب میں
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [پروجیکٹ](ch12-01-the-project.md)
+- [ان پٹ پڑھنا](ch12-02-reading-input.md)
+- [گنتی اور متعدد فائلیں](ch12-03-counting-and-multiple-files.md)
+- [جھنڈے اور مکمل ٹول](ch12-04-flags-and-the-complete-tool.md)
+- [ٹول کا ٹیسٹ](ch12-05-testing-the-tool.md)
 
 ## گہرا جائزہ
 

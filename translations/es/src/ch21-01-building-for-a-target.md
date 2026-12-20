@@ -1,4 +1,4 @@
-# Building for a Target
+# Compilar para un objetivo
 
 Sin banderas, `v file.v` escribe un ejecutable junto al fuente, y `-o` dice dónde:
 

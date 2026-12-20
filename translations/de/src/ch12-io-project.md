@@ -4,13 +4,13 @@ Ein Kommandozeilenwerkzeug ist die kleinste nützliche Form eines echten Program
 
 Das fertige Werkzeug zählt Zeilen, Wörter und Zeichen in Dateien oder auf der Standardeingabe, akzeptiert die Flags `-l`, `-w` und `-c`, macht weiter, wenn eine Datei fehlt, und endet mit einem Nicht-Null-Code, wenn etwas fehlschlug. Jeder Teil wird als vollständiges Programm gezeigt, Sie können also jedes ausführen, während Sie lesen.
 
-## In this chapter
+## In diesem Kapitel
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [Das Projekt](ch12-01-the-project.md)
+- [Eingaben lesen](ch12-02-reading-input.md)
+- [Zählen und mehrere Dateien](ch12-03-counting-and-multiple-files.md)
+- [Flags und das vollständige Tool](ch12-04-flags-and-the-complete-tool.md)
+- [Das Tool testen](ch12-05-testing-the-tool.md)
 
 ## Tiefer gehen
 

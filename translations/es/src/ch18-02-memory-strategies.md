@@ -1,4 +1,4 @@
-# Memory Strategies
+# Estrategias de memoria
 
 `-gc none` desactiva el recolector por completo. La memoria permanece asignada hasta que la liberes o el proceso salga:
 

@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# Middleware ve statik dosyalar
 
 Middleware her rotanın etrafında (ya da seçilen rotaların etrafında) çalışır. Uygulamaya `veb.Middleware[Context]` gömün, bağlamınızı alıp `bool` döndüren bir fonksiyon yazın ve onu kaydedin:
 

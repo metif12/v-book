@@ -7,11 +7,11 @@ V کا زیادہ تر حصہ عام کوڈ ہے: قدریں، فنکشنز، ک
 یہ دہرائی ہٹاتے ہیں اور رن ٹائم پر کچھ خرچ نہیں کرتے۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [ایٹریبیوٹس](ch17-01-attributes.md)
+- [کمپائل ٹائم شرائط](ch17-02-compile-time-conditions.md)
+- [کمپائل ٹائم لوپس](ch17-03-compile-time-loops.md)
 
 ## گہرا جائزہ
 

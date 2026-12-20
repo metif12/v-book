@@ -1,4 +1,4 @@
-# Functions as Values
+# Fungsi sebagai nilai
 
 Tipe fungsi ditulis seperti signature-nya - `fn (int) int` adalah "fungsi yang menerima `int` dan mengembalikan `int`":
 

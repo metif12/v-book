@@ -1,4 +1,4 @@
-# Shared State and Locks
+# Stato condiviso e lock
 
 Due goroutine che scrivono la stessa variabile senza coordinamento producono una data
 race: il risultato dipende dal timing. Un `sync.Mutex` fa sì che la sezione di codice

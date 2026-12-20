@@ -1,4 +1,4 @@
-# A Micro-Benchmark
+# Um micro-benchmark
 
 Um cronômetro, um laço, e iterações suficientes para o ruído do timer desaparecer:
 

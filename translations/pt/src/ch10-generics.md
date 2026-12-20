@@ -9,11 +9,11 @@ V resolve generics em tempo de compilação. Para cada tipo que você usa, o com
 produz uma versão concreta do código - a saída C de um programa que chama
 `max[int]` e `max[f64]` contém duas funções separadas, uma por tipo.
 
-## In this chapter
+## Neste capítulo
 
-- [Generic Functions](ch10-01-generic-functions.md)
-- [Generic Structs](ch10-02-generic-structs.md)
-- [Type Parameters](ch10-03-type-parameters.md)
+- [Funções genéricas](ch10-01-generic-functions.md)
+- [Structs genéricas](ch10-02-generic-structs.md)
+- [Parâmetros de tipo](ch10-03-type-parameters.md)
 
 ## Aprofundando
 

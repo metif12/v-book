@@ -1,4 +1,4 @@
-# Middleware and Static Files
+# الوسيط والملفات الثابتة
 
 يعمل Middleware حول كل مسار (أو حول مسارات مختارة). ضمّن
 `veb.Middleware[Context]` في التطبيق، واكتب دالة تأخذ سياقك

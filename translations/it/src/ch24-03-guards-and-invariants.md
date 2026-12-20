@@ -1,4 +1,4 @@
-# Guards and Invariants
+# Guardie e invarianti
 
 `$if` gira durante la compilazione, e `$compile_error` trasforma una condizione violata
 in un fallimento di build - una semplice forma di contratto su codice generico:

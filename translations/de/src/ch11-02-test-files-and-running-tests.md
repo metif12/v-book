@@ -1,4 +1,4 @@
-# Test Files and Running Tests
+# Testdateien und Tests ausführen
 
 Eine Testdatei deklariert üblicherweise dasselbe Modul wie der Code, den sie testet, damit sie private Funktionen aufrufen kann:
 

@@ -1,4 +1,4 @@
-# Templates
+# Template
 
 Template V dikompilasi, bukan diinterpretasi. `$tmpl` membaca file saat kompilasi dan mengubahnya menjadi kode, jadi template yang rusak adalah error kompiler:
 

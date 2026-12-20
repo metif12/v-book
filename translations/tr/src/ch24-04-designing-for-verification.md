@@ -1,4 +1,4 @@
-# Designing for Verification
+# Doğrulama için tasarlamak
 
 - **Geçersiz durumları temsil edilemez kılın.** Birbiriyle çelişebilecek bayraklarla dolu bir struct yerine toplam tipi tercih edin.
 - **Sınırda doğrulayın, sonra tipe güvenin.** Girdiyi bir kez yanlış olamayacak tiplere ayrıştırın.

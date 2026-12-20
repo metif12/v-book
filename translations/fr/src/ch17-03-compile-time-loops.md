@@ -1,4 +1,4 @@
-# Compile-time Loops
+# Boucles à la compilation
 
 `$for` déroule son corps une fois par élément d'une source que le compilateur connaît. Deux sources du quotidien sont les segments d'une chaîne à la compilation et les valeurs d'un enum :
 

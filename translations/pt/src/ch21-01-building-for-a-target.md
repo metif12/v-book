@@ -1,4 +1,4 @@
-# Building for a Target
+# Compilar para um alvo
 
 Sem flags, `v file.v` escreve um executável ao lado do código-fonte, e `-o`
 diz onde:

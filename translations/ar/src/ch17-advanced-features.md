@@ -7,11 +7,11 @@
 تزيل التكرار ولا تكلف شيئاً وقت التشغيل.
 
 
-## In this chapter
+## في هذا الفصل
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [السمات](ch17-01-attributes.md)
+- [شروط وقت الترجمة](ch17-02-compile-time-conditions.md)
+- [حلقات وقت الترجمة](ch17-03-compile-time-loops.md)
 
 ## التعمق أكثر
 

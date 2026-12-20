@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Méthodes de tableau et tri
 
 Les tableaux acceptent des fonctions, ce qui couvre l'essentiel de ce que vous écririez autrement comme une boucle :
 

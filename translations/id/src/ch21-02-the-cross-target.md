@@ -1,4 +1,4 @@
-# The cross Target
+# Target cross
 
 `-os cross` meminta C portabel alih-alih biner:
 

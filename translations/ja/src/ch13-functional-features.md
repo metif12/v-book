@@ -2,12 +2,12 @@
 
 Vは関数型言語ではありませんが、コードを短くする部分だけを借りています：関数は値であり、他の関数に渡せ、書かれたスコープの変数を運べます。
 
-## In this chapter
+## この章の内容
 
-- [Functions as Values](ch13-01-functions-as-values.md)
-- [Closures](ch13-02-closures.md)
-- [Array Methods and Sorting](ch13-03-array-methods-and-sorting.md)
-- [Function Types](ch13-04-function-types.md)
+- [値としての関数](ch13-01-functions-as-values.md)
+- [クロージャ](ch13-02-closures.md)
+- [配列メソッドとソート](ch13-03-array-methods-and-sorting.md)
+- [関数型](ch13-04-function-types.md)
 
 ## よくある間違い
 

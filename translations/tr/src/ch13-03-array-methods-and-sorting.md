@@ -1,4 +1,4 @@
-# Array Methods and Sorting
+# Dizi metotları ve sıralama
 
 Diziler fonksiyon kabul eder, bu da normalde bir döngü olarak yazacağınız şeylerin çoğunu kapsar:
 

@@ -1,4 +1,4 @@
-# Getting Started
+# Per iniziare
 
 - Una sintassi per diversi database SQL - SQLite, MySQL e Postgres oggi.
 - Query scritte in V, controllate dal compilatore.

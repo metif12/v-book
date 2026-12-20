@@ -9,11 +9,11 @@
 可执行文件，取决于是否有匹配的链接器。
 
 
-## In this chapter
+## 本章内容
 
-- [Building for a Target](ch21-01-building-for-a-target.md)
-- [The cross Target](ch21-02-the-cross-target.md)
-- [Platform-Specific Code](ch21-03-platform-specific-code.md)
+- [为目标平台构建](ch21-01-building-for-a-target.md)
+- [cross 目标](ch21-02-the-cross-target.md)
+- [平台特定代码](ch21-03-platform-specific-code.md)
 
 ## 深入
 

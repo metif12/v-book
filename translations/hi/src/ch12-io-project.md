@@ -10,13 +10,13 @@
 न मिलने पर भी चलता रहता है, और जब कुछ फ़ेल हो तो गैर-शून्य कोड से बाहर निकलता है। हर हिस्सा
 पूरा प्रोग्राम दिखाया गया है, इसलिए पढ़ते हुए हर एक को चला सकते हैं।
 
-## In this chapter
+## इस अध्याय में
 
-- [The Project](ch12-01-the-project.md)
-- [Reading Input](ch12-02-reading-input.md)
-- [Counting and Multiple Files](ch12-03-counting-and-multiple-files.md)
-- [Flags and the Complete Tool](ch12-04-flags-and-the-complete-tool.md)
-- [Testing the Tool](ch12-05-testing-the-tool.md)
+- [प्रोजेक्ट](ch12-01-the-project.md)
+- [इनपुट पढ़ना](ch12-02-reading-input.md)
+- [गिनती और कई फ़ाइलें](ch12-03-counting-and-multiple-files.md)
+- [फ़्लैग्स और पूरा टूल](ch12-04-flags-and-the-complete-tool.md)
+- [टूल को टेस्ट करना](ch12-05-testing-the-tool.md)
 
 ## गहराई में जाना
 

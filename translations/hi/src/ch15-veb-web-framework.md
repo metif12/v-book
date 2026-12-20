@@ -11,13 +11,13 @@
 (`v no_run`), क्योंकि सर्वर रुकने तक ब्लॉक करता है।
 
 
-## In this chapter
+## इस अध्याय में
 
-- [A First App](ch15-01-a-first-app.md)
-- [Requests and Responses](ch15-02-requests-and-responses.md)
-- [Middleware and Static Files](ch15-03-middleware-and-static-files.md)
-- [Templates](ch15-04-templates.md)
-- [Dependency Injection](ch15-05-dependency-injection.md)
+- [पहला ऐप](ch15-01-a-first-app.md)
+- [रिक्वेस्ट और रिस्पॉन्स](ch15-02-requests-and-responses.md)
+- [मिडलवेयर और स्टैटिक फ़ाइलें](ch15-03-middleware-and-static-files.md)
+- [टेम्पलेट](ch15-04-templates.md)
+- [डिपेंडेंसी इंजेक्शन](ch15-05-dependency-injection.md)
 
 ## गहराई में जाना
 

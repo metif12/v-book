@@ -1,4 +1,4 @@
-# The Idea
+# Fikir
 
 Test, bir özelliğin denediğiniz durumlar için geçerli olduğunu gösterir. Formal doğrulama, programı matematiksel bir nesne olarak ele alarak onun **her** çalıştırma için geçerli olduğunu gösterir. Olağan bileşenler bir şartname (ön koşullar, son koşullar, değişmezler), programın anlambiliminin bir modeli ve şartnamenin sağlandığını kanıtlayan bir araçtır - bir tip denetleyicisi, bir model denetleyicisi, bir SMT çözücüsü ya da bir ispat asistanı.
 

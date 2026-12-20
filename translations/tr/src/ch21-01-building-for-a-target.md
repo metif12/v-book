@@ -1,4 +1,4 @@
-# Building for a Target
+# Bir hedef için derlemek
 
 Bayraksız `v file.v`, kaynağın yanına bir çalıştırılabilir dosya yazar ve `-o` nereye yazılacağını söyler:
 

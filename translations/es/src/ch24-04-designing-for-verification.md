@@ -1,4 +1,4 @@
-# Designing for Verification
+# Diseñar para verificación
 
 - **Haz los estados ilegales irrepresentables.** Prefiere un tipo suma a un struct lleno de banderas que pueden contradecirse.
 - **Valida en la frontera, luego confía en el tipo.** Parsea la entrada una vez a tipos que no pueden estar mal.

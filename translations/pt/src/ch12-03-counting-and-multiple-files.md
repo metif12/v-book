@@ -1,4 +1,4 @@
-# Counting and Multiple Files
+# Contar e vários arquivos
 
 A versão ingênua está errada de duas formas interessantes. `split('\n')` conta uma
 linha a mais para um arquivo que termina com nova linha, e `split(' ')` trata toda

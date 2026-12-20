@@ -1,4 +1,4 @@
-# Stack, Heap and the Collector
+# Stack, heap, dan collector
 
 Skalar lokal dan struct kecil hidup di stack. Mereka murah: mengalokasikan satu berarti menggeser pointer stack, dan membebaskannya terjadi otomatis ketika fungsinya return.
 

@@ -1,4 +1,4 @@
-# Compile-time Conditions
+# Conditions à la compilation
 
 `$if` est un `if` que le compilateur évalue et retire. La branche fausse n'est pas compilée du tout, donc elle peut même contenir du code qui n'existe que sur une autre plateforme.
 

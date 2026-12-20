@@ -7,10 +7,10 @@
 этой главы - для случаев, когда нужен другой.
 
 
-## In this chapter
+## В этой главе
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [Стек, куча и сборщик](ch18-01-stack-heap-and-the-collector.md)
+- [Стратегии памяти](ch18-02-memory-strategies.md)
 
 ## Глубже
 

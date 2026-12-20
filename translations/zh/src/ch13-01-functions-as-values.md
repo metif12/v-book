@@ -1,4 +1,4 @@
-# Functions as Values
+# 函数作为值
 
 函数类型按它的签名书写——`fn (int) int` 表示“一个接受 `int`
 并返回 `int` 的函数”：

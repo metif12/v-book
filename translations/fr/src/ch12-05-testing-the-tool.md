@@ -1,4 +1,4 @@
-# Testing the Tool
+# Tester l'outil
 
 `assert` est tout le framework de test pour une petite fonction :
 

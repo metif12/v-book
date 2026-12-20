@@ -1,4 +1,4 @@
-# The Database Layer
+# La capa de base de datos
 
 El ORM de V convierte structs en tablas. `@[primary; sql: serial]` hace que `id` sea una clave primaria autoincremental:
 

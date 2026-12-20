@@ -4,10 +4,10 @@ V 的测试框架是内置的：一个 `_test.v` 文件、以
 `test_` 开头的函数，以及一条命令。没有要安装的测试运行器，没有要选择的断言
 库，也没有要接线的测试替身。
 
-## In this chapter
+## 本章内容
 
-- [Writing a Test](ch11-01-writing-a-test.md)
-- [Test Files and Running Tests](ch11-02-test-files-and-running-tests.md)
+- [编写测试](ch11-01-writing-a-test.md)
+- [测试文件与运行测试](ch11-02-test-files-and-running-tests.md)
 
 ## 深入
 

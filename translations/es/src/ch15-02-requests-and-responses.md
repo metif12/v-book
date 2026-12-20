@@ -1,4 +1,4 @@
-# Requests and Responses
+# Peticiones y respuestas
 
 Un atributo puede nombrar uno o varios métodos. Una ruta sin atributo de método responde solo a peticiones `GET`:
 

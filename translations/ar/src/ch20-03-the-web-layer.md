@@ -1,4 +1,4 @@
-# The Web Layer
+# طبقة الويب
 
 يُغطى Veb في [الفصل 15](ch15-veb-web-framework.md)؛ الخلاصة
 هي struct `Context` يضمّن `veb.Context`، وstruct `App` يحمل الحالة

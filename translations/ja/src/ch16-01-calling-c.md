@@ -1,4 +1,4 @@
-# Calling C
+# C を呼ぶ
 
 ```v
 #flag linux -lm

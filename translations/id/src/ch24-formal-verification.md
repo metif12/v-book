@@ -1,11 +1,11 @@
 # Bab 24: Formal Verification dan V
 
-## In this chapter
+## Di bab ini
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [Idenya](ch24-01-the-idea.md)
+- [Tipe dan kelengkapan](ch24-02-types-and-exhaustiveness.md)
+- [Guard dan invariant](ch24-03-guards-and-invariants.md)
+- [Mendesain untuk verifikasi](ch24-04-designing-for-verification.md)
 
 ## Referensi
 

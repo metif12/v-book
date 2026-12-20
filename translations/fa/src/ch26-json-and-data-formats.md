@@ -1,12 +1,12 @@
-# Chapter 26: JSON and Data Formats
+# فصل ۲۶: JSON و قالب‌های داده
 
 Almost every program that talks to the outside world meets JSON: an API response, a config file, a package manifest, a log line. V ships `json2`, a pure V encoder and decoder built on compile-time reflection - it reads your struct's fields while compiling, so decoding costs nothing at run time.
 
 ## در این فصل
 
-- [The Basics](ch26-01-the-basics.md)
-- [Mapping Field Names](ch26-02-mapping-field-names.md)
-- [Decoding a File](ch26-03-decoding-a-file.md)
+- [مبانی](ch26-01-the-basics.md)
+- [نگاشت نام فیلدها](ch26-02-mapping-field-names.md)
+- [decod کردن یک فایل](ch26-03-decoding-a-file.md)
 - [Protocol Buffers](ch26-04-protocol-buffers.md)
 
 ## Going deeper

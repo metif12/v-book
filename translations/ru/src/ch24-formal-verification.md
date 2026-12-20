@@ -1,11 +1,11 @@
 # Глава 24: Формальная верификация и V
 
-## In this chapter
+## В этой главе
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [Идея](ch24-01-the-idea.md)
+- [Типы и исчерпывающесть](ch24-02-types-and-exhaustiveness.md)
+- [Охранные условия и инварианты](ch24-03-guards-and-invariants.md)
+- [Проектирование для верификации](ch24-04-designing-for-verification.md)
 
 ## Справочник
 

@@ -1,4 +1,4 @@
-# Atomics and select
+# Atomiques et select
 
 Pour un seul entier ou pointeur, un verrou est plus lourd que nécessaire. `sync.stdatomic` fournit des opérations atomiques sûres entre goroutines :
 

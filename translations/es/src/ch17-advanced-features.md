@@ -3,11 +3,11 @@
 La mayor parte de V es código ordinario: valores, funciones, flujo de control. Este capítulo trata de la capa por encima de eso - las partes del lenguaje que se ejecutan mientras el programa todavía se compila. Los atributos le dicen algo al compilador sobre una declaración, `$if` y `$for` deciden qué contendrá el programa, y la sobrecarga de operadores y la reflexión en tiempo de compilación permiten que un tipo se describa a sí mismo. Bien usados, eliminan duplicación y no cuestan nada en tiempo de ejecución.
 
 
-## In this chapter
+## En este capítulo
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [Atributos](ch17-01-attributes.md)
+- [Condiciones en tiempo de compilación](ch17-02-compile-time-conditions.md)
+- [Bucles en tiempo de compilación](ch17-03-compile-time-loops.md)
 
 ## Profundizando
 

@@ -1,4 +1,4 @@
-# Getting Started
+# 시작하기
 
 - 여러 SQL 데이터베이스를 위한 하나의 문법 - 현재 SQLite, MySQL, Postgres.
 - V로 작성되고 컴파일러가 검사하는 쿼리.

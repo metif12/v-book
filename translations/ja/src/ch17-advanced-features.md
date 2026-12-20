@@ -3,11 +3,11 @@
 Vのほとんどは普通のコードです：値、関数、制御フロー。この章はその上の層 - プログラムがまだコンパイルされている間に走る言語の部分 - についてです。属性は宣言についてコンパイラに何かを伝え、`$if`と`$for`はプログラムが何を含むかを決め、演算子のオーバーロードとコンパイル時リフレクションは型が自分自身を記述できるようにします。うまく使えば、重複を取り除き、実行時のコストはゼロです。
 
 
-## In this chapter
+## この章の内容
 
-- [Attributes](ch17-01-attributes.md)
-- [Compile-time Conditions](ch17-02-compile-time-conditions.md)
-- [Compile-time Loops](ch17-03-compile-time-loops.md)
+- [アトリビュート](ch17-01-attributes.md)
+- [コンパイル時条件](ch17-02-compile-time-conditions.md)
+- [コンパイル時ループ](ch17-03-compile-time-loops.md)
 
 ## さらに深く
 

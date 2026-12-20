@@ -1,4 +1,4 @@
-# Building for a Target
+# Compilare per un target
 
 Senza flag, `v file.v` scrive un eseguibile accanto al sorgente, e `-o`
 dice dove:

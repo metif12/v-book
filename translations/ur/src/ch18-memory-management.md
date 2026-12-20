@@ -5,10 +5,10 @@
 V کا ڈیفالٹ جواب تقریباً ہر پروگرام کے لیے کام کرتا ہے؛ اس باب کا باقی حصہ ان صورتوں کے لیے ہے جہاں آپ کو دوسرا چاہیے۔
 
 
-## In this chapter
+## اس باب میں
 
-- [Stack, Heap and the Collector](ch18-01-stack-heap-and-the-collector.md)
-- [Memory Strategies](ch18-02-memory-strategies.md)
+- [اسٹیک، ہیپ اور کلیکٹر](ch18-01-stack-heap-and-the-collector.md)
+- [میموری حکمتِ عملی](ch18-02-memory-strategies.md)
 
 ## گہرا جائزہ
 

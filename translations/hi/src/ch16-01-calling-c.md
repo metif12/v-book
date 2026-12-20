@@ -1,4 +1,4 @@
-# Calling C
+# C को कॉल करना
 
 ```v
 #flag linux -lm

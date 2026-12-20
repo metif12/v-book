@@ -15,7 +15,7 @@
 - [کانال‌ها](ch14-02-channels.md)
 - [وضعیت مشترک و lockها](ch14-03-shared-state-and-locks.md)
 - [atomics و select](ch14-04-atomics-and-select.md)
-- [Structured Concurrency](ch14-05-structured-concurrency.md)
+- [همزمانی ساختاریافته](ch14-05-structured-concurrency.md)
 
 ## عمیق‌تر
 

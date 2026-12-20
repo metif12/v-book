@@ -1,11 +1,11 @@
 # 第 24 章：形式化验证与 V
 
-## In this chapter
+## 本章内容
 
-- [The Idea](ch24-01-the-idea.md)
-- [Types and Exhaustiveness](ch24-02-types-and-exhaustiveness.md)
-- [Guards and Invariants](ch24-03-guards-and-invariants.md)
-- [Designing for Verification](ch24-04-designing-for-verification.md)
+- [理念](ch24-01-the-idea.md)
+- [类型与穷尽性](ch24-02-types-and-exhaustiveness.md)
+- [守卫与不变量](ch24-03-guards-and-invariants.md)
+- [面向验证的设计](ch24-04-designing-for-verification.md)
 
 ## 参考
 

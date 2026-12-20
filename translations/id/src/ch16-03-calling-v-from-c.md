@@ -1,4 +1,4 @@
-# Calling V from C
+# Memanggil V dari C
 
 Tandai fungsi yang harus dilihat C dengan `@[export: 'name']`:
 

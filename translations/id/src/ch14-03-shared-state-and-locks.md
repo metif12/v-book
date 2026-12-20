@@ -1,4 +1,4 @@
-# Shared State and Locks
+# State bersama dan lock
 
 Dua goroutine yang menulis variabel yang sama tanpa koordinasi menghasilkan data race: hasilnya bergantung pada waktu. `sync.Mutex` membuat bagian kode yang menyentuh nilai itu berjalan untuk satu goroutine dalam satu waktu:
 

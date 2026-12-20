@@ -1,4 +1,4 @@
-# Everyday Commands
+# Perintah sehari-hari
 
 Memformat kode sumber V. `v fmt` menulis sumber yang telah diformat ke standard output, jadi `-w` yang mengubah file:
 

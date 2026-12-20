@@ -11,12 +11,12 @@ Die App hat vier Routen:
 
 Die Datenbank ist eine einzige Datei, `app.db`, die beim ersten Lauf erzeugt wird.
 
-## In this chapter
+## In diesem Kapitel
 
-- [Project Setup](ch20-01-project-setup.md)
-- [The Database Layer](ch20-02-the-database-layer.md)
-- [The Web Layer](ch20-03-the-web-layer.md)
-- [Putting Them Together](ch20-04-putting-them-together.md)
+- [Projekt-Setup](ch20-01-project-setup.md)
+- [Die Datenbank-Schicht](ch20-02-the-database-layer.md)
+- [Die Web-Schicht](ch20-03-the-web-layer.md)
+- [Zusammensetzen](ch20-04-putting-them-together.md)
 
 ## Tiefer gehen
 

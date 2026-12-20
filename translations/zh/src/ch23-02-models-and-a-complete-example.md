@@ -1,4 +1,4 @@
-# Models and a Complete Example
+# 模型与完整示例
 
 每个字段是一列，结构体名就是表名：
 

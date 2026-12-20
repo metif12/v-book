@@ -1,4 +1,4 @@
-# Building for a Target
+# 为目标平台构建
 
 不带标志时，`v file.v` 会在源码旁边写出可执行文件，`-o`
 指定位置：
