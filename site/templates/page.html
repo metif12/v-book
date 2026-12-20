@@ -107,9 +107,6 @@
 <summary>@page.ui_on_this_page</summary>
 @page.page_toc
 </details>
-<article class="prose" id="prose">
-@page.body
-</article>
 <div class="edit-row">
 @if page.edit_date != ''
 <span class="edit-date">@page.ui_last_edited @page.edit_date</span>
@@ -123,6 +120,9 @@
 <span>@page.ui_edit</span>
 </a>
 </div>
+<article class="prose" id="prose">
+@page.body
+</article>
 <nav class="pager" aria-label="Page navigation">
 @page.pager
 </nav>

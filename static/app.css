@@ -1046,14 +1046,14 @@ mark {
 
 /* Pager and footer ---------------------------------------------------- */
 
-/* The edit link sits at the end of the text, where a reader who wants to
-   change something has just finished reading it. */
+/* The page's actions sit above the text: the last edit date, the share
+   button and the edit link. */
 .edit-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 28px;
+  margin: 0 0 6px;
 }
 
 .edit-date {
