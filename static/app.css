@@ -561,8 +561,8 @@ img { max-width: 100%; }
 }
 .update-toast[hidden] { display: none; }
 
-/* The copy confirmation: a short pill that sits above the update offer. */
-.copy-toast {
+/* A short confirmation pill: a code copy, or a shared link. */
+.page-toast {
   position: fixed;
   inset-inline: 16px;
   bottom: 74px;
@@ -580,7 +580,7 @@ img { max-width: 100%; }
   text-align: center;
   pointer-events: none;
 }
-.copy-toast[hidden] { display: none; }
+.page-toast[hidden] { display: none; }
 .update-text { flex: 1 1 auto; min-width: 0; }
 .update-button {
   flex: 0 0 auto;
@@ -765,6 +765,36 @@ mark {
   color: var(--accent-strong);
 }
 .page-toc-nested { padding-inline-start: 18px; font-size: 12px; }
+
+/* Each heading row carries a share button: it copies (or shares) the deep
+   link to that section. The button stays quiet until the row is touched. */
+.page-toc-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 6px;
+}
+.page-toc-row:hover { background: var(--surface); }
+.page-toc-row .page-toc-link { flex: 1 1 auto; min-width: 0; }
+.page-toc-row .page-toc-link:hover { background: transparent; }
+.page-toc-share {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: .45;
+  cursor: pointer;
+}
+.page-toc-row:hover .page-toc-share,
+.page-toc-share:hover,
+.page-toc-share:focus-visible { opacity: 1; color: var(--accent); }
 
 /* The page's headings are a dropdown right above the text whenever the rail
    does not fit, so they are never squeezed into the sidebar or the drawer. */
@@ -1042,6 +1072,14 @@ mark {
   font-size: 13px;
 }
 .edit-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* The share button reuses the edit link's pill, but it is a button. */
+.share-link {
+  background: transparent;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+.share-link:hover { border-color: var(--accent); color: var(--accent); }
 
 .pager {
   display: flex;
@@ -1786,7 +1824,7 @@ mark {
 
   /* The update toast sits above the bottom bar. */
   .update-toast { bottom: calc(var(--bottom-h) + 14px); }
-  .copy-toast { bottom: calc(var(--bottom-h) + 68px); }
+  .page-toast { bottom: calc(var(--bottom-h) + 68px); }
 
   /* Room for the bottom bar, so the last line of the page is never under it. */
   .content { padding-bottom: 88px; }

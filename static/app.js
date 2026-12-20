@@ -598,20 +598,20 @@
 
 	/* Code blocks ------------------------------------------------------- */
 
-	// A toast confirms a copy: the button sits in the corner of the block and
-	// its label is easy to miss. It stays for a moment, then goes away.
-	var copyToast = doc.createElement('div');
-	copyToast.className = 'copy-toast';
-	copyToast.setAttribute('role', 'status');
-	copyToast.setAttribute('aria-live', 'polite');
-	copyToast.hidden = true;
-	doc.body.appendChild(copyToast);
-	var copyTimer = 0;
-	function showCopied() {
-		copyToast.textContent = uiText('copied', 'Copied');
-		copyToast.hidden = false;
-		window.clearTimeout(copyTimer);
-		copyTimer = window.setTimeout(function () { copyToast.hidden = true; }, 2000);
+	// A toast confirms an action the reader cannot see the outcome of: a
+	// copied code block, a shared link. It stays for a moment, then goes away.
+	var pageToast = doc.createElement('div');
+	pageToast.className = 'page-toast';
+	pageToast.setAttribute('role', 'status');
+	pageToast.setAttribute('aria-live', 'polite');
+	pageToast.hidden = true;
+	doc.body.appendChild(pageToast);
+	var toastTimer = 0;
+	function showToast(message) {
+		pageToast.textContent = message;
+		pageToast.hidden = false;
+		window.clearTimeout(toastTimer);
+		toastTimer = window.setTimeout(function () { pageToast.hidden = true; }, 2000);
 	}
 
 	var blocks = doc.querySelectorAll('textarea.code-source');
@@ -635,7 +635,7 @@
 		// CodeMirror replaces the textarea, so the source is captured before
 		// the conversion and the button copies what it captured.
 		copy.addEventListener('click', function () {
-			var done = showCopied;
+			var done = function () { showToast(uiText('copied', 'Copied')); };
 			if (navigator.clipboard && navigator.clipboard.writeText) {
 				navigator.clipboard.writeText(code).then(done, function () {});
 			} else {
@@ -656,6 +656,26 @@
 			lineWrapping: true
 		});
 	}
+
+	/* Sharing ------------------------------------------------------------ */
+
+	// Every share control carries data-share: '' for the page itself, '#id'
+	// for one section. The share sheet is used when the browser has one, and
+	// the link is copied otherwise.
+	doc.addEventListener('click', function (e) {
+		var target = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+		if (!target) return;
+		var url = new URL(target.getAttribute('data-share') || '', window.location.origin + window.location.pathname).href;
+		if (navigator.share) {
+			navigator.share({ title: doc.title, url: url }).catch(function () { /* dismissed */ });
+			return;
+		}
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(url).then(function () {
+				showToast(uiText('link_copied', 'Link copied'));
+			}, function () {});
+		}
+	});
 
 	/* Reading progress -------------------------------------------------- */
 

@@ -114,6 +114,10 @@
 @if page.edit_date != ''
 <span class="edit-date">@page.ui_last_edited @page.edit_date</span>
 @end
+<button class="edit-link share-link" id="page-share" type="button" data-share="" aria-label="@page.ui_share" title="@page.ui_share">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+<span>@page.ui_share</span>
+</button>
 <a class="edit-link" href="@page.edit_url" title="@page.ui_edit">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
 <span>@page.ui_edit</span>

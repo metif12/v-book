@@ -189,7 +189,7 @@ pub fn build_toc(entries []NavEntry, locale Locale, current string) string {
 
 // page_toc renders the "on this page" list, from the headings the page itself
 // already carries. The scroll spy in app.js marks the one being read.
-fn page_toc(headings []PageHeading, title string) string {
+fn page_toc(headings []PageHeading, title string, share string) string {
 	if headings.len == 0 {
 		return ''
 	}
@@ -198,7 +198,13 @@ fn page_toc(headings []PageHeading, title string) string {
 	sb.write_string('<p class="page-toc-title">${escape_text(title)}</p>\n')
 	for h in headings {
 		cls := if h.level >= 3 { 'page-toc-link page-toc-nested' } else { 'page-toc-link' }
-		sb.write_string('<a class="${cls}" href="#${escape_attr(h.id)}">${escape_text(h.text)}</a>\n')
+		id := escape_attr(h.id)
+		label := escape_attr('${share}: ${h.text}')
+		sb.write_string('<div class="page-toc-row">')
+		sb.write_string('<a class="${cls}" href="#${id}">${escape_text(h.text)}</a>')
+		sb.write_string('<button class="page-toc-share" type="button" data-share="#${id}" aria-label="${label}" title="${label}">')
+		sb.write_string('<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>')
+		sb.write_string('</button></div>\n')
 	}
 	sb.write_string('</nav>\n')
 	return sb.str()
@@ -268,6 +274,8 @@ mut:
 	mark_unread       string
 	read_progress     string
 	copied            string
+	share             string
+	link_copied       string
 }
 
 // ui_en is the English chrome copy, and the fallback for every other language.
@@ -311,6 +319,8 @@ fn ui_en() Ui {
 		mark_unread:       'Mark unread'
 		read_progress:     '{done} of {total} read'
 		copied:            'Copied'
+		share:             'Share'
+		link_copied:       'Link copied'
 	}
 }
 
@@ -371,6 +381,8 @@ fn ui_for(locale Locale) Ui {
 			'mark_unread' { ui.mark_unread = value }
 			'read_progress' { ui.read_progress = value }
 			'copied' { ui.copied = value }
+			'share' { ui.share = value }
+			'link_copied' { ui.link_copied = value }
 			else { eprintln('ui: unknown key "${key}" in ${path}') }
 		}
 	}
@@ -408,6 +420,7 @@ struct PageData {
 	ui_theme              string
 	ui_source             string
 	ui_edit               string
+	ui_share              string
 	ui_roadmap            string
 	ui_install            string
 	ui_update             string
@@ -502,6 +515,8 @@ fn ui_script(ui Ui) veb.RawHtml {
 		'mark_unread':       ui.mark_unread
 		'read_progress':     ui.read_progress
 		'copied':            ui.copied
+		'share':             ui.share
+		'link_copied':       ui.link_copied
 	}
 	body := json2.encode(labels, escape_unicode: false).replace('</', '<\\/')
 	return veb.RawHtml('window.VBOOK_UI = ' + body + ';')
@@ -544,6 +559,7 @@ pub fn render_page(opts PageOpts) string {
 		ui_theme:              escape_attr(ui.theme)
 		ui_source:             escape_attr(ui.source)
 		ui_edit:               escape_attr(ui.edit)
+		ui_share:              escape_attr(ui.share)
 		ui_roadmap:            escape_attr(ui.roadmap)
 		ui_install:            escape_attr(ui.install_app)
 		ui_update:             escape_attr(ui.update)
@@ -573,7 +589,7 @@ pub fn render_page(opts PageOpts) string {
 			'index, follow, max-image-preview:large'
 		}
 		toc:                   veb.RawHtml(opts.toc)
-		page_toc:              veb.RawHtml(page_toc(opts.headings, ui.on_this_page))
+		page_toc:              veb.RawHtml(page_toc(opts.headings, ui.on_this_page, ui.share))
 		body:                  veb.RawHtml(opts.body)
 		lang_menu:             veb.RawHtml(lang_menu(locale.code, opts.page_href, ui.language))
 		pager:                 veb.RawHtml(prev_link + '<span class="counter">${escape_text(opts.counter)}</span>' +
