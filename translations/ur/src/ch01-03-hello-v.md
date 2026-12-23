@@ -46,21 +46,17 @@ a + 10 = 52
 کوئی بھی اظہار چلتا ہے، صرف نام نہیں: حساب، فنکشن کالز، فیلڈ
 رسائی۔
 
-سادہ متغیر کے لیے بریسز چھوڑی جا سکتی ہیں:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` دراصل `${name}` کا مخفف ہے؛ اس سے زیادہ پیچیدہ کسی چیز کے لیے بریسز درکار ہوتی ہیں۔
 
 ## انٹرپولیشن بدلتی ہے؛ `+` نہیں
 

@@ -45,21 +45,17 @@ a + 10 = 52
 
 이름뿐 아니라 산술, 함수 호출, 필드 접근 등 어떤 표현식도 됩니다.
 
-단순한 변수라면 중괄호를 생략할 수 있습니다:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name`은 `${name}`의 축약형입니다. 그보다 복잡한 것은 중괄호가 필요합니다.
 
 ## 보간은 변환하고, `+`는 변환하지 않는다
 

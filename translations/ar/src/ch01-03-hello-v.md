@@ -45,21 +45,17 @@ a + 10 = 52
 
 أي تعبير يعمل، وليس الاسم فقط: الحساب، واستدعاء الدوال، والوصول إلى الحقول.
 
-لمتغير عادي يمكن ترك الأقواس المعقوفة:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` اختصار لـ `${name}`؛ أي شيء أكثر تعقيداً يحتاج الأقواس.
 
 ## الاستيفاء يحوّل؛ `+` لا يحوّل
 

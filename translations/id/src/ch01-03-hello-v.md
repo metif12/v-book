@@ -46,21 +46,17 @@ a + 10 = 52
 Ekspresi apa pun bisa dipakai, bukan hanya nama: aritmetika, pemanggilan fungsi,
 akses field.
 
-Untuk variabel biasa, kurung kurawalnya boleh dihilangkan:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` adalah singkatan dari `${name}`; yang lebih rumit perlu kurung kurawal.
 
 ## Interpolasi mengonversi; `+` tidak
 

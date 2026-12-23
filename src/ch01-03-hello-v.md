@@ -46,21 +46,19 @@ a + 10 = 52
 Any expression works, not just a name: arithmetic, function calls, field
 access.
 
-For a plain variable the braces can be left out:
+The braces are required even for a plain variable:
 
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` is shorthand for `${name}`; anything more complex needs the braces.
 
 ## Interpolation converts; `+` does not
 

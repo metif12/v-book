@@ -46,21 +46,17 @@ a + 10 = 52
 Qualquer expressão funciona, não só um nome: aritmética, chamadas de função,
 acesso a campos.
 
-Para uma variável simples as chaves podem ser omitidas:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` é açúcar para `${name}`; qualquer coisa mais complexa precisa das chaves.
 
 ## A interpolação converte; `+` não
 

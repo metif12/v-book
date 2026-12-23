@@ -46,21 +46,17 @@ a + 10 = 52
 Работает любое выражение, не только имя: арифметика, вызовы функций, доступ к
 полям.
 
-Для простой переменной скобки можно опустить:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` - сокращение для `${name}`; всё более сложное требует скобок.
 
 ## Интерполяция преобразует, а `+` - нет
 

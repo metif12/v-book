@@ -46,21 +46,17 @@ a + 10 = 52
 শুধু নাম নয়, যেকোনো এক্সপ্রেশন চলে: পাটিগণিত, ফাংশন কল, ফিল্ড
 অ্যাক্সেস।
 
-সাধারণ ভেরিয়েবলের জন্য ব্রেস বাদ দেওয়া যায়:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` হল `${name}`-এর সংক্ষিপ্ত রূপ; এর চেয়ে জটিল কিছুতে ব্রেস লাগে।
 
 ## ইন্টারপোলেশন রূপান্তর করে; `+` করে না
 

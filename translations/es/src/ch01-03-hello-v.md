@@ -44,21 +44,17 @@ a + 10 = 52
 
 Cualquier expresión funciona, no solo un nombre: aritmética, llamadas a funciones, acceso a campos.
 
-Para una variable simple se pueden omitir las llaves:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` es la forma abreviada de `${name}`; cualquier cosa más compleja necesita las llaves.
 
 ## La interpolación convierte; `+` no
 

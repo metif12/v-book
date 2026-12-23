@@ -44,21 +44,17 @@ a + 10 = 52
 
 هر عبارتی کار می‌کند، نه فقط یک نام: حساب، فراخوانی تابع، دسترسی به فیلد.
 
-برای یک متغیر ساده آکولادها را می‌توان حذف کرد:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` کوتاه‌نوشت `${name}` است؛ هر چیز پیچیده‌تر به آکولاد نیاز دارد.
 
 ## درون‌یابی تبدیل می‌کند؛ `+` نه
 

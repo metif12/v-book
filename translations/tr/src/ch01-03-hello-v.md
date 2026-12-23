@@ -46,21 +46,17 @@ a + 10 = 52
 Sadece bir ad değil, herhangi bir ifade çalışır: aritmetik, fonksiyon çağrıları, alan
 erişimi.
 
-Düz bir değişken için süslü parantezler atlanabilir:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name`, `${name}`'in kısa yoludur; daha karmaşık her şey süslü parantezleri gerektirir.
 
 ## Enterpolasyon dönüştürür; `+` dönüştürmez
 

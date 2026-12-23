@@ -46,21 +46,17 @@ a + 10 = 52
 Funziona qualsiasi espressione, non solo un nome: aritmetica, chiamate di
 funzione, accesso ai campi.
 
-Per una semplice variabile le graffe si possono omettere:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` è la scorciatoia per `${name}`; qualsiasi cosa più complessa richiede le graffe.
 
 ## L'interpolazione converte; `+` no
 

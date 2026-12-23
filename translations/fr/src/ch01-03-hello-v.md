@@ -44,21 +44,17 @@ a + 10 = 52
 
 Toute expression fonctionne, pas seulement un nom : arithmétique, appels de fonction, accès à un champ.
 
-Pour une simple variable, les accolades peuvent être omises :
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` est un raccourci pour `${name}` ; tout ce qui est plus complexe nécessite les accolades.
 
 ## L'interpolation convertit ; `+` non
 

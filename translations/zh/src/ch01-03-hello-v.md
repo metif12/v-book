@@ -44,21 +44,17 @@ a + 10 = 52
 
 任何表达式都可以，不只是变量名：算术运算、函数调用、字段访问。
 
-对于普通变量，可以省略花括号：
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` 是 `${name}` 的简写；更复杂的内容需要花括号。
 
 ## 插值会转换；`+` 不会
 

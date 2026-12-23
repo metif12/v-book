@@ -46,21 +46,17 @@ a + 10 = 52
 कोई भी एक्सप्रेशन चलता है, सिर्फ़ नाम नहीं: अंकगणित, फ़ंक्शन कॉल, फ़ील्ड
 एक्सेस।
 
-सादे वेरिएबल के लिए ब्रेसेस छोड़े जा सकते हैं:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` `${name}` का छोटा रूप है; इससे जटिल कुछ भी हो तो ब्रेसेस चाहिए।
 
 ## इंटरपोलेशन कन्वर्ट करता है; `+` नहीं
 

@@ -44,21 +44,17 @@ a + 10 = 52
 
 Jeder Ausdruck funktioniert, nicht nur ein Name: Arithmetik, Funktionsaufrufe, Feldzugriff.
 
-Bei einer einfachen Variable können die Klammern entfallen:
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name` ist die Kurzform für `${name}`; alles Komplexere braucht die Klammern.
 
 ## Interpolation konvertiert; `+` nicht
 

@@ -44,21 +44,17 @@ a + 10 = 52
 
 名前だけでなく、任意の式が使えます：算術、関数呼び出し、フィールドアクセスなど。
 
-単純な変数なら波括弧を省けます：
-
 ```v
 fn main() {
     name := 'V'
-    println('Hello, $name!')
-    println('Hello, ${name.to_upper()}!')
+    println('Hello, ${name}!')
+    println('${name} has ${name.len} character.')
 }
 ```
 ```output
-Hello, $name!
 Hello, V!
+V has 1 character.
 ```
-
-`$name`は`${name}`の省略形です。それより複雑なものには波括弧が必要です。
 
 ## 補間は変換するが、`+`はしない
 
